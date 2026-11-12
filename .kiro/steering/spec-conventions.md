@@ -28,6 +28,7 @@ The PWA shell (manifest, service worker, on-screen controls, portrait layout) is
 
 ## design.md
 - Data types reference `packages/schema`. Module boundaries follow the dependency rules in `tech-conventions.md`.
+- Designs follow `docs/architecture.md`. If a spec needs a different shape, update the architecture doc and its README diagram copies in the same change, and say why.
 - Cover error handling: what is rejected, what the user sees, what stays unchanged.
 - Include a **Correctness Properties** section. Each property has:
   - an ID: `<CODE>-P<n>`, for example `CF-P1`;

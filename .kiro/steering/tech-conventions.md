@@ -34,7 +34,7 @@ packages/link/          Link Cable protocol: sessions, turn log, deterministic r
 templates/              starter template recipes (JSON data, not code)
 assets/                 source art and sound data
 tools/retrogenie-mcp/   custom MCP server wrapping console, schema, engines, genie
-docs/                   decisions register, Kiro usage evidence (docs/kiro/)
+docs/                   decisions register, architecture (docs/architecture.md), Kiro usage evidence (docs/kiro/)
 ideation/               original idea and hackathon guidelines (historical, read-only)
 ```
 Cross-package test suites (template health, end-to-end) go in a top-level `tests/` folder when first needed.
