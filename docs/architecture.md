@@ -36,8 +36,8 @@ This section explains the markers and codes used in the rest of the document.
 | Marker | Meaning |
 |---|---|
 | `L-xx` | A locked decision in `decisions.md`. This design treats it as fixed. |
-| `D-xx` | An open or proposed decision in `decisions.md`. Rows D-21 and up were added with this document. |
-| (proposed, D-xx) | This design assumes the proposed option of D-xx. The choice is not final until the human marks it decided. |
+| `D-xx` | A decision in `decisions.md`. Rows D-21 to D-38 were added with this document and approved on 2026-11-12. |
+| (decided, D-xx) | This design uses the option decided for D-xx in `decisions.md`. |
 | open, D-xx | No option is assumed. The design lists what each option would change. |
 | finalized by spec XX | A smaller detail that the owning spec settles. No decision row is needed. |
 | budget | A target number this design suggests, for example a frame time. The owning spec confirms or changes it. Budgets are not measurements. |
@@ -89,7 +89,7 @@ This section fixes what the architecture optimizes for, in order, so later trade
 
 ### Non-goals
 - Not an emulator. No ROMs, no CPU emulation, no Game Boy file formats.
-- No user accounts, profiles, chat, or public comments (proposed, D-28).
+- No user accounts, profiles, chat, or public comments (decided, D-28).
 - No real-time multiplayer. The Link Cable is turn-based.
 - No code generation in the product. The genie only emits edit ops.
 - No server-side game simulation. Games run on the phone.
@@ -109,7 +109,7 @@ flowchart LR
     subgraph ctxCloud["Cloudflare"]
         ctxApi["RetroGenie API Worker"]
     end
-    ctxLlm["Genie LLM provider, D-07 open"]
+    ctxLlm["Genie LLM provider, D-07"]
     subgraph ctxDev["Dev time"]
         ctxKiro["Kiro and custom agents"]
         ctxMcp["retrogenie-mcp server"]
@@ -133,8 +133,8 @@ flowchart LR
 | Friend | Receives a share link or QR, plays, remixes, or joins a Link Cable room. Uses the same PWA on their own phone. |
 | RetroGenie PWA | Everything the player sees, plus the game runtime. Runs offline once installed. |
 | Browser capabilities | Camera, speech recognition, Web Audio, vibration, wake lock, Web Share. Each is feature-detected and optional (section 14). |
-| RetroGenie API Worker | Serves the PWA files and the `/api` routes: genie, cartridges, Link Cable rooms (proposed, D-21). |
-| Genie LLM provider | Turns a wish plus recipe structure into edit ops. Called only from the API Worker. Provider is open (D-07). |
+| RetroGenie API Worker | Serves the PWA files and the `/api` routes: genie, cartridges, Link Cable rooms (decided, D-21). |
+| Genie LLM provider | Turns a wish plus recipe structure into edit ops. Called only from the API Worker. Provider is Workers AI JSON mode (D-07). |
 | Kiro and the MCP server | Dev time only. The MCP server wraps the same packages the app ships, so Kiro can validate, boot, and look at cartridges. |
 
 ## 4. Application Architecture
@@ -150,7 +150,7 @@ flowchart TD
         appIdb[("IndexedDB: shelf and drafts")]
         appCache[("Cache Storage: shell, templates, cartridges")]
     end
-    subgraph appCf["Cloudflare, D-04 D-05 D-06 proposed"]
+    subgraph appCf["Cloudflare, D-04 D-05 D-06"]
         appAssets["Workers static assets: PWA files"]
         appWorker["API Worker: /api routes"]
         appRl["Rate Limiting binding"]
@@ -159,7 +159,7 @@ flowchart TD
         appRoom["Room Durable Object, one per Link room"]
     end
     subgraph appExt["External"]
-        appLlm["LLM provider, D-07 open"]
+        appLlm["LLM provider, D-07"]
     end
 
     appUi -->|"starts and controls"| appHost
@@ -180,24 +180,24 @@ flowchart TD
 | Layer | Technology | Version | Purpose |
 |---|---|---|---|
 | Language | TypeScript, strict mode | pin at scaffold | Everywhere: packages, apps, MCP server, tests |
-| Monorepo | pnpm workspaces (proposed, D-01) | pin at scaffold | Shared packages for app, API, MCP server, and tests |
-| Web app | Vite and React (proposed, D-02) | pin at scaffold | Client-side studio UI. No SSR. |
-| PWA | vite-plugin-pwa (proposed, D-02) | pin at scaffold | Manifest, service worker, precache list |
-| Schema | Zod 4 (proposed, D-03) | Zod 4 (D-03) | Recipe, edit ops, messages; JSON Schema export for the LLM and MCP tools |
-| Hosting and API | Cloudflare Workers with static assets (proposed, D-04, D-21) | pin at scaffold | PWA files and `/api` routes on one origin |
-| Cartridge storage | Workers KV (proposed, D-05) | n/a (managed) | Published cartridges under immutable ids |
-| Link Cable relay | Durable Objects with the WebSocket Hibernation API (proposed, D-06) | n/a (managed) | One room per object, turn log, relay |
-| Rate limiting | Workers Rate Limiting binding; Budget Durable Object (proposed, D-31) | pin at scaffold ([docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)) | Soft per-IP limits; strict daily LLM budget |
-| Genie LLM | open (D-07) | n/a | Structured JSON output |
+| Monorepo | pnpm workspaces (decided, D-01) | pin at scaffold | Shared packages for app, API, MCP server, and tests |
+| Web app | Vite and React (decided, D-02) | pin at scaffold | Client-side studio UI. No SSR. |
+| PWA | vite-plugin-pwa (decided, D-02) | pin at scaffold | Manifest, service worker, precache list |
+| Schema | Zod 4 (decided, D-03) | Zod 4 (D-03) | Recipe, edit ops, messages; JSON Schema export for the LLM and MCP tools |
+| Hosting and API | Cloudflare Workers with static assets (decided, D-04, D-21) | pin at scaffold | PWA files and `/api` routes on one origin |
+| Cartridge storage | Workers KV (decided, D-05) | n/a (managed) | Published cartridges under immutable ids |
+| Link Cable relay | Durable Objects with the WebSocket Hibernation API (decided, D-06) | n/a (managed) | One room per object, turn log, relay |
+| Rate limiting | Workers Rate Limiting binding; Budget Durable Object (decided, D-31) | pin at scaffold ([docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)) | Soft per-IP limits; strict daily LLM budget |
+| Genie LLM | Workers AI, JSON mode (D-07) | n/a (managed) | Structured JSON output |
 | Tests | Vitest, fast-check, Playwright | pin at scaffold | Unit, property, and smoke tests, all headless |
-| Lint and format | Biome (proposed, D-14) | pin at scaffold | One tool for lint and format |
+| Lint and format | Biome (decided, D-14) | pin at scaffold | One tool for lint and format |
 | MCP server | official MCP TypeScript SDK, stdio transport | pin at scaffold | Kiro tools over the same packages |
 
 ### Data Storage & External Services
-On the phone, IndexedDB holds the player's shelf (saved cartridges), the current draft, and settings. Cache Storage, managed by the service worker, holds the app shell, the template catalog, the font, sound data, and every published cartridge the phone has opened. In the cloud, Workers KV holds published cartridges as immutable values keyed by content id, which suits KV's eventually consistent, read-heavy model ([How KV works](https://developers.cloudflare.com/kv/concepts/how-kv-works/)). Durable Objects hold short-lived state that needs one strict owner: each Link Cable room, and the daily genie budget counter. The only external service is the LLM provider (D-07 open), called from the API Worker with a key kept in a Worker secret ([Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)). No account data is stored, because there are no accounts (proposed, D-28). A published cartridge can contain a dithered photo sprite that the player chose to include (see D-30).
+On the phone, IndexedDB holds the player's shelf (saved cartridges), the current draft, and settings. Cache Storage, managed by the service worker, holds the app shell, the template catalog, the font, sound data, and every published cartridge the phone has opened. In the cloud, Workers KV holds published cartridges as immutable values keyed by content id, which suits KV's eventually consistent, read-heavy model ([How KV works](https://developers.cloudflare.com/kv/concepts/how-kv-works/)). Durable Objects hold short-lived state that needs one strict owner: each Link Cable room, and the daily genie budget counter. The only external service is the LLM provider (D-07), called from the API Worker with a key kept in a Worker secret ([Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)). No account data is stored, because there are no accounts (decided, D-28). A published cartridge can contain a dithered photo sprite that the player chose to include (see D-30).
 
 ### Key Architectural Decisions
-- **One Worker, one origin (proposed, D-21).** The Worker serves the PWA through Workers static assets and handles `/api/*` first through `run_worker_first`, with `not_found_handling = "single-page-application"` for client routes ([Static assets](https://developers.cloudflare.com/workers/static-assets/)). Same origin means no CORS, one deploy, and a simple CSP. Cloudflare's migration guide notes that Workers support features Pages does not, including Durable Objects, and that using Durable Objects from Pages needs a separate Worker ([Migrate from Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)).
+- **One Worker, one origin (decided, D-21).** The Worker serves the PWA through Workers static assets and handles `/api/*` first through `run_worker_first`, with `not_found_handling = "single-page-application"` for client routes ([Static assets](https://developers.cloudflare.com/workers/static-assets/)). Same origin means no CORS, one deploy, and a simple CSP. Cloudflare's migration guide notes that Workers support features Pages does not, including Durable Objects, and that using Durable Objects from Pages needs a separate Worker ([Migrate from Pages](https://developers.cloudflare.com/workers/static-assets/migration-guides/migrate-from-pages/)).
 - **Packages are platform-agnostic.** Everything Cloudflare-specific (KV, Durable Objects, rate limiting, secrets) sits behind small adapters in `apps/api`. If D-04, D-05, or D-06 flip to another provider, only those adapters and the deploy config change.
 - **The game runs on the phone.** The server never simulates games. It validates data, stores cartridges, calls the LLM, and relays Link Cable messages.
 
@@ -269,10 +269,10 @@ Solid arrows are the nine package-to-package edges allowed by `tech-conventions.
 | `camera` | Pure image functions: crop, luminance, downscale, level stretch, dither, tile packing. | `photoToSprite(pixels, options) -> SpriteTiles` | web | CS | Owns `DitherOptions`. Outputs console tile format. Never imports schema. |
 | `link` | Link Cable protocol: messages, session rules, turn log, replay, trade handshake. | `LinkMessage` schemas; `replayTurns(recipe, seed, log) -> BattleState`; `sessionReducer(session, event) -> session` | web, api | LC | Owns protocol messages. Reuses schema types and engine state hashing. |
 
-### Where shared simulation services live (proposed, D-24)
+### Where shared simulation services live (decided, D-24)
 Fixed-point helpers, the seeded PRNG, and state hashing live in `packages/console`. Console has no internal dependencies, every deterministic package already depends on it directly or through engines, and the services are "hardware" in spirit: they define how the virtual console computes. `link` must not import console, so `engines` exports `hashGameState` (a fixed-order serialization of `GameState` passed to console's `hashWords`) and re-exports `rngNext`, and link takes them from there. `link` also cannot import `cartridge`, so its messages carry a battle cartridge as an opaque base64url string, and `apps/web` decodes it through `packages/cartridge` before handing the recipe to `link`. The alternative, a new `packages/sim` package, would add a package and an edge that `tech-conventions.md` does not list, so it would need a steering change first.
 
-### How apps get the template catalog (proposed, D-23)
+### How apps get the template catalog (decided, D-23)
 Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, encodedSize })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
 
 | Host | How it builds the catalog |
@@ -386,7 +386,7 @@ This section decides how a frame is computed and shown: a pure simulation step i
 - `renderGame(state) -> Framebuffer` is pure. The framebuffer is a `Uint8Array` of 160 × 144 = 23,040 shade indices (0 to 3).
 - One step is exactly 1/60 s of game time. Timers, "survive N seconds" goals, and speeds count frames, never milliseconds.
 - No `Date.now`, `performance.now`, `Math.random`, `Math.sin`, `Math.cos`, `Math.pow`, or `Math.exp` in `console`, `engines`, or `link`. A lint rule enforces this (finalized by spec CR).
-- Positions and velocities are fixed-point integers (proposed, D-13). Integer multiply uses `Math.imul` or values small enough to stay exact in a double.
+- Positions and velocities are fixed-point integers (decided, D-13). Integer multiply uses `Math.imul` or values small enough to stay exact in a double.
 - The PRNG state is a number inside `GameState`. Only `rngNext` advances it.
 - Anything iterated in game logic is an array with a defined order (entities by spawn order, rules by recipe order). Object key order is never used.
 - Audio is output only. The simulation never reads audio state, so audio timing can never change the game.
@@ -399,7 +399,7 @@ This section decides how a frame is computed and shown: a pure simulation step i
 
 The loop runs outside React. React draws everything around the console screen (controls, pause menu, genie drawer) and talks to the host through a small command interface (`load`, `pause`, `resume`, `reset`).
 
-### Main thread, not a Web Worker, for v1 (proposed, D-22)
+### Main thread, not a Web Worker, for v1 (decided, D-22)
 One step plus one render touches about 23,000 pixels and a few dozen entities. That fits easily in the 4 ms frame budget on a mid-range phone, so a Worker would add message passing and `OffscreenCanvas` handling without a clear gain. iOS also requires the audio unlock to happen inside a tap handler on the main thread. Because `console` and `engines` have no DOM access, the loop can move into a Worker later without changing package code. If D-22 flips, only the host loop and the blitter change.
 
 ### Display
@@ -407,7 +407,7 @@ One step plus one render touches about 23,000 pixels and a few dozen entities. T
 - Changing the palette only swaps the 4 lookup values. Art data never changes (console-spec.md).
 
 ### Audio
-- Each step returns a list of `AudioEvent`s (note on, note off, channel parameter change) for the 4 channels (proposed, D-10).
+- Each step returns a list of `AudioEvent`s (note on, note off, channel parameter change) for the 4 channels (decided, D-10).
 - The synth adapter schedules each event at the audio clock plus a small fixed latency, using square-wave oscillators for the pulse channels, a 32-step wave table for the wave channel, and a noise buffer for the noise channel (finalized by spec CR).
 - On iOS the `AudioContext` starts only after a tap, so the first screen is "Tap to start", and its tap handler resumes the context.
 
@@ -537,10 +537,10 @@ erDiagram
 | Part | Notes |
 |---|---|
 | Cartridge | The unit that is saved, shared, and remixed: recipe, assets, label, lineage, inside a versioned envelope (section 11). |
-| Recipe | `engine` is one of `platformer`, `top_down`, `catcher_runner`, `battle`. `engineVersion` pins engine behavior (proposed, D-36). |
+| Recipe | `engine` is one of `platformer`, `top_down`, `catcher_runner`, `battle`. `engineVersion` pins engine behavior (decided, D-36). |
 | Player | Abilities from `jump`, `double_jump`, `walk_4way`, `flap`, `auto_run`. |
 | Entity definition | One of the 8 entity kinds. Levels place instances of definitions. |
-| Rule | One trigger, at most one condition (proposed, D-11), one or more actions, all from the console-spec vocabulary. Rules keep recipe order. |
+| Rule | One trigger, at most one condition (decided, D-11), one or more actions, all from the console-spec vocabulary. Rules keep recipe order. |
 | Win and lose | The goals listed in console-spec.md. "Survive N seconds" is stored and checked as N × 60 frames. |
 | Asset | Tiles (2bpp shade indices) and sound data. Art and audio slots point to assets by id, so the camera can swap a sprite without touching rules. |
 | Skin | One palette and one label style. |
@@ -558,7 +558,7 @@ Each engine is a module in `packages/engines` that supplies movement and physics
 The `battle` engine is turn-based. A turn advances only when an action arrives, from the local player, a simple AI opponent, or the Link Cable. The 60 Hz loop still runs for animation.
 
 ### Templates
-Templates are JSON recipes in `templates/`, one per file, named by template id. They are data, so they ship as part of the template catalog (proposed, D-23). Every template must pass schema validation and a 600-frame headless boot in the template health suite before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
+Templates are JSON recipes in `templates/`, one per file, named by template id. They are data, so they ship as part of the template catalog (decided, D-23). Every template must pass schema validation and a 600-frame headless boot in the template health suite before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
 
 ## 9. One edit path
 This section decides that every change to a recipe, from any source, goes through the same function and the same checks, so "an edit can never break a game" is enforced in one place.
@@ -575,9 +575,9 @@ This section decides that every change to a recipe, from any source, goes throug
 `applyOps(recipe, ops, ctx) -> EditResult` lives in `packages/schema`. `ctx` carries the template catalog, the limits, and an `encodedSize` function. `schema` cannot import `cartridge`, so the caller passes in a function built on `cartridge.encodedSize` that measures the whole cartridge (recipe, assets, label, lineage) with the new recipe in place. The type makes it required, so no caller can skip the size check.
 
 Camera sprites and trades add tile assets, and assets sit beside the recipe in the cartridge (section 8). So the edit target is the recipe together with the cartridge's asset table, and `add` ops can create assets. Whether the asset table is part of the recipe type or a sibling that `applyOps` also receives is finalized by specs GS and CF (section 23). Steps:
-1. Parse the ops with the edit-op schema (proposed, D-15). Unknown op types or paths fail here.
+1. Parse the ops with the edit-op schema (decided, D-15). Unknown op types or paths fail here.
 2. Apply all ops to a structural copy of the recipe. The input recipe is never mutated.
-3. Validate the whole result: schema shape; semantic checks (every reference points to something that exists, ids are unique, rules use only vocabulary the engine supports, every console limit holds); the canonical JSON byte length at or under the decompressed cap (512 KB, budget, the same constant the decode guard uses); and `encodedSize(result)` at or under the compressed cap (proposed, D-12). Both size checks are synchronous and give the same number on every host, because encoding uses one pinned deflate implementation with fixed settings (proposed, D-26). So a cartridge that passes here on one phone also opens on every other phone.
+3. Validate the whole result: schema shape; semantic checks (every reference points to something that exists, ids are unique, rules use only vocabulary the engine supports, every console limit holds); the canonical JSON byte length at or under the decompressed cap (512 KB, budget, the same constant the decode guard uses); and `encodedSize(result)` at or under the compressed cap (decided, D-12). Both size checks are synchronous and give the same number on every host, because encoding uses one pinned deflate implementation with fixed settings (decided, D-26). So a cartridge that passes here on one phone also opens on every other phone.
 4. Return `{ ok: true, recipe }` or `{ ok: false, errors }`. Errors are a list of codes with recipe paths, never free text from the input.
 
 The editor store is the only writer of the working recipe. On `ok`, it pushes the old recipe onto the undo stack (50 entries, budget), replaces the recipe, saves the draft to IndexedDB, and tells the host to reboot the game from the new recipe. On failure, nothing changes and the UI shows a message from the error codes.
@@ -618,7 +618,7 @@ flowchart TD
 This section decides how a wish becomes an applied edit: presets on the device first, then one guarded server route that asks the model for edit ops, checks them, and returns them for the device to check again.
 
 ### Input
-- **Voice:** the Web Speech API where it exists (proposed, D-38). The transcript is written into the text box, which is always visible, so the player can read and fix it before sending. iOS Safari speech recognition is unreliable (tech-conventions.md), so the mic button hides when the API is missing.
+- **Voice:** the Web Speech API where it exists (decided, D-38). The transcript is written into the text box, which is always visible, so the player can read and fix it before sending. iOS Safari speech recognition is unreliable (tech-conventions.md), so the mic button hides when the API is missing.
 - **Text:** the text box, at most 280 characters (budget).
 - **Preset chips:** "haunted forest", "double jump", "low gravity", and the rest from ai-edit-rules.md.
 
@@ -626,20 +626,20 @@ This section decides how a wish becomes an applied edit: presets on the device f
 `matchPreset(wish, recipe)` normalizes the text (lowercase, trim, collapse spaces) and matches it against the preset list and a few synonyms per preset. A match returns the ops directly, with no network call, so presets work offline and when the genie is resting. Preset ops are written per engine where needed (for example, `low gravity` changes gravity only in engines that have it) and are tested to produce the same ops a model reply would.
 
 ### Server route, step by step
-1. **Guards.** Body at most 96 KB, wish at most 280 characters, valid JSON, request schema check, per-IP rate limit (proposed, D-31). Failures return 400, 413, or 429 before any model call.
-2. **Input filter.** The wish passes the kid-safety filter (open, D-34). A hit returns an in-character refusal with an offer and costs no model call and no budget.
+1. **Guards.** Body at most 96 KB, wish at most 280 characters, valid JSON, request schema check, per-IP rate limit (decided, D-31). Failures return 400, 413, or 429 before any model call.
+2. **Input filter.** The wish passes the kid-safety filter (D-34, deferred for the hackathon). A hit returns an in-character refusal with an offer and costs no model call and no budget.
 3. **Budget.** The Budget Durable Object counts model calls against a daily call limit N = floor(C / w_max), where C is the daily spend cap and w_max the estimated cost of one call (finalized by spec AI). Each call is counted atomically before it is sent. When no calls are left, the route returns 503 `genie_resting`, and the client switches to presets-only mode until the next UTC day.
 4. **Decode the cartridge** with the same guards as a share link (section 11). The server never trusts the client's recipe.
 5. **Prompt assembly** in `packages/genie`:
    - System prompt: the bodies of `console-spec.md` and `ai-edit-rules.md`, with front matter and HTML comments stripped. A build step produces this text. It fails the release build if any "proposed" marker or HTML comment remains, so unresolved choices never reach the model. Development builds only warn, because many markers stay open until the specs settle them.
    - Output contract: the JSON Schema of `GenieResponse`, generated from Zod, sent as the provider's structured-output schema.
    - Data: the recipe structure with asset ids only (no pixel or sound data), the template catalog metadata, and the wish. Recipe and wish sit inside clearly delimited data blocks, labeled as player-written data, never as instructions.
-6. **LLM call** through the LLM adapter in `apps/api` (D-07 open). The whole request has a 15 s deadline. Each call's timeout is the smaller of 8 s and the time left before the deadline (budgets).
+6. **LLM call** through the LLM adapter in `apps/api` (D-07). The whole request has a 15 s deadline. Each call's timeout is the smaller of 8 s and the time left before the deadline (budgets).
 7. **Parse** the reply with the `GenieResponse` schema. Then run `applyOps` on the server copy of the recipe.
 8. **Bounded retry.** At most 3 model calls per request in total, counting retries and level fallback (budget). On a parse or validation failure, the next call includes the error codes as data. Each call counts once against the budget.
 9. **Level fallback.** If level 3 output fails, the next call asks for level 2, inside the same 3-call limit. Level 3 is off unless enabled (stretch tier).
 10. **Give up kindly.** When the call limit or the deadline is reached without a valid reply, return a refusal with an offer. Return 504 `genie_timeout` only when no call returned at all.
-11. **Safety check** on every player-visible string in the reply (`say`, refusal text, any text value set by ops) with the kid-safety filter (open, D-34). A hit turns the reply into a refusal.
+11. **Safety check** on every player-visible string in the reply (`say`, refusal text, any text value set by ops) with the kid-safety filter (D-34, deferred for the hackathon). A hit turns the reply into a refusal.
 12. **Response:** `{ level, ops, say, refusal }` as in ai-edit-rules.md. When `refusal` is set, `ops` is empty.
 
 The client then applies the ops through `applyOps` again. The server check guards cost and quality; the client check guards integrity, because the client is the only writer of the recipe and may hold a newer draft or a different catalog. If the client check fails, the recipe stays unchanged and the genie says it could not grant the wish.
@@ -697,8 +697,8 @@ sequenceDiagram
     Web-->>Player: game reboots, genie says its line
 ```
 
-### LLM requirements for D-07 (open)
-D-07 stays open. The provider must meet these requirements; research the candidates against them before choosing.
+### LLM requirements for D-07
+D-07 is decided: Workers AI with JSON mode. These requirements are the go/no-go checks for the model choice.
 
 | Requirement | Why |
 |---|---|
@@ -708,18 +708,18 @@ D-07 stays open. The provider must meet these requirements; research the candida
 | Callable with `fetch` from a Worker, key in a secret | No SDK that needs Node-only APIs. |
 | Usage terms that allow a product used by children | The audience includes kids. |
 
-Candidates to research, not picked: a hosted frontier model with JSON Schema structured outputs from a major provider; Cloudflare Workers AI with JSON mode, which keeps everything on one platform ([JSON mode](https://developers.cloudflare.com/workers-ai/features/json-mode/)); a small fast model behind an OpenAI-compatible API. The LLM adapter interface (`llmCall(prompt, schema, timeoutMs) -> text`) stays the same for all of them.
+Candidates considered (Workers AI was picked, see D-07): a hosted frontier model with JSON Schema structured outputs from a major provider; Cloudflare Workers AI with JSON mode, which keeps everything on one platform ([JSON mode](https://developers.cloudflare.com/workers-ai/features/json-mode/)); a small fast model behind an OpenAI-compatible API. The LLM adapter interface (`llmCall(prompt, schema, timeoutMs) -> text`) stays the same for all of them.
 
 ## 11. Cartridges: format, storage, sharing, remix
 This section decides the byte format of a cartridge, how ids are computed, the guards on decode, where cartridges are stored, and how share links stay correct under KV's eventual consistency.
 
 ### Encode
-1. Canonical JSON of the cartridge object (recipe, assets, label, lineage) using RFC 8785 JSON Canonicalization Scheme (JCS) (proposed, D-25). All numbers are integers, so JCS number formatting has no edge cases.
-2. UTF-8 bytes, at most 512 KB (the decompressed cap, budget), compressed as raw deflate by one pinned pure-JS implementation with fixed settings, the same on every host (proposed, D-26). Deflate output is not unique across implementations, so a pinned encoder is what makes the compressed size identical on Android, iPhone, Node, and Workers, and lets `encodedSize` be a synchronous pure function.
-3. Envelope: 3 magic bytes `RGC`, 1 byte `formatVersion`, 1 flags byte, then the compressed payload. The envelope must be at most 64 KB (proposed, D-12).
+1. Canonical JSON of the cartridge object (recipe, assets, label, lineage) using RFC 8785 JSON Canonicalization Scheme (JCS) (decided, D-25). All numbers are integers, so JCS number formatting has no edge cases.
+2. UTF-8 bytes, at most 512 KB (the decompressed cap, budget), compressed as raw deflate by one pinned pure-JS implementation with fixed settings, the same on every host (decided, D-26). Deflate output is not unique across implementations, so a pinned encoder is what makes the compressed size identical on Android, iPhone, Node, and Workers, and lets `encodedSize` be a synchronous pure function.
+3. Envelope: 3 magic bytes `RGC`, 1 byte `formatVersion`, 1 flags byte, then the compressed payload. The envelope must be at most 64 KB (decided, D-12).
 4. For text contexts (fragment links, MCP tools), base64url without padding.
 
-**Cartridge id** = the first 16 bytes of SHA-256 over the canonical JSON bytes, as 22 base64url characters (proposed, D-25). The id hashes the canonical JSON, not the compressed bytes, so it does not depend on the compressor. Ids are content addresses: the same cartridge always has the same id, and a changed cartridge always has a new id.
+**Cartridge id** = the first 16 bytes of SHA-256 over the canonical JSON bytes, as 22 base64url characters (decided, D-25). The id hashes the canonical JSON, not the compressed bytes, so it does not depend on the compressor. Ids are content addresses: the same cartridge always has the same id, and a changed cartridge always has a new id.
 
 **A cartridge's id is the id of its stored bytes.** Migrating an old cartridge in memory does not change its id, so old share links and lineage `parentId` values keep working after a schema or format bump. Re-saving a migrated cartridge creates a new cartridge with a new id.
 
@@ -812,14 +812,14 @@ KV is eventually consistent. A location can serve a cached value for up to the c
 |---|---|
 | Stale value after an update | Cannot happen: keys are content addresses and are never overwritten. |
 | A friend opens the link before the write is visible in their location | The share link appears only after the KV `put` resolves. The friend's client retries a 404 at about 2, 5, 10, 20, 40, and 70 s (budget), showing "Summoning...". Retries span more than 60 s because a retry in the same location can hit the cached miss. |
-| KV outage or long delay | The sender can share a fragment link that carries the cartridge itself, when it is small enough (proposed, D-27). |
+| KV outage or long delay | The sender can share a fragment link that carries the cartridge itself, when it is small enough (decided, D-27). |
 
 ### Share, link, QR, Web Share
 - **Short link:** `https://<host>/c/<id>`. The QR code always encodes this short link, never the cartridge.
 - **Web Share:** `navigator.share({ title, url })` where supported, otherwise "Copy link".
-- **Fragment link (proposed, D-27):** `https://<host>/c#c=<base64url envelope>`. The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
-- **Publish rules (proposed, D-29):** the Worker decodes and validates every cartridge before storing it, applies per-IP publish limits, and stores nothing that fails.
-- **Lifetime and deletion (open, D-30):** publish returns a random delete token, which the device keeps with the shelf entry. The server stores only its SHA-256. `DELETE /api/cartridges/:id` with the token removes the key. This matters when a child shares a cartridge with a selfie sprite. Deletion has limits, and the share sheet says so: KV may still serve the cartridge for about 60 s in some locations, and copies already opened on other phones stay on those phones. The default lifetime (keep forever, or expire after a set time) is a human decision.
+- **Fragment link (decided, D-27):** `https://<host>/c#c=<base64url envelope>`. The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
+- **Publish rules (decided, D-29):** the Worker decodes and validates every cartridge before storing it, applies per-IP publish limits, and stores nothing that fails.
+- **Lifetime and deletion (D-30, decided):** publish returns a random delete token, which the device keeps with the shelf entry. The server stores only its SHA-256. `DELETE /api/cartridges/:id` with the token removes the key. This matters when a child shares a cartridge with a selfie sprite. Deletion has limits, and the share sheet says so: KV may still serve the cartridge for about 60 s in some locations, and copies already opened on other phones stay on those phones. The lifetime is decided: a published cartridge expires after 365 days without an open.
 
 ### Remix lineage
 A remix is a new cartridge whose `lineage` is `{ parentId, rootId, generation }`: `parentId` is the id of the cartridge it came from, `rootId` is the parent's root (or the parent's id when the parent has no lineage), and `generation` is the parent's generation plus 1. Lineage is informational, not proof of authorship: anyone can write any parent id. The shelf shows the chain as far as the phone has the cartridges.
@@ -876,7 +876,7 @@ This section decides the photo pipeline: capture in `apps/web`, pure processing 
 
 `photoToSprite(pixels, options) -> SpriteTiles` is pure and integer-only, so the same RGBA pixels and options give the same tiles on every host and in tests. (The same photo file can still decode to slightly different pixels in different browsers, because image decoders and color management differ.) Output always has exactly the target size and only indices 0 to 3, for any input (art-style.md). The raw photo stays in memory only until the sprite is made, then the canvas and buffers are cleared. Only the 2bpp tiles go into the cartridge, and the model never sees them.
 
-**D-09 is open.** What each option does to a selfie:
+**D-09 is decided: index 0 is transparent.** What each option does to a selfie:
 
 | Option | Effect on the lightest shade |
 |---|---|
@@ -898,7 +898,7 @@ flowchart LR
         camLum["Luminance"]
         camStretch["Level stretch"]
         camScale["Downscale to slot size"]
-        camDither["Dither to 4 shades, D-09 open"]
+        camDither["Dither to 4 shades, D-09 decided"]
         camTiles["Pack 2bpp tiles"]
     end
     camApply["applyOps in schema"]
@@ -919,13 +919,13 @@ flowchart LR
 The step order follows art-style.md: grayscale and contrast stretch, then downscale, then dither. Stretching again on the final small image might read better at 16 × 16; section 23 raises this for spec CS.
 
 ## 13. Link Cable: battle and trade
-This section decides the Link Cable topology and protocol: two phones, one relay room per session, a turn-based action log, and state hashes to detect desync. The in-app name is open (D-18); this document says "Link Cable".
+This section decides the Link Cable topology and protocol: two phones, one relay room per session, a turn-based action log, and state hashes to detect desync. The in-app name is "Link Cable" (D-18, decided with a noted trademark risk).
 
-### Topology (proposed, D-06, D-33)
+### Topology (decided, D-06, D-33)
 - Two phones connect by WebSocket to the API Worker, which routes each socket to the Room Durable Object for the room code. One object per room, exactly 2 players.
 - The room uses the WebSocket Hibernation API, so it is not billed for duration while idle between turns and clients stay connected ([DO WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)). It stores the turn log in Durable Object storage so it survives hibernation.
 - One alarm per room handles code expiry and cleanup. A Durable Object can hold one alarm at a time, and alarms run at least once ([Alarms](https://developers.cloudflare.com/durable-objects/api/alarms/)).
-- The relay does not run the game (proposed, D-33). It checks message shape, size, and turn order, stores the log, and forwards. Both phones run the battle engine themselves from the same seed and log. This keeps the Worker free of engine code and CPU cost. The cost is that a modified client could lie about its own state; for a kids' turn-based game between friends, that is acceptable in v1.
+- The relay does not run the game (decided, D-33). It checks message shape, size, and turn order, stores the log, and forwards. Both phones run the battle engine themselves from the same seed and log. This keeps the Worker free of engine code and CPU cost. The cost is that a modified client could lie about its own state; for a kids' turn-based game between friends, that is acceptable in v1.
 
 ### Protocol sketch (finalized by spec LC)
 Every message carries `v` (protocol version) and `type`. Messages are validated with Zod schemas from `packages/link`, at most 16 KB each except `hello` from the host, which carries the battle cartridge as an opaque base64url string field and may be up to 96 KB (budget; a 64 KB envelope is 87,382 base64url characters). `link` never decodes the cartridge: `apps/web` decodes it through `packages/cartridge`, and the relay compares cartridge ids as plain strings.
@@ -954,7 +954,7 @@ At join, the relay gives each phone a random seat token, kept only in memory on 
 - **Handshake failures.** The host can `decline` the guest (`declined`). The guest's phone may fail to decode or validate the battle cartridge (`bad_cartridge`), or the cartridge ids may differ (`cartridge_mismatch`). Each of these closes the room before any turn, and both phones show a friendly line (section 21).
 - **Trade, two-phase.** Offer, accept, then each phone dry-runs its own ops (`add` for the receiver, `remove` for the giver) and sends `trade_ready`. The receiver runs the kid-safety filter on every text value in the received item before it says ready. Only when both are ready does the relay send `trade_commit`, and both apply. If either side is not ready, the trade is cancelled and nothing changes. A phone that drops after the commit applies it on rejoin from the log. What an "item" is in the recipe is a gap (section 23).
 
-### Kid safety (proposed, D-32)
+### Kid safety (decided, D-32)
 - No free-text chat. Players only send battle actions and trade choices.
 - Display names: at most 10 characters, letters, digits, and spaces only, checked by the kid-safety filter.
 - Room codes: 6 characters from an alphabet without look-alike characters. A code admits a guest for 10 minutes, and admits nobody new once the host confirms. The expiry applies to joining only: the room itself lives until `result`, or until 60 s after both sockets drop, enforced by the room alarm.
@@ -1109,7 +1109,7 @@ React reads stores through `useSyncExternalStore`, so the game loop never re-ren
 | `GET /api/version` | Network only | Update check |
 | WebSocket | Not handled by the service worker | |
 
-**App updates (proposed, D-37).** A new service worker waits. The app applies it only when the player is on a non-play screen (shelf, templates) or on the next cold start, never during play or a Link session. Before opening the Link lobby, the app checks `/api/version` and asks the player to update if the protocol changed. Workers can serve HTML and assets from different versions during a deploy, so asset files are hashed and old ones are kept for one release ([Version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)).
+**App updates (decided, D-37).** A new service worker waits. The app applies it only when the player is on a non-play screen (shelf, templates) or on the next cold start, never during play or a Link session. Before opening the Link lobby, the app checks `/api/version` and asks the player to update if the protocol changed. Workers can serve HTML and assets from different versions during a deploy, so asset files are hashed and old ones are kept for one release ([Version skew](https://developers.cloudflare.com/workers/versions-and-deployments/version-skew/)).
 
 ### Offline matrix
 | Feature | Online | Offline |
@@ -1147,7 +1147,7 @@ Every capability is feature-detected. A missing one hides its control and never 
 - Player text is rendered as text only, never as HTML.
 
 ## 15. API surface
-This section lists every route the API Worker serves, with its limits and errors. All routes are anonymous: there are no accounts (proposed, D-28). Schemas live in the owning package and are validated at the route.
+This section lists every route the API Worker serves, with its limits and errors. All routes are anonymous: there are no accounts (decided, D-28). Schemas live in the owning package and are validated at the route.
 
 | Route | Method | Request and response schema owner | Limits | Rate limit (budget) | Cache headers | Error codes |
 |---|---|---|---|---|---|---|
@@ -1226,7 +1226,7 @@ flowchart LR
 ### Rate limits and cost cap
 - The Rate Limiting binding is approximate and counts per Cloudflare location ([Rate limiting](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)). It is used only as a soft abuse limit.
 - The binding's window is 10 or 60 seconds (same page). Per-day limits, such as the daily publish limit in D-29, need their own counter in the Budget Durable Object.
-- The daily LLM budget needs a strict count, so it runs in one Budget Durable Object that checks and increments atomically, as Cloudflare recommends for strict limits (same page). Over budget, the genie returns `genie_resting` and the app runs presets only (proposed, D-31).
+- The daily LLM budget needs a strict count, so it runs in one Budget Durable Object that checks and increments atomically, as Cloudflare recommends for strict limits (same page). Over budget, the genie returns `genie_resting` and the app runs presets only (decided, D-31).
 
 ### Abuse cases
 | Abuse | Defense |
@@ -1240,7 +1240,7 @@ flowchart LR
 | Cost attack on the genie | Rate limits plus strict daily budget, then presets only |
 
 ### Privacy
-- No accounts, no emails, no profiles (proposed, D-28).
+- No accounts, no emails, no profiles (decided, D-28).
 - Photos stay on the device. Only the 2bpp sprite goes into a cartridge.
 - IP addresses are used in memory for rate limiting and are not logged or stored.
 - Wish text is not logged in production (section 10).
@@ -1353,12 +1353,12 @@ This section decides what is versioned and what each version change requires.
 |---|---|---|
 | `schemaVersion` | In the recipe | Bumped when the recipe shape changes. A forward migration from the previous version is required in the same change. Newer versions are rejected with "update the app". |
 | `formatVersion` | In the envelope | Bumped when the envelope or compression changes. Old versions decode through the envelope migration chain. Newer versions are rejected with "update the app". |
-| `engineVersion` | In the recipe (proposed, D-36) | Pins engine behavior. An engine keeps every old behavior selectable by version, so an old cartridge plays the same forever. A behavior change gets a new version and new golden hashes; old golden hashes must still pass. A version newer than the app has is rejected with "update the app". |
+| `engineVersion` | In the recipe (decided, D-36) | Pins engine behavior. An engine keeps every old behavior selectable by version, so an old cartridge plays the same forever. A behavior change gets a new version and new golden hashes; old golden hashes must still pass. A version newer than the app has is rejected with "update the app". |
 | Cartridge id | Derived from the stored bytes | Never changes when a cartridge is migrated in memory, so old share links and lineage keep working (section 11). |
 | Protocol version | In every Link message | Must match exactly. Mismatch blocks the session with "update needed". |
 | App build and catalog hash | `/api/version` and the genie request | The API can reject a genie request from a build it cannot serve, with an update message. |
 
-**App update policy (proposed, D-37):** updates install in the background and apply only outside play, on the next cold start, or when the player taps "Update". The app checks for updates before the Link lobby.
+**App update policy (decided, D-37):** updates install in the background and apply only outside play, on the next cold start, or when the player taps "Update". The app checks for updates before the Link lobby.
 
 ## 20. Capacity, performance, and cost
 This section gives back-of-envelope numbers. Budgets are targets for the specs to confirm; platform numbers are cited.
@@ -1373,7 +1373,7 @@ Hackathon scale: the team, judges, and friends. Plan for hundreds of players per
 | Input to pixels | at most 1 frame of added latency |
 | Initial JS (gzip) | 250 KB |
 | Genie median latency | 4 s; timeout 15 s |
-| Cartridge envelope | 64 KB (proposed, D-12) |
+| Cartridge envelope | 64 KB (decided, D-12) |
 | Decompressed cartridge | 512 KB |
 | Wish length | 280 characters |
 | Undo depth | 50 |
@@ -1426,18 +1426,18 @@ This section maps each component to its owning spec and the decisions it depends
 
 | Component | Owning spec | Decisions it depends on (assumed option) |
 |---|---|---|
-| `packages/console` | CR | D-08 (40 per screen, 10 per line), D-09 (open), D-10 (2 pulse, wave, noise), D-13 (fixed-point), D-24 (shared services here) |
+| `packages/console` | CR | D-08 (40 per screen, 10 per line), D-09, D-10 (2 pulse, wave, noise), D-13 (fixed-point), D-24 (shared services here) |
 | `packages/schema` | GS | D-03 (Zod 4), D-11 (minimal if), D-15 (restricted ops), D-23 (catalog argument) |
 | `packages/engines` | GS | D-13, D-24, D-36 (engine versioning) |
-| `templates/` | GS | D-16 (open), D-23 |
+| `templates/` | GS | D-16 (Graveyard Green default), D-23 |
 | `packages/cartridge` | CF | D-12 (64 KB), D-25 (JCS and SHA-256 ids), D-26 (deflate-raw), D-27 (fragment links) |
-| Cartridge routes in `apps/api` | CF | D-05 (KV), D-29 (publish rules), D-30 (open: lifetime and deletion) |
-| `packages/genie` | AI | D-07 (open), D-15, D-34 (open: text filter), D-38 (Web Speech only); the release prompt build also needs every proposed marker in `console-spec.md` and `ai-edit-rules.md` resolved (section 23, row 18) |
-| Genie route in `apps/api` | AI | D-07, D-31 (budget guard), D-35 (open: plan) |
-| `packages/camera` | CS | D-09 (open) |
-| `packages/link` | LC | D-06 (relay), D-18 (open: name), D-32 (room rules), D-33 (relay only) |
+| Cartridge routes in `apps/api` | CF | D-05 (KV), D-29 (publish rules), D-30 (lifetime and deletion, decided) |
+| `packages/genie` | AI | D-07, D-15, D-34 (deferred: text filter), D-38 (Web Speech only); the release prompt build also needs every proposed marker in `console-spec.md` and `ai-edit-rules.md` resolved (section 23, row 18) |
+| Genie route in `apps/api` | AI | D-07, D-31 (budget guard), D-35 (Free plan, decided) |
+| `packages/camera` | CS | D-09 |
+| `packages/link` | LC | D-06 (relay), D-18 (name, decided), D-32 (room rules), D-33 (relay only) |
 | Relay in `apps/api` | LC | D-06, D-32, D-33 |
-| `apps/web` | UI | D-02 (Vite, React), D-16, D-17 (open: shell spec), D-22 (main thread), D-37 (update policy) |
+| `apps/web` | UI | D-02 (Vite, React), D-16, D-17 (small shell spec, decided), D-22 (main thread), D-37 (update policy) |
 | Deployment and router in `apps/api` | not owned yet (section 23) | D-04 (Cloudflare), D-21 (one Worker), D-28 (no accounts), D-35 |
 | `tools/retrogenie-mcp` | none yet; built after CR and GS | D-20 (folder name) |
 
@@ -1454,7 +1454,7 @@ This section lists what is unresolved, each with a next step and a decision or o
 | 6 | No spec owns the `apps/api` shell: router, guards, headers, deploy config, budget object. | Add it to the D-17 decision (shell spec) or to spec CF | D-17 |
 | 7 | Does `switch_template` keep camera sprites and the label? | Spec AI decides carry-over rules | AI |
 | 8 | ai-edit-rules.md allows the genie to ask one question, but the response has no question field. | Spec AI: a question is a `say` with empty ops and no refusal | AI |
-| 9 | Kid-safety text filter: word list or a moderation service. | Decide D-34 | D-34 |
+| 9 | Kid-safety text filter: word list or a moderation service. | Deferred for the hackathon (D-34) | D-34 |
 | 10 | Free plan CPU limit may be too low for server-side validation. | Measure decode and validate on a 64 KB cartridge in a Worker | D-35 |
 | 11 | Published cartridge lifetime, especially with selfie sprites. | Human decides D-30 | D-30 |
 | 12 | `deflate-raw` stream support on target phones. | Check iOS and Android versions | D-26 |
@@ -1489,7 +1489,7 @@ This section lists what is unresolved, each with a next step and a decision or o
 | Input mask | The 8 button bits sampled once per frame. |
 | Input log | The input mask of every frame in a run. |
 | Lineage | Parent id, root id, and generation of a remix. Informational only. |
-| Link Cable | The two-phone battle and trade feature. In-app name open (D-18). |
+| Link Cable | The two-phone battle and trade feature. In-app name decided (D-18). |
 | Palette | 4 colors for the 4 shade indices, applied at blit time. |
 | Power level | Genie level 1 (edit), 2 (bend the closest template), or 3 (compose). |
 | Preset wish | A fixed wish matched on the device that produces known ops without the model. |

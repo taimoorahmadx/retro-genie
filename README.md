@@ -28,7 +28,7 @@ flowchart TD
         appIdb[("IndexedDB: shelf and drafts")]
         appCache[("Cache Storage: shell, templates, cartridges")]
     end
-    subgraph appCf["Cloudflare, D-04 D-05 D-06 proposed"]
+    subgraph appCf["Cloudflare, D-04 D-05 D-06"]
         appAssets["Workers static assets: PWA files"]
         appWorker["API Worker: /api routes"]
         appRl["Rate Limiting binding"]
@@ -37,7 +37,7 @@ flowchart TD
         appRoom["Room Durable Object, one per Link room"]
     end
     subgraph appExt["External"]
-        appLlm["LLM provider, D-07 open"]
+        appLlm["LLM provider, D-07"]
     end
 
     appUi -->|"starts and controls"| appHost
