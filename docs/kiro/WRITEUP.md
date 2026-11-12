@@ -18,6 +18,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Custom agents | Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | planned | |
 | Workflows | multi-step implement-and-review runs | planned | |
 | Kiro IDE | spec and steering work | in use | #001 |
+| Agent skills | `architecture-diagram` from `microsoft/github-copilot-modernization`, installed project-scoped | in use | #002 |
 | Kiro CLI | batch jobs: generate templates, fuzz cartridges, regenerate labels | planned | |
 | Headless mode | the same batch jobs unattended, possibly in CI | planned | |
 | Kiro Web | try at least once and compare | planned | |

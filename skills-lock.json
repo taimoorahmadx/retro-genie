@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "skills": {
+    "architecture-diagram": {
+      "source": "microsoft/github-copilot-modernization",
+      "sourceType": "github",
+      "skillPath": "plugins/github-copilot-modernization/skills/architecture-diagram/SKILL.md",
+      "computedHash": "b4e3d107df6cf84166c3d4fdeffe26ca38eaef3d920537560279a8c322f83788"
+    }
+  }
+}
