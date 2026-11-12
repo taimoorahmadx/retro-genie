@@ -11,14 +11,14 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt | in use | #001 |
 | Specs | 7 specs in dependency order, EARS requirements, correctness properties | planned | |
 | Vibe coding | one feature built by vibe coding for the spec vs vibe experiment | in use | #001 |
-| Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001 |
+| Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003 |
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
 | Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | planned | |
 | Custom agents | Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | planned | |
-| Workflows | multi-step implement-and-review runs | planned | |
+| Workflows | design-and-review run for the architecture; later multi-step implement-and-review runs | in use | #003 |
 | Kiro IDE | spec and steering work | in use | #001 |
-| Agent skills | `architecture-diagram` from `microsoft/github-copilot-modernization`, installed project-scoped | in use | #002 |
+| Agent skills | `architecture-diagram` from `microsoft/github-copilot-modernization`, installed project-scoped; its Mermaid rules shape every diagram in `docs/architecture.md` | in use | #002, #003 |
 | Kiro CLI | batch jobs: generate templates, fuzz cartridges, regenerate labels | planned | |
 | Headless mode | the same batch jobs unattended, possibly in CI | planned | |
 | Kiro Web | try at least once and compare | planned | |
