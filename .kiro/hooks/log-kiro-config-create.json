@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log new Kiro config file",
+      "trigger": "PostFileCreate",
+      "description": "When a new steering file, hook, custom agent, MCP setting, or spec is created, remind Kiro to log it and update the feature coverage tracker.",
+      "matcher": "\\.kiro[\\\\/](steering|hooks|agents|settings|specs)[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A new Kiro file (steering, hook, custom agent, MCP settings, or spec) was just created. At the end of this turn, add or update a BUILD_LOG entry in docs/kiro/BUILD_LOG.md following .kiro/steering/kiro-logging.md: what it is, why we added it, and which judge question it supports. If it is the first use of that Kiro feature, update the feature coverage table in docs/kiro/WRITEUP.md. If this session already has an entry for this work, update that entry instead of adding a new one."
+      }
+    }
+  ]
+}

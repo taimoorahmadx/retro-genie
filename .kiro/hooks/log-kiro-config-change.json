@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log Kiro config change",
+      "trigger": "PostFileSave",
+      "description": "When steering, hooks, custom agents, or MCP settings change, remind Kiro to record the change in the BUILD_LOG.",
+      "matcher": "\\.kiro[\\\\/](steering|hooks|agents|settings)[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A Kiro configuration file (steering, hook, custom agent, or MCP settings) was just changed. If the change is meaningful (new behavior, a new rule, a fix for something Kiro kept getting wrong) and not just a typo, then at the end of this turn add or update a BUILD_LOG entry in docs/kiro/BUILD_LOG.md following .kiro/steering/kiro-logging.md. Say what changed and why, and what Kiro behavior it should fix or enable. If this session already has an entry for this work, update that entry instead of adding a new one."
+      }
+    }
+  ]
+}
