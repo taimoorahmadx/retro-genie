@@ -41,3 +41,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `docs/architecture.md`, `docs/decisions.md` (D-21 to D-38), `README.md`, `.kiro/steering/tech-conventions.md`, `.kiro/steering/spec-conventions.md`. In `.agents/tasks/architecture-design/`: `brief.md`, `attestation-check.md`, `setup-findings.md`, `design-verification.md`, `design-review-01.md`, `design-fixes-01.md`. Screenshot needed: README Architecture section rendered on GitHub.
 - **Time (optional):** about 3 hours of wall-clock time, much of it lost to the shell problem and the stalled runs.
 - **Judge questions:** Q1 (first use of workflows and of an ACP client, and how both broke on this machine), Q3 (the logging hook fired on the steering edits), Q4 (design first: an independent review caught 3 high-severity design bugs before any spec or code existed), Q5 (steering now points every spec design at the architecture doc)
+
+### #004 · 2026-11-13 · Steering rule: long commands go through background processes
+- **Surface:** Kiro IDE · vibe session · Claude Haiku 5.5
+- **Features:** [steering] [correction]
+- **Goal:** Stop the shell tool from losing output on long commands by adding a standing rule for which shell tool to use.
+- **What happened:** Ran a 15-second loop that prints a tick every 3 seconds with `execute_bash`. The tool returned only `tick 1` and `Exit Code: -1`, though the same command printed all five ticks and the finish line in the user's terminal. The Kiro IDE update (1.2.37 to 1.4.178) did not change this. The same loop run with `control_bash_process` and `get_process_output` returned every line. Added `.kiro/steering/shell-command-usage.md` (always included): commands expected to take more than 3 seconds use the background process tools, and `execute_bash` is kept for quick commands. The file's creation and save fired the two logging hooks.
+- **Went wrong / surprised us:** The bug was in the tool, not the command, and it cost the user time and several rounds of testing. The rule works around it. It has not yet been tested in a fresh session, so we have not confirmed that Kiro follows it without a reminder.
+- **Evidence:** `.kiro/steering/shell-command-usage.md`. Screenshot needed: none.
+- **Judge questions:** Q5 (a steering rule that fixes a concrete tool failure)
