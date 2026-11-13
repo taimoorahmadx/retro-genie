@@ -2,7 +2,7 @@
 
 **Status:** approved, 2026-11-13.
 **Requirements:** [requirements.md](requirements.md).
-**Follows:** `docs/architecture.md` sections 5 (package exports, D-24), 7 (runtime and frame loop), 17 (testing), 19 (versioning), and 20 (budgets). This design keeps the shapes in those sections. It adds detail and no new package edges, so the architecture doc needs no change before implementation. The last task in `tasks.md` closes architecture section 23 rows 5 and 18, which this spec resolves.
+**Follows:** `docs/architecture.md` sections 5 (package exports, D-24), 7 (runtime and frame loop), 17 (testing), 19 (versioning), and 20 (budgets). This design keeps the shapes in those sections. It adds detail and no new package edges, so the architecture doc needs no change before implementation. This spec closes architecture section 23 rows 5 and 18. `console-spec.md` was updated on 2026-11-13, before the build, to match D-39 to D-42.
 
 ## Overview
 `packages/console` is a dependency-free TypeScript package. Every export is either a constant, a type, or a pure function. Nothing in it reads the clock, the DOM, or `Math.random`, and nothing in it allocates per frame when the caller passes buffers in.
@@ -51,7 +51,7 @@ packages/console/
 ## Components and Interfaces
 
 ### Constants (R1)
-One frozen object, `LIMITS`, with camelCase keys. Values marked "console-spec" come from `console-spec.md` and `decisions.md`. Values marked "new" are set by this spec and go into `console-spec.md` in the last task (O-7, approved).
+One frozen object, `LIMITS`, with camelCase keys. Values marked "console-spec" come from `console-spec.md` and `decisions.md`. Values marked "new" are set by this spec and were added to `console-spec.md` on 2026-11-13 (O-7).
 
 | Key | Value | Source |
 |---|---|---|

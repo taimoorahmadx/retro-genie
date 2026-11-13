@@ -81,3 +81,15 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The spec had been written as numbered prose sections, and its format was not checked until the panel ran. The fix is in the format, not the content. Kiro also could not confirm what the panel's "Sync Files" button does: the Kiro spec docs don't describe it.
 - **Evidence:** `.kiro/specs/console-runtime/design.md` (headings), `.kiro/specs/console-runtime/tasks.md`. Screenshot needed: the spec panel showing no format warnings after the fix.
 - **Judge questions:** Q4 (spec format enforced by the IDE, caught only after the spec was written), Q5 (a steering rule for spec headings would have caught this earlier)
+
+### #007 · 2026-11-13 · Steering sync: console-spec resolves the console-runtime decisions
+- **Surface:** Kiro IDE · spec session · Claude Haiku 5.5
+- **Features:** [steering] [spec] [hook]
+- **Goal:** Update `console-spec.md` so it matches D-39 to D-42 and the approved sound and glyph limits, and bring `console-runtime/design.md` and `tasks.md` in line with it. No package code.
+- **What happened:**
+  - `console-spec.md` changes: the layer order (D-39), the shared 256-tile bank with the font outside it (D-40), the keyboard map and Select (D-41), and the printable ASCII glyph set (D-42) now carry decision IDs instead of "(proposed)". The sprite, audio, input-conditions, and cartridge-size markers now cite their decided IDs (D-08, D-09, D-10, D-11, D-12). Level size is a hardware ceiling of 256 × 256 tiles, with the schema spec allowed to set a smaller limit (O-8). Added one sound limits line (32 sound effects, 8 music patterns, 64 rows per pattern).
+  - The only "(proposed)" left in the file is the dev note that tells us to resolve them.
+  - `design.md` now says `console-spec.md` was updated before the build. `tasks.md` task 12.2 no longer says to update it later.
+- **Went wrong / surprised us:** The console-spec edits were made in the same session as the design update, and a hook fired on the steering save before the design was updated. The hook asked for this entry, so this is the record of that step.
+- **Evidence:** `.kiro/steering/console-spec.md`, `.kiro/specs/console-runtime/design.md`, `.kiro/specs/console-runtime/tasks.md`. Screenshot needed: none.
+- **Judge questions:** Q5 (steering is the genie's prompt, so one file serves both Kiro and the product), Q4 (spec decisions flow into steering)

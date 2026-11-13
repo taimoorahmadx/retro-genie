@@ -294,6 +294,6 @@ How to work these tasks:
 
 - [ ] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
   - Write `limits-sync.test.ts`. It reads `.kiro/steering/console-spec.md` and asserts that its screen size, tile size, shade count, sprite limits, and glyph-set line match `LIMITS`, so a limit cannot change in one place only.
-  - The test expects the console-spec lines that record D-39 to D-42. Update `console-spec.md` before running it (outside these tasks; see the design's Decisions section).
+  - The test expects the console-spec lines that record D-39 to D-42. `console-spec.md` was updated on 2026-11-13, so the test can check those lines as written.
   - Check: the test passes once `console-spec.md` has those lines.
   - _Requirements: 1.1, 1.3, 6.1_

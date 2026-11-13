@@ -16,38 +16,39 @@ The RetroGenie console is a Game Boy-inspired virtual handheld. Every game runs 
 ## Display
 - Screen: 160 × 144 pixels, which is 20 × 18 tiles.
 - Speed: 60 frames per second.
-- Layers, drawn back to front (proposed):
+- Layers, drawn back to front (D-39):
   1. Background: a tile map that scrolls by pixel.
   2. Sprites.
   3. HUD: fixed tiles for score, health, and text, always on top.
-- Text uses the built-in 8 × 8 font, so a full-width line fits 20 characters.
+- Text uses the built-in 8 × 8 font, so a full-width line fits 20 characters. The font has capital and lowercase letters, digits, and common punctuation (printable ASCII). Any other character shows as a box (D-42).
 
 ## Shades and palettes
 - Exactly 4 shades, stored as indices 0–3 (0 = lightest, 3 = darkest).
 - A palette maps the 4 indices to 4 colors. A cartridge uses one palette at a time, chosen by its skin. Changing the palette never changes the art.
-- Sprite transparency: index 0 is transparent, so a sprite shows up to 3 visible shades (proposed, D-09).
+- Sprite transparency: index 0 is transparent, so a sprite shows up to 3 visible shades (D-09).
 
 ## Tiles and sprites
 - Tile: 8 × 8 pixels, 2 bits per pixel.
-- Tile bank: up to 256 unique tiles per cartridge (proposed).
+- Tile bank: up to 256 unique tiles per cartridge, shared by background, sprites, and HUD. The built-in font is separate and does not count (D-40).
 - Hardware sprite: one 8 × 8 tile that can flip horizontally and vertically.
-- Up to 40 sprites on screen and up to 10 on one horizontal line (proposed, D-08).
-- An entity is drawn with 1 sprite (8 × 8) or 4 sprites (16 × 16) (proposed, D-08).
-- Level size: up to 256 × 256 tiles (proposed).
+- Up to 40 sprites on screen and up to 10 on one horizontal line (D-08).
+- An entity is drawn with 1 sprite (8 × 8) or 4 sprites (16 × 16) (D-08).
+- Level size: up to 256 × 256 tiles. This is the hardware ceiling; the game schema may set a smaller level limit.
 
 ## Audio
-- 4 synthesized channels, no recorded samples (proposed, D-10):
+- 4 synthesized channels, no recorded samples (D-10):
   1. Pulse 1: square wave with duty cycle and pitch sweep.
   2. Pulse 2: square wave with duty cycle.
   3. Wave: a custom 32-step waveform with 16 levels.
   4. Noise: drums, hits, explosions.
 - Music is a looping pattern across the channels. A sound effect borrows one channel briefly, then gives it back.
+- Sound limits per cartridge: up to 32 sound effects and 8 music patterns. A music pattern has up to 64 rows.
 
 ## Controls
 - 8 buttons: Up, Down, Left, Right, A, B, Start, Select.
 - Phone: on-screen D-pad, A, B, Start, Select, multi-touch.
-- Keyboard (proposed): arrows or WASD; A = X or K; B = Z or J; Start = Enter; Select = Shift.
-- Start opens the pause menu. Select is free for game use (proposed).
+- Keyboard: arrows or WASD; A = X or K; B = Z or J; Start = Enter; Select = Shift (D-41).
+- Start opens the pause menu. Select is free for game use (D-41).
 - Every engine and template is fully playable with these 8 buttons. No tapping the game screen, no mouse, no tilt.
 
 ## Engines (v1)
@@ -87,7 +88,7 @@ Triggers:
 | `entity_destroyed` | an entity is destroyed |
 | `turn_start` | a battle turn starts |
 
-Conditions, optional (proposed, D-11): `flag_is` (a flag is on or off), `has_item` (the player holds an item, e.g. a key).
+Conditions, optional (D-11): `flag_is` (a flag is on or off), `has_item` (the player holds an item, e.g. a key).
 
 Actions:
 | ID | Does |
@@ -116,5 +117,5 @@ Actions:
 
 ## Cartridges
 - A cartridge holds the recipe, its art and audio data, and a label, in a versioned, compressed format.
-- Maximum size: 64 KB compressed (proposed, D-12).
+- Maximum size: 64 KB compressed (D-12).
 - A remix keeps a link to the cartridge it came from.
