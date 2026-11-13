@@ -4,8 +4,12 @@
 **Requirements:** [requirements.md](requirements.md).
 **Follows:** `docs/architecture.md` sections 5 (package exports, D-24), 7 (runtime and frame loop), 17 (testing), 19 (versioning), and 20 (budgets). This design keeps the shapes in those sections. It adds detail and no new package edges, so the architecture doc needs no change before implementation. The last task in `tasks.md` closes architecture section 23 rows 5 and 18, which this spec resolves.
 
-## 1. Overview
+## Overview
 `packages/console` is a dependency-free TypeScript package. Every export is either a constant, a type, or a pure function. Nothing in it reads the clock, the DOM, or `Math.random`, and nothing in it allocates per frame when the caller passes buffers in.
+
+## Architecture
+
+The console is one dependency-free package. Its modules are pure functions and data, so the same code runs in the browser, in Node tests, in hooks, and in the MCP server.
 
 ```
 packages/console/
@@ -44,7 +48,9 @@ packages/console/
 
 **Consumers** (from architecture section 5): `schema` imports constants and data-format types only. `engines`, `camera`, `apps/web`, the MCP server, and `tests/` import anything. `engines` re-exports `rngNext` and builds `hashGameState` on `hashWords` for `link` (D-24).
 
-## 2. Constants (R1)
+## Components and Interfaces
+
+### Constants (R1)
 One frozen object, `LIMITS`, with camelCase keys. Values marked "console-spec" come from `console-spec.md` and `decisions.md`. Values marked "new" are set by this spec and go into `console-spec.md` in the last task (O-7, approved).
 
 | Key | Value | Source |
@@ -72,7 +78,7 @@ Other constants: `BUTTON` bit values, `BUTTON_ORDER`, `HOST_RESERVED_BUTTONS`, `
 
 `Result<T, E>` is `{ ok: true; value: T } | { ok: false; error: E }`. It lives here because console has no dependencies; `schema` can reuse it instead of declaring its own.
 
-## 3. Framebuffer, shades, palettes (R2)
+### Framebuffer, shades, palettes (R2)
 ```ts
 type Shade = 0 | 1 | 2 | 3;               // 0 lightest, 3 darkest
 type Framebuffer = Uint8Array;            // length LIMITS.framebufferSize, index y * 160 + x
@@ -87,14 +93,14 @@ toRgba(fb: Framebuffer, palette: Palette, out?: Uint8ClampedArray): Uint8Clamped
 - `PALETTES` is an array, in this order, with the colors from `art-style.md`: `graveyard_green` (default, D-16), `haunted_purple`, `pumpkin_dusk`, `bone_white`. Skins (spec GS) pick a palette by id (open point O-5).
 - `renderScene` has no palette parameter (R2.7).
 
-## 4. Tile format (R3)
+### Tile format (R3)
 - A tile is 16 bytes. Pixels are in row-major order, 4 pixels per byte, and the first pixel of each group sits in the high 2 bits. Pixel `i` (0 to 63) is `(bytes[i >> 2] >> (6 - 2 * (i & 3))) & 3`. Each row is 2 bytes.
 - This is a simple linear layout, not the planar layout of real handhelds. The project is not an emulator, and the linear layout is easier for the camera and asset tools to write.
 - `packTile(pixels: ArrayLike<number>) -> Uint8Array(16)` uses `pixels[i] & 3`, so it is total. `unpackTile(bytes, offset = 0) -> Uint8Array(64)`. `tilePixel(bank, tile, px, py) -> Shade` reads one pixel without unpacking.
 - A tile bank is a `Uint8Array` of packed tiles back to back. Tile `t` starts at byte `16 * t`.
 - `flipPixelsX` and `flipPixelsY` mirror a 64-pixel array. The renderer flips by index arithmetic and does not call them; they exist for tools and tests.
 
-## 5. Scene and layers (R4, R5)
+### Scene and layers (R4, R5)
 ```ts
 interface Sprite {
   readonly x: number; readonly y: number;   // top-left, screen pixels
@@ -155,7 +161,7 @@ renderScene(scene: Scene, target?: Framebuffer): Framebuffer
 
 **Algorithm.** A scanline renderer: for each line, fill from the background or backdrop, select that line's eligible sprites, draw them from last to first so earlier sprites end on top, then overwrite HUD cells. It writes into `target` if given (R15.2), or else into a new buffer. Every pixel is written on every call, so the old contents of `target` never show through (R2.3).
 
-## 6. Font and text (R6)
+### Font and text (R6)
 - `GLYPHS` is the string of the 95 printable ASCII characters, U+0020 to U+007E, in code order. Glyph `g` is the character `0x20 + g`. Glyph 95 is `FALLBACK_GLYPH`, a small hollow box. That gives 96 glyphs (D-42, decided).
 - The font is a separate built-in bank (D-40, decided). It never counts against `tileBankMax`.
 - `font-data.ts` stores each glyph as 8 strings of 8 characters (`.` for shade 0, `#` for shade 3), so a reviewer can read the art in the diff. It is packed into a 1,536-byte tile bank once, at module load, by a pure function. Ink is shade 3 on shade 0.
@@ -163,7 +169,7 @@ renderScene(scene: Scene, target?: Framebuffer): Framebuffer
 - `isRenderableText(text) -> boolean` is true when no code point needs the fallback. Spec GS uses it in the Zod schema for titles, signs, and dialogue.
 - Text is never parsed. There is no markup, and there are no escape codes.
 
-## 7. Input (R7)
+### Input (R7)
 ```ts
 const BUTTON = { right: 0x01, left: 0x02, up: 0x04, down: 0x08, a: 0x10, b: 0x20, select: 0x40, start: 0x80 } as const;
 const BUTTON_ORDER = ["right", "left", "up", "down", "a", "b", "select", "start"] as const;
@@ -202,7 +208,7 @@ toSimMask(mask) = toMask(mask) & ~HOST_RESERVED_BUTTONS & 0xff
   - `latchDown` adds the source, or changes its button if the source already exists (a finger sliding to another button). It also ORs the button into `latched`. A repeated down from the same source on the same button changes nothing, so key auto-repeat is harmless.
   - `latchSample` returns `held | latched` and clears `latched`. A tap that starts and ends between two samples therefore shows up in exactly one frame.
 
-## 8. Fixed-point math (R8)
+### Fixed-point math (R8)
 - **Format.** Q23.8 in an int32: `FX_ONE = 256`, `FX_MAX = 2^31 - 1`, `FX_MIN = -2^31`. One unit is 1/256 pixel, and the range is about ±8.4 million pixels, far beyond the largest map (2,048 pixels).
 - **Semantics.** All arguments are read with ToInt32. Results are exact, rounded toward negative infinity, then clamped to `[FX_MIN, FX_MAX]`. Saturating instead of wrapping means a runaway velocity pins an entity at the edge instead of teleporting it to the far side.
 
@@ -218,9 +224,9 @@ toSimMask(mask) = toMask(mask) & ~HOST_RESERVED_BUTTONS & 0xff
 - **Trig.** Angles are integers with 256 steps per turn, reduced with `& 255`. `fxSin(angle)` reads `SIN_TABLE`, 256 Q8 entries in [-256, 256]. `fxCos(a) = fxSin(a + 64)`. The table is a literal in `fx-trig.ts`, generated once by `scripts/gen-sin-table.ts` from the first quarter (0 to 64, `Math.round(256 * sin)`) by mirroring, so `sin(128 - a) = sin(a)` and `sin(a + 128) = -sin(a)` hold exactly. `Math.sin` runs only in that script and in a test, never at runtime.
 - **Not provided:** square root, atan2, and exponentials. Engines compare squared distances. Adding a helper is a change to this spec.
 
-## 9. Audio (R11)
+### Audio (R11)
 
-### Channels and events
+#### Channels and events
 `CHANNEL = { pulse1: 0, pulse2: 1, wave: 2, noise: 3 }` (D-10). Pitch is in 1/16 semitone units from 0 to 2047, so `pitch / 16` is a MIDI note number. The web adapter converts pitch to Hz (it may use `Math.pow`, because it is not simulation code). For the noise channel, pitch sets the noise clock.
 
 ```ts
@@ -237,7 +243,7 @@ type AudioEvent =
 - **Channel state.** `ChannelState = { on, pitch, volume, duty, wave, noiseMode }`. `initialChannelStates()` returns 4 silent channels (off, pitch 0, volume 0, duty 2, flat wave of 8s, mode 0). `applyAudioEvents(states, events) -> states` folds events into channel states. It is the reference the adapter and the tests share (R11.8).
 - **Events per frame.** At most `audioEventsPerChannelMax = 4` per channel per frame.
 
-### Sound data (types here; Zod schemas in spec GS)
+#### Sound data (types here; Zod schemas in spec GS)
 ```ts
 interface Instrument {
   volume: number;                                   // 0..15, start volume
@@ -266,7 +272,7 @@ In an `Sfx` step, `pitch` is a pitch or `CELL_REST`. Recipe audio slots (spec GS
 
 The sequencer is total: any number outside a range is clamped (fields read with ToInt32), missing track cells count as `CELL_HOLD`, and a wave with the wrong length is padded or cut to 32 samples. Rejecting bad data is the schema's job at the cartridge boundary.
 
-### Sequencer
+#### Sequencer
 ```ts
 type AudioCommand =
   | { type: "play_sfx"; sfx: number }
@@ -288,7 +294,7 @@ Each frame, in this order:
 
 `AudioState` sits inside each engine's `GameState`, so it is part of the deterministic state, and spec GS decides whether `hashGameState` includes it. Engines must never branch on it; spec GS adds a check for that. The console exposes no read accessors on it (R11.9).
 
-## 10. Seeded PRNG and hashing (R9, R10)
+### Seeded PRNG and hashing (R9, R10)
 - **PRNG: mulberry32.** It has one 32-bit state, so the seed is a plain number in `GameState`; any seed works, including 0; the period is 2^32; and it uses only `Math.imul`, shifts, and xor, which are exact on every engine.
   ```
   rngNext(seed): s = (seed + 0x6D2B79F5) | 0
@@ -301,7 +307,7 @@ Each frame, in this order:
   The bias of `rngInt` is below n'/2^32, which is fine for games. The next seed always differs from the seed, because the increment is odd. Known-answer vectors are frozen in a unit test (R9.4).
 - **Hash: MurmurHash3 x86 32-bit.** It is well known, uses only `Math.imul` and shifts, and has published test vectors (R10.4). `hashBytes(bytes, seed = 0)` is the standard algorithm. `hashWords(words, seed = 0)` reads each word with ToUint32 and hashes its little-endian bytes, without allocating. For a fixed length, each block step of MurmurHash3 is a bijection of the running hash, so changing exactly one word always changes the result (R10.3, CR-P18). Golden framebuffer tests use `hashBytes(framebuffer)`.
 
-## 11. Step/render contract and runner (R12)
+### Step/render contract and runner (R12)
 ```ts
 interface StepResult<S> { readonly state: S; readonly audio: readonly AudioEvent[] }
 interface Simulation<S> {
@@ -332,7 +338,7 @@ checkSimulationContract<S>(sim, makeInitial: () => S, inputs, opts) -> readonly 
   - `chainSim`: the state is one word, and `step` returns `hashWords([state, buttons, rngValue])`, so any input change changes every later state;
   - `mutatingSim` and `flakySim`: broken on purpose, to prove the checker catches them.
 
-## 12. Replay files (R13)
+### Replay files (R13)
 ```ts
 interface ReplayFile {
   readonly kind: "retrogenie_replay";
@@ -354,7 +360,7 @@ verifyReplay<S>(sim, initial: S, r: ReplayFile)
 - **Caller's job.** The caller builds `initial` from the cartridge and seed through `engines` and `cartridge`. Console cannot import those, and does not need to.
 - **Validator.** The validator is hand-written, about 60 lines, because console has no runtime dependencies (open point O-6). CR-P22 covers it.
 
-## 13. Determinism guard (R14)
+### Determinism guard (R14)
 - Biome `style/noRestrictedGlobals`, in an override scoped to `packages/{console,engines,link}/src/**`, bans `Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame`, and `crypto`. For `packages/console/src/**` it also bans `window`, `document`, `navigator`, `self`, and `localStorage`.
 - A Biome GritQL plugin (`biome-plugins/determinism.grit`) reports:
   - `Math.random`;
@@ -365,7 +371,27 @@ verifyReplay<S>(sim, initial: S, r: ReplayFile)
 - **Self-test.** `lint-fixtures/determinism-bad.ts` breaks each rule, and a script asserts that each break is reported (R14.3).
 - **Limit.** The check is syntactic, so aliasing (`const m = Math; m.sin(x)`) can slip past. Code review and the golden and replay tests are the second line.
 
-## 14. Error handling
+## Data Models
+
+The main data types, with the section that defines each one. Every type is plain data: typed arrays for pixels and tiles, integers for fixed-point and masks, and frozen constants for limits. Zod schemas for recipe-side data live in `packages/schema` (spec GS).
+
+| Type | Shape | Defined in |
+|---|---|---|
+| `Framebuffer` | `Uint8Array` of 23,040 shade indices, row-major | Components: Framebuffer |
+| `Palette`, `PaletteDef` | 4 colors as `0xRRGGBB`, plus a snake_case id | Components: Framebuffer |
+| `Tile bank` | `Uint8Array`, 16 bytes per tile, up to 256 tiles | Components: Tile format |
+| `Scene`, `Sprite`, `BackgroundMap` | Tile bank, backdrop shade, optional map and scroll, sprite list, optional HUD | Components: Scene and layers |
+| `HUD cell` | `Uint16`: 0 empty, `0x100 + t` tile, `0x200 + g` glyph | Components: Scene and layers |
+| `SceneIssue` | `{ code, detail }` from `checkScene` | Components: Scene and layers |
+| `ButtonMask`, `InputLatch` | 8-bit mask; sources and latched bits | Components: Input |
+| Fixed-point value | int32 with 8 fractional bits (Q23.8) | Components: Fixed-point math |
+| `AudioEvent`, `ChannelState`, `AudioState` | Event union; per-channel state; sequencer state | Components: Audio |
+| `Instrument`, `Sfx`, `MusicPattern`, `SoundBank` | Sound data with named limits | Components: Audio |
+| `Simulation<S>`, `StepResult<S>`, `Checkpoint` | Step, render, and hash contract; checkpoint frame and hash | Components: Step/render contract |
+| `ReplayFile` | Cartridge id, engine version, seed, input bytes, checkpoints | Components: Replay files |
+| `Result<T, E>` | Tagged union for rejected input | Components: Constants |
+
+## Error Handling
 The console never shows anything to players. It has no UI. Its rule is: be total inside the simulation, and reject only at trust boundaries.
 
 | Input | What happens | What stays unchanged | Who sees it |
@@ -378,15 +404,15 @@ The console never shows anything to players. It has no UI. Its rule is: be total
 | Malformed, oversized, or future-version replay text | `Result` error with a code | Nothing is created | The developer or tool that loaded it. Bug replay UX belongs to spec LC and spec UI. |
 | Simulation that breaks the contract | `checkSimulationContract` lists violations | n/a | Spec GS tests, which fail |
 
-## 15. Versioning (architecture section 19)
+## Versioning (architecture section 19)
 The renderer, fixed-point functions, `SIN_TABLE`, the PRNG, the hash, the audio sequencer, and the replay format are frozen once spec GS ships golden hashes. A change that alters any output for an existing input must ship as a new, separately named behavior that engines select by `engineVersion` (D-36). Old behavior stays, so old cartridges and replays keep their hashes. Known-answer tests (PRNG, hash, sine table, golden scene hashes, render corpus) fail on any accidental change. A replay `version` above 1 is rejected as `unsupported_version`.
 
-## 16. Performance (R15)
+## Performance (R15)
 - **Budget.** `stepGame` plus `renderGame` get 4 ms per frame on a mid-range phone (architecture section 20). This design budgets `renderScene` at 1 ms median in Node on a dev laptop for the worst-case scene: a full background, 40 sprites, a full HUD, and every line at the sprite limit. That leaves headroom on a phone 2 to 3 times slower.
 - **Measurement.** `vitest bench` reports it. It is not a gate.
 - **Allocations.** Per call there is one small array of selected sprite indices for each line, reused across lines; with a `target` given, there are no typed-array allocations (R15.2).
 
-## 17. Correctness properties
+## Correctness Properties
 All property tests are `*.prop.test.ts` in `packages/console/src`, run once with `vitest run`, headless in Node. Each test name starts with its ID. Default 100 runs; the renderer tests use 200.
 
 | ID | Property (for all ...) | Validates | Generators |
@@ -421,7 +447,22 @@ Not properties, but unit tests: `LIMITS` values (R1.1, R1.2), known-answer vecto
 
 **Cross-engine corpus.** `scripts/render-corpus.ts` builds 200 scenes from `arbAnyScene` with a fixed fast-check seed and writes `test-fixtures/render-corpus.json` (the seed, the count, and one `hashBytes` per scene). A unit test checks that Node reproduces every hash. The Playwright cross-engine layer later runs the same corpus in Chromium and WebKit (out of scope, open point O-9).
 
-## 18. Decisions
+## Testing Strategy
+
+Every test runs once, headless in Node, through Vitest. None runs in watch mode.
+
+| Layer | Files | What it covers | Tasks |
+|---|---|---|---|
+| Unit tests | `*.test.ts`, next to the code | Known-answer vectors, one hand-made case per rule, every `checkScene` issue code, the keyboard map | Each module's task |
+| Property tests | `*.prop.test.ts`, next to the code | CR-P1 to CR-P23, with generators from `src/testing/` | One task per property |
+| Shrunk regressions | Unit tests, named after the property | Each counterexample a property test finds, logged in `docs/kiro/pbt-catches.md` | Added when found |
+| Corpus check | `render-corpus.test.ts` | Node reproduces the 200 stored scene hashes | 8.13 |
+| Benchmark | `render.bench.ts` | Worst-case `renderScene` time, reported and not gated | 8.13 |
+| Determinism guard | Lint rules plus a self-test fixture | Banned globals and `Math` functions are reported in simulation packages | 1.3 |
+
+The generators are shared: `@retrogenie/console/testing` exports them, and spec GS reuses `arbButtons` and `arbButtonLog` from `packages/schema`. The browser run (Chromium and WebKit) for the corpus waits for Playwright (open point O-9).
+
+## Decisions
 
 ### Existing decisions this design depends on (all decided)
 | ID | Option assumed |

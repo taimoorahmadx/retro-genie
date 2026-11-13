@@ -14,9 +14,8 @@ How to work these tasks:
 - [ ] 1.1 Scaffold the pnpm workspace root
   - Add root `package.json` (private, `packageManager` pinned), `pnpm-workspace.yaml` (`apps/*`, `packages/*`, `tools/*`), `.nvmrc` with the current Node LTS, `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, ES2022 target), `biome.json`, and a root Vitest config. Pin every version.
   - Root scripts: `test`, `lint`, `format`, `typecheck`, all running recursively.
-  - Fill in the Commands section of `.kiro/steering/tech-conventions.md`.
   - Check: `pnpm install`, `pnpm lint`, and `pnpm typecheck` succeed.
-  - _Requirements: none (setup)_
+  - _Requirements: 1.3, 1.4_
 
 - [ ] 1.2 Create the `@retrogenie/console` package
   - `packages/console/package.json`: exports `.` and `./testing`; no runtime dependencies; `fast-check` as a dev dependency and an optional peer dependency.
@@ -42,7 +41,7 @@ How to work these tasks:
 - [ ] 2.2 Add the base arbitraries
   - In `src/testing/arbitraries.ts`: `arbShade`, `arbInt32` (biased to edges and the 2^26 boundaries), `arbU32`, `arbBytes(n)`, `arbButtons`, and `arbButtonLog`.
   - Check: a smoke test samples each one and checks its range.
-  - _Requirements: none (test support)_
+  - _Requirements: 7.2, 8.2, 9.1, 12.2_
 
 ## 3. Fixed-point math
 
@@ -167,7 +166,7 @@ How to work these tasks:
 - [ ] 8.2 Add the scene arbitraries
   - Add `arbSpritePos`, `arbOnScreenPos16`, `arbOverlappingPair`, `arbHud`, `arbBackgroundScene`, `arbScroll`, `arbOffset`, `arbCrowdedScene` (often more than 40 sprites and more than 10 on a line), and `arbAnyScene` (includes broken references, non-integers, extreme values, and malformed HUD and background).
   - Check: a smoke test samples each one.
-  - _Requirements: none (test support)_
+  - _Requirements: 4.4, 4.7, 5.3, 5.6_
 
 - [ ] 8.3 Implement `renderScene` in `render.ts`
   - Scanline renderer per design section 5: backdrop and background, sprite selection per line with both caps, earlier sprites on top, opaque HUD, and the optional target.
@@ -244,7 +243,7 @@ How to work these tasks:
 - [ ] 9.4 Add the audio arbitraries
   - Add `arbSoundBank` (valid), `arbAnySoundBank` (with out-of-range values and missing items), `arbAudioCommandLog`, and `arbSfxLog`.
   - Check: a smoke test samples each one.
-  - _Requirements: none (test support)_
+  - _Requirements: 11.2, 11.7_
 
 - [ ] 9.5 Write property test CR-P19: audio totality and event ranges
   - In `audio/sequencer.prop.test.ts`.
@@ -289,14 +288,12 @@ How to work these tasks:
 ## 12. Wrap-up
 
 - [ ] 12.1 Finish the public API and package README
-  - Make every export in design sections 2 to 12 a named export from `src/index.ts`, and remove anything else.
-  - Update `packages/console/README.md` with the module list and status.
+  - Make every export in design sections "Components and Interfaces" a named export from `src/index.ts`, and remove anything else.
   - Check: `pnpm typecheck`, `pnpm lint`, and `pnpm --filter @retrogenie/console test` all pass, with every test from CR-P1 to CR-P23 present (`vitest run` output lists all 23 IDs).
-  - _Requirements: all_
+  - _Requirements: 1.1, 1.3, 1.4_
 
-- [ ] 12.2 Sync steering and the architecture doc with what this spec settled
-  - Update `.kiro/steering/console-spec.md`: drop the `(proposed)` markers that D-39 to D-41 settle (layer order, tile bank, keyboard map, Select), add the glyph set (D-42), and add a one-line sound data limits summary (O-7).
-  - Check `ai-edit-rules.md` for any text that the glyph set or Start rule affects, and update it in the same commit. `packages/schema` does not exist yet, so spec GS picks up the glyph set and sound limits from `LIMITS`.
-  - In `docs/architecture.md` section 23, mark rows 5 and 18 as resolved by CR, leaving the level size row for spec GS.
-  - Check: no `(proposed)` marker owned by CR remains in `console-spec.md`; `git diff` touches only the files above.
-  - _Requirements: 1.3_
+- [ ] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
+  - Write `limits-sync.test.ts`. It reads `.kiro/steering/console-spec.md` and asserts that its screen size, tile size, shade count, sprite limits, and glyph-set line match `LIMITS`, so a limit cannot change in one place only.
+  - The test expects the console-spec lines that record D-39 to D-42. Update `console-spec.md` before running it (outside these tasks; see the design's Decisions section).
+  - Check: the test passes once `console-spec.md` has those lines.
+  - _Requirements: 1.1, 1.3, 6.1_

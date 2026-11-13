@@ -69,3 +69,15 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
   All four are open points (O-1, O-5, O-6, O-7) rather than silent picks. Self-review caught a mislabeled section heading and one requirement (R11.9) with no task.
 - **Evidence:** `.kiro/specs/console-runtime/requirements.md`, `design.md`, `tasks.md`. Screenshot needed: Kiro spec panel showing the three CR files and the task list.
 - **Judge questions:** Q4 (first spec: requirement → property → task traceability), Q7 (23 planned property tests with generators, written before any code)
+
+### #006 · 2026-11-13 · Correction: console-runtime design failed Kiro's spec format check
+- **Surface:** Kiro IDE · spec session · Claude Haiku 5.5
+- **Features:** [spec] [correction]
+- **Goal:** Make `design.md` pass the Kiro spec panel's format check, and tighten `tasks.md` to the implicit rules for implementation plans.
+- **What happened:**
+  - The spec panel reported seven missing sections in `design.md`: Overview, Architecture, Components and Interfaces, Data Models, Error Handling (recommended), Correctness Properties (recommended), and Testing Strategy (recommended). The design had numbered sections with different names (for example "1. Overview" and "17. Correctness properties").
+  - Renamed the headings to the required names and nested the component sections under Components and Interfaces. Added a Data Models table and a Testing Strategy section. Moved no content, except that Versioning and Performance now sit between Error Handling and Correctness Properties.
+  - `tasks.md`: 4 tasks cited "none" instead of requirement IDs, and task 12.2 was documentation rather than coding. Replaced the references, removed the steering and architecture-doc edits, and added a coding task (12.2) that checks `LIMITS` against `console-spec.md`.
+- **Went wrong / surprised us:** The spec had been written as numbered prose sections, and its format was not checked until the panel ran. The fix is in the format, not the content. Kiro also could not confirm what the panel's "Sync Files" button does: the Kiro spec docs don't describe it.
+- **Evidence:** `.kiro/specs/console-runtime/design.md` (headings), `.kiro/specs/console-runtime/tasks.md`. Screenshot needed: the spec panel showing no format warnings after the fix.
+- **Judge questions:** Q4 (spec format enforced by the IDE, caught only after the spec was written), Q5 (a steering rule for spec headings would have caught this earlier)
