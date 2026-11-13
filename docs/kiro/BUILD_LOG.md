@@ -93,3 +93,15 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The console-spec edits were made in the same session as the design update, and a hook fired on the steering save before the design was updated. The hook asked for this entry, so this is the record of that step.
 - **Evidence:** `.kiro/steering/console-spec.md`, `.kiro/specs/console-runtime/design.md`, `.kiro/specs/console-runtime/tasks.md`. Screenshot needed: none.
 - **Judge questions:** Q5 (steering is the genie's prompt, so one file serves both Kiro and the product), Q4 (spec decisions flow into steering)
+
+### #008 · 2026-11-13 · Library review: 10 proposed open-source shortcuts checked against decisions
+- **Surface:** Kiro IDE · vibe session · Claude Opus 5.5
+- **Features:** [vibe] [spec] [correction]
+- **Goal:** Review 10 library and pattern proposals (from the human and a research agent) against `docs/decisions.md` and `docs/architecture.md`, then record the ones worth adopting.
+- **What happened:**
+  - Checked licenses and versions with `npm view` and the project pages. Adopted: `fflate` (D-26 note), `partyserver` (D-06 note), `qrcode-generator` (D-45), the public-domain `font8x8_basic` font as a base (D-44, plus a dated L-06 note), button haptics (D-46), and a seeded procedural sprite generator as a stretch item (D-47).
+  - Rejected `jsfxr` as the audio engine (D-43): it renders samples outside the 4 channels (L-03, D-10). We kept the 4-channel model and added named presets instead: `console-runtime` R11.10, design `audio/presets.ts`, task 9.7.
+  - Updated `console-runtime` R6.1, the font design, and task 7.1 for D-44. Added `render_ascii_preview` to architecture section 18 and `tools/retrogenie-mcp/README.md`.
+- **Went wrong / surprised us:** The proposals contained four factual errors, caught before anything was built. `zlibSync` adds a zlib wrapper, but D-26 needs raw deflate. `qrious` is GPL-3.0, not MIT. `partyserver` is ISC and doesn't handle room codes or seats. A QR of the fragment link would be too dense to scan, so the QR keeps encoding the short link.
+- **Evidence:** `docs/decisions.md` (D-06, D-09, D-26, L-06 notes; D-43 to D-47), `.kiro/specs/console-runtime/{requirements,design,tasks}.md`, `docs/architecture.md` sections 4, 7, 11, 12, 13, 18. Screenshot needed: none.
+- **Judge questions:** Q4 (a spec change made through requirements, design, and tasks together), Q6 (MCP tool list grows)

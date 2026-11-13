@@ -143,7 +143,7 @@ How to work these tasks:
 ## 7. Font and text
 
 - [ ] 7.1 Draw the font and add the text helpers
-  - Write `font-data.ts` with 96 original 8 × 8 glyphs as row strings, readable and spooky-cute where it fits, never a copy of an existing console font (L-06).
+  - Write `font-data.ts` with 96 8 × 8 glyphs as row strings: convert glyphs U+0020 to U+007E from the public-domain `font8x8_basic` (D-44), retouch any that read poorly, and draw the fallback box. Never use a font from a Nintendo product or other console ROM (L-06). Add the credit to `NOTICE.md`.
   - Add `font.ts` with `GLYPHS`, `FALLBACK_GLYPH`, the packed font bank, `textToGlyphs`, and `isRenderableText`.
   - `scripts/font-preview.ts` prints every glyph as text.
   - Unit test: there are 96 glyphs, each with 8 rows of 8 characters using only `.` and `#`.
@@ -253,6 +253,12 @@ How to work these tasks:
 - [ ] 9.6 Write property test CR-P20: borrow and give back
   - Check: passes.
   - _Requirements: 11.3, 11.4, 11.5_
+
+- [ ] 9.7 Add the sound effect presets
+  - Add `audio/presets.ts` with `SFX_PRESETS` (D-43): `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`, written in our `Sfx` format.
+  - Unit test: ids are unique snake_case, and every preset is within the sound data limits.
+  - Check: test passes; the human listens to each preset in the web app or a WAV preview (screenshot needed: none).
+  - _Requirements: 11.2, 11.10_
 
 ## 10. Step/render contract and runner
 

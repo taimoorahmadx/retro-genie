@@ -33,6 +33,7 @@ packages/console/
     audio/types.ts        channels, AudioEvent, ChannelState, sound data types
     audio/channel-state.ts  initialChannelStates, applyAudioEvents
     audio/sequencer.ts    AudioState, initialAudioState, audioStep
+    audio/presets.ts      SFX_PRESETS, named sound effect presets (D-43)
     sim.ts                Simulation, StepResult, runFrames, checkSimulationContract
     replay.ts             ReplayFile, encodeReplay, decodeReplay, verifyReplay
     base64url.ts          internal codec for replay inputs (not exported)
@@ -164,6 +165,7 @@ renderScene(scene: Scene, target?: Framebuffer): Framebuffer
 ### Font and text (R6)
 - `GLYPHS` is the string of the 95 printable ASCII characters, U+0020 to U+007E, in code order. Glyph `g` is the character `0x20 + g`. Glyph 95 is `FALLBACK_GLYPH`, a small hollow box. That gives 96 glyphs (D-42, decided).
 - The font is a separate built-in bank (D-40, decided). It never counts against `tileBankMax`.
+- Source (D-44): glyphs 0 to 94 start from `font8x8_basic` by Daniel Hepper (public domain), converted once to row strings and retouched where a glyph reads poorly at 160 × 144. The fallback box is drawn by us. `NOTICE.md` credits the source.
 - `font-data.ts` stores each glyph as 8 strings of 8 characters (`.` for shade 0, `#` for shade 3), so a reviewer can read the art in the diff. It is packed into a 1,536-byte tile bank once, at module load, by a pure function. Ink is shade 3 on shade 0.
 - `textToGlyphs(text) -> Uint8Array` gives one glyph per Unicode code point (iterated with `for...of`). Any code point outside `GLYPHS`, including newlines, control characters, and emoji, becomes the fallback glyph.
 - `isRenderableText(text) -> boolean` is true when no code point needs the fallback. Spec GS uses it in the Zod schema for titles, signs, and dialogue.
@@ -259,6 +261,8 @@ interface MusicPattern { rowFrames: number; rows: number; tracks: readonly [Musi
 interface SoundBank { sfx: readonly Sfx[]; music: readonly MusicPattern[] }
 ```
 In an `Sfx` step, `pitch` is a pitch or `CELL_REST`. Recipe audio slots (spec GS) refer to sound effects and patterns by index into the bank.
+
+**Presets (R11.10, D-43).** `SFX_PRESETS: readonly { id: string; sfx: Sfx }[]` is an array, so order is fixed. Ids are snake_case: `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`, named after the classic sfxr categories. They are our own data, tuned by ear in our format; no sfxr code or parameters are used, because sfxr renders samples outside the 4 channels. Spec GS decides how a recipe copies a preset into its bank, and spec AI lets the genie pick one by id.
 
 | Limit | Value |
 |---|---|
@@ -487,6 +491,8 @@ These resolve the `(proposed)` markers in `console-spec.md` that architecture se
 | D-40 | Tile bank | 256 tiles per cartridge, shared by background, sprites, and HUD. The font is a separate built-in bank that does not count. |
 | D-41 | Keyboard map, Start, Select | The keyboard map in section 7. Start is reserved for the host pause menu and removed before the simulation sees it. Select is free for game use. |
 | D-42 | Font glyph set | Printable ASCII (95 glyphs) plus one fallback glyph. User text in cartridges is limited to the glyph set. |
+| D-43 | Sound effect source | No `jsfxr`. Named presets in our `Sfx` format (`SFX_PRESETS`, section Audio). |
+| D-44 | Font source | Start from the public-domain `font8x8_basic`, retouch, credit in `NOTICE.md`. |
 
 ### Review points (all approved 2026-11-13)
 | # | Point | Decided |

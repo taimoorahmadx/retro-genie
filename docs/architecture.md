@@ -186,7 +186,9 @@ flowchart TD
 | Schema | Zod 4 (decided, D-03) | Zod 4 (D-03) | Recipe, edit ops, messages; JSON Schema export for the LLM and MCP tools |
 | Hosting and API | Cloudflare Workers with static assets (decided, D-04, D-21) | pin at scaffold | PWA files and `/api` routes on one origin |
 | Cartridge storage | Workers KV (decided, D-05) | n/a (managed) | Published cartridges under immutable ids |
-| Link Cable relay | Durable Objects with the WebSocket Hibernation API (decided, D-06) | n/a (managed) | One room per object, turn log, relay |
+| Link Cable relay | Durable Objects with the WebSocket Hibernation API, through `partyserver` (decided, D-06) | pin at scaffold | One room per object, turn log, relay |
+| Cartridge compression | `fflate`, raw deflate (decided, D-26) | exact pin | Identical compressed bytes on every host |
+| QR codes | `qrcode-generator` (decided, D-45) | pin at scaffold | Short-link QR drawn on the phone |
 | Rate limiting | Workers Rate Limiting binding; Budget Durable Object (decided, D-31) | pin at scaffold ([docs](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/)) | Soft per-IP limits; strict daily LLM budget |
 | Genie LLM | Workers AI, JSON mode (D-07) | n/a (managed) | Structured JSON output |
 | Tests | Vitest, fast-check, Playwright | pin at scaffold | Unit, property, and smoke tests, all headless |
@@ -415,7 +417,7 @@ One step plus one render touches about 23,000 pixels and a few dozen entities. T
 - On-screen buttons use pointer events with one pointer per button, `touch-action: none`, and large hit areas, so several fingers can press at once.
 - Keyboard: arrows or WASD, A = X or K, B = Z or J, Start = Enter, Select = Shift (console-spec.md, proposed there; finalized by spec CR).
 - The adapter latches presses between samples, so a tap shorter than one frame still counts as pressed for one frame.
-- Vibration on hits and wins goes through a feature-detected `navigator.vibrate` call in the host, triggered by game events, never from simulation code.
+- Vibration on hits and wins goes through a feature-detected `navigator.vibrate` call in the host, triggered by game events, never from simulation code. On-screen button presses also give a 10 ms buzz, with an off switch in settings (D-46). Android only; iPhone has no Vibration API.
 
 ### Snapshots, hashes, input logs, replays
 - `hashGameState(state) -> u32` in `engines` hashes a fixed-order serialization of `GameState` with console's `hashWords` (algorithm finalized by spec CR, serialization by GS). It is used for desync checks and golden tests.
@@ -715,7 +717,7 @@ This section decides the byte format of a cartridge, how ids are computed, the g
 
 ### Encode
 1. Canonical JSON of the cartridge object (recipe, assets, label, lineage) using RFC 8785 JSON Canonicalization Scheme (JCS) (decided, D-25). All numbers are integers, so JCS number formatting has no edge cases.
-2. UTF-8 bytes, at most 512 KB (the decompressed cap, budget), compressed as raw deflate by one pinned pure-JS implementation with fixed settings, the same on every host (decided, D-26). Deflate output is not unique across implementations, so a pinned encoder is what makes the compressed size identical on Android, iPhone, Node, and Workers, and lets `encodedSize` be a synchronous pure function.
+2. UTF-8 bytes, at most 512 KB (the decompressed cap, budget), compressed as raw deflate by one pinned pure-JS implementation with fixed settings, the same on every host (decided, D-26: `fflate` `deflateSync`, exact version pin, golden-bytes test). Deflate output is not unique across implementations, so a pinned encoder is what makes the compressed size identical on Android, iPhone, Node, and Workers, and lets `encodedSize` be a synchronous pure function.
 3. Envelope: 3 magic bytes `RGC`, 1 byte `formatVersion`, 1 flags byte, then the compressed payload. The envelope must be at most 64 KB (decided, D-12).
 4. For text contexts (fragment links, MCP tools), base64url without padding.
 
@@ -815,7 +817,7 @@ KV is eventually consistent. A location can serve a cached value for up to the c
 | KV outage or long delay | The sender can share a fragment link that carries the cartridge itself, when it is small enough (decided, D-27). |
 
 ### Share, link, QR, Web Share
-- **Short link:** `https://<host>/c/<id>`. The QR code always encodes this short link, never the cartridge.
+- **Short link:** `https://<host>/c/<id>`. The QR code always encodes this short link, never the cartridge. The phone draws it with `qrcode-generator` (D-45).
 - **Web Share:** `navigator.share({ title, url })` where supported, otherwise "Copy link".
 - **Fragment link (decided, D-27):** `https://<host>/c#c=<base64url envelope>`. The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
 - **Publish rules (decided, D-29):** the Worker decodes and validates every cartridge before storing it, applies per-IP publish limits, and stores nothing that fails.
@@ -869,7 +871,7 @@ This section decides the photo pipeline: capture in `apps/web`, pure processing 
 | Luminance | `camera` | Integer luma from RGB (fixed weights). |
 | Level stretch | `camera` | Map the darkest and lightest percentiles of the cropped image to the full range. |
 | Downscale | `camera` | Area average to the slot size: 16 × 16 for player, enemy, item; a larger tile-based portrait for battle and labels (size finalized by spec CS). |
-| Dither | `camera` | Bayer 4 × 4, Floyd-Steinberg, or Atkinson, to shade indices 0 to 3. |
+| Dither | `camera` | Bayer 4 × 4, Floyd-Steinberg, or Atkinson, to shade indices 0 to 3. Our own integer code, no library. The D-09 selfie test compares Bayer and Atkinson and picks the default. |
 | Pack tiles | `camera` | 2bpp 8 × 8 tiles in the console tile format. |
 | Preview and touch-up | `apps/web` | Live preview in the active palette; 16 × 16 editor (pencil, eraser, fill, flip). |
 | Assign | `apps/web` | `add` the tile asset and `set` the art slot, through `applyOps`. |
@@ -923,6 +925,7 @@ This section decides the Link Cable topology and protocol: two phones, one relay
 
 ### Topology (decided, D-06, D-33)
 - Two phones connect by WebSocket to the API Worker, which routes each socket to the Room Durable Object for the room code. One object per room, exactly 2 players.
+- The Room object extends `Server` from `partyserver`, routed under `/api` with a custom prefix (D-06 note). The library handles routing, connection lifecycle, hibernation, and broadcast; the D-32 room rules and D-33 checks are our code on top. The join rate limit runs in its `onBeforeConnect` hook.
 - The room uses the WebSocket Hibernation API, so it is not billed for duration while idle between turns and clients stay connected ([DO WebSockets](https://developers.cloudflare.com/durable-objects/best-practices/websockets/)). It stores the turn log in Durable Object storage so it survives hibernation.
 - One alarm per room handles code expiry and cleanup. A Durable Object can hold one alarm at a time, and alarms run at least once ([Alarms](https://developers.cloudflare.com/durable-objects/api/alarms/)).
 - The relay does not run the game (decided, D-33). It checks message shape, size, and turn order, stores the log, and forwards. Both phones run the battle engine themselves from the same seed and log. This keeps the Worker free of engine code and CPU cost. The cost is that a modified client could lie about its own state; for a kids' turn-based game between friends, that is acceptable in v1.
@@ -1337,7 +1340,7 @@ flowchart LR
 |---|---|
 | Steering | Always-included files keep the limits and conventions in every session. `console-spec.md` and `ai-edit-rules.md` also become the genie's system prompt through the build step in section 10. |
 | Specs | Seven specs in dependency order (spec-conventions.md). Each design lists its correctness properties; each property becomes a task and a test. |
-| MCP server | `tools/retrogenie-mcp`, stdio transport. Tools: `validate_cartridge`, `boot_cartridge`, `render_frame` (returns a PNG of frame N), `apply_edit`, `list_vocabulary`. Tool input schemas are JSON Schema generated from the same Zod types. |
+| MCP server | `tools/retrogenie-mcp`, stdio transport. Tools: `validate_cartridge`, `boot_cartridge` (runs N headless frames through `engines`), `render_frame` (returns a PNG of frame N), `render_ascii_preview` (frame N as text, one character per shade, optional 2× downscale to save tokens), `apply_edit`, `list_vocabulary`. Tool input schemas are JSON Schema generated from the same Zod types. |
 | Custom agents (planned) | Template Smith (write, validate, boot, render, fix loop), Cartridge Doctor (reads failures, proposes fixes), Sprite Smith (assets and art rules only), Spec Reviewer (checks specs against console limits). |
 | Hooks (planned) | Property tests on schema save; template boot test on save in `templates/`; asset validation on save in `assets/`; console-spec sync check (constants in `packages/console` and vocabulary in `packages/schema` must match `console-spec.md`). Logging hooks exist today. |
 

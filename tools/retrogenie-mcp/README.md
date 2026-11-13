@@ -8,6 +8,7 @@ Planned tools:
 | `validate_cartridge` | lists schema and limit errors |
 | `boot_cartridge` | runs a cartridge headless for N frames and reports crashes |
 | `render_frame` | returns an image of frame N so Kiro can see the result |
+| `render_ascii_preview` | returns frame N as text, one character per shade, with an optional 2× downscale to save tokens |
 | `apply_edit` | runs the app's edit pipeline on a cartridge |
 | `list_vocabulary` | returns the current triggers, conditions, and actions |
 

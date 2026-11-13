@@ -88,7 +88,7 @@ The console is deterministic and has no DOM access. The web app adapts its frame
 ### R6. Font and text
 **User story:** As a player, I want titles, signs, and scores to show up as readable text, and as the schema, I want to know exactly which characters the console can draw.
 
-6.1 THE console SHALL include a built-in 8 × 8 font with an exported glyph set and one fallback glyph. The font SHALL be original art (L-06).
+6.1 THE console SHALL include a built-in 8 × 8 font with an exported glyph set and one fallback glyph. The font SHALL start from a public-domain 8 × 8 font that never came from a Nintendo product or other console ROM, credited in `NOTICE.md` (D-44, L-06 note).
 6.2 THE font SHALL be a separate built-in bank that does not count against a cartridge's tile bank limit.
 6.3 WHEN text is converted to glyphs, THE console SHALL return one glyph index per character, using the fallback glyph for any character outside the glyph set. **(all inputs)**
 6.4 THE console SHALL provide a check that tells whether a string uses only characters in the glyph set, so that the schema can limit user text to it.
@@ -143,6 +143,7 @@ The console is deterministic and has no DOM access. The web app adapts its frame
 11.7 THE sequencer SHALL emit only events whose fields are within their defined ranges, and at most a fixed number of events per channel per frame, for any sound bank and commands. **(all inputs)**
 11.8 THE console SHALL provide a pure function that applies audio events to channel states, so that the web app's synth adapter and the tests read events the same way.
 11.9 THE audio state SHALL be output only: the step/render contract SHALL NOT give game logic a way to read it.
+11.10 THE console SHALL export a list of named sound effect presets in the sound effect format, so that templates and the genie can pick a sound by name (D-43). Every preset SHALL be within the sound data limits.
 
 ### R12. Step/render contract and headless runner
 **User story:** As the engines, tests, hooks, and MCP server, I want one contract for a simulation and one way to run it headless, so that boot tests, golden tests, and replays all work the same way.
