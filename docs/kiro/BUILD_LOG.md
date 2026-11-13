@@ -50,3 +50,22 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The bug was in the tool, not the command, and it cost the user time and several rounds of testing. The rule works around it. It has not yet been tested in a fresh session, so we have not confirmed that Kiro follows it without a reminder.
 - **Evidence:** `.kiro/steering/shell-command-usage.md`. Screenshot needed: none.
 - **Judge questions:** Q5 (a steering rule that fixes a concrete tool failure)
+
+### #005 · 2026-11-13 · First spec: console-runtime (CR) requirements, design, tasks
+- **Surface:** Kiro via ACP client (per session metadata; human to confirm) · vibe session writing a spec by hand, following `spec-conventions.md` · Claude Opus 5.5
+- **Features:** [spec] [pbt] [steering] [hook]
+- **Goal:** Write the `console-runtime` spec (the first in the spec map) as `requirements.md`, `design.md`, and `tasks.md`, with no package code.
+- **What happened:**
+  - `requirements.md`: 15 EARS requirements (79 acceptance criteria), with every for-all-inputs criterion flagged and an out-of-scope list. Limits are named, not copied, as `spec-conventions.md` asks.
+  - `design.md`: covers the framebuffer and scanline renderer, the linear 2bpp tile format, layer order, the D-08 sprite caps, the HUD and font, the 8-bit input mask plus a pure input latch, Q23.8 saturating fixed-point (D-13) with a table sine, mulberry32 and MurmurHash3, a 4-channel audio sequencer with channel borrowing (D-10), the step/render contract with a headless runner, the replay file format, and the determinism lint guard. It also has an error-handling table and 23 correctness properties (CR-P1 to CR-P23), each with requirement IDs and fast-check generators.
+  - `tasks.md`: 12 groups, 49 tasks, one property-test task per property. A script cross-check confirmed every property has a task and every requirement is cited.
+  - The design also proposed 4 decision rows (D-39 to D-42: layer order, tile bank, keyboard and Start, glyph set). Those resolve the `(proposed)` markers that architecture section 23 assigns to CR. It listed 11 open points for review. When asked, Kiro gave a recommendation for each, and the human approved all of them. Kiro then recorded D-39 to D-42 in `docs/decisions.md` and marked the spec approved.
+- **Went wrong / surprised us:** Writing the design surfaced choices the architecture left implicit:
+  - Whether the game ever sees Start.
+  - Where the 4 palettes live.
+  - Whether console may depend on Zod for replay validation.
+  - Whether the new sound data limits belong in `console-spec.md`, which doubles as the genie prompt.
+
+  All four are open points (O-1, O-5, O-6, O-7) rather than silent picks. Self-review caught a mislabeled section heading and one requirement (R11.9) with no task.
+- **Evidence:** `.kiro/specs/console-runtime/requirements.md`, `design.md`, `tasks.md`. Screenshot needed: Kiro spec panel showing the three CR files and the task list.
+- **Judge questions:** Q4 (first spec: requirement → property → task traceability), Q7 (23 planned property tests with generators, written before any code)
