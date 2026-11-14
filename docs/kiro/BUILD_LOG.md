@@ -311,3 +311,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The proposal's claim of "200 lines saved" for `idb-keyval` was overstated, and the in-app QR scanner had no use in the architecture, since the QR carries a short link that any camera app opens. `html5-qrcode`'s unmaintained status is from memory and not verified. Nothing was run: the edits are documents only. The replay limits were already in `limits.ts` from task 2.1, so they stay. The `architecture.md` Link Cable line about saving a bug replay was not edited, and D-48 records it as a stretch.
 - **Evidence:** `docs/decisions.md` D-48 to D-54; `.kiro/specs/console-runtime/tasks.md`, `requirements.md`, `design.md`.
 - **Judge questions:** Q4 (spec changed deliberately before building), Q5
+
+### #030 · 2026-11-14 · Spec task 4.2: PRNG property test CR-P17 (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (opus-5.5, haiku-5.5), not confirmed at runtime
+- **Features:** [spec] [pbt] [agent]
+- **Goal:** Write the CR-P17 PRNG property test in `rng.prop.test.ts`, then run it against `rng.ts`.
+- **What happened:** The test writer committed `packages/console/src/rng.prop.test.ts` (6b0d68d) with five property tests at 1,000 runs each: repeatable output, u32 range, the next seed differs, `rngInt` range with clamped bounds, and `rngInt` repeatability. The implementer passed on attempt 1 without changing any file, because `rng.ts` from task 4.1 already satisfied them. Checks run in background jobs: vitest 134 of 134, tsc exit 0, Biome clean on `packages/console/src` (17 files).
+- **Went wrong / surprised us:** The process-control tools were not in the catalogue, so the orchestrator polled log files, and the shell returned no output for several commands. The test writer kept `rngInt` bounds inside int32, since `n | 0` wraps values such as 2^32 to 0. The design says "any integer n", so that wording needs a fix before a later task relies on it.
+- **Evidence:** commit 6b0d68d; `packages/console/src/rng.prop.test.ts`; `docs/kiro/spec-task-runs.md` (4.2 row).
+- **Judge questions:** Q7 (property test for PRNG range and determinism), Q2 (custom agents), Q4 (checks before completion)

@@ -77,7 +77,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `rng.test.ts` passes.
   - _Requirements: 9.1, 9.2, 9.3, 9.4_
 
-- [ ] 4.2 Write property test CR-P17: PRNG determinism and range
+- [x] 4.2 Write property test CR-P17: PRNG determinism and range
   - In `rng.prop.test.ts`.
   - Check: passes.
   - _Requirements: 9.1, 9.2, 9.3_
