@@ -6,7 +6,9 @@
 
 **Status:** approved, 2026-11-13. Requirements and design are approved, and D-39 to D-42 are recorded in `docs/decisions.md`. Ready to start at task 1.1.
 
-This plan builds `packages/console` (spec CR) in 12 groups, from the workspace scaffold to the public API. The groups cover constants, fixed-point math, PRNG and hashing, input, tiles and palettes, font, the renderer, audio, the step/render runner, and replay files. Each correctness property, CR-P1 to CR-P23 in design.md, has its own property test task.
+This plan builds `packages/console` (spec CR) in 12 groups, from the workspace scaffold to the public API. The groups cover constants, fixed-point math, PRNG and hashing, input, tiles and palettes, font, the renderer, audio, the step/render runner, and (deferred) replay files. Correctness properties CR-P1 to CR-P21 are in scope. CR-P22 and CR-P23 are deferred with the replay files (D-48). Properties keep one test name each (`CR-P<n>`), but Group 8 batches them into two test tasks (D-50).
+
+**Scope change, 2026-11-14 (D-48 to D-50):** Group 11 is deferred to post-hackathon, the render benchmark is cut and the cross-engine corpus is kept, and the Group 8 property tests are merged into two tasks. Tasks 8.4 to 8.13 are renumbered 8.4 to 8.6.
 
 ## Tasks
 
@@ -176,49 +178,19 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `render.test.ts` passes.
   - _Requirements: 2.1, 4.1, 4.2, 4.3, 4.6, 5.1 to 5.6, 15.2_
 
-- [ ] 8.4 Write property test CR-P1: framebuffer totality
-  - In `render.prop.test.ts`.
-  - Check: passes with 200 runs.
-  - _Requirements: 2.1, 2.2, 4.4, 4.7, 5.6, 5.8_
-
-- [ ] 8.5 Write property test CR-P2: render purity
-  - Check: passes.
-  - _Requirements: 2.3, 2.4_
-
-- [ ] 8.6 Write property test CR-P5: single sprite placement, flips, transparency
-  - Check: passes.
-  - _Requirements: 3.3, 5.1, 5.2, 5.6_
-
-- [ ] 8.7 Write property test CR-P6: sprite priority
-  - Check: passes.
-  - _Requirements: 5.5_
-
-- [ ] 8.8 Write property test CR-P7: per-screen sprite cap
-  - Check: passes.
-  - _Requirements: 5.3_
-
-- [ ] 8.9 Write property test CR-P8: per-line sprite cap
-  - Check: passes.
-  - _Requirements: 5.4_
-
-- [ ] 8.10 Write property test CR-P9: metasprite flip
-  - Check: passes.
-  - _Requirements: 5.7_
-
-- [ ] 8.11 Write property test CR-P10: background scroll translation
-  - Check: passes.
-  - _Requirements: 4.2, 4.3, 4.5_
-
-- [ ] 8.12 Write property test CR-P11: HUD layering
-  - Check: passes.
-  - _Requirements: 4.1, 4.6_
-
-- [ ] 8.13 Add the render benchmark and the cross-engine corpus
-  - `render.bench.ts` renders the worst-case scene; record the median in the task's commit body. It is not a gate.
+- [ ] 8.4 Write property tests CR-P1, CR-P2, CR-P10, CR-P11: framebuffer, purity, scroll, HUD
+  - In `render-framebuffer.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P1 framebuffer totality, CR-P2 render purity, CR-P10 background scroll translation, CR-P11 HUD layering.
+  - Check: all four pass, with 200 runs each.
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.6, 5.8_
+- [ ] 8.5 Write property tests CR-P5 to CR-P9: sprites
+  - In `render-sprites.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P5 single sprite placement, flips, and transparency; CR-P6 sprite priority; CR-P7 per-screen sprite cap; CR-P8 per-line sprite cap; CR-P9 metasprite flip.
+  - Check: all five pass.
+  - _Requirements: 3.3, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
+- [ ] 8.6 Add the cross-engine corpus
   - `scripts/render-corpus.ts` writes `test-fixtures/render-corpus.json`, and `render-corpus.test.ts` checks that Node reproduces every hash.
-  - Check: `vitest bench --run` prints a result; the corpus test passes.
+  - The render benchmark (`render.bench.ts`) is cut (D-49). R15.1 is met by a manual or later measurement, and it was never a gate.
+  - Check: the corpus test passes.
   - _Requirements: 15.1_
-
 ### 9. Audio
 
 - [ ] 9.1 Add audio types and channel state
@@ -274,29 +246,13 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 12.2, 12.4_
 
-### 11. Replay files
-
-- [ ] 11.1 Add the replay codec and verifier in `replay.ts`
-  - Add an internal base64url codec, `encodeReplay` with fixed key order, `decodeReplay` with every check and error code in design section 12, and `verifyReplay`.
-  - Unit tests: one per error code, and a 1-hour log at the frame limit.
-  - Add `arbReplayFile` and `arbReplayText`.
-  - Check: `replay.test.ts` passes.
-  - _Requirements: 13.1, 13.3, 13.5_
-
-- [ ] 11.2 Write property test CR-P22: replay round trip and total decoding
-  - In `replay.prop.test.ts`.
-  - Check: passes.
-  - _Requirements: 13.2, 13.3, 13.5_
-
-- [ ] 11.3 Write property test CR-P23: replay verification finds the first divergence
-  - Check: passes.
-  - _Requirements: 13.4_
-
+### 11. Replay files (deferred to post-hackathon, D-48)
+No tasks in this group for the hackathon build. The replay codec and verifier (`replay.ts`, `base64url.ts`, `arbReplayFile`, `arbReplayText`) and the properties CR-P22 and CR-P23 stay specified in requirements R13 and design section 12, and are scheduled after the hackathon. Group 10's `runFrames` and `Checkpoint` stay in scope, and spec LC replays its own turn log without this codec.
 ### 12. Wrap-up
 
 - [ ] 12.1 Finish the public API and package README
   - Make every export in design sections "Components and Interfaces" a named export from `src/index.ts`, and remove anything else.
-  - Check: `pnpm typecheck`, `pnpm lint`, and `pnpm --filter @retrogenie/console test` all pass, with every test from CR-P1 to CR-P23 present (`vitest run` output lists all 23 IDs).
+  - Check: `pnpm typecheck`, `pnpm lint`, and `pnpm --filter @retrogenie/console test` all pass, with every test from CR-P1 to CR-P21 present (`vitest run` output lists all 21 IDs; CR-P22 and CR-P23 are deferred, D-48).
   - _Requirements: 1.1, 1.3, 1.4_
 
 - [ ] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
@@ -316,13 +272,13 @@ How to work these tasks:
 
 ## Task Dependency Graph
 
-Groups run in order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12. Within a group, tasks run in numeric order, and each task follows the one before it. The task text also states these dependencies:
+Groups run in order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 12 (group 11 is deferred). Within a group, tasks run in numeric order, and each task follows the one before it. The task text also states these dependencies:
 
 - 1.2 needs 1.1 (the workspace root). 1.3 needs 1.2 (it lints the package source).
-- Each property test follows the module task it tests in the same group: 3.2 after 3.1, 3.4 after 3.3, 4.2 after 4.1, 4.4 after 4.3, 5.2 after 5.1, 5.4 after 5.3, 6.2 after 6.1, 6.4 after 6.3, 7.2 after 7.1, 8.4 to 8.12 after 8.3, 9.5 and 9.6 after 9.4, 10.2 after 10.1, 11.2 and 11.3 after 11.1.
+- Each property test follows the module task it tests in the same group: 3.2 after 3.1, 3.4 after 3.3, 4.2 after 4.1, 4.4 after 4.3, 5.2 after 5.1, 5.4 after 5.3, 6.2 after 6.1, 6.4 after 6.3, 7.2 after 7.1, 8.4 and 8.5 after 8.3, 9.5 and 9.6 after 9.4, 10.2 after 10.1.
 - 5.4 uses `arbLatchScript`, which task 5.3 adds.
-- 8.13 needs the renderer from 8.3.
-- 12.1 checks every property from CR-P1 to CR-P23, so it runs after all other tasks.
+- 8.6 needs the renderer from 8.3.
+- 12.1 checks every property from CR-P1 to CR-P21, so it runs after all other tasks.
 - 12.2 reads `LIMITS` from 2.1 and the console-spec lines that already exist.
 
 ```json
@@ -357,27 +313,17 @@ Groups run in order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 �
     {"wave": 27, "tasks": ["8.4"]},
     {"wave": 28, "tasks": ["8.5"]},
     {"wave": 29, "tasks": ["8.6"]},
-    {"wave": 30, "tasks": ["8.7"]},
-    {"wave": 31, "tasks": ["8.8"]},
-    {"wave": 32, "tasks": ["8.9"]},
-    {"wave": 33, "tasks": ["8.10"]},
-    {"wave": 34, "tasks": ["8.11"]},
-    {"wave": 35, "tasks": ["8.12"]},
-    {"wave": 36, "tasks": ["8.13"]},
-    {"wave": 37, "tasks": ["9.1"]},
-    {"wave": 38, "tasks": ["9.2"]},
-    {"wave": 39, "tasks": ["9.3"]},
-    {"wave": 40, "tasks": ["9.4"]},
-    {"wave": 41, "tasks": ["9.5"]},
-    {"wave": 42, "tasks": ["9.6"]},
-    {"wave": 43, "tasks": ["9.7"]},
-    {"wave": 44, "tasks": ["10.1"]},
-    {"wave": 45, "tasks": ["10.2"]},
-    {"wave": 46, "tasks": ["11.1"]},
-    {"wave": 47, "tasks": ["11.2"]},
-    {"wave": 48, "tasks": ["11.3"]},
-    {"wave": 49, "tasks": ["12.1"]},
-    {"wave": 50, "tasks": ["12.2"]}
+    {"wave": 30, "tasks": ["9.1"]},
+    {"wave": 31, "tasks": ["9.2"]},
+    {"wave": 32, "tasks": ["9.3"]},
+    {"wave": 33, "tasks": ["9.4"]},
+    {"wave": 34, "tasks": ["9.5"]},
+    {"wave": 35, "tasks": ["9.6"]},
+    {"wave": 36, "tasks": ["9.7"]},
+    {"wave": 37, "tasks": ["10.1"]},
+    {"wave": 38, "tasks": ["10.2"]},
+    {"wave": 39, "tasks": ["12.1"]},
+    {"wave": 40, "tasks": ["12.2"]}
   ]
 }
 ```

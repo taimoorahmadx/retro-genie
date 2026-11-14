@@ -35,14 +35,14 @@ packages/console/
     audio/sequencer.ts    AudioState, initialAudioState, audioStep
     audio/presets.ts      SFX_PRESETS, named sound effect presets (D-43)
     sim.ts                Simulation, StepResult, runFrames, checkSimulationContract
-    replay.ts             ReplayFile, encodeReplay, decodeReplay, verifyReplay
-    base64url.ts          internal codec for replay inputs (not exported)
+    replay.ts             (deferred, D-48) ReplayFile, encodeReplay, decodeReplay, verifyReplay
+    base64url.ts          (deferred, D-48) internal codec for replay inputs (not exported)
     index.ts              named re-exports
     testing/              fast-check arbitraries and fixture simulations
   scripts/
     gen-sin-table.ts      one-off generator for SIN_TABLE (not simulation code)
     font-preview.ts       prints the font as text for human review
-    render-corpus.ts      writes the cross-engine render corpus
+    render-corpus.ts      writes the cross-engine render corpus (task 8.6)
 ```
 
 **Dependencies.** No runtime dependencies. Dev dependencies: TypeScript, Vitest, fast-check, Biome, `tsx` for scripts. `fast-check` is also an optional peer dependency, because only the `./testing` entry imports it. Other packages' tests (GS, CS) import `@retrogenie/console/testing`.
@@ -342,7 +342,8 @@ checkSimulationContract<S>(sim, makeInitial: () => S, inputs, opts) -> readonly 
   - `chainSim`: the state is one word, and `step` returns `hashWords([state, buttons, rngValue])`, so any input change changes every later state;
   - `mutatingSim` and `flakySim`: broken on purpose, to prove the checker catches them.
 
-### Replay files (R13)
+### Replay files (R13) (deferred to post-hackathon, D-48)
+Specified here and not built for the hackathon. No task builds `replay.ts`, CR-P22, or CR-P23 until it is scheduled. The replay limits are already in `LIMITS`.
 ```ts
 interface ReplayFile {
   readonly kind: "retrogenie_replay";
@@ -413,7 +414,7 @@ The renderer, fixed-point functions, `SIN_TABLE`, the PRNG, the hash, the audio 
 
 ## Performance (R15)
 - **Budget.** `stepGame` plus `renderGame` get 4 ms per frame on a mid-range phone (architecture section 20). This design budgets `renderScene` at 1 ms median in Node on a dev laptop for the worst-case scene: a full background, 40 sprites, a full HUD, and every line at the sprite limit. That leaves headroom on a phone 2 to 3 times slower.
-- **Measurement.** `vitest bench` reports it. It is not a gate.
+- **Measurement.** No committed benchmark (D-49). Measure by hand with a worst-case scene when needed. It is not a gate.
 - **Allocations.** Per call there is one small array of selected sprite indices for each line, reused across lines; with a `target` given, there are no typed-array allocations (R15.2).
 
 ## Correctness Properties
@@ -442,8 +443,8 @@ All property tests are `*.prop.test.ts` in `packages/console/src`, run once with
 | CR-P19 | For any sound bank, including out-of-range values and missing items, and any per-frame command log, `audioStep` never throws, every event field is in range, and each channel gets at most `audioEventsPerChannelMax` events per frame. | R11.3, R11.6, R11.7 | `arbAnySoundBank`, `arbAudioCommandLog` |
 | CR-P20 | For any valid sound bank, music pattern started at frame 0, and log of `play_sfx` commands: on every frame where no effect holds channel c, the folded state of c equals that of the music-only run; on every frame where effect e holds c, it equals that of e played alone from the same start frame. | R11.3, R11.4, R11.5 | `arbSoundBank`, `arbSfxLog` |
 | CR-P21 | For any seed, input log, and checkpoint interval, two `runFrames` runs of `chainSim` give identical checkpoints, the checkpoint frames are exactly the multiples of the interval up to n plus n, and `frames` equals the log length. | R12.2, R12.4 | `arbU32`, `arbButtonLog`, `fc.integer(1..600)` |
-| CR-P22 | For any valid replay r, `decodeReplay(encodeReplay(r))` is ok and deep-equals r; for any string or value t (random, truncated, or field-mutated valid encodings, oversized text), `decodeReplay(t)` does not throw, and when it returns ok, the result re-encodes and decodes to itself. | R13.2, R13.3, R13.5 | `arbReplayFile`, `arbReplayText` |
-| CR-P23 | For any seed and input log, a replay recorded from `chainSim` verifies ok; after flipping any input byte at frame k, verification reports the first checkpoint whose frame is greater than k. | R13.4 | `arbU32`, `arbButtonLog`, `fc.nat` |
+| CR-P22 (deferred, D-48) | For any valid replay r, `decodeReplay(encodeReplay(r))` is ok and deep-equals r; for any string or value t (random, truncated, or field-mutated valid encodings, oversized text), `decodeReplay(t)` does not throw, and when it returns ok, the result re-encodes and decodes to itself. | R13.2, R13.3, R13.5 | `arbReplayFile`, `arbReplayText` |
+| CR-P23 (deferred, D-48) | For any seed and input log, a replay recorded from `chainSim` verifies ok; after flipping any input byte at frame k, verification reports the first checkpoint whose frame is greater than k. | R13.4 | `arbU32`, `arbButtonLog`, `fc.nat` |
 
 ### Property 1: Framebuffer totality
 
@@ -655,7 +656,7 @@ For any seed, input log, and checkpoint interval, two runs of the fixture simula
 
 Validates R12.2, R12.4. Generators: `arbU32`, `arbButtonLog`, `fc.integer(1..600)`.
 
-### Property 22: Replay round trip and total decoding
+### Property 22: Replay round trip and total decoding (deferred, D-48)
 
 **Validates: Requirements 13.2, 13.3, 13.5**
 
@@ -665,7 +666,7 @@ For any valid replay, decoding its encoding succeeds and returns an equal replay
 
 Validates R13.2, R13.3, R13.5. Generators: `arbReplayFile`, `arbReplayText`.
 
-### Property 23: Replay verification finds the first divergence
+### Property 23: Replay verification finds the first divergence (deferred, D-48)
 
 **Validates: Requirements 13.4**
 
@@ -688,10 +689,10 @@ Every test runs once, headless in Node, through Vitest. None runs in watch mode.
 | Layer | Files | What it covers | Tasks |
 |---|---|---|---|
 | Unit tests | `*.test.ts`, next to the code | Known-answer vectors, one hand-made case per rule, every `checkScene` issue code, the keyboard map | Each module's task |
-| Property tests | `*.prop.test.ts`, next to the code | CR-P1 to CR-P23, with generators from `src/testing/` | One task per property |
+| Property tests | `*.prop.test.ts`, next to the code | CR-P1 to CR-P21 (CR-P22 and CR-P23 deferred, D-48), with generators from `src/testing/` | One task per property, except Group 8: `render-framebuffer.prop.test.ts` (CR-P1, P2, P10, P11, task 8.4) and `render-sprites.prop.test.ts` (CR-P5 to P9, task 8.5), D-50. Test names still start with the property ID |
 | Shrunk regressions | Unit tests, named after the property | Each counterexample a property test finds, logged in `docs/kiro/pbt-catches.md` | Added when found |
-| Corpus check | `render-corpus.test.ts` | Node reproduces the 200 stored scene hashes | 8.13 |
-| Benchmark | `render.bench.ts` | Worst-case `renderScene` time, reported and not gated | 8.13 |
+| Corpus check | `render-corpus.test.ts` | Node reproduces the 200 stored scene hashes | 8.6 |
+| Benchmark | none (cut, D-49) | Worst-case `renderScene` time is measured by hand if needed, never gated | n/a |
 | Determinism guard | Lint rules plus a self-test fixture | Banned globals and `Math` functions are reported in simulation packages | 1.3 |
 
 The generators are shared: `@retrogenie/console/testing` exports them, and spec GS reuses `arbButtons` and `arbButtonLog` from `packages/schema`. The browser run (Chromium and WebKit) for the corpus waits for Playwright (open point O-9).

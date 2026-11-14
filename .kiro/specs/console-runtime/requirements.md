@@ -7,7 +7,7 @@
 **Decisions used:** L-03, L-04, D-08, D-09, D-10, D-13, D-16, D-22, D-24, D-36.
 
 ## Introduction
-The console runtime is the virtual handheld that every RetroGenie game runs on. It holds the hardware limits, the data formats for tiles, palettes, and sound, the renderer that turns a scene into a framebuffer of shade indices, the input mask, and the shared simulation services: fixed-point math, the seeded PRNG, and hashing. It also defines the step/render contract that the engines implement, a headless runner, and the bug replay file format.
+The console runtime is the virtual handheld that every RetroGenie game runs on. It holds the hardware limits, the data formats for tiles, palettes, and sound, the renderer that turns a scene into a framebuffer of shade indices, the input mask, and the shared simulation services: fixed-point math, the seeded PRNG, and hashing. It also defines the step/render contract that the engines implement, a headless runner, and the bug replay file format (specified, built after the hackathon, D-48).
 
 The console is deterministic and has no DOM access. The web app adapts its framebuffer to a canvas and its audio events to Web Audio. Tests, hooks, and the MCP server run the same code in Node.
 
@@ -154,7 +154,8 @@ The console is deterministic and has no DOM access. The web app adapts its frame
 12.3 THE console SHALL provide a contract check that reports when a simulation is not deterministic, changes its input state, or renders differently for the same state.
 12.4 THE runner SHALL NOT read the clock, and SHALL NOT depend on how fast the host runs.
 
-### R13. Replay files
+### R13. Replay files (deferred to post-hackathon, D-48)
+**Status:** specified, not built for the hackathon. Task group 11 is deferred and CR-P22 and CR-P23 are not run until it is scheduled. The replay limits stay in `LIMITS` (task 2.1 already added them).
 **User story:** As a developer chasing a bug, I want to save a replay and run it in Node, so that a bug seen on a phone can be reproduced exactly.
 
 13.1 THE console SHALL define the replay file format: format id, format version, cartridge id, engine version, seed, input log, checkpoint interval, and checkpoint hashes.
@@ -173,7 +174,7 @@ The console is deterministic and has no DOM access. The web app adapts its frame
 ### R15. Performance
 **User story:** As a player on a mid-range phone, I want smooth play, so that the game never stutters.
 
-15.1 THE renderer SHALL draw a worst-case scene (full background, the per-screen sprite limit, full HUD) within its share of the frame budget in `docs/architecture.md` section 20. A benchmark SHALL report the time. It is a report, not a test gate.
+15.1 THE renderer SHALL draw a worst-case scene (full background, the per-screen sprite limit, full HUD) within its share of the frame budget in `docs/architecture.md` section 20. The time is measured by hand or in a later spec, not by a committed benchmark (D-49). It is a report, not a test gate.
 15.2 THE renderer SHALL allocate nothing per frame WHEN the caller supplies a target buffer.
 
 ## Out of scope
@@ -183,6 +184,7 @@ The console is deterministic and has no DOM access. The web app adapts its frame
 - Level size limits for recipes (spec GS). This spec only sets the background map ceiling the renderer accepts.
 - Cartridge encoding, ids, and compression (spec CF). A replay file holds the cartridge id as an opaque string.
 - Camera dithering and the camera portrait size (spec CS).
+- The replay codec and verifier (R13), deferred to post-hackathon (D-48).
 - Running the render determinism check in Chromium and WebKit. This spec produces the scene corpus and Node hashes; the Playwright cross-engine layer runs them later.
 - The `console-spec.md` sync hook (planned separately).
 - Hardware features this console does not have: a window layer, sprites drawn behind the background, per-sprite palettes, mid-frame (raster) effects, sprite scaling or rotation, recorded samples, stereo panning, and music made of several chained patterns.
