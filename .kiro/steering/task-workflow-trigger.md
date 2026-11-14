@@ -20,7 +20,9 @@ TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/console-runtime/tasks.md`. P
    - If it says `PASSED`, go to step 5.
    - If its final message starts with `QUESTION:` and says a test file fails lint (or typecheck), invoke `spec-test-writer` once with the prompt "Task ID: X. Fix the lint errors in your own test files: <paste the question>. Commit only those files." Then invoke `spec-implementer` again. This does not count as a failed attempt. Any other `QUESTION:`: relay it and stop.
    - If it says `FAILED`, invoke `spec-implementer` again, up to 3 attempts in total. After 3 failed attempts, set the task back to `not_started` with `task_update` and the error, then tell the user that the task needs escalation to Sonnet 5.5 or Opus 5.5, as `model-routing.md` says.
-5. Do the steps in 'Logging every run' below, then call `task_update` with status `completed`.
+5. Verify before you complete: run `npx vitest run` in the task's package, then `tsc -p tsconfig.json` in that package (`../../node_modules/.bin/tsc`), then `node_modules/.bin/biome check <package>/src` from the repo root. Use `control_bash_process` and `get_process_output` if you have them. All three must pass. If any fails, do not mark the task completed: report the output to the user and stop.
+6. Write the model line of the log from what you can observe. For each sub-agent, record the model name only if a tool result shows it; otherwise write `configured, unverified`.
+7. Do the steps in 'Logging every run' below, then call `task_update` with status `completed`. Use the full task title as `taskId`, because the short ID is rejected.
 
 ## Logging every run (both paths)
 Path A's `log_run` step does this, and path B does it in step 5.

@@ -244,3 +244,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Nothing found by the test. The first read of `result.json` raced the write and failed; a second read worked. Tests compare with `Object.is`, so `-0` would fail, which is stricter than the spec.
 - **Evidence:** commit 2307cf2, `packages/console/src/fx.prop.test.ts`, `docs/kiro/spec-task-runs.md`.
 - **Judge questions:** Q7 (property-based testing), Q2 (custom agents), Q4
+### #023 · 2026-11-14 · Button path must verify before completing a task
+- **Surface:** Kiro IDE · orchestrator chat · claude-sonnet-5.5
+- **Features:** [steering] [correction]
+- **Goal:** Stop the task button chat from marking a task completed on the implementer's word alone.
+- **What happened:** In 3.2 the button chat ticked the task without running anything. We reran vitest (99 of 99), tsc and biome ourselves, and all passed, but the steering did not require it. Path B now runs all three before `task_update completed`, stops and reports on failure, records a model only when a tool result shows it, and uses the full task title for `taskId`.
+- **Went wrong / surprised us:** Nothing in the run record shows which model a sub-agent used, and `inspect_workflow` has no model field either.
+- **Evidence:** `.kiro/steering/task-workflow-trigger.md`. Screenshot needed: the IDE's model display during the 3.3 button run.
+- **Judge questions:** Q5, Q4
