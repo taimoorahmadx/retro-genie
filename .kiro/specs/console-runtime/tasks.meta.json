@@ -364,6 +364,18 @@
         "chatSessionId": "sess_0811cf9f-127d-40dd-9d6a-f0b2a22ec934",
         "timestamp": 1794692350847
       }
+    ],
+    "9.5 Write property test CR-P19: audio totality and event ranges": [
+      {
+        "executionId": "b092ea3c-ed52-415e-91e4-01d95631f522",
+        "chatSessionId": "sess_179e1b30-02c2-4b8b-826d-42b1eaa55d28",
+        "timestamp": 1794692746106
+      },
+      {
+        "executionId": "b092ea3c-ed52-415e-91e4-01d95631f522",
+        "chatSessionId": "sess_179e1b30-02c2-4b8b-826d-42b1eaa55d28",
+        "timestamp": 1794693001761
+      }
     ]
   }
 }
