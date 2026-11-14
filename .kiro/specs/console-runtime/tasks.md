@@ -198,7 +198,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - _Requirements: 15.1_
 ### 9. Audio
 
-- [ ] 9.1 Add audio types and channel state
+- [-] 9.1 Add audio types and channel state
   - `src/audio/types.ts`: `CHANNEL`, `AudioEvent`, `ChannelState`, the sound data types (`Instrument`, `Sfx`, `MusicTrack`, `MusicPattern`, `SoundBank`, `AudioCommand`), `CELL_HOLD`, and `CELL_REST`. Sound limits are read from the audio keys already in `LIMITS` (`sfxPerBankMax` to `audioEventsPerChannelMax`); do not copy their values.
   - `src/audio/channel-state.ts`: `initialChannelStates` and `applyAudioEvents`.
   - Unit tests: each event type folds as expected.
