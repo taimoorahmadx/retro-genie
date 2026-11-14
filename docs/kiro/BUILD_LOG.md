@@ -367,3 +367,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `e3fb75b`; `packages/console/src/hash.prop.test.ts`; `docs/kiro/spec-task-runs.md` (4.4 row). Screenshot needed: none.
 - **Judge questions:** Q7 (property test that the word and byte paths agree), Q2 (custom agents, with the implementer finding nothing to change)
 - 2026-11-14 | spec task 4.4 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
+- 2026-11-14 | spec task 5.1 | tests: sonnet-5.5 (configured) | implementation: haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED

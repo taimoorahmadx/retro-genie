@@ -94,7 +94,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 5. Input
 
-- [ ] 5.1 Add buttons, mask helpers, and the keyboard map in `input.ts`
+- [x] 5.1 Add buttons, mask helpers, and the keyboard map in `input.ts`
   - Add `BUTTON`, `BUTTON_ORDER`, `toMask`, `isDown`, `pressedEdges`, `releasedEdges`, `HOST_RESERVED_BUTTONS`, `toSimMask`, `KEY_MAP`, and `buttonForKeyCode`.
   - Unit test: each `KEY_MAP` row matches design section 7, and every button has at least one key.
   - Check: `input.test.ts` passes.
