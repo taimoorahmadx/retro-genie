@@ -82,7 +82,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 9.1, 9.2, 9.3_
 
-- [ ] 4.3 Add `hashBytes` and `hashWords` (MurmurHash3 x86 32-bit) in `hash.ts`
+- [x] 4.3 Add `hashBytes` and `hashWords` (MurmurHash3 x86 32-bit) in `hash.ts`
   - Unit test with published known-answer vectors (cite the source), including the empty input and a non-zero seed. `hashWords` must not allocate.
   - Check: `hash.test.ts` passes.
   - _Requirements: 10.1, 10.4_

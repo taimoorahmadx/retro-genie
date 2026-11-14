@@ -328,3 +328,29 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The button chat cannot launch the workflow file at all, so Path B imitates it step by step. Not yet re-tested with the button: the next run-all click is the test. `tasks.md` has no optional tasks marked, so that branch is untested. The state of task 4.3 from the interrupted run was not checked.
 - **Evidence:** `.kiro/steering/task-workflow-trigger.md`
 - **Judge questions:** Q5, Q2
+
+### #031 · 2026-11-14 · Spec task 4.3: MurmurHash3 hashBytes and hashWords (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer-simple` and `spec-implementer`) · models configured (Sonnet 5.5 for tests, Haiku 5.5 for implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt] [correction]
+- **Goal:** Implement MurmurHash3 x86 32-bit (`hashBytes`, `hashWords`) with known-answer tests, through the test-first button path.
+- **What happened:**
+  - Test commit `1d8c8a89` (`hash.test.ts`, 53 tests). Implementation commit `760461c` (`hash.ts`). Both carry `Spec: console-runtime, task 4.3`.
+  - The implementer stopped with a QUESTION on its first run: `hash.test.ts` uses `TextEncoder`, which `packages/console` could not typecheck. The user approved adding `@types/node` at exact version 26.6.6 with `"types": ["node"]` in `packages/console/tsconfig.json`, and no `DOM` in `lib`. Commit `fce5f4e` (`chore(console): add @types/node for Node-only test APIs`) holds the dependency, the tsconfig edit, and the root `pnpm-lock.yaml` change. The user approved all of it, and the question did not count as a failed attempt.
+  - Known-answer vectors: all 45 text, raw-byte, and word vectors in `hash.test.ts` were checked against murmurhash3js 3.0.1, installed in `/tmp` outside the repo. All 45 match. The first test writer cited its published sources from memory, so this second implementation is the evidence for R10.4.
+  - Step 5 checks: vitest 187 of 187 in `packages/console` (10 files), `tsc -p tsconfig.json` exit 0, `biome check packages/console/src` clean (19 files).
+- **Went wrong / surprised us:** The test writer's source citations were from memory, and the cross-check was needed before we could trust them. The typecheck gap came from a test file that needed Node types, and the package config had none.
+- **Evidence:** commits `1d8c8a89`, `fce5f4e`, `760461c`; `packages/console/src/hash.ts`, `packages/console/src/hash.test.ts`, `packages/console/package.json`, `packages/console/tsconfig.json`; `docs/kiro/spec-task-runs.md` (4.3 row). Screenshot needed: none.
+- **Judge questions:** Q2 (the implementer stopped and asked instead of editing config on its own), Q4 (known-answer vectors checked against a second implementation before the task was closed), Q7 (known-answer tests)
+- 2026-11-14 | spec task 4.3 | tests: claude-sonnet-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 1 | escalation: no | result: PASSED
+
+### #032 · 2026-11-14 · Correction: determinism guard did not ban Node globals or imports
+- **Surface:** Kiro IDE · orchestrator chat (vibe) · claude-haiku-5.5 (orchestrator), `spec-implementer` for the config edit (configured model)
+- **Features:** [correction] [bug-caught] [steering] [agent]
+- **Goal:** Check whether the task 1.3 guard bans Node globals and imports in `packages/console/src`, and close the gap if it does not.
+- **What happened:**
+  - The guard lives in root `biome.json`. Its `noRestrictedGlobals` list covered Date, timers, crypto, and the DOM globals, but not `process`, `Buffer`, `require`, `global`, or imports of `node:*`, `fs`, or `fs/*`. `packages/console/scripts/gen-sin-table.ts` reads `globalThis.process`, which the guard missed. That file is outside `src`.
+  - Fix, approved by the user: the console `src` override now bans those four globals and the import patterns. `*.test.ts` and `*.prop.test.ts` lift only the Node bans. The first version switched `noRestrictedGlobals` off in test files, which also lifted the determinism and DOM bans. A second pass restored those bans and kept only the Node exemption.
+  - Probes, deleted afterward: a test file flagged `Date` and `window` but not `require`, and a non-test file flagged `require` too. `biome check packages/console/src` passed (19 files), and `guard-selftest.mjs` reported 36 of 36.
+- **Went wrong / surprised us:** The gap was in a guard that task 1.3 had described as complete. The first fix was broader than the approval: it turned off the determinism and DOM bans in test files. Review caught that, and the second pass narrowed the exemption to the Node entries only.
+- **Evidence:** `biome.json`, committed with this entry as `chore(console): ban Node globals and imports in the console runtime`. Screenshot needed: none.
+- **Judge questions:** Q7 (a lint guard checked against its own self-test), Q5 (a config rule tightened after review)
