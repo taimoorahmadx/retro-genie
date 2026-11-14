@@ -172,7 +172,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: a smoke test in `src/testing/arbitraries.test.ts` samples each one.
   - _Requirements: 4.4, 4.7, 5.3, 5.6_
 
-- [ ] 8.3 Implement `renderScene` in `render.ts`
+- [x] 8.3 Implement `renderScene` in `render.ts`
   - Signature: `renderScene(scene: Scene, target?: Framebuffer): Framebuffer`. The optional `target` is a caller-owned buffer that is fully overwritten and returned.
   - Scanline renderer per design section 5: backdrop and background, sprite selection per line with both caps, earlier sprites on top, opaque HUD, and the optional target.
   - Unit tests first, with small hand-made scenes: an empty scene, one background tile, one sprite with each flip, two overlapping sprites, 11 sprites on one line, 41 sprites, a HUD glyph over a sprite, and scrolling past the map edge.

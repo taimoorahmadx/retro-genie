@@ -463,3 +463,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The implementer reported PASSED, but the orchestrator's own run failed on a 5 s timeout in the `arbCrowdedScene` test, which samples 2,000 scenes. The test writer fixed its own file (60 s timeout on all 7 tests in that block, commit `df43a00`). The spec was silent on the ranges, which is logged in the clarifier line above.
 - **Evidence:** commits `78086db`, `df17dde`, `df43a00`; `docs/kiro/spec-task-runs.md`.
 - **Judge questions:** Q2, Q4, Q7
+
+### #043 · 2026-11-15 · Spec task 8.3: renderScene scanline renderer (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer-simple` and `spec-implementer`) · models configured (Sonnet 5.5 for tests, Haiku 5.5 for implementation), unverified
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Implement `renderScene` in `packages/console/src/render.ts` against hand-made unit tests, with golden hashes for 5 scenes.
+- **What happened:** The test writer committed `render.test.ts` (d00399d). It computed the golden hashes with a separate per-pixel reference renderer, so the golden values did not come from the code under test. It left out two cases the design does not settle: a sprite with a missing tile and the line cap, and a HUD tile outside the bank. The implementer passed on the first attempt (32fe372). `tsc` failed on three test lines because `withHudText` returned `Uint16Array` where the tests need `Uint16Array<ArrayBuffer>`, so the return type was narrowed in `scene.ts`. The orchestrator re-ran vitest (517 of 517), tsc, and biome on the console source, and all passed.
+- **Went wrong / surprised us:** The type fix changed a file from task 8.1, a small cross-task edit that a reviewer should see. The shell tool again returned exit -1 for quick commands, so every check ran as a background job with an EXIT marker.
+- **Evidence:** commits d00399d (tests), 32fe372 (implementation); `packages/console/src/render.ts`, `packages/console/src/render.test.ts`, `docs/kiro/spec-task-runs.md` (8.3 row). Screenshot needed: none.
+- **Judge questions:** Q2 (custom agents: test writer and implementer ran separately), Q4 (a spec task passed its own tests with no fix loop), Q7 (golden hashes frozen from an independent reference)
+- 2026-11-15 | spec task 8.3 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED
