@@ -180,7 +180,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `render.test.ts` passes.
   - _Requirements: 2.1, 4.1, 4.2, 4.3, 4.6, 5.1 to 5.6, 15.2_
 
-- [ ] 8.4 Write property tests CR-P1, CR-P2, CR-P10, CR-P11: framebuffer, purity, scroll, HUD
+- [x] 8.4 Write property tests CR-P1, CR-P2, CR-P10, CR-P11: framebuffer, purity, scroll, HUD
   - In `src/render-framebuffer.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P1 framebuffer totality, CR-P2 render purity, CR-P10 background scroll translation, CR-P11 HUD layering.
   - Generators, all from `src/testing/arbitraries.ts`: CR-P1 `arbAnyScene`; CR-P2 `arbAnyScene` and `arbBytes(LIMITS.framebufferSize)` for the prior target contents (not `arbFramebuffer`, which only yields shades 0 to 3); CR-P10 `arbBackgroundScene`, `arbScroll`, `arbOffset`; CR-P11 `arbAnyScene`, `arbHud`.
   - Check: all four pass, with 200 runs each.
