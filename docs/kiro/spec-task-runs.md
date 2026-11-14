@@ -11,3 +11,4 @@ This file has one row per spec task run, so you can trace each task from its tes
 | 2026-11-14 | 2.1 | workflow | wf_0daf094265682ba0 | claude-opus-5.5 | claude-haiku-5.5 | 1 | no | de2a079 | 97d2ea0 | PASSED |
 | 2026-11-14 | 2.2 | button | sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d | opus-5.5 (configured) | haiku-5.5 (configured) | 1, then a Sonnet lint fix | yes (lint fix by Sonnet 5.5) | 357f0e7 | db4539f, 2d8d230 | PASSED |
 | 2026-11-14 | 3.1 | button | task button chat (3.1) | opus-5.5 (configured) | haiku-5.5 (configured) | 1 | no | 7f6b29c | 8247bd2 | PASSED (test file had 15 banned `**`; fixed in 209bcfd by a built-in agent, see BUILD_LOG #020) |
+| 2026-11-14 | 3.2 | button | task button chat (3.2) | opus-5.5 (configured) | haiku-5.5 (configured) | 1 | no | 2307cf2 | none (fx.ts from 3.1 already passed) | PASSED |

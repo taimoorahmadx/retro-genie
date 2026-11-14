@@ -235,3 +235,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Fixing only the agent files missed two other places that carry the same rules: the steering and the workflow prompts. The model each sub-agent ran on is still unverified.
 - **Evidence:** `.kiro/steering/task-workflow-trigger.md`, `.kiro/workflows/spec-task-tdd.workflow.json`, `docs/kiro/spec-task-runs.md`. `tasks.meta.json` does have a 3.1 entry. Screenshot needed: the IDE's model display for each sub-agent during 3.2.
 - **Judge questions:** Q5 (steering scoped by role), Q2 (custom agents), Q3/Q4 (traceable runs)
+
+### #023 · 2026-11-14 · Task 3.2: CR-P15 fixed-point property test (button path)
+- **Surface:** Kiro IDE · agent: spec-test-writer then spec-implementer · models configured as Opus 5.5 and Haiku 5.5 (unverified)
+- **Features:** [spec] [pbt] [agent]
+- **Goal:** Write the CR-P15 property test that checks fixed-point math against a BigInt reference.
+- **What happened:** The test writer committed `packages/console/src/fx.prop.test.ts` (2307cf2) with 5 tests, 1,000 runs each: fxAdd, fxSub, fxMul, fxDiv (including divide by zero), and fxFloor(fxFromInt). The implementer needed no source change; all 5 passed on the first attempt against the 3.1 `fx.ts`. Biome and tsc were clean. The chat made no file edits itself.
+- **Went wrong / surprised us:** Nothing found by the test. The first read of `result.json` raced the write and failed; a second read worked. Tests compare with `Object.is`, so `-0` would fail, which is stricter than the spec.
+- **Evidence:** commit 2307cf2, `packages/console/src/fx.prop.test.ts`, `docs/kiro/spec-task-runs.md`.
+- **Judge questions:** Q7 (property-based testing), Q2 (custom agents), Q4
