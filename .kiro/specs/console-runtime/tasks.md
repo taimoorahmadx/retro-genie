@@ -223,7 +223,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: a smoke test samples each one.
   - _Requirements: 11.2, 11.7_
 
-- [ ] 9.5 Write property test CR-P19: audio totality and event ranges
+- [x] 9.5 Write property test CR-P19: audio totality and event ranges
   - In `src/audio/sequencer.prop.test.ts`, with `arbAnySoundBank` and `arbAudioCommandLog`.
   - Check: passes.
   - _Requirements: 11.3, 11.6, 11.7_
