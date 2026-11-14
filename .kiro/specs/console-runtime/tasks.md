@@ -18,7 +18,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `pnpm install`, `pnpm lint`, and `pnpm typecheck` succeed.
   - _Requirements: 1.3, 1.4_
 
-- [ ] 1.2 Create the `@retrogenie/console` package
+- [x] 1.2 Create the `@retrogenie/console` package
   - `packages/console/package.json`: exports `.` and `./testing`; no runtime dependencies; `fast-check` as a dev dependency and an optional peer dependency.
   - Add `tsconfig.json`, an empty `src/index.ts`, `src/testing/index.ts`, and a placeholder test that passes.
   - Check: `pnpm --filter @retrogenie/console test` and `typecheck` pass.
