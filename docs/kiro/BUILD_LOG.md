@@ -146,3 +146,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** file `.kiro/steering/task-workflow-trigger.md` (committed with this entry). Screenshot needed: none.
 - **Time (optional):** not measured.
 - **Judge questions:** Q5 (steering that controls when a workflow starts), Q3 (hook considered and rejected for this job)
+### #013 · 2026-11-14 · Spec task 1.2: create the @retrogenie/console package
+- **Surface:** Kiro IDE · spec task execution, run directly from the chat (not through `spec-task-tdd.json`) · model unknown (human to confirm)
+- **Features:** [spec] [steering] [bug-caught]
+- **Goal:** Scaffold `packages/console` from console-runtime `tasks.md` task 1.2 with a passing placeholder test and a passing typecheck, pinning `fast-check` as a dev dependency and optional peer.
+- **What happened:** Added `packages/console/package.json` (`@retrogenie/console`, exports `.` and `./testing`, no runtime dependencies, `fast-check` 4.10.2 exact as a dev dependency, `^4.10.2` as an optional peer), `tsconfig.json` (extends `tsconfig.base.json`), `src/index.ts`, `src/testing/index.ts`, and `src/placeholder.test.ts`. `pnpm install` added 2 packages. `pnpm --filter @retrogenie/console test` ran once and passed (1 test). `pnpm --filter @retrogenie/console typecheck` and root `pnpm typecheck` both passed. Root `pnpm lint` checked 12 files and passed. Commit `2abe19c`, `feat(console): scaffold package`, body `Spec: console-runtime, task 1.2`.
+- **Went wrong / surprised us:** Two things. First, the strict base config rejects an empty `index.ts` (TS1208, "considered a global script file" under `isolatedModules`), so each empty entry file has `export {};` as its only line. Second, several `execute_bash` calls returned only the echoed command with exit code -1, which matches entry #009. Background processes showed full output, so I used them for every command. The working tree already had uncommitted edits to `tasks.md` and `tasks.meta.json` that I did not make. I left them out of the commit.
+- **Evidence:** commit `2abe19c`; files `packages/console/package.json`, `packages/console/tsconfig.json`, `packages/console/src/index.ts`, `packages/console/src/testing/index.ts`, `packages/console/src/placeholder.test.ts`, `pnpm-lock.yaml`. Screenshot needed: none.
+- **Time (optional):** not measured.
+- **Judge questions:** Q4 (a spec task run against its own checks, with the strict-config issue found by the typecheck, not by a guess)
