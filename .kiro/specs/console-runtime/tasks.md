@@ -218,7 +218,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: tests pass.
   - _Requirements: 11.4, 11.6_
 
-- [ ] 9.4 Add the audio arbitraries
+- [x] 9.4 Add the audio arbitraries
   - Add to `src/testing/arbitraries.ts` and re-export from `src/testing/index.ts`: `arbSoundBank` (valid), `arbAnySoundBank` (with out-of-range values and missing items), `arbAudioCommandLog`, and `arbSfxLog`.
   - Check: a smoke test samples each one.
   - _Requirements: 11.2, 11.7_
