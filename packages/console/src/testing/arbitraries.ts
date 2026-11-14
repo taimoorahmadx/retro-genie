@@ -1,6 +1,19 @@
 // Base fast-check arbitraries shared by console, schema, and link tests.
 // Spec: console-runtime, task 2.2. Requirements 7.2, 8.2, 9.1, 12.2.
 import fc from "fast-check";
+import {
+  type AudioCommand,
+  CELL_HOLD,
+  CELL_REST,
+  type Channel,
+  type Duty,
+  type Instrument,
+  type MusicPattern,
+  type MusicTrack,
+  type Sfx,
+  type SfxStep,
+  type SoundBank,
+} from "../audio/types";
 import { GLYPHS } from "../font";
 import type { Shade } from "../framebuffer";
 import { BUTTON_ORDER, type ButtonName } from "../input";
@@ -487,3 +500,268 @@ const arbDefect: fc.Arbitrary<Defect | "none"> = fc.oneof(
 export const arbAnyScene: fc.Arbitrary<Scene> = fc
   .tuple(arbAnyBase, arbDefect)
   .map(([parts, defect]) => applyDefect(parts, defect));
+
+// Audio arbitraries (task 9.4). Requirements 11.2, 11.7.
+// Valid banks use the full limits. Short effects and edge values are drawn often enough
+// for CR-P19 and CR-P20 to hit them. Broken banks start from a valid bank and break one
+// limit or drop one item, so every kind of defect has a valid base to start from.
+
+const arbChannel: fc.Arbitrary<Channel> = fc.constantFrom<Channel>(0, 1, 2, 3);
+const arbDuty: fc.Arbitrary<Duty> = fc.constantFrom<Duty>(0, 1, 2, 3);
+const arbNoiseMode: fc.Arbitrary<0 | 1> = fc.constantFrom<0 | 1>(0, 1);
+const arbEnvelopeDir: fc.Arbitrary<-1 | 0 | 1> = fc.constantFrom<-1 | 0 | 1>(-1, 0, 1);
+
+const arbPitch: fc.Arbitrary<number> = fc.oneof(
+  { weight: 8, arbitrary: fc.integer({ min: 0, max: LIMITS.pitchMax }) },
+  { weight: 1, arbitrary: fc.constantFrom(0, LIMITS.pitchMax) },
+);
+
+const arbInstrument: fc.Arbitrary<Instrument> = fc.record({
+  volume: fc.integer({ min: 0, max: LIMITS.volumeMax }),
+  envelope: fc.record({
+    dir: arbEnvelopeDir,
+    period: fc.integer({ min: 0, max: LIMITS.envelopePeriodMax }),
+  }),
+  duty: arbDuty,
+  wave: fc.array(fc.integer({ min: 0, max: LIMITS.waveLevels - 1 }), {
+    minLength: LIMITS.waveSamples,
+    maxLength: LIMITS.waveSamples,
+  }),
+  noiseMode: arbNoiseMode,
+  sweep: fc.record({
+    delta: fc.integer({ min: -LIMITS.sweepDeltaMax, max: LIMITS.sweepDeltaMax }),
+    period: fc.integer({ min: 0, max: LIMITS.sweepPeriodMax }),
+  }),
+});
+
+// Most steps are a few frames long, so most effects finish within a second. Long steps
+// stay possible.
+const arbSfxFrames: fc.Arbitrary<number> = fc.oneof(
+  { weight: 5, arbitrary: fc.integer({ min: 1, max: 8 }) },
+  { weight: 1, arbitrary: fc.integer({ min: 1, max: LIMITS.sfxStepFramesMax }) },
+);
+
+const arbSfxStep: fc.Arbitrary<SfxStep> = fc.record({
+  pitch: fc.oneof(
+    { weight: 1, arbitrary: fc.constant(CELL_REST) },
+    { weight: 4, arbitrary: arbPitch },
+  ),
+  frames: arbSfxFrames,
+});
+
+const arbSfx: fc.Arbitrary<Sfx> = fc.record({
+  channel: arbChannel,
+  instrument: arbInstrument,
+  steps: fc.oneof(
+    { weight: 3, arbitrary: fc.array(arbSfxStep, { minLength: 1, maxLength: 3 }) },
+    { weight: 1, arbitrary: fc.array(arbSfxStep, { minLength: 1, maxLength: LIMITS.sfxStepsMax }) },
+  ),
+});
+
+const arbRows: fc.Arbitrary<number> = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(1) },
+  { weight: 3, arbitrary: fc.integer({ min: 2, max: LIMITS.musicRowsMax }) },
+);
+
+const arbCell: fc.Arbitrary<number> = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(CELL_HOLD) },
+  { weight: 1, arbitrary: fc.constant(CELL_REST) },
+  { weight: 4, arbitrary: arbPitch },
+);
+
+function arbTrack(rows: number): fc.Arbitrary<MusicTrack> {
+  return fc.record({
+    instrument: arbInstrument,
+    cells: fc.array(arbCell, { minLength: rows, maxLength: rows }),
+  });
+}
+
+// A track needs exactly one cell per row, so the track arbitrary depends on the row count.
+const arbPattern: fc.Arbitrary<MusicPattern> = fc
+  .record({
+    rowFrames: fc.integer({ min: 1, max: LIMITS.rowFramesMax }),
+    rows: arbRows,
+  })
+  .chain(({ rowFrames, rows }) =>
+    fc
+      .tuple(arbTrack(rows), arbTrack(rows), arbTrack(rows), arbTrack(rows))
+      .map((tracks) => ({ rowFrames, rows, tracks })),
+  );
+
+export const arbSoundBank: fc.Arbitrary<SoundBank> = fc.record({
+  sfx: fc.array(arbSfx, { minLength: 1, maxLength: LIMITS.sfxPerBankMax }),
+  music: fc.array(arbPattern, { minLength: 1, maxLength: LIMITS.musicPerBankMax }),
+});
+
+// Each mutation breaks one limit or drops one item from a valid bank. `pick` chooses the
+// target item and `bad` is the value written into the broken field.
+type Mutation = (bank: SoundBank, pick: number, bad: number) => SoundBank;
+
+function cycle<T>(items: readonly T[], n: number): T[] {
+  return Array.from({ length: n }, (_, k) => items[k % items.length] as T);
+}
+
+function editSfx(bank: SoundBank, pick: number, edit: (s: Sfx) => Sfx): SoundBank {
+  const target = pick % bank.sfx.length;
+  return { ...bank, sfx: bank.sfx.map((s, k) => (k === target ? edit(s) : s)) };
+}
+
+function editSfxInstrument(
+  bank: SoundBank,
+  pick: number,
+  edit: (i: Instrument) => Instrument,
+): SoundBank {
+  return editSfx(bank, pick, (s) => ({ ...s, instrument: edit(s.instrument) }));
+}
+
+function editPattern(
+  bank: SoundBank,
+  pick: number,
+  edit: (p: MusicPattern) => MusicPattern,
+): SoundBank {
+  const target = pick % bank.music.length;
+  return { ...bank, music: bank.music.map((p, k) => (k === target ? edit(p) : p)) };
+}
+
+// The track index comes from the upper part of `pick`, so a mutation can reach all 4 tracks.
+function editTrack(bank: SoundBank, pick: number, edit: (t: MusicTrack) => MusicTrack): SoundBank {
+  const track = Math.floor(pick / bank.music.length) % LIMITS.audioChannels;
+  const keep = (k: number, t: MusicTrack): MusicTrack => (k === track ? edit(t) : t);
+  return editPattern(bank, pick, (p) => {
+    const [t0, t1, t2, t3] = p.tracks;
+    return { ...p, tracks: [keep(0, t0), keep(1, t1), keep(2, t2), keep(3, t3)] };
+  });
+}
+
+const MUTATIONS: readonly Mutation[] = [
+  (b) => ({ ...b, sfx: cycle(b.sfx, LIMITS.sfxPerBankMax + 1) }),
+  (b) => ({ ...b, music: cycle(b.music, LIMITS.musicPerBankMax + 1) }),
+  (b) => ({ ...b, sfx: [] }),
+  (b) => ({ ...b, music: [] }),
+  (b, p) => editSfx(b, p, (s) => ({ ...s, steps: [] })),
+  (b, p) =>
+    editSfx(b, p, (s) => ({
+      ...s,
+      steps: Array.from({ length: LIMITS.sfxStepsMax + 1 }, () => ({ pitch: 0, frames: 1 })),
+    })),
+  (b, p, bad) =>
+    editSfx(b, p, (s) => ({ ...s, steps: s.steps.map((st) => ({ ...st, frames: bad })) })),
+  (b, p, bad) =>
+    editSfx(b, p, (s) => ({ ...s, steps: s.steps.map((st) => ({ ...st, pitch: bad })) })),
+  (b, p, bad) => editSfx(b, p, (s) => ({ ...s, channel: bad as Channel })),
+  (b, p) => editSfxInstrument(b, p, (i) => ({ ...i, wave: i.wave.slice(0, -1) })),
+  (b, p, bad) =>
+    editSfxInstrument(b, p, (i) => ({ ...i, wave: i.wave.map((v, k) => (k === 0 ? bad : v)) })),
+  (b, p, bad) => editSfxInstrument(b, p, (i) => ({ ...i, volume: bad })),
+  (b, p, bad) => editSfxInstrument(b, p, (i) => ({ ...i, duty: bad as Duty })),
+  (b, p, bad) =>
+    editSfxInstrument(b, p, (i) => ({ ...i, envelope: { ...i.envelope, period: bad } })),
+  (b, p, bad) =>
+    editSfxInstrument(b, p, (i) => ({ ...i, envelope: { ...i.envelope, dir: bad as -1 | 0 | 1 } })),
+  (b, p, bad) => editSfxInstrument(b, p, (i) => ({ ...i, sweep: { ...i.sweep, delta: bad } })),
+  (b, p, bad) => editSfxInstrument(b, p, (i) => ({ ...i, sweep: { ...i.sweep, period: bad } })),
+  (b, p, bad) => editSfxInstrument(b, p, (i) => ({ ...i, noiseMode: bad as 0 | 1 })),
+  (b, p, bad) => editPattern(b, p, (pat) => ({ ...pat, rows: bad })),
+  (b, p, bad) => editPattern(b, p, (pat) => ({ ...pat, rowFrames: bad })),
+  (b, p) => editTrack(b, p, (t) => ({ ...t, cells: t.cells.slice(0, -1) })),
+  (b, p) => editTrack(b, p, (t) => ({ ...t, cells: [...t.cells, CELL_HOLD] })),
+  (b, p, bad) =>
+    editTrack(b, p, (t) => ({ ...t, cells: t.cells.map((c, k) => (k === 0 ? bad : c)) })),
+];
+
+// Mostly out-of-range integers, which the sequencer must clamp or skip. Some fractional and
+// non-finite values too, which it must also survive.
+const arbBadNumber: fc.Arbitrary<number> = fc.oneof(
+  { weight: 5, arbitrary: fc.constantFrom(-1, -5, 65, 256, 300, 1000, 2048) },
+  {
+    weight: 1,
+    arbitrary: fc.constantFrom(
+      0.5,
+      1.5,
+      Number.NaN,
+      Number.POSITIVE_INFINITY,
+      Number.NEGATIVE_INFINITY,
+    ),
+  },
+);
+
+const arbMutatedBank: fc.Arbitrary<SoundBank> = fc
+  .tuple(arbSoundBank, fc.constantFrom(...MUTATIONS), fc.nat(), arbBadNumber)
+  .map(([bank, mutate, pick, bad]) => mutate(bank, pick, bad));
+
+// Weight 2 to 3 keeps about 40% of draws fully valid, so the smoke test always sees valid banks.
+export const arbAnySoundBank: fc.Arbitrary<SoundBank> = fc.oneof(
+  { weight: 2, arbitrary: arbSoundBank },
+  { weight: 3, arbitrary: arbMutatedBank },
+);
+
+// A log holds one entry per frame, and each entry holds the commands for that frame.
+// Most frames are empty, so effects and music get time to play.
+function arbFrameLog<T>(maxFrames: number, arbFrame: fc.Arbitrary<T[]>): fc.Arbitrary<T[][]> {
+  return fc
+    .oneof(
+      { weight: 1, arbitrary: fc.constant(0) },
+      { weight: 3, arbitrary: fc.integer({ min: 1, max: maxFrames }) },
+    )
+    .chain((n) => fc.array(arbFrame, { minLength: n, maxLength: n }));
+}
+
+// Indexes mostly fall inside the bank's range. Some fall past the end, below zero, or
+// between whole numbers, so the sequencer must ignore them.
+function arbIndexNear(max: number): fc.Arbitrary<number> {
+  return fc.oneof(
+    { weight: 6, arbitrary: fc.integer({ min: 0, max: max - 1 }) },
+    { weight: 1, arbitrary: fc.integer({ min: max, max: 255 }) },
+    { weight: 1, arbitrary: fc.integer({ min: -8, max: -1 }) },
+    { weight: 1, arbitrary: fc.constantFrom(0.5, 1.5) },
+  );
+}
+
+const arbAudioCommand: fc.Arbitrary<AudioCommand> = fc.oneof(
+  {
+    weight: 3,
+    arbitrary: arbIndexNear(LIMITS.sfxPerBankMax).map(
+      (sfx): AudioCommand => ({ type: "play_sfx", sfx }),
+    ),
+  },
+  {
+    weight: 2,
+    arbitrary: arbIndexNear(LIMITS.musicPerBankMax).map(
+      (music): AudioCommand => ({ type: "play_music", music }),
+    ),
+  },
+  { weight: 1, arbitrary: fc.constant<AudioCommand>({ type: "stop_music" }) },
+  { weight: 1, arbitrary: fc.constant<AudioCommand>({ type: "silence" }) },
+);
+
+const arbAudioFrame: fc.Arbitrary<AudioCommand[]> = fc.oneof(
+  { weight: 3, arbitrary: fc.array(arbAudioCommand, { maxLength: 0 }) },
+  { weight: 1, arbitrary: fc.array(arbAudioCommand, { minLength: 1, maxLength: 4 }) },
+);
+
+export const arbAudioCommandLog: fc.Arbitrary<readonly (readonly AudioCommand[])[]> = arbFrameLog(
+  300,
+  arbAudioFrame,
+);
+
+// Same frame shape as arbAudioCommandLog, but only play_sfx commands with indexes that
+// exist in every bank. The edge indexes 0 and sfxPerBankMax - 1 come up often.
+const arbSfxIndex: fc.Arbitrary<number> = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(0) },
+  { weight: 1, arbitrary: fc.constant(LIMITS.sfxPerBankMax - 1) },
+  { weight: 4, arbitrary: fc.integer({ min: 0, max: LIMITS.sfxPerBankMax - 1 }) },
+);
+
+const arbSfxCommand: fc.Arbitrary<AudioCommand> = arbSfxIndex.map(
+  (sfx): AudioCommand => ({ type: "play_sfx", sfx }),
+);
+
+const arbSfxFrame: fc.Arbitrary<AudioCommand[]> = fc.oneof(
+  { weight: 3, arbitrary: fc.array(arbSfxCommand, { maxLength: 0 }) },
+  { weight: 1, arbitrary: fc.array(arbSfxCommand, { minLength: 1, maxLength: 3 }) },
+);
+
+export const arbSfxLog: fc.Arbitrary<readonly (readonly AudioCommand[])[]> = arbFrameLog(
+  200,
+  arbSfxFrame,
+);

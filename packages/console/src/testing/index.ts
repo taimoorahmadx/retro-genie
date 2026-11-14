@@ -2,6 +2,8 @@
 // pulls in fast-check, so runtime code must never import it.
 export {
   arbAnyScene,
+  arbAnySoundBank,
+  arbAudioCommandLog,
   arbBackgroundScene,
   arbButtonLog,
   arbButtons,
@@ -17,7 +19,9 @@ export {
   arbOverlappingPair,
   arbPalette,
   arbScroll,
+  arbSfxLog,
   arbShade,
+  arbSoundBank,
   arbSpritePos,
   arbTileBank,
   arbTileBytes,
