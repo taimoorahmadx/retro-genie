@@ -5,20 +5,13 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { LIMITS } from "../limits";
-import {
-  arbBytes,
-  arbButtonLog,
-  arbButtons,
-  arbInt32,
-  arbShade,
-  arbU32,
-} from "./arbitraries";
+import { arbButtonLog, arbButtons, arbBytes, arbInt32, arbShade, arbU32 } from "./arbitraries";
 
 const SAMPLES = 2_000;
-const INT32_MIN = -(2 ** 31);
-const INT32_MAX = 2 ** 31 - 1;
-const U32_MAX = 2 ** 32 - 1;
-const FX_FAST_PATH_BOUNDARY = 2 ** 26;
+const INT32_MIN = -2_147_483_648;
+const INT32_MAX = 2_147_483_647;
+const U32_MAX = 4_294_967_295;
+const FX_FAST_PATH_BOUNDARY = 67_108_864;
 
 // A fixed seed keeps the smoke test deterministic across runs.
 function sample<T>(arb: fc.Arbitrary<T>, numRuns = SAMPLES): T[] {
@@ -78,15 +71,12 @@ describe("arbU32", () => {
 });
 
 describe("arbBytes(n)", () => {
-  it.each([0, 1, 16, LIMITS.framebufferSize])(
-    "yields a Uint8Array of exactly %i bytes",
-    (n) => {
-      for (const bytes of sample(arbBytes(n), 20)) {
-        expect(bytes).toBeInstanceOf(Uint8Array);
-        expect(bytes.length).toBe(n);
-      }
-    },
-  );
+  it.each([0, 1, 16, LIMITS.framebufferSize])("yields a Uint8Array of exactly %i bytes", (n) => {
+    for (const bytes of sample(arbBytes(n), 20)) {
+      expect(bytes).toBeInstanceOf(Uint8Array);
+      expect(bytes.length).toBe(n);
+    }
+  });
 
   it("fills bytes across the full 0 to 255 range", () => {
     const seen = new Set<number>();
@@ -104,7 +94,7 @@ describe("arbButtons", () => {
     for (const v of values) {
       expect(Number.isInteger(v)).toBe(true);
       expect(v).toBeGreaterThanOrEqual(0);
-      expect(v).toBeLessThanOrEqual(2 ** LIMITS.buttonCount - 1);
+      expect(v).toBeLessThanOrEqual((1 << LIMITS.buttonCount) - 1);
     }
     expect(values.some((v) => v === 0)).toBe(true);
     expect(values.some((v) => v > 0)).toBe(true);

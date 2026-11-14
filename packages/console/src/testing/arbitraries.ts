@@ -3,10 +3,10 @@
 import fc from "fast-check";
 import { LIMITS } from "../limits";
 
-const INT32_MIN = -(2 ** 31);
-const INT32_MAX = 2 ** 31 - 1;
-const U32_MAX = 2 ** 32 - 1;
-const FX_FAST_PATH_BOUNDARY = 2 ** 26;
+const INT32_MIN = -2_147_483_648;
+const INT32_MAX = 2_147_483_647;
+const U32_MAX = 4_294_967_295;
+const FX_FAST_PATH_BOUNDARY = 67_108_864;
 
 // Edge values are listed explicitly because uniform int32 sampling almost never
 // lands on them. fxMul's fast path switches at 2^26, so both sides of that line
@@ -49,7 +49,7 @@ export function arbBytes(n: number): fc.Arbitrary<Uint8Array> {
 
 export const arbButtons: fc.Arbitrary<number> = fc.integer({
   min: 0,
-  max: 2 ** LIMITS.buttonCount - 1,
+  max: (1 << LIMITS.buttonCount) - 1,
 });
 
 export const arbButtonLog: fc.Arbitrary<Uint8Array> = fc.oneof(
