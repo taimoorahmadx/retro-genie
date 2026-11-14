@@ -10,8 +10,10 @@ import {
   arbButtonLog,
   arbButtons,
   arbBytes,
+  arbFramebuffer,
   arbInt32,
   arbLatchScript,
+  arbPalette,
   arbShade,
   arbTileBank,
   arbTileBytes,
@@ -268,5 +270,37 @@ describe("arbTileBank(n)", () => {
       expect(bank).toBeInstanceOf(Uint8Array);
       expect(bank.length).toBe(LIMITS.tileBytes * n);
     }
+  });
+});
+// Framebuffer and palette arbitraries (task 6.3). Requirements 2.5, 2.7.
+describe("arbFramebuffer", () => {
+  it("yields a Uint8Array of 23,040 shades from 0 to 3 and covers all four", () => {
+    const seen = new Set<number>();
+    for (const fb of sample(arbFramebuffer, 20)) {
+      expect(fb).toBeInstanceOf(Uint8Array);
+      expect(fb.length).toBe(LIMITS.framebufferSize);
+      for (const v of fb) {
+        expect(v).toBeGreaterThanOrEqual(0);
+        expect(v).toBeLessThanOrEqual(LIMITS.shadeCount - 1);
+        seen.add(v);
+      }
+    }
+    expect(seen).toEqual(new Set([0, 1, 2, 3]));
+  });
+});
+describe("arbPalette", () => {
+  it("yields 4 integer colors from 0x000000 to 0xFFFFFF", () => {
+    for (const palette of sample(arbPalette, 200)) {
+      expect(palette.length).toBe(LIMITS.shadeCount);
+      for (const c of palette) {
+        expect(Number.isInteger(c)).toBe(true);
+        expect(c).toBeGreaterThanOrEqual(0);
+        expect(c).toBeLessThanOrEqual(0xffffff);
+      }
+    }
+  });
+  it("yields more than one distinct palette", () => {
+    const keys = new Set(sample(arbPalette, 50).map((p) => p.join(",")));
+    expect(keys.size).toBeGreaterThan(1);
   });
 });
