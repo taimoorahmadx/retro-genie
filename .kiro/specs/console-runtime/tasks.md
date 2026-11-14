@@ -205,7 +205,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: tests pass.
   - _Requirements: 11.1, 11.2, 11.8_
 
-- [ ] 9.2 Implement music playback in `audio/sequencer.ts`
+- [x] 9.2 Implement music playback in `audio/sequencer.ts`
   - Add `AudioState`, `initialAudioState`, and `audioStep` with `play_music`, `stop_music`, and `silence`: rows, hold, rest, loop, envelopes, sweep on pulse 1 only, and minimal event output.
   - Unit tests: a 2-row pattern over 3 loops, envelope decay to 0, sweep, and restarting a playing pattern.
   - Export no read accessors for `AudioState` from `index.ts`.
