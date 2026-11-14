@@ -167,11 +167,13 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - _Requirements: 4.4, 4.7, 5.7, 5.8_
 
 - [ ] 8.2 Add the scene arbitraries
-  - Add `arbSpritePos`, `arbOnScreenPos16`, `arbOverlappingPair`, `arbHud`, `arbBackgroundScene`, `arbScroll`, `arbOffset`, `arbCrowdedScene` (often more than 40 sprites and more than 10 on a line), and `arbAnyScene` (includes broken references, non-integers, extreme values, and malformed HUD and background).
-  - Check: a smoke test samples each one.
+  - Add to `src/testing/arbitraries.ts` and re-export from `src/testing/index.ts`: `arbSpritePos`, `arbOnScreenPos16`, `arbOverlappingPair`, `arbHud`, `arbBackgroundScene`, `arbScroll`, `arbOffset`, `arbCrowdedScene` (often more than 40 sprites and more than 10 on a line), and `arbAnyScene` (includes broken references, non-integers, extreme values, and malformed HUD and background).
+  - Also re-export `arbGlyphText` from `src/testing/index.ts`. Task 7.2 added it to `arbitraries.ts` but not to the index.
+  - Check: a smoke test in `src/testing/arbitraries.test.ts` samples each one.
   - _Requirements: 4.4, 4.7, 5.3, 5.6_
 
 - [ ] 8.3 Implement `renderScene` in `render.ts`
+  - Signature: `renderScene(scene: Scene, target?: Framebuffer): Framebuffer`. The optional `target` is a caller-owned buffer that is fully overwritten and returned.
   - Scanline renderer per design section 5: backdrop and background, sprite selection per line with both caps, earlier sprites on top, opaque HUD, and the optional target.
   - Unit tests first, with small hand-made scenes: an empty scene, one background tile, one sprite with each flip, two overlapping sprites, 11 sprites on one line, 41 sprites, a HUD glyph over a sprite, and scrolling past the map edge.
   - Freeze golden `hashBytes` values for 5 hand-made scenes.
@@ -179,23 +181,26 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - _Requirements: 2.1, 4.1, 4.2, 4.3, 4.6, 5.1 to 5.6, 15.2_
 
 - [ ] 8.4 Write property tests CR-P1, CR-P2, CR-P10, CR-P11: framebuffer, purity, scroll, HUD
-  - In `render-framebuffer.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P1 framebuffer totality, CR-P2 render purity, CR-P10 background scroll translation, CR-P11 HUD layering.
+  - In `src/render-framebuffer.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P1 framebuffer totality, CR-P2 render purity, CR-P10 background scroll translation, CR-P11 HUD layering.
+  - Generators, all from `src/testing/arbitraries.ts`: CR-P1 `arbAnyScene`; CR-P2 `arbAnyScene` and `arbBytes(LIMITS.framebufferSize)` for the prior target contents (not `arbFramebuffer`, which only yields shades 0 to 3); CR-P10 `arbBackgroundScene`, `arbScroll`, `arbOffset`; CR-P11 `arbAnyScene`, `arbHud`.
   - Check: all four pass, with 200 runs each.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.6, 5.8_
 - [ ] 8.5 Write property tests CR-P5 to CR-P9: sprites
-  - In `render-sprites.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P5 single sprite placement, flips, and transparency; CR-P6 sprite priority; CR-P7 per-screen sprite cap; CR-P8 per-line sprite cap; CR-P9 metasprite flip.
+  - In `src/render-sprites.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P5 single sprite placement, flips, and transparency; CR-P6 sprite priority; CR-P7 per-screen sprite cap; CR-P8 per-line sprite cap; CR-P9 metasprite flip.
+  - Generators (as in the design table): CR-P5 `arbTileBytes`, `arbSpritePos`, `fc.boolean()`, `arbShade`; CR-P6 `arbOverlappingPair`; CR-P7 `arbCrowdedScene`; CR-P8 `arbCrowdedScene`, `fc.integer({ min: 0, max: 143 })`; CR-P9 `arbTileBank(4)`, `arbOnScreenPos16`, `fc.boolean()`.
   - Check: all five pass.
   - _Requirements: 3.3, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 - [ ] 8.6 Add the cross-engine corpus
-  - `scripts/render-corpus.ts` writes `test-fixtures/render-corpus.json`, and `render-corpus.test.ts` checks that Node reproduces every hash.
+  - `scripts/render-corpus.ts` builds 200 scenes from `arbAnyScene` with the fixed fast-check seed 42 and writes `test-fixtures/render-corpus.json` (package-relative) with the seed, the count, and one `hashBytes(renderScene(scene))` per scene.
+  - `src/render-corpus.test.ts` (next to the code, per tech-conventions) checks that Node reproduces every stored hash.
   - The render benchmark (`render.bench.ts`) is cut (D-49). R15.1 is met by a manual or later measurement, and it was never a gate.
   - Check: the corpus test passes.
   - _Requirements: 15.1_
 ### 9. Audio
 
 - [ ] 9.1 Add audio types and channel state
-  - `audio/types.ts`: `CHANNEL`, `AudioEvent`, sound data types, `CELL_HOLD`, `CELL_REST`, and the limits.
-  - `audio/channel-state.ts`: `initialChannelStates` and `applyAudioEvents`.
+  - `src/audio/types.ts`: `CHANNEL`, `AudioEvent`, `ChannelState`, the sound data types (`Instrument`, `Sfx`, `MusicTrack`, `MusicPattern`, `SoundBank`, `AudioCommand`), `CELL_HOLD`, and `CELL_REST`. Sound limits are read from the audio keys already in `LIMITS` (`sfxPerBankMax` to `audioEventsPerChannelMax`); do not copy their values.
+  - `src/audio/channel-state.ts`: `initialChannelStates` and `applyAudioEvents`.
   - Unit tests: each event type folds as expected.
   - Check: tests pass.
   - _Requirements: 11.1, 11.2, 11.8_
@@ -208,27 +213,28 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - _Requirements: 11.3, 11.5, 11.9_
 
 - [ ] 9.3 Add sound effects that borrow a channel
-  - Add `play_sfx`: a full channel setup on the first frame, replacement of an effect already on the channel, and a full resync to the music voice (or a note-off) when the effect ends. Unknown indexes are ignored.
+  - Add `play_sfx`, the `AudioCommand` variant `{ type: "play_sfx"; sfx: number }`, handled by `audioStep` in `src/audio/sequencer.ts`: a full channel setup on the first frame, replacement of an effect already on the channel, and a full resync to the music voice (or a note-off) when the effect ends. Unknown indexes are ignored.
   - Unit tests: an effect over music, an effect over silence, two effects on one channel, and an unknown index.
   - Check: tests pass.
   - _Requirements: 11.4, 11.6_
 
 - [ ] 9.4 Add the audio arbitraries
-  - Add `arbSoundBank` (valid), `arbAnySoundBank` (with out-of-range values and missing items), `arbAudioCommandLog`, and `arbSfxLog`.
+  - Add to `src/testing/arbitraries.ts` and re-export from `src/testing/index.ts`: `arbSoundBank` (valid), `arbAnySoundBank` (with out-of-range values and missing items), `arbAudioCommandLog`, and `arbSfxLog`.
   - Check: a smoke test samples each one.
   - _Requirements: 11.2, 11.7_
 
 - [ ] 9.5 Write property test CR-P19: audio totality and event ranges
-  - In `audio/sequencer.prop.test.ts`.
+  - In `src/audio/sequencer.prop.test.ts`, with `arbAnySoundBank` and `arbAudioCommandLog`.
   - Check: passes.
   - _Requirements: 11.3, 11.6, 11.7_
 
 - [ ] 9.6 Write property test CR-P20: borrow and give back
+  - In `src/audio/sequencer.prop.test.ts` (same file as 9.5), with `arbSoundBank` and `arbSfxLog`.
   - Check: passes.
   - _Requirements: 11.3, 11.4, 11.5_
 
 - [ ] 9.7 Add the sound effect presets
-  - Add `audio/presets.ts` with `SFX_PRESETS` (D-43): `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`, written in our `Sfx` format.
+  - Add `src/audio/presets.ts` exporting `SFX_PRESETS: readonly { id: string; sfx: Sfx }[]` (D-43), where `Sfx` comes from `audio/types.ts`. Ids: `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`.
   - Unit test: ids are unique snake_case, and every preset is within the sound data limits.
   - Check: test passes; the human listens to each preset in the web app or a WAV preview (screenshot needed: none).
   - _Requirements: 11.2, 11.10_
@@ -242,7 +248,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - _Requirements: 12.1, 12.3, 12.4_
 
 - [ ] 10.2 Write property test CR-P21: runner determinism and checkpoint frames
-  - In `sim.prop.test.ts`.
+  - In `src/sim.prop.test.ts`, with `arbU32`, `arbButtonLog`, and `fc.integer({ min: 1, max: 600 })` for the checkpoint interval.
   - Check: passes.
   - _Requirements: 12.2, 12.4_
 
@@ -251,13 +257,16 @@ No tasks in this group for the hackathon build. The replay codec and verifier (`
 ### 12. Wrap-up
 
 - [ ] 12.1 Finish the public API and package README
-  - Make every export in design sections "Components and Interfaces" a named export from `src/index.ts`, and remove anything else.
+  - Make `src/index.ts` a list of named re-exports (no `export *`) of every public export of these modules: `limits`, `result`, `framebuffer`, `palette`, `tile`, `font`, `font-data`, `scene`, `render`, `input`, `input-latch`, `fx`, `fx-trig`, `rng`, `hash`, `audio/types`, `audio/channel-state`, `audio/sequencer`, `audio/presets`, and `sim`. Read the real export lists from those files; do not work from memory.
+  - Do not export `testing/` (it has its own `./testing` entry), `scripts/`, or anything from the deferred `replay.ts` and `base64url.ts`. Export no read accessors for `AudioState` (task 9.2).
+  - Remove the "exports nothing" placeholder.
   - Check: `pnpm typecheck`, `pnpm lint`, and `pnpm --filter @retrogenie/console test` all pass, with every test from CR-P1 to CR-P21 present (`vitest run` output lists all 21 IDs; CR-P22 and CR-P23 are deferred, D-48).
   - _Requirements: 1.1, 1.3, 1.4_
 
 - [ ] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
-  - Write `limits-sync.test.ts`. It reads `.kiro/steering/console-spec.md` and asserts that its screen size, tile size, shade count, sprite limits, and glyph-set line match `LIMITS`, so a limit cannot change in one place only.
-  - The test expects the console-spec lines that record D-39 to D-42. `console-spec.md` was updated on 2026-11-13, so the test can check those lines as written.
+  - Write `src/limits-sync.test.ts` (next to `limits.test.ts`; it is a single-package test, so not in a top-level `tests/` folder). It reads `.kiro/steering/console-spec.md` by a path relative to the package and asserts that its screen size, tile size, shade count, sprite limits, and glyph-set line match `LIMITS`, so a limit cannot change in one place only.
+  - Compare numbers, not prose. Capture them with regexes and compare to `LIMITS`: `- Screen: (\d+) × (\d+) pixels, which is (\d+) × (\d+) tiles` to `screenWidth`, `screenHeight`, `screenTilesX`, `screenTilesY`; `- Tile: (\d+) × \d+ pixels` to `tileSize`; `- Exactly (\d+) shades` to `shadeCount`; `- Up to (\d+) sprites on screen and up to (\d+) on one horizontal line` to `spritesPerScreen`, `spritesPerLine`; `- Tile bank: up to (\d+) unique tiles` to `tileBankMax`.
+  - The test also expects the console-spec lines that record D-39 to D-42, checked as substrings: `Layers, drawn back to front (D-39)`, `(D-40)` on the tile bank line, `Select = Shift (D-41)`, and `Any other character shows as a box (D-42)`. `console-spec.md` was updated on 2026-11-13, so these exist as written.
   - Check: the test passes once `console-spec.md` has those lines.
   - _Requirements: 1.1, 1.3, 6.1_
 
