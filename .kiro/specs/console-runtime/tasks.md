@@ -160,7 +160,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 8. Scene and renderer
 
-- [ ] 8.1 Add scene types and helpers in `scene.ts`
+- [x] 8.1 Add scene types and helpers in `scene.ts`
   - Add `Scene`, `Sprite`, `BackgroundMap`, `HUD_EMPTY`, `HUD_TILE_BASE`, `HUD_GLYPH_BASE`, `hudTile`, `hudGlyph`, `withHudText`, `metaSprite`, and `checkScene` with every issue code in design section 5.
   - Unit tests: one per `checkScene` issue code, plus `metaSprite` tile order with each flip.
   - Check: `scene.test.ts` passes.

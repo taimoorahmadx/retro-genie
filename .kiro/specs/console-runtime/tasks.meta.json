@@ -264,6 +264,18 @@
         "chatSessionId": "sess_9a3b36d6-3f02-494a-923a-bc0e64971e6c",
         "timestamp": 1794682061012
       }
+    ],
+    "8.1 Add scene types and helpers in `scene.ts`": [
+      {
+        "executionId": "4e6d7503-f561-4099-addc-4bf2bf16449c",
+        "chatSessionId": "sess_85fc1e62-91c4-4178-b7db-e48807710f02",
+        "timestamp": 1794683040856
+      },
+      {
+        "executionId": "0a3d6bca-a40f-4269-8c7f-0a09565b04e7",
+        "chatSessionId": "sess_85fc1e62-91c4-4178-b7db-e48807710f02",
+        "timestamp": 1794683714228
+      }
     ]
   }
 }

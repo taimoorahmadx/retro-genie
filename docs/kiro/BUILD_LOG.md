@@ -442,3 +442,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q2, Q5, Q4
 
 - 2026-11-14 | spec task 7.2 | tests: claude-opus-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED (CR-P12, 5 tests; added arbGlyphText to testing/arbitraries.ts)
+- 2026-11-14 | spec task 8.1 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 1 (plus a test-fix round: the implementer stopped with a QUESTION because scene.test.ts had two contradictory HUD cell assertions; the user chose to delete the gap test, commit 8cc04e8) | escalation: no | result: PASSED (scene.test.ts 54 tests; full package vitest 414 of 414; tsc exit 0; biome clean)
