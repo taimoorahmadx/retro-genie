@@ -38,7 +38,7 @@ describe("fxFromInt", () => {
 
   it("reads its argument with ToInt32", () => {
     expect(fxFromInt(1.9)).toBe(256);
-    expect(fxFromInt(2 ** 32 + 1)).toBe(256);
+    expect(fxFromInt(4_294_967_296 + 1)).toBe(256);
     expect(fxFromInt(Number.NaN)).toBe(0);
   });
 });
@@ -87,9 +87,9 @@ describe("fxAdd and fxSub (R8.2)", () => {
   });
 
   it("reads its arguments with ToInt32", () => {
-    expect(fxAdd(2 ** 31, 0)).toBe(MIN);
+    expect(fxAdd(2_147_483_648, 0)).toBe(MIN);
     expect(fxAdd(1.7, 1.7)).toBe(2);
-    expect(fxSub(2 ** 32 + 5, 0)).toBe(5);
+    expect(fxSub(4_294_967_296 + 5, 0)).toBe(5);
   });
 });
 
@@ -122,14 +122,14 @@ describe("fxMul (R8.2)", () => {
   });
 
   it("is exact around the 2^26 fast-path boundary", () => {
-    expect(fxMul(2 ** 26 - 1, 2 ** 13)).toBe(2_147_483_616);
-    expect(fxMul(-(2 ** 26), 2 ** 13 - 1)).toBe(-2_147_221_504);
-    expect(fxMul(-(2 ** 27), 2 ** 12)).toBe(MIN);
+    expect(fxMul(67_108_864 - 1, 8192)).toBe(2_147_483_616);
+    expect(fxMul(-67_108_864, 8192 - 1)).toBe(-2_147_221_504);
+    expect(fxMul(-134_217_728, 4096)).toBe(MIN);
   });
 
   it("saturates instead of wrapping", () => {
-    expect(fxMul(2 ** 27, 2 ** 12)).toBe(MAX); // exactly 2^31
-    expect(fxMul(2 ** 26, 2 ** 26)).toBe(MAX);
+    expect(fxMul(134_217_728, 4096)).toBe(MAX); // exactly 2^31
+    expect(fxMul(67_108_864, 67_108_864)).toBe(MAX);
     expect(fxMul(MAX, MAX)).toBe(MAX);
     expect(fxMul(MIN, MIN)).toBe(MAX);
     expect(fxMul(MIN, MAX)).toBe(MIN);
@@ -138,7 +138,7 @@ describe("fxMul (R8.2)", () => {
 
   it("reads its arguments with ToInt32", () => {
     expect(fxMul(256.9, 256)).toBe(256);
-    expect(fxMul(2 ** 32 + 256, 256)).toBe(256);
+    expect(fxMul(4_294_967_296 + 256, 256)).toBe(256);
   });
 
   // Results are int32 values, which have no negative zero. A -0 leaking out
@@ -190,7 +190,7 @@ describe("fxDiv (R8.2)", () => {
   });
 
   it("reads its arguments with ToInt32, including the divisor", () => {
-    expect(fxDiv(1, 2 ** 32)).toBe(MAX); // divisor reads as 0
+    expect(fxDiv(1, 4_294_967_296)).toBe(MAX); // divisor reads as 0
     expect(fxDiv(256.5, 256.5)).toBe(256);
     expect(fxDiv(Number.NaN, 0)).toBe(0);
   });
