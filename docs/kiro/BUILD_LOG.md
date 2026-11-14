@@ -126,3 +126,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
   2. **Haiku 5.5:** Selected as the primary coding workhorse to implement individual package tasks against the strict test suites at ~1/20th the credit cost (0.06x multiplier).
   3. **Sonnet 5.5 / Opus 5.5:** Reserved as an escalation tier for complex Property-Based Tests (PBT) or multi-file bug debugging if smaller models fail tests twice.
 - **Judge questions:** Q1 (IDE model selection and credit economics), Q5 (steering strategy that separates planning from execution)
+
+### #011 · 2026-11-14 · Steering file: model-routing.md
+- **Surface:** Kiro IDE · Claude Haiku 5.5 · session type: vibe
+- **Features:** [steering]
+- **Goal:** Turn the routing strategy from #010 into a rule file that Kiro reads before each task.
+- **What happened:** Added `.kiro/steering/model-routing.md`. It sets the model tier per work type (Opus for specs and tests, Haiku for implementation, stronger model for escalation). It also contains rules for implementation: Haiku may not edit `*.test.ts` or `*.prop.test.ts`, may change only the task's package, and must stop and ask on an ambiguous spec. Escalation triggers are two failed fix attempts or any change outside the package. Each task gets one log line with model, fix attempts, and escalation.
+- **Went wrong / surprised us:** Nothing yet. The file has not run on a real task. The rules come from the Opus review in this session, not from test results.
+- **Evidence:** file `.kiro/steering/model-routing.md` (uncommitted). Screenshot needed: none.
+- **Time (optional):** not measured.
+- **Judge questions:** Q5 (steering that separates planning from execution), Q1 (model choice per task)

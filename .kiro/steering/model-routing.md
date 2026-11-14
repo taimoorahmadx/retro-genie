@@ -1,0 +1,23 @@
+# Model Routing
+
+Which model does which work. Keep this short; check it before each task.
+
+## Tiers
+| Work | Model |
+|---|---|
+| Architecture, contracts, specs, test cases (including property-based tests) | Opus 5.5 |
+| Implementing code to make the existing tests pass | Haiku 5.5 |
+| Escalation: failing property-based tests, multi-file bugs, or Haiku failing twice | Sonnet 5.5 or Opus 5.5 |
+
+## Rules for implementation (Haiku)
+- Do not edit `*.test.ts` or `*.prop.test.ts` files. If a test looks wrong, stop and say so.
+- Change only files in the package the task names. If another package needs a change, stop and ask.
+- If the spec is ambiguous, stop and ask. Do not guess.
+- Make the smallest change that passes the tests.
+
+## Escalation
+- Two failed fix attempts on the same task: stop and hand the task to a stronger model.
+- Any change needed outside the task's package: stop and ask.
+
+## Logging
+- After each task, add one line to `docs/kiro/BUILD_LOG.md` or the task's log entry: task ID, model used, fix attempts, escalations (yes/no).
