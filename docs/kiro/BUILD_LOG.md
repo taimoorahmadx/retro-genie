@@ -175,3 +175,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Time (optional):** not measured.
 - **Judge questions:** Q7 (a lint self-test that proves the guard fires), Q5 (steering and spec rules enforced by tooling), Q4 (a spec open point resolved by checking the tool version)
 - 2026-11-14 | spec task 2.1 | tests: claude-opus-5.5 | implementation: claude-haiku-5.5 | fix attempts: 0 | escalation: no | result: PASSED
+
+### #016 · 2026-11-14 · Correction: workflow launcher name, steering path, and checkbox step
+- **Surface:** Kiro IDE · workflow · model: claude-haiku-5.5 (orchestrator and log step), claude-opus-5.5 (test step), per the workflow file
+- **Features:** [workflow] [steering] [correction]
+- **Goal:** Make `do task X` in chat launch the spec task workflow, and tick the task checkbox when a run passes.
+- **What happened:** The launcher rejected `spec-task-tdd.json` because it requires a `.workflow.json` name. Renamed the file to `spec-task-tdd.workflow.json` and updated the path in `.kiro/steering/task-workflow-trigger.md`. Added the checkbox change to the `log_run` step: the step ticks `[ ]` to `[x]` in `tasks.md` only when the run passes. The workflow also now commits `tasks.md` with the log line. Added `.agents/tasks/` to `.gitignore`, since it holds run output.
+- **Went wrong / surprised us:** Entry #014 said the button fix would work. It did not: the button opens a chat without the workflow tool, so the steering rule cannot fire there. The launcher also had a second problem, the file name, which I did not check before pointing steering at it. Task 2.1 ran through the workflow once and passed on the first attempt, but the checkbox was not ticked. This entry fixes that, but the checkbox step has not been run yet.
+- **Evidence:** file `.kiro/workflows/spec-task-tdd.workflow.json`, file `.kiro/steering/task-workflow-trigger.md`, `.gitignore`. Screenshot needed: Kiro task list showing task 2.2 checked after a passing workflow run.
+- **Time (optional):** not measured.
+- **Judge questions:** Q3 (workflow launch by chat phrase), Q4 (checkbox tied to a passing run), Q5 (steering path and trigger rule)

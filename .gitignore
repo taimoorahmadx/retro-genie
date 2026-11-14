@@ -154,3 +154,6 @@ vite.config.ts.timestamp-*
 # OS files
 .DS_Store
 Thumbs.db
+
+# Workflow run output
+.agents/tasks/
