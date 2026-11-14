@@ -260,3 +260,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Neither the IDE nor `inspect_workflow` shows the model. The session logs do.
 - **Evidence:** the jsonl files above (outside the repo, in `~/.kiro`). 3.1 was not checked.
 - **Judge questions:** Q2 (custom agents pinned to models, with proof)
+
+### #025 · 2026-11-14 · Task 3.3: sine table and fxSin/fxCos (button path)
+- **Surface:** Kiro IDE · spec (button path, task-workflow-trigger rule) · models configured, unverified
+- **Features:** [spec] [agent]
+- **Goal:** Run task 3.3 through spec-test-writer, then spec-implementer, with the orchestrator verifying before it marks the task complete.
+- **What happened:** The test writer committed `packages/console/src/fx-trig.test.ts` (50e298e), with 11 tests. The implementer passed on attempt 1 (c05dadc), adding `scripts/gen-sin-table.ts` and the `SIN_TABLE` literal. The orchestrator then re-ran vitest (110 tests passed), tsc (exit 0), and biome on `packages/console/src` (exit 0).
+- **Went wrong / surprised us:** The shell tool returned exit -1 with no output for the vitest run, and the `cwd` argument was ignored once. The output was redirected to files and read back. The `control_bash_process` tool that the shell rule names was not in this session.
+- **Evidence:** commits 50e298e, c05dadc; `packages/console/src/fx-trig.ts`, `packages/console/scripts/gen-sin-table.ts`
+- **Judge questions:** Q2, Q4 (the test writer and implementer ran as separate agents)

@@ -57,7 +57,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes with 1,000 runs.
   - _Requirements: 8.1, 8.2, 8.3_
 
-- [ ] 3.3 Add the sine table and `fxSin` and `fxCos`
+- [x] 3.3 Add the sine table and `fxSin` and `fxCos`
   - `scripts/gen-sin-table.ts` builds the first quarter with `Math.round(256 * Math.sin(...))` and mirrors it. Commit its output as the `SIN_TABLE` literal in `fx-trig.ts`.
   - Unit test: the table has 256 entries, equals the script output, and spot values are `sin(0) = 0`, `sin(64) = 256`, `sin(192) = -256`.
   - Check: test passes, and `pnpm lint` shows no banned `Math` call in `src`.
