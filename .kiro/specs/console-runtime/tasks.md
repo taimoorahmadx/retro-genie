@@ -126,7 +126,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `tile.test.ts` passes.
   - _Requirements: 3.1, 3.3_
 
-- [ ] 6.2 Write property test CR-P4: tile pack round trip
+- [x] 6.2 Write property test CR-P4: tile pack round trip
   - In `tile.prop.test.ts`.
   - Check: passes.
   - _Requirements: 3.2_

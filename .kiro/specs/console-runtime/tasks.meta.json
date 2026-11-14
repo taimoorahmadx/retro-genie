@@ -204,6 +204,18 @@
         "chatSessionId": "sess_197739cf-394e-4976-8653-20d1e3339627",
         "timestamp": 1794677403547
       }
+    ],
+    "6.2 Write property test CR-P4: tile pack round trip": [
+      {
+        "executionId": "84f56ffe-0528-41d2-9a05-56c54011ab8f",
+        "chatSessionId": "sess_b387aefa-13be-4763-9665-db39452986d9",
+        "timestamp": 1794677552539
+      },
+      {
+        "executionId": "84f56ffe-0528-41d2-9a05-56c54011ab8f",
+        "chatSessionId": "sess_b387aefa-13be-4763-9665-db39452986d9",
+        "timestamp": 1794677739633
+      }
     ]
   }
 }

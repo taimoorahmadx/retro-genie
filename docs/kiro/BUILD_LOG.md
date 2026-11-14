@@ -392,3 +392,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - Task 5.3 (input latch, latchDown/latchUp/latchSample and arbLatchScript): test writer spec-test-writer-simple (configured Sonnet 5.5), implementer spec-implementer (configured Haiku 5.5), 1 attempt, no escalation. Tests 274/274, tsc clean, biome clean. Commits 4a599e4 (tests), 517cbab (impl).
 - Task 5.4 (CR-P14 latch model, input-latch.prop.test.ts): test writer spec-test-writer (configured Opus 5.5), implementer spec-implementer (configured Haiku 5.5), 1 attempt, no escalation. Tests 282/282, tsc clean, biome clean. Commit 3112671 (tests only; the latch already passed).
 - Task 6.1 (tile format: packTile, unpackTile, tilePixel, flipPixelsX, flipPixelsY, arbTile generators): test writer spec-test-writer-simple (configured Sonnet 5.5), implementer spec-implementer (configured Haiku 5.5), 1 attempt, no escalation. Tests 309/309, tsc clean, biome clean. Commits 4742278 (tests), 822f66c (impl).
+
+### #036 · 2026-11-14 · Spec task 6.2: CR-P4 tile pack round trip (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (opus-5.5, haiku-5.5), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write the CR-P4 property test for the tile pack round trip, then check it passes against `tile.ts` from task 6.1.
+- **What happened:** The test writer added four properties to `packages/console/src/tile.prop.test.ts` (pixels round trip, bytes round trip, bank offsets, no input mutation), each at 1,000 runs. The implementer passed on attempt 1 with no source change. Package vitest 313 of 313, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** The process-control tools could not be loaded, so checks ran as background jobs with `EXIT=` markers. Nothing else went wrong.
+- **Evidence:** commit 099d3a7 (tests); `packages/console/src/tile.prop.test.ts`; `docs/kiro/spec-task-runs.md` (6.2 row).
+- **Judge questions:** Q7 (property test for tile byte round trip), Q2 (custom agents), Q4 (checks before completion)
+- 2026-11-14 | spec task 6.2 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
