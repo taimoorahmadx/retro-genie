@@ -1,11 +1,20 @@
 // Smoke test for the base fast-check arbitraries: samples each one with a fixed
 // seed and checks every value stays in its documented range. Later property
-// tests (CR-P2, CR-P13, CR-P15, CR-P17, CR-P21, CR-P23) rely on these ranges.
-// Spec: console-runtime, task 2.2. Requirements 7.2, 8.2, 9.1, 12.2.
+// tests (CR-P2, CR-P13, CR-P14, CR-P15, CR-P17, CR-P21, CR-P23) rely on these ranges.
+// Spec: console-runtime, tasks 2.2 and 5.3. Requirements 7.2, 7.4, 7.5, 7.6, 8.2, 9.1, 12.2.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { BUTTON_ORDER } from "../input";
 import { LIMITS } from "../limits";
-import { arbButtonLog, arbButtons, arbBytes, arbInt32, arbShade, arbU32 } from "./arbitraries";
+import {
+  arbButtonLog,
+  arbButtons,
+  arbBytes,
+  arbInt32,
+  arbLatchScript,
+  arbShade,
+  arbU32,
+} from "./arbitraries";
 
 const SAMPLES = 2_000;
 const INT32_MIN = -2_147_483_648;
@@ -113,5 +122,109 @@ describe("arbButtonLog", () => {
     const lengths = new Set(sample(arbButtonLog, 200).map((log) => log.length));
     expect(lengths.size).toBeGreaterThan(1);
     expect([...lengths].some((n) => n > 0)).toBe(true);
+  });
+});
+
+// arbLatchScript (task 5.3) yields an array of events that a property test replays
+// against the input latch: { kind: "down", source, button }, { kind: "up", source },
+// { kind: "releaseAll" }, and { kind: "sample" }. Sources come from a small pool so
+// repeated downs, slides, and ups of live sources are common.
+describe("arbLatchScript", () => {
+  const scripts = sample(arbLatchScript, 500);
+  const events = scripts.flat();
+
+  it("yields arrays of events with valid fields", () => {
+    for (const script of scripts) {
+      expect(Array.isArray(script)).toBe(true);
+      for (const e of script) {
+        expect(["down", "up", "releaseAll", "sample"]).toContain(e.kind);
+        if (e.kind === "down") {
+          expect(typeof e.source).toBe("string");
+          expect(e.source.length).toBeGreaterThan(0);
+          expect(BUTTON_ORDER).toContain(e.button);
+        }
+        if (e.kind === "up") {
+          expect(typeof e.source).toBe("string");
+          expect(e.source.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it("produces empty and non-empty scripts of bounded length", () => {
+    expect(scripts.some((s) => s.length === 0)).toBe(true);
+    expect(scripts.some((s) => s.length > 0)).toBe(true);
+    for (const script of scripts) expect(script.length).toBeLessThanOrEqual(200);
+  });
+
+  it("uses all four event kinds", () => {
+    expect(new Set(events.map((e) => e.kind))).toEqual(
+      new Set(["down", "up", "releaseAll", "sample"]),
+    );
+  });
+
+  it("draws sources from a small pool", () => {
+    const sources = new Set<string>();
+    for (const e of events) {
+      if (e.kind === "down" || e.kind === "up") sources.add(e.source);
+    }
+    expect(sources.size).toBeGreaterThan(1);
+    expect(sources.size).toBeLessThanOrEqual(12);
+  });
+
+  it("covers every button in down events", () => {
+    const buttons = new Set<string>();
+    for (const e of events) {
+      if (e.kind === "down") buttons.add(e.button);
+    }
+    expect(buttons).toEqual(new Set(BUTTON_ORDER));
+  });
+
+  it("includes a repeated down from one source on the same button", () => {
+    const repeated = scripts.some((script) => {
+      const lastButton = new Map<string, string>();
+      for (const e of script) {
+        if (e.kind === "down") {
+          if (lastButton.get(e.source) === e.button) return true;
+          lastButton.set(e.source, e.button);
+        } else if (e.kind === "up" || e.kind === "releaseAll") {
+          if (e.kind === "up") lastButton.delete(e.source);
+          else lastButton.clear();
+        }
+      }
+      return false;
+    });
+    expect(repeated).toBe(true);
+  });
+
+  it("includes a down from a source that is already down on another button", () => {
+    const slide = scripts.some((script) => {
+      const lastButton = new Map<string, string>();
+      for (const e of script) {
+        if (e.kind === "down") {
+          const prev = lastButton.get(e.source);
+          if (prev !== undefined && prev !== e.button) return true;
+          lastButton.set(e.source, e.button);
+        } else if (e.kind === "up") {
+          lastButton.delete(e.source);
+        } else if (e.kind === "releaseAll") {
+          lastButton.clear();
+        }
+      }
+      return false;
+    });
+    expect(slide).toBe(true);
+  });
+
+  it("includes an up that follows a down from the same source", () => {
+    const matched = scripts.some((script) => {
+      const down = new Set<string>();
+      for (const e of script) {
+        if (e.kind === "down") down.add(e.source);
+        else if (e.kind === "up" && down.has(e.source)) return true;
+      }
+      return false;
+    });
+    expect(matched).toBe(true);
   });
 });
