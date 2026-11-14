@@ -474,3 +474,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q2 (custom agents: test writer and implementer ran separately), Q4 (a spec task passed its own tests with no fix loop), Q7 (golden hashes frozen from an independent reference)
 - 2026-11-15 | spec task 8.3 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED
 - 2026-11-15 | spec task 8.4 | tests: claude-opus-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED. Assumption to review: a HUD tile index past the tile bank draws as an opaque blank tile (shade 0); the design does not state this for HUD cells.
+
+### #044 · 2026-11-15 · Spec task 8.4: framebuffer, purity, scroll, and HUD property tests (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models as configured (Opus 5.5 tests, Haiku 5.5 implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write CR-P1 (framebuffer totality), CR-P2 (render purity), CR-P10 (background scroll translation), and CR-P11 (HUD layering) as property tests, with 200 runs each.
+- **What happened:** The test writer committed `packages/console/src/render-framebuffer.prop.test.ts` (0c254d0). The implementer passed all 4 tests with no source change. Verification: vitest 521 of 521 in the package, tsc exit 0, biome clean on `packages/console/src`. The process-control tools were unavailable, so the checks ran as background jobs with EXIT markers.
+- **Went wrong / surprised us:** The test writer chose a rule the design does not state: a HUD tile index past the tile bank draws as an opaque blank tile (shade 0). The existing renderer already did this, so the tests passed, but a human should confirm the rule. Nothing was caught by these properties.
+- **Evidence:** commit 0c254d0 (tests), d502e44 (logs and checkbox); `packages/console/src/render-framebuffer.prop.test.ts`; `docs/kiro/spec-task-runs.md` (8.4 row). Screenshot needed: none.
+- **Judge questions:** Q2 (test writer and implementer ran as separate custom agents), Q4 (spec task with a traceable commit trail), Q7 (four property tests written against the spec's requirement IDs)
