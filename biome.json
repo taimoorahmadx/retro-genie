@@ -97,10 +97,53 @@
                   "document": "console has no DOM access. It outputs a framebuffer and audio events only.",
                   "navigator": "console has no DOM access. It outputs a framebuffer and audio events only.",
                   "self": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "localStorage": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "process": "Node globals are not available in the console runtime. The console must run in the browser and in Node the same way.",
+                  "Buffer": "Node globals are not available in the console runtime. The console must run in the browser and in Node the same way.",
+                  "require": "Node globals are not available in the console runtime. The console must run in the browser and in Node the same way.",
+                  "global": "Node globals are not available in the console runtime. The console must run in the browser and in Node the same way."
+                }
+              }
+            },
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["node:*", "fs", "fs/*"],
+                    "message": "Node globals are not available in the console runtime. The console must run in the browser and in Node the same way."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/console/src/**/*.test.ts", "packages/console/src/**/*.prop.test.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "performance": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "setTimeout": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "setInterval": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "requestAnimationFrame": "Frame callbacks depend on the browser. Step the simulation by frame instead.",
+                  "crypto": "Use the seeded PRNG stored in game state.",
+                  "window": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "document": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "navigator": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "self": "console has no DOM access. It outputs a framebuffer and audio events only.",
                   "localStorage": "console has no DOM access. It outputs a framebuffer and audio events only."
                 }
               }
-            }
+            },
+            "noRestrictedImports": "off"
           }
         }
       }
