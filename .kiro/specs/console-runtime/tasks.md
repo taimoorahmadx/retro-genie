@@ -131,7 +131,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 3.2_
 
-- [ ] 6.3 Add palettes and the framebuffer in `palette.ts` and `framebuffer.ts`
+- [x] 6.3 Add palettes and the framebuffer in `palette.ts` and `framebuffer.ts`
   - Add `PALETTES` with the colors from `art-style.md`, `DEFAULT_PALETTE_ID`, `createFramebuffer`, and `toRgba`.
   - Unit test: there are 4 palettes, the ids are snake_case, the default is `graveyard_green`, and shade 0 is brighter than shade 3 in every palette.
   - Add `arbFramebuffer` and `arbPalette`.

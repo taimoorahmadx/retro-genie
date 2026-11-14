@@ -402,3 +402,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit 099d3a7 (tests); `packages/console/src/tile.prop.test.ts`; `docs/kiro/spec-task-runs.md` (6.2 row).
 - **Judge questions:** Q7 (property test for tile byte round trip), Q2 (custom agents), Q4 (checks before completion)
 - 2026-11-14 | spec task 6.2 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
+- 2026-11-14 | spec task 6.3 | tests: claude-sonnet-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 1 implementation, 1 test-fix round | escalation: no | result: PASSED
