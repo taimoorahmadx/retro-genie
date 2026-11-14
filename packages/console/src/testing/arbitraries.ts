@@ -1,0 +1,68 @@
+// Base fast-check arbitraries shared by console, schema, and link tests.
+// Spec: console-runtime, task 2.2. Requirements 7.2, 8.2, 9.1, 12.2.
+import fc from "fast-check";
+import { LIMITS } from "../limits";
+
+const INT32_MIN = -(2 ** 31);
+const INT32_MAX = 2 ** 31 - 1;
+const U32_MAX = 2 ** 32 - 1;
+const FX_FAST_PATH_BOUNDARY = 2 ** 26;
+
+// Edge values are listed explicitly because uniform int32 sampling almost never
+// lands on them. fxMul's fast path switches at 2^26, so both sides of that line
+// are included.
+const INT32_EDGES = [
+  INT32_MIN,
+  INT32_MIN + 1,
+  -1,
+  0,
+  1,
+  INT32_MAX - 1,
+  INT32_MAX,
+  -(FX_FAST_PATH_BOUNDARY + 1),
+  -FX_FAST_PATH_BOUNDARY,
+  -(FX_FAST_PATH_BOUNDARY - 1),
+  FX_FAST_PATH_BOUNDARY - 1,
+  FX_FAST_PATH_BOUNDARY,
+  FX_FAST_PATH_BOUNDARY + 1,
+];
+
+// Replay logs can reach 216,000 frames. Sampling that size on every draw would
+// make property runs slow, so most draws stay short and only a few are long.
+const LONG_LOG_MIN = 1_000;
+
+export const arbShade: fc.Arbitrary<number> = fc.integer({
+  min: 0,
+  max: LIMITS.shadeCount - 1,
+});
+
+export const arbInt32: fc.Arbitrary<number> = fc.oneof(
+  { weight: 1, arbitrary: fc.constantFrom(...INT32_EDGES) },
+  { weight: 1, arbitrary: fc.integer({ min: INT32_MIN, max: INT32_MAX }) },
+);
+
+export const arbU32: fc.Arbitrary<number> = fc.integer({ min: 0, max: U32_MAX });
+
+export function arbBytes(n: number): fc.Arbitrary<Uint8Array> {
+  return fc.uint8Array({ minLength: n, maxLength: n });
+}
+
+export const arbButtons: fc.Arbitrary<number> = fc.integer({
+  min: 0,
+  max: 2 ** LIMITS.buttonCount - 1,
+});
+
+export const arbButtonLog: fc.Arbitrary<Uint8Array> = fc.oneof(
+  { weight: 1, arbitrary: fc.constant(new Uint8Array(0)) },
+  {
+    weight: 4,
+    arbitrary: fc.uint8Array({ minLength: 1, maxLength: 300 }),
+  },
+  {
+    weight: 1,
+    arbitrary: fc.uint8Array({
+      minLength: LONG_LOG_MIN,
+      maxLength: LIMITS.replayFramesMax,
+    }),
+  },
+);
