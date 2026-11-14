@@ -240,6 +240,18 @@
         "chatSessionId": "sess_6fa66504-c84e-4d3f-90b6-115fe0237fac",
         "timestamp": 1794678717885
       }
+    ],
+    "7.1 Draw the font and add the text helpers": [
+      {
+        "executionId": "1bfff2c2-4323-481a-934c-5c0109f394cd",
+        "chatSessionId": "sess_9fb69356-8d31-44e8-b386-efc4de755290",
+        "timestamp": 1794679118638
+      },
+      {
+        "executionId": "fe0f9656-4a99-4eac-a861-388185c9d91c",
+        "chatSessionId": "sess_9fb69356-8d31-44e8-b386-efc4de755290",
+        "timestamp": 1794679989722
+      }
     ]
   }
 }

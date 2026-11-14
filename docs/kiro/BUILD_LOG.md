@@ -422,3 +422,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The button can launch the same task twice on a double click, and nothing prevents it. The second run overwrote a tracked file without a commit.
 - **Evidence:** commits `923203a`, `ae2ea79`, `d6123f1`; `.kiro/specs/console-runtime/tasks.meta.json` (two 6.4 executions). Screenshot needed: none.
 - **Judge questions:** Q3 (button trigger and hooks), Q4 (the IDE task state can drift from the git state)
+
+### #039 · 2026-11-14 · Spec task 7.1: font bank and text helpers
+- **Surface:** Kiro IDE · task button chat (no run_workflow tool) · spec-test-writer-simple (Sonnet 5.5, configured) and spec-implementer (Haiku 5.5, configured), models not confirmed at runtime
+- **Features:** [spec] [agent] [correction]
+- **Goal:** Build the 96-glyph font data, the packed font bank, and the text helpers for packages/console, test first.
+- **What happened:** The test writer stopped with a QUESTION because the task text ("GLYPHS has 96 entries") disagreed with design.md section 6 (GLYPHS is the 95-character string, fallback at index 95). The user confirmed the design reading and named the exports (GLYPH_ROWS, FONT_BANK). The rerun wrote `font.test.ts` (commit 10b3a4c). The implementer passed on attempt 1 (commit c70018c): font-data.ts, font.ts, scripts/font-preview.ts, NOTICE.md. vitest 355 of 355, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** The task text and the design disagreed on the GLYPHS count, so the test writer could not start until a human decided. The implementer did not retouch any glyphs, so the font-preview review may still find glyphs that read poorly.
+- **Evidence:** commits 10b3a4c, c70018c; docs/kiro/spec-task-runs.md row for 7.1. Screenshot needed: font-preview output (human review pending).
+- **Time (optional):** not measured
+- **Judge questions:** Q4 (spec-driven: a design/task conflict surfaced as a test-writer question instead of a silent guess), Q2 (custom agents)

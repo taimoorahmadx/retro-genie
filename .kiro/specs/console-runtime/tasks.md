@@ -145,7 +145,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 7. Font and text
 
-- [ ] 7.1 Draw the font and add the text helpers
+- [x] 7.1 Draw the font and add the text helpers
   - Write `font-data.ts` with 96 8 × 8 glyphs as row strings: convert glyphs U+0020 to U+007E from the public-domain `font8x8_basic` (D-44), retouch any that read poorly, and draw the fallback box. Never use a font from a Nintendo product or other console ROM (L-06). Add the credit to `NOTICE.md`.
   - Add `font.ts` with `GLYPHS`, `FALLBACK_GLYPH`, the packed font bank, `textToGlyphs`, and `isRenderableText`.
   - `scripts/font-preview.ts` prints every glyph as text.
