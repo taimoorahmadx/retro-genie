@@ -119,7 +119,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 6. Tiles, palettes, framebuffer
 
-- [ ] 6.1 Add the tile format in `tile.ts`
+- [x] 6.1 Add the tile format in `tile.ts`
   - Add `packTile`, `unpackTile`, `tilePixel`, `flipPixelsX`, and `flipPixelsY`.
   - Unit test with one hand-written tile whose bytes are spelled out in the test.
   - Add `arbTilePixels`, `arbTileBytes`, and `arbTileBank(n)`.
