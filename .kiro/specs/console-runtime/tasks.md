@@ -212,7 +212,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: tests pass.
   - _Requirements: 11.3, 11.5, 11.9_
 
-- [ ] 9.3 Add sound effects that borrow a channel
+- [x] 9.3 Add sound effects that borrow a channel
   - Add `play_sfx`, the `AudioCommand` variant `{ type: "play_sfx"; sfx: number }`, handled by `audioStep` in `src/audio/sequencer.ts`: a full channel setup on the first frame, replacement of an effect already on the channel, and a full resync to the music voice (or a note-off) when the effect ends. Unknown indexes are ignored.
   - Unit tests: an effect over music, an effect over silence, two effects on one channel, and an unknown index.
   - Check: tests pass.
