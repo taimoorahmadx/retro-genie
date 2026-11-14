@@ -494,3 +494,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q2 (test writer and implementer ran as separate custom agents), Q4 (spec task with a traceable commit trail), Q7 (five sprite property tests written against the spec's requirement IDs)
 - 2026-11-15 · task 8.6 (cross-engine render corpus) · button path · test writer spec-test-writer-simple (Sonnet 5.5, configured), implementer spec-implementer (Haiku 5.5, configured), 1 attempt, no escalation · commits 4503f68 (tests), 6ac05b2 (script and fixture) · vitest 531/531, tsc and biome clean. The implementer's script registers an inline resolve hook for extensionless imports under Node 22; that is a note for the spec-test-runner setup, not a change to the source. Clarifier not called.
 - 2026-11-15 · task 9.1 (audio types and channel state) · button path · test writer spec-test-writer-simple (Sonnet 5.5, configured), implementer spec-implementer (Haiku 5.5, configured), 1 attempt, no escalation · commits e460c44 (tests), 45130a5 (source) · vitest 571/571, tsc and biome clean. No clarifier call.
+
+### #046 · 2026-11-15 · Spec task 9.1: audio types and channel state (button path)
+- **Surface:** Kiro IDE · session type (spec, button path: spec-test-writer-simple, then spec-implementer) · models: Sonnet 5.5 for tests, Haiku 5.5 for implementation (configured, unverified)
+- **Features:** [spec] [agent]
+- **Goal:** Add the audio channel types, sound data types, and the pure channel-state fold to `packages/console`.
+- **What happened:** The test writer committed `audio/types.test.ts` and `audio/channel-state.test.ts` (e460c44). The implementer made them pass on attempt 1 with `audio/types.ts` and `audio/channel-state.ts` (45130a5). The package now runs 571 of 571 tests, tsc exits 0, and Biome is clean on `packages/console/src`. No clarifier call.
+- **Went wrong / surprised us:** The test writer left `note_off` effects on `pitch` and `volume` unpinned, and out-of-range event fields untested, because the design does not say. Both are open for a later task to pin. The process-control tools were not in the catalogue, so checks ran as background jobs with EXIT markers. The `tsc` path first used the wrong relative directory and was rerun.
+- **Evidence:** commits e460c44, 45130a5, 86e110a (run log), 1eff393 (checkbox); `docs/kiro/spec-task-runs.md` (9.1 row).
+- **Judge questions:** Q2 (test writer and implementer as separate custom agents), Q4 (spec task with a traceable commit trail)

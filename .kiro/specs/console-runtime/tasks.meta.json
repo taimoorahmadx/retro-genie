@@ -326,6 +326,13 @@
         "chatSessionId": "sess_e31487e1-49b5-4d3e-b7b4-6d4059a122b9",
         "timestamp": 1794688637615
       }
+    ],
+    "9.1 Add audio types and channel state": [
+      {
+        "executionId": "45db1548-bf6e-45eb-8b92-7e28f3e84642",
+        "chatSessionId": "sess_ce31fbcd-0c89-49ea-837f-c1ca367b2307",
+        "timestamp": 1794688996452
+      }
     ]
   }
 }
