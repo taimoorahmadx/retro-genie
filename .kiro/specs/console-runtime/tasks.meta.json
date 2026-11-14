@@ -314,6 +314,18 @@
         "chatSessionId": "sess_990f0c6e-4a63-4644-8011-70c27d2663c5",
         "timestamp": 1794688287739
       }
+    ],
+    "8.6 Add the cross-engine corpus": [
+      {
+        "executionId": "198340d1-3d9c-4919-b591-2ac1ab715647",
+        "chatSessionId": "sess_e31487e1-49b5-4d3e-b7b4-6d4059a122b9",
+        "timestamp": 1794688372429
+      },
+      {
+        "executionId": "198340d1-3d9c-4919-b591-2ac1ab715647",
+        "chatSessionId": "sess_e31487e1-49b5-4d3e-b7b4-6d4059a122b9",
+        "timestamp": 1794688637615
+      }
     ]
   }
 }

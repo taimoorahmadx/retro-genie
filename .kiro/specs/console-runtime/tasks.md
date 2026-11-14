@@ -190,7 +190,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Generators (as in the design table): CR-P5 `arbTileBytes`, `arbSpritePos`, `fc.boolean()`, `arbShade`; CR-P6 `arbOverlappingPair`; CR-P7 `arbCrowdedScene`; CR-P8 `arbCrowdedScene`, `fc.integer({ min: 0, max: 143 })`; CR-P9 `arbTileBank(4)`, `arbOnScreenPos16`, `fc.boolean()`.
   - Check: all five pass.
   - _Requirements: 3.3, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
-- [ ] 8.6 Add the cross-engine corpus
+- [x] 8.6 Add the cross-engine corpus
   - `scripts/render-corpus.ts` builds 200 scenes from `arbAnyScene` with the fixed fast-check seed 42 and writes `test-fixtures/render-corpus.json` (package-relative) with the seed, the count, and one `hashBytes(renderScene(scene))` per scene.
   - `src/render-corpus.test.ts` (next to the code, per tech-conventions) checks that Node reproduces every stored hash.
   - The render benchmark (`render.bench.ts`) is cut (D-49). R15.1 is met by a manual or later measurement, and it was never a gate.
