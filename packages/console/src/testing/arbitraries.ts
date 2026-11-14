@@ -1,6 +1,7 @@
 // Base fast-check arbitraries shared by console, schema, and link tests.
 // Spec: console-runtime, task 2.2. Requirements 7.2, 8.2, 9.1, 12.2.
 import fc from "fast-check";
+import { GLYPHS } from "../font";
 import { BUTTON_ORDER, type ButtonName } from "../input";
 import { LIMITS } from "../limits";
 
@@ -101,6 +102,13 @@ const arbLatchEvent: fc.Arbitrary<LatchScriptEvent> = fc.oneof(
 
 export const arbLatchScript: fc.Arbitrary<readonly LatchScriptEvent[]> = fc.array(arbLatchEvent, {
   maxLength: LATCH_SCRIPT_MAX,
+});
+
+// Text made only of built-in glyph characters (task 7.2, CR-P12). Every code point
+// maps to a glyph, so none of these strings should hit the fallback.
+export const arbGlyphText: fc.Arbitrary<string> = fc.string({
+  unit: fc.constantFrom(...GLYPHS),
+  maxLength: 40,
 });
 
 // Tile generators (task 6.1, CR-P4, CR-P5, CR-P9). Pixels and bytes are drawn
