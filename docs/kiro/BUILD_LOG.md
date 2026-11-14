@@ -210,3 +210,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The implementer's PASSED did not include a lint run. `biome check` found 13 errors: the determinism rule bans `**` (used in both the implementation and the test file), plus import order and formatting. Sonnet 5.5 replaced `**` with literals and a shift, ran `biome check --write`, and committed 2d8d230. It also edited the test file, which the implementer rules forbid, because the test itself failed the lint. `tsc --noEmit` is still unverified. `execute_bash` returned no output, so results were read from redirected log files. `task_get` showed a 2.2 execution that `tasks.meta.json` lacked (see #018).
 - **Evidence:** commits 357f0e7, db4539f, 2d8d230; `docs/kiro/spec-task-runs.md`. Screenshot needed: the button chat showing the spec-test-writer and spec-implementer calls.
 - **Judge questions:** Q2 (custom agents ran as sub-agents), Q4 (spec task with a traceable commit trail), Q5 (steering did not cover lint before "PASSED")
+
+### #020 · 2026-11-14 · Spec task 3.1: fixed-point arithmetic through the button path
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models as configured (opus-5.5, haiku-5.5)
+- **Features:** [spec] [agent] [correction]
+- **Goal:** Add `fx.ts` with `FX_ONE`, `FX_MAX`, `FX_MIN`, `fxFromInt`, `fxFloor`, `fxAdd`, `fxSub`, `fxMul`, `fxDiv`.
+- **What happened:** The test writer committed `fx.test.ts` (7f6b29c, 37 tests). The implementer passed all 37 on attempt 1 (8247bd2). `fx.ts` is clean under `biome check`.
+- **Went wrong / surprised us:** Same defect as #019. `fx.test.ts` uses `**` in 15 places, which the determinism lint bans, so `biome check` fails on the test file. The test writer does not know the lint rule, and the implementer may not edit tests. Not fixed in this run. Suggest a steering or agent-prompt note: tests must use literals or shifts instead of `**`. The first `task_update` also needed the full task id.
+- **Evidence:** commits 7f6b29c, 8247bd2; `docs/kiro/spec-task-runs.md`.
+- **Judge questions:** Q2, Q4, Q5
