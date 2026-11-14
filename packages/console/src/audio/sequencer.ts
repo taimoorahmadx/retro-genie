@@ -1,9 +1,15 @@
-// Music playback: the pattern clock, pitch cells, envelopes, and the pulse 1 sweep.
-// Pure and deterministic (R11.3): the same state, commands, and bank always give the same
-// events. AudioState is opaque (R11.9); callers fold the events with applyAudioEvents.
-// Sound effects (play_sfx) arrive in task 9.3 and are ignored here.
+// Music playback and sound effects: the pattern clock, pitch cells, envelopes, the pulse 1
+// sweep, and effects that borrow a channel. Pure and deterministic (R11.3): the same state,
+// commands, and bank always give the same events. AudioState is opaque (R11.9); callers fold
+// the events with applyAudioEvents.
+//
+// Each channel has a music voice, which always advances (R11.5), and at most one effect
+// voice. While an effect holds a channel, only the effect emits events for it. The music voice
+// keeps its state underneath, so when the effect ends a resync moves the channel to the music
+// voice's current state. The resync compares against what the channel holds, so it emits only
+// the differences.
 import { LIMITS } from "../limits";
-import { initialChannelStates } from "./channel-state";
+import { applyAudioEvents, initialChannelStates } from "./channel-state";
 import {
   type AudioCommand,
   type AudioEvent,
@@ -28,14 +34,43 @@ export interface VoiceTimer {
   sweepPeriod: number;
 }
 
+/** The state one source (music or an effect) would give a channel, and its timing. */
+export interface Voice {
+  readonly state: ChannelState;
+  readonly timer: VoiceTimer;
+}
+
+interface PlayStep {
+  /** A clamped pitch, or CELL_REST. */
+  readonly pitch: number;
+  /** At least 1, at most sfxStepFramesMax. */
+  readonly frames: number;
+}
+
+/** A sound effect with its limits applied, so its length is known up front. */
+export interface SfxPlay {
+  readonly channel: Channel;
+  readonly instrument: Instrument;
+  readonly steps: readonly PlayStep[];
+  readonly length: number;
+}
+
+export interface SfxSlot {
+  readonly play: SfxPlay;
+  /** Frames since the effect started. It holds its channel while elapsed is below length. */
+  readonly elapsed: number;
+  readonly voice: Voice;
+}
+
 export interface AudioState {
   readonly playing: boolean;
   readonly music: number;
   readonly row: number;
   readonly rowFrame: number;
-  /** The channel states that the emitted events have produced so far. */
+  /** What the channels hold: the fold of every event emitted so far. */
   readonly channels: readonly ChannelState[];
-  readonly timers: readonly VoiceTimer[];
+  readonly musicVoices: readonly Voice[];
+  readonly sfxSlots: readonly (SfxSlot | null)[];
 }
 
 const IDLE_TIMER: VoiceTimer = {
@@ -48,22 +83,33 @@ const IDLE_TIMER: VoiceTimer = {
 
 const ALL_CHANNELS: readonly Channel[] = [0, 1, 2, 3];
 
+function offVoice(state: ChannelState): Voice {
+  return { state: { ...state, on: false }, timer: IDLE_TIMER };
+}
+
 export function initialAudioState(): AudioState {
+  const channels = initialChannelStates();
   return {
     playing: false,
     music: 0,
     row: 0,
     rowFrame: 0,
-    channels: initialChannelStates(),
-    timers: ALL_CHANNELS.map(() => IDLE_TIMER),
+    channels,
+    musicVoices: channels.map((state) => offVoice(state)),
+    sfxSlots: ALL_CHANNELS.map(() => null),
   };
 }
 
 /** Working copy for one frame. The input state is never touched. */
 interface Draft {
   events: AudioEvent[];
-  channels: ChannelState[];
-  timers: VoiceTimer[];
+  channels: readonly ChannelState[];
+}
+
+interface Params {
+  duty: Duty;
+  wave: readonly number[];
+  noiseMode: 0 | 1;
 }
 
 export function audioStep(
@@ -71,11 +117,9 @@ export function audioStep(
   commands: readonly AudioCommand[],
   bank: SoundBank,
 ): { state: AudioState; events: readonly AudioEvent[] } {
-  const draft: Draft = {
-    events: [],
-    channels: [...state.channels],
-    timers: [...state.timers],
-  };
+  const draft: Draft = { events: [], channels: state.channels };
+  const voices: Voice[] = [...state.musicVoices];
+  const slots: (SfxSlot | null)[] = [...state.sfxSlots];
   let playing = state.playing;
   let music = state.music;
   let row = state.row;
@@ -95,36 +139,59 @@ export function audioStep(
         break;
       }
       case "stop_music":
+        playing = false;
+        for (const channel of ALL_CHANNELS) {
+          voices[channel] = offVoice(at(voices, channel).state);
+          if (!holds(slots, channel)) {
+            resync(draft, channel, at(voices, channel));
+          }
+        }
+        break;
       case "silence":
         playing = false;
         for (const channel of ALL_CHANNELS) {
-          stopVoice(draft, channel);
+          slots[channel] = null;
+          voices[channel] = offVoice(at(voices, channel).state);
+          resync(draft, channel, at(voices, channel));
         }
         break;
-      case "play_sfx":
+      case "play_sfx": {
+        const play = prepareSfx(bank, command.sfx);
+        if (play !== undefined) {
+          slots[play.channel] = {
+            play,
+            elapsed: 0,
+            voice: offVoice(at(voices, play.channel).state),
+          };
+        }
         break;
+      }
     }
   }
 
+  // Music advances whether or not an effect holds its channel (R11.5). Only a channel with
+  // no effect on it emits these events.
   const pattern = playing ? bank.music[music] : undefined;
 
-  // Every sounding note ages one frame. Notes that start this frame are aged in the row
-  // step below, so they stay at age 0 and skip the envelope and sweep this frame.
   for (const channel of ALL_CHANNELS) {
-    if (channelAt(draft.channels, channel).on) {
-      const timer = slot(draft.timers, channel);
-      draft.timers[channel] = { ...timer, age: timer.age + 1 };
-    }
+    voices[channel] = ageVoice(at(voices, channel));
   }
 
   if (pattern !== undefined && rowFrame === 0) {
     for (const channel of ALL_CHANNELS) {
-      playCell(draft, channel, pattern.tracks[channel], row);
+      voices[channel] = playCell(
+        draft,
+        !holds(slots, channel),
+        channel,
+        at(pattern.tracks, channel),
+        row,
+        at(voices, channel),
+      );
     }
   }
 
   for (const channel of ALL_CHANNELS) {
-    stepVoice(draft, channel);
+    voices[channel] = stepVoice(draft, !holds(slots, channel), channel, at(voices, channel));
   }
 
   if (pattern !== undefined) {
@@ -137,6 +204,30 @@ export function audioStep(
     }
   }
 
+  // Effects run after the music step. An effect that ends this frame still held its channel
+  // during the music step, so the resync below carries the music state from this frame.
+  for (const channel of ALL_CHANNELS) {
+    const slot = at(slots, channel);
+    if (slot === null) {
+      continue;
+    }
+    if (slot.elapsed >= slot.play.length) {
+      slots[channel] = null;
+      resync(draft, channel, at(voices, channel));
+      continue;
+    }
+    let voice = ageVoice(slot.voice);
+    const step = stepStartingAt(slot.play, slot.elapsed);
+    if (step !== undefined) {
+      voice =
+        step.pitch === CELL_REST
+          ? stopVoice(draft, true, channel, voice)
+          : startNote(draft, true, channel, voice, step.pitch, slot.play.instrument);
+    }
+    voice = stepVoice(draft, true, channel, voice);
+    slots[channel] = { play: slot.play, elapsed: slot.elapsed + 1, voice };
+  }
+
   return {
     state: {
       playing,
@@ -144,83 +235,187 @@ export function audioStep(
       row,
       rowFrame,
       channels: draft.channels,
-      timers: draft.timers,
+      musicVoices: voices,
+      sfxSlots: slots,
     },
     events: draft.events,
   };
 }
 
-function playCell(draft: Draft, channel: Channel, track: MusicTrack, row: number): void {
-  const cell = track.cells[row] ?? CELL_HOLD;
-  if (cell === CELL_HOLD) {
-    return;
+/** Validates an effect index and applies the limits. Unknown or empty effects return undefined. */
+function prepareSfx(bank: SoundBank, index: number): SfxPlay | undefined {
+  if (!Number.isInteger(index) || index < 0 || index >= bank.sfx.length) {
+    return undefined;
   }
-  if (cell === CELL_REST) {
-    stopVoice(draft, channel);
-    return;
+  const sfx = bank.sfx[index];
+  if (sfx === undefined || !ALL_CHANNELS.includes(sfx.channel)) {
+    return undefined;
   }
-  startNote(draft, channel, clamp(cell, 0, LIMITS.pitchMax), track.instrument);
+  const steps: PlayStep[] = sfx.steps.slice(0, LIMITS.sfxStepsMax).map((step) => ({
+    pitch: step.pitch === CELL_REST ? CELL_REST : clamp(step.pitch, 0, LIMITS.pitchMax),
+    frames: clamp(step.frames, 1, LIMITS.sfxStepFramesMax),
+  }));
+  if (steps.length === 0) {
+    return undefined;
+  }
+  const length = steps.reduce((sum, step) => sum + step.frames, 0);
+  return { channel: sfx.channel, instrument: sfx.instrument, steps, length };
 }
 
-function startNote(draft: Draft, channel: Channel, pitch: number, instrument: Instrument): void {
-  emitParameters(draft, channel, instrument);
+/** The step that begins at this frame of the effect, if one begins. */
+function stepStartingAt(play: SfxPlay, elapsed: number): PlayStep | undefined {
+  let start = 0;
+  for (const step of play.steps) {
+    if (start === elapsed) {
+      return step;
+    }
+    start += step.frames;
+  }
+  return undefined;
+}
+
+function holds(slots: readonly (SfxSlot | null)[], channel: Channel): boolean {
+  return at(slots, channel) !== null;
+}
+
+function playCell(
+  draft: Draft,
+  owns: boolean,
+  channel: Channel,
+  track: MusicTrack,
+  row: number,
+  voice: Voice,
+): Voice {
+  const cell = track.cells[row] ?? CELL_HOLD;
+  if (cell === CELL_HOLD) {
+    return voice;
+  }
+  if (cell === CELL_REST) {
+    return stopVoice(draft, owns, channel, voice);
+  }
+  return startNote(draft, owns, channel, voice, clamp(cell, 0, LIMITS.pitchMax), track.instrument);
+}
+
+function startNote(
+  draft: Draft,
+  owns: boolean,
+  channel: Channel,
+  voice: Voice,
+  pitch: number,
+  instrument: Instrument,
+): Voice {
+  const params = instrumentParams(instrument);
+  emitParams(draft, owns, channel, params);
   const volume = clamp(instrument.volume, 0, LIMITS.volumeMax);
-  draft.events.push({ type: "note_on", channel, pitch, volume });
-  draft.channels[channel] = { ...slot(draft.channels, channel), on: true, pitch, volume };
-  draft.timers[channel] = {
-    age: 0,
-    envDir: sign(instrument.envelope.dir),
-    envPeriod: clamp(instrument.envelope.period, 0, LIMITS.envelopePeriodMax),
-    sweepDelta: clamp(instrument.sweep.delta, -LIMITS.sweepDeltaMax, LIMITS.sweepDeltaMax),
-    sweepPeriod: clamp(instrument.sweep.period, 0, LIMITS.sweepPeriodMax),
+  emit(draft, owns, { type: "note_on", channel, pitch, volume });
+  return {
+    state: { ...voice.state, ...params, on: true, pitch, volume },
+    timer: {
+      age: 0,
+      envDir: sign(instrument.envelope.dir),
+      envPeriod: clamp(instrument.envelope.period, 0, LIMITS.envelopePeriodMax),
+      sweepDelta: clamp(instrument.sweep.delta, -LIMITS.sweepDeltaMax, LIMITS.sweepDeltaMax),
+      sweepPeriod: clamp(instrument.sweep.period, 0, LIMITS.sweepPeriodMax),
+    },
   };
 }
 
-function stopVoice(draft: Draft, channel: Channel): void {
-  if (slot(draft.channels, channel).on) {
-    draft.events.push({ type: "note_off", channel });
-    draft.channels[channel] = { ...slot(draft.channels, channel), on: false };
+/** Turns the note off if the channel is sounding. An effect's rest step relies on this. */
+function stopVoice(draft: Draft, owns: boolean, channel: Channel, voice: Voice): Voice {
+  if (owns && at(draft.channels, channel).on) {
+    emit(draft, true, { type: "note_off", channel });
   }
-  draft.timers[channel] = IDLE_TIMER;
+  return { state: { ...voice.state, on: false }, timer: IDLE_TIMER };
 }
 
-/** Emits only the parameters that differ from what the channel already holds. */
-function emitParameters(draft: Draft, channel: Channel, instrument: Instrument): void {
-  const current = slot(draft.channels, channel);
+/**
+ * Moves a channel to the state of its voice, emitting only what differs. Called when the
+ * channel's owner changes: an effect ends, or music stops or goes silent.
+ */
+function resync(draft: Draft, channel: Channel, voice: Voice): void {
+  emitParams(draft, true, channel, {
+    duty: voice.state.duty,
+    wave: voice.state.wave,
+    noiseMode: voice.state.noiseMode,
+  });
+  if (!voice.state.on) {
+    if (at(draft.channels, channel).on) {
+      emit(draft, true, { type: "note_off", channel });
+    }
+    return;
+  }
+  if (!at(draft.channels, channel).on) {
+    emit(draft, true, {
+      type: "note_on",
+      channel,
+      pitch: voice.state.pitch,
+      volume: voice.state.volume,
+    });
+    return;
+  }
+  if (at(draft.channels, channel).pitch !== voice.state.pitch) {
+    emit(draft, true, { type: "set_pitch", channel, pitch: voice.state.pitch });
+  }
+  if (at(draft.channels, channel).volume !== voice.state.volume) {
+    emit(draft, true, { type: "set_volume", channel, volume: voice.state.volume });
+  }
+}
+
+/** Emits only the parameters that differ from what the channel holds. */
+function emitParams(draft: Draft, owns: boolean, channel: Channel, params: Params): void {
+  if (!owns) {
+    return;
+  }
   if (channel === CHANNEL.pulse1 || channel === CHANNEL.pulse2) {
-    const duty = clamp(instrument.duty, 0, 3) as Duty;
-    if (duty !== current.duty) {
-      draft.events.push({ type: "set_duty", channel, duty });
-      draft.channels[channel] = { ...current, duty };
+    if (at(draft.channels, channel).duty !== params.duty) {
+      emit(draft, true, { type: "set_duty", channel, duty: params.duty });
     }
   } else if (channel === CHANNEL.wave) {
-    const samples = normalizeWave(instrument.wave);
-    if (!sameSamples(samples, current.wave)) {
-      draft.events.push({ type: "set_wave", samples });
-      draft.channels[channel] = { ...current, wave: samples };
+    if (!sameSamples(params.wave, at(draft.channels, channel).wave)) {
+      emit(draft, true, { type: "set_wave", samples: params.wave });
     }
-  } else {
-    const mode = clamp(instrument.noiseMode, 0, 1) as 0 | 1;
-    if (mode !== current.noiseMode) {
-      draft.events.push({ type: "set_noise_mode", mode });
-      draft.channels[channel] = { ...current, noiseMode: mode };
-    }
+  } else if (at(draft.channels, channel).noiseMode !== params.noiseMode) {
+    emit(draft, true, { type: "set_noise_mode", mode: params.noiseMode });
   }
+}
+
+function instrumentParams(instrument: Instrument): Params {
+  return {
+    duty: clamp(instrument.duty, 0, 3) as Duty,
+    wave: normalizeWave(instrument.wave),
+    noiseMode: clamp(instrument.noiseMode, 0, 1) as 0 | 1,
+  };
+}
+
+/** Records an event and folds it into the channels only when the caller owns the channel. */
+function emit(draft: Draft, owns: boolean, event: AudioEvent): void {
+  if (!owns) {
+    return;
+  }
+  draft.events.push(event);
+  draft.channels = applyAudioEvents(draft.channels, [event]);
+}
+
+function ageVoice(voice: Voice): Voice {
+  if (!voice.state.on) {
+    return voice;
+  }
+  return { state: voice.state, timer: { ...voice.timer, age: voice.timer.age + 1 } };
 }
 
 /** Applies the envelope on every channel and the sweep on pulse 1 only. */
-function stepVoice(draft: Draft, channel: Channel): void {
-  const state = slot(draft.channels, channel);
-  const timer = slot(draft.timers, channel);
-  if (!state.on || timer.age === 0) {
-    return;
+function stepVoice(draft: Draft, owns: boolean, channel: Channel, voice: Voice): Voice {
+  const { timer } = voice;
+  if (!voice.state.on || timer.age === 0) {
+    return voice;
   }
+  let state = voice.state;
 
   if (timer.envDir !== 0 && timer.envPeriod > 0 && timer.age % timer.envPeriod === 0) {
     const volume = clamp(state.volume + timer.envDir, 0, LIMITS.volumeMax);
     if (volume !== state.volume) {
-      draft.events.push({ type: "set_volume", channel, volume });
-      draft.channels[channel] = { ...state, volume };
+      emit(draft, owns, { type: "set_volume", channel, volume });
+      state = { ...state, volume };
     }
   }
 
@@ -232,10 +427,12 @@ function stepVoice(draft: Draft, channel: Channel): void {
   ) {
     const pitch = clamp(state.pitch + timer.sweepDelta, 0, LIMITS.pitchMax);
     if (pitch !== state.pitch) {
-      draft.events.push({ type: "set_pitch", channel, pitch });
-      draft.channels[channel] = { ...slot(draft.channels, channel), pitch };
+      emit(draft, owns, { type: "set_pitch", channel, pitch });
+      state = { ...state, pitch };
     }
   }
+
+  return { state, timer };
 }
 
 /** Pads or cuts the wave to 32 samples and clamps each sample to 0..15. */
@@ -250,11 +447,7 @@ function sameSamples(a: readonly number[], b: readonly number[]): boolean {
   return a.length === b.length && a.every((value, i) => value === b[i]);
 }
 
-function channelAt(channels: readonly ChannelState[], channel: Channel): ChannelState {
-  return slot(channels, channel);
-}
-
-function slot<T>(items: readonly T[], index: number): T {
+function at<T>(items: readonly T[], index: number): T {
   const item = items[index];
   if (item === undefined) {
     throw new Error(`no entry at index ${index}`);
