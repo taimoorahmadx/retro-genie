@@ -14,12 +14,21 @@
 // the bank and expecting identical events. Fractional indexes stay in both runs, because the
 // design does not say how they are read.
 // Spec: console-runtime, task 9.5. Requirements 11.3, 11.6, 11.7.
+//
+// CR-P20: borrow and give back (design.md "Property 20"). Compared as audible state, per the
+// spec clarifier's binding answer for task 9.6: `on` must always match the reference run;
+// while `on` is true in both, pitch, volume, and the channel's own parameter (duty on 0 and 1,
+// wave on 2, noiseMode on 3) must match too. While `on` is false nothing else is compared.
+// The reference is the music-only run on frames no effect holds the channel, and the
+// effect played alone (from the initial state, frame 0 = its start frame) on frames it holds.
+// Spec: console-runtime, task 9.6. Requirements 11.3, 11.4, 11.5.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { LIMITS } from "../limits";
-import { arbAnySoundBank, arbAudioCommandLog } from "../testing";
+import { arbAnySoundBank, arbAudioCommandLog, arbSfxLog, arbSoundBank } from "../testing";
+import { applyAudioEvents, initialChannelStates } from "./channel-state";
 import { audioStep, initialAudioState } from "./sequencer";
-import type { AudioCommand, AudioEvent, SoundBank } from "./types";
+import type { AudioCommand, AudioEvent, Channel, ChannelState, SoundBank } from "./types";
 
 const NUM_RUNS = 300;
 
@@ -139,4 +148,129 @@ describe("audioStep properties", () => {
       { numRuns: NUM_RUNS },
     );
   });
+
+  it("CR-P20: borrow and give back", () => {
+    fc.assert(
+      fc.property(arbSoundBank, fc.nat(), arbSfxLog, (bank, musicPick, log) => {
+        const music = musicPick % bank.music.length;
+        const frames = log.length;
+
+        // Combined run: music starts at frame 0, before that frame's effect commands.
+        const combinedLog = log.map((commands, f) =>
+          f === 0
+            ? [{ type: "play_music", music } as AudioCommand, ...commands]
+            : (commands as readonly AudioCommand[]),
+        );
+        const combined = foldedStates(bank, combinedLog);
+
+        // Music-only run: the same music start, no effects.
+        const musicLog = log.map((_, f): readonly AudioCommand[] =>
+          f === 0 ? [{ type: "play_music", music }] : [],
+        );
+        const musicOnly = foldedStates(bank, musicLog);
+
+        // Effect-alone runs, from the initial state, cached per effect index.
+        const alone = new Map<number, readonly (readonly ChannelState[])[]>();
+        const aloneRun = (index: number): readonly (readonly ChannelState[])[] => {
+          const cached = alone.get(index);
+          if (cached !== undefined) return cached;
+          const length = sfxLength(bank, index);
+          const aloneLog = Array.from({ length }, (_, f): readonly AudioCommand[] =>
+            f === 0 ? [{ type: "play_sfx", sfx: index }] : [],
+          );
+          const run = foldedStates(bank, aloneLog);
+          alone.set(index, run);
+          return run;
+        };
+
+        // The latest effect started at or before each frame, per channel. Within a frame the
+        // last play_sfx in array order wins; out-of-bank indexes are ignored (R11.6).
+        const latest: ({ index: number; start: number } | null)[] = [null, null, null, null];
+
+        for (let f = 0; f < frames; f++) {
+          for (const command of log[f] as readonly AudioCommand[]) {
+            if (command.type !== "play_sfx") continue;
+            const sfx = bank.sfx[command.sfx];
+            if (!Number.isInteger(command.sfx) || sfx === undefined) continue;
+            latest[sfx.channel] = { index: command.sfx, start: f };
+          }
+
+          for (const channel of CHANNELS) {
+            const actual = (combined[f] as readonly ChannelState[])[channel] as ChannelState;
+            const holder = latest[channel] ?? null;
+            const held =
+              holder !== null && f - holder.start < sfxLength(bank, holder.index) ? holder : null;
+            let expected: ChannelState;
+            let source: string;
+            if (held === null) {
+              expected = (musicOnly[f] as readonly ChannelState[])[channel] as ChannelState;
+              source = "music-only run";
+            } else {
+              const run = aloneRun(held.index);
+              expected = (run[f - held.start] as readonly ChannelState[])[channel] as ChannelState;
+              source = `effect ${held.index} alone from frame ${held.start}`;
+            }
+            const mismatch = audibleMismatch(channel, actual, expected);
+            if (mismatch !== null) {
+              expect.fail(
+                `frame ${f}, channel ${channel}: ${mismatch} differs from the ${source}: ` +
+                  `got ${JSON.stringify(actual)}, expected ${JSON.stringify(expected)}`,
+              );
+            }
+          }
+        }
+      }),
+      { numRuns: NUM_RUNS },
+    );
+  });
 });
+
+const CHANNELS: readonly Channel[] = [0, 1, 2, 3];
+
+// The folded channel states after each frame of a run from the initial state.
+function foldedStates(
+  bank: SoundBank,
+  log: readonly (readonly AudioCommand[])[],
+): (readonly ChannelState[])[] {
+  let state = initialAudioState();
+  let channels: readonly ChannelState[] = initialChannelStates();
+  const out: (readonly ChannelState[])[] = [];
+  for (const commands of log) {
+    const result = audioStep(state, commands, bank);
+    state = result.state;
+    channels = applyAudioEvents(channels, result.events);
+    out.push(channels);
+  }
+  return out;
+}
+
+// L: the sum of the effect's step frames. It holds frames start to start + L - 1.
+function sfxLength(bank: SoundBank, index: number): number {
+  const sfx = bank.sfx[index];
+  if (sfx === undefined) return 0;
+  return sfx.steps.reduce((sum, step) => sum + step.frames, 0);
+}
+
+// Audible-state equality: `on` always; while on in both runs, also pitch, volume, and the
+// channel's own parameter. Returns the name of the first field that differs, or null.
+function audibleMismatch(
+  channel: Channel,
+  actual: ChannelState,
+  expected: ChannelState,
+): string | null {
+  if (actual.on !== expected.on) return "on";
+  if (!actual.on) return null;
+  if (actual.pitch !== expected.pitch) return "pitch";
+  if (actual.volume !== expected.volume) return "volume";
+  if (channel === 0 || channel === 1) {
+    if (actual.duty !== expected.duty) return "duty";
+  } else if (channel === 2) {
+    const same =
+      actual.wave.length === expected.wave.length &&
+      actual.wave.every((value, i) => value === expected.wave[i]);
+    if (!same) return "wave";
+  } else if (actual.noiseMode !== expected.noiseMode) {
+    return "noiseMode";
+  }
+  return null;
+}
