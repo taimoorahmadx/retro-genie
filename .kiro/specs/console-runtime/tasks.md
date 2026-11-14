@@ -228,7 +228,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 11.3, 11.6, 11.7_
 
-- [ ] 9.6 Write property test CR-P20: borrow and give back
+- [x] 9.6 Write property test CR-P20: borrow and give back
   - In `src/audio/sequencer.prop.test.ts` (same file as 9.5), with `arbSoundBank` and `arbSfxLog`.
   - Check: passes.
   - _Requirements: 11.3, 11.4, 11.5_
