@@ -15,9 +15,10 @@ TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/console-runtime/tasks.md`. P
 1. Call `task_update` with TASKS, task X, status `in_progress`.
 2. Invoke the custom agent `spec-test-writer` with the prompt "Task ID: X". If it is not available, stop and tell the user to type "do task X" in the orchestrator chat. Do not fall back to a built-in agent.
 3. If its final message starts with `QUESTION:`, relay the question to the user and stop.
+   - Stay in your role: you only call `task_update`, read files, run `invoke_sub_agent` for `spec-test-writer` and `spec-implementer`, and write the run log. Never edit source or test files yourself, and never call any other agent (`spec-task-execution` and the other built-in agents included). If something fails that the steps below do not cover, stop and report it to the user.
 4. Invoke the custom agent `spec-implementer` with the prompt "Task ID: X" plus the test writer's final message (commit sha and test paths). After it returns, read `/home/user/Desktop/retro-genie/.agents/tasks/spec-task-impl/result.json`.
    - If it says `PASSED`, go to step 5.
-   - If its final message starts with `QUESTION:`, relay the question and stop.
+   - If its final message starts with `QUESTION:` and says a test file fails lint (or typecheck), invoke `spec-test-writer` once with the prompt "Task ID: X. Fix the lint errors in your own test files: <paste the question>. Commit only those files." Then invoke `spec-implementer` again. This does not count as a failed attempt. Any other `QUESTION:`: relay it and stop.
    - If it says `FAILED`, invoke `spec-implementer` again, up to 3 attempts in total. After 3 failed attempts, set the task back to `not_started` with `task_update` and the error, then tell the user that the task needs escalation to Sonnet 5.5 or Opus 5.5, as `model-routing.md` says.
 5. Do the steps in 'Logging every run' below, then call `task_update` with status `completed`.
 

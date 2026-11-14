@@ -227,3 +227,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The same defect needed two runs to get a prompt fix. The fix is unverified until the next task runs through the button path.
 - **Evidence:** commit 209bcfd; `.kiro/agents/spec-test-writer.md`, `.kiro/agents/spec-implementer.md`.
 - **Judge questions:** Q2, Q5
+### #022 · 2026-11-14 · Correction: button chat improvised with a built-in agent, steering now forbids it
+- **Surface:** Kiro IDE · orchestrator chat · claude-sonnet-5.5
+- **Features:** [steering] [workflow] [agent] [correction]
+- **Goal:** Make the task button path and the workflow behave the same, and stop the button chat from fixing failures on its own before testing task 3.2.
+- **What happened:** In 3.1 the test writer left banned `**` operators, as in 2.2. The agent prompts were patched in ec3b790, but the button chat had already called the built-in `spec-task-execution`, which edited a test file (209bcfd). Changes: `task-workflow-trigger.md` path B now says the chat only calls `task_update`, reads files, runs the two custom agents and logs, never edits files or calls another agent; a lint `QUESTION:` from the implementer now goes back to `spec-test-writer` and does not count as a failed attempt. The workflow file's test and implement prompts got the same lint and typecheck rules the agents have. The 3.1 ledger row now notes the built-in agent fix.
+- **Went wrong / surprised us:** Fixing only the agent files missed two other places that carry the same rules: the steering and the workflow prompts. The model each sub-agent ran on is still unverified.
+- **Evidence:** `.kiro/steering/task-workflow-trigger.md`, `.kiro/workflows/spec-task-tdd.workflow.json`, `docs/kiro/spec-task-runs.md`. `tasks.meta.json` does have a 3.1 entry. Screenshot needed: the IDE's model display for each sub-agent during 3.2.
+- **Judge questions:** Q5 (steering scoped by role), Q2 (custom agents), Q3/Q4 (traceable runs)
