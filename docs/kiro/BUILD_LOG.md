@@ -377,3 +377,15 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** `execute_bash` returned `Exit Code: -1` and `control_bash_process` could not be loaded, so checks ran as background jobs with polled logs. My first tsc run used the wrong working directory (exit 127) and was rerun from the package.
 - **Evidence:** commits a450c48, b8a9b50; `docs/kiro/spec-task-runs.md` (5.1 row).
 - **Judge questions:** Q2, Q4
+### #035 · 2026-11-14 · Correction: terminal profile broke exit-code capture
+- **Surface:** Kiro IDE · orchestrator chat · session type: vibe (diagnosis and fix, no workflow) · model: claude-sonnet-5.5
+- **Features:** [correction] [steering]
+- **Goal:** Find why agent shell commands reported `Exit Code: -1` even when they succeeded, and fix it.
+- **What happened:**
+  - Kiro's default terminal profile (`JavaSE-21 LTS`, in user `settings.json`) started bash with `--rcfile` pointing at a file under the `Code/` folder that does not exist. Kiro could not inject its shell integration, so `VSCODE_SHELL_INTEGRATION` was empty and the tool never received exit codes.
+  - Fix: the `bash` profile now uses `/bin/bash` with no args, and it is the default. Verified after an IDE restart: `VSCODE_SHELL_INTEGRATION=1`, the shell starts with `--init-file`, and `true`/`false` return the expected codes through the tool as `Exit Code: 0`.
+  - Steering: `shell-command-usage.md` now says `-1` means "not captured," not "failed," and points to the `EXIT=` marker.
+- **Went wrong / surprised us:** Gemini's first explanation (a Kiro telemetry bug, or `.bashrc` prompt conflicts) was wrong. The `.bashrc` was never loaded in that shell. The cost: the `bash` profile lost its Java 25 `JAVA_HOME`, which the user does not need. The settings backup was deleted after the fix was confirmed.
+- **Evidence:** `~/.config/Kiro/User/settings.json` (user settings, not in the repo); `.kiro/steering/shell-command-usage.md`. Screenshot needed: none.
+- **Judge questions:** Q1 (an IDE terminal setting broke the agent's tool), Q5 (steering corrected for the real cause)
+- Task 5.2 (CR-P13 mask reduction and edges): test writer spec-test-writer (configured Opus 5.5), implementer spec-implementer (configured Haiku 5.5), 1 attempt, no escalation. Tests 233/233, tsc clean, biome clean. Commit cfb39ef.
