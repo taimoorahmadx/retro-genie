@@ -440,3 +440,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Not tested yet. The Path A hand-off (answering a paused workflow step with `send_message`) is unverified, and the new agent may not show up until a new session. The workflow JSON was left alone: it still pauses on a question, and the orchestrator does the routing. The task 7.1 stop came from missing export names in the task text, so the clarifier treats the symptom. Fixing the task entries is still worth doing.
 - **Evidence:** `.kiro/agents/spec-clarifier.md`, `.kiro/steering/task-workflow-trigger.md`, `.kiro/steering/model-routing.md`, `.kiro/settings/permissions.yaml`.
 - **Judge questions:** Q2, Q5, Q4
+
+- 2026-11-14 | spec task 7.2 | tests: claude-opus-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED (CR-P12, 5 tests; added arbGlyphText to testing/arbitraries.ts)

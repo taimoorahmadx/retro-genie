@@ -153,7 +153,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: test passes; the human reviews the `font-preview` output (screenshot needed: font preview).
   - _Requirements: 6.1, 6.2, 6.5_
 
-- [ ] 7.2 Write property test CR-P12: text to glyphs
+- [x] 7.2 Write property test CR-P12: text to glyphs
   - In `font.prop.test.ts`, with `arbGlyphText`.
   - Check: passes.
   - _Requirements: 6.3, 6.4_

@@ -252,6 +252,18 @@
         "chatSessionId": "sess_9fb69356-8d31-44e8-b386-efc4de755290",
         "timestamp": 1794679989722
       }
+    ],
+    "7.2 Write property test CR-P12: text to glyphs": [
+      {
+        "executionId": "bbcd984e-c17e-4bf6-8134-7b31cb1304c8",
+        "chatSessionId": "sess_9a3b36d6-3f02-494a-923a-bc0e64971e6c",
+        "timestamp": 1794681812156
+      },
+      {
+        "executionId": "bbcd984e-c17e-4bf6-8134-7b31cb1304c8",
+        "chatSessionId": "sess_9a3b36d6-3f02-494a-923a-bc0e64971e6c",
+        "timestamp": 1794682061012
+      }
     ]
   }
 }
