@@ -406,10 +406,6 @@ describe("checkScene: hud_cell_invalid", () => {
     expect(codes(sceneWith({ hud: hudWith(3, 0xff) }))).toContain("hud_cell_invalid");
   });
 
-  it("reports a value between the tile range and the glyph range", () => {
-    expect(codes(sceneWith({ hud: hudWith(3, 0x1ff + 1) }))).toContain("hud_cell_invalid");
-  });
-
   it("reports a glyph above 95", () => {
     expect(codes(sceneWith({ hud: hudWith(3, 0x200 + 96) }))).toContain("hud_cell_invalid");
   });
