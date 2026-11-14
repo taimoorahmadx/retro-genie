@@ -180,6 +180,18 @@
         "chatSessionId": "sess_d0576fb0-98bc-448a-a5b0-6017a54e44be",
         "timestamp": 1794675284160
       }
+    ],
+    "5.4 Write property test CR-P14: latch model": [
+      {
+        "executionId": "28dbb5be-1beb-4ebb-8ab6-a5468fcb0792",
+        "chatSessionId": "sess_bf46041e-9b7a-4de0-a55c-06438804292e",
+        "timestamp": 1794676792346
+      },
+      {
+        "executionId": "28dbb5be-1beb-4ebb-8ab6-a5468fcb0792",
+        "chatSessionId": "sess_bf46041e-9b7a-4de0-a55c-06438804292e",
+        "timestamp": 1794677035312
+      }
     ]
   }
 }

@@ -112,7 +112,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `input-latch.test.ts` passes.
   - _Requirements: 7.4, 7.5, 7.6_
 
-- [ ] 5.4 Write property test CR-P14: latch model
+- [x] 5.4 Write property test CR-P14: latch model
   - In `input-latch.prop.test.ts`.
   - Check: passes.
   - _Requirements: 7.4, 7.5, 7.6_
