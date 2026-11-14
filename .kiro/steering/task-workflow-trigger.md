@@ -22,36 +22,42 @@ TASKS = `.kiro/specs/console-runtime/tasks.md`. Build the list yourself by readi
 Run the tasks **one at a time, in order**, each through the full per-task path below (A or B, whichever you have). Never run two tasks at once, because each task depends on the one before it. Do not start the next task until the current one is finished: on Path A, wait for the run's completion notification; on Path B, wait until step 7 is done.
 
 Stop the whole batch, and report the task ID and the reason, when any task:
-- ends with a `QUESTION:` message,
+- ends with a `QUESTION:` message that the clarifier could not settle (`NEEDS_HUMAN:` or budget used up),
 - fails 3 implementation attempts (escalation needed),
 - fails the step 5 checks, or
 - hits a failure the steps do not cover.
 
 Do not skip a failed task and continue with the next one. When the batch ends, report which tasks passed, which stopped it, and which were not started.
 
-## Test writer questions
-A `QUESTION:` from `spec-test-writer` or `spec-test-writer-simple` goes to the custom agent `spec-clarifier` (Sonnet 5.5) before it goes to the human. Allow **one** clarifier call per task.
-1. Invoke `spec-clarifier` with the prompt "Task ID: X. Question: <the exact question text>".
-2. If it answers with `ANSWER:`, invoke the same test writer again with "Task ID: X. Binding clarification from the spec clarifier: <the answer>. Use these names and values exactly." This does not count as a failed attempt.
+## Questions from the test writer or the implementer
+A `QUESTION:` from `spec-test-writer`, `spec-test-writer-simple`, or `spec-implementer` goes to the custom agent `spec-clarifier` (Sonnet 5.5) before it goes to the human. Allow up to **3** clarifier calls per task, counted across all agents. Answered questions never count as failed implementation attempts.
+1. Invoke `spec-clarifier` with the prompt "Task ID: X. Asked by: <test writer | implementer>. Question: <the exact question text>".
+2. If it answers with `ANSWER:`, act on the answer:
+   - **Test writer question:** invoke the same test writer again with "Task ID: X. Binding clarification from the spec clarifier: <the answer>. Use these names and values exactly."
+   - **Implementer question, answer says the spec or design means the implementer should change code:** invoke `spec-implementer` again with "Task ID: X. Binding clarification from the spec clarifier: <the answer>."
+   - **Implementer question, answer says a test is wrong:** invoke the test writer that wrote it (`spec-test-writer` if the task names a `CR-P` property, else `spec-test-writer-simple`) with "Task ID: X. Fix your own test file(s) as the spec clarifier decided: <the answer>. Change only what the answer names, commit only those files, and reply with the new commit sha. Do not modify source files." Then invoke `spec-implementer` again with the new commit sha and "An uncommitted or existing source file may already exist; reuse it."
 3. If it answers with `NEEDS_HUMAN:`, relay its reason and decision to the user and stop.
-4. If the test writer asks a **second** question on the same task, even after an answer, do not call the clarifier again. Relay the question to the user and stop.
-5. The clarifier logs each resolution to `docs/kiro/BUILD_LOG.md` itself. Mention in the final report that the clarifier answered, with its one-line answer, so the human can review it.
-This covers test writer questions only. A `QUESTION:` from `spec-implementer` (for example "a test looks wrong") still goes to the human, except the lint case in step 4.
+4. If the 3-call budget is used up, relay the next question to the user and stop.
+5. The clarifier logs each resolution to `docs/kiro/BUILD_LOG.md` itself. Mention in the final report each clarifier answer in one line, so the human can review them.
+
+Always go to the human, without calling the clarifier, when the question is about: a license, security or kids' safety, a new dependency, a product or gameplay choice, a change to a limit, format, or public API shape, or an edit to `requirements.md`, `design.md`, `decisions.md`, or `tasks.md`. The clarifier also answers `NEEDS_HUMAN:` for these, and for any test dispute where the spec does not clearly say which side is wrong.
+
+The lint or typecheck failure of a test file is not a clarifier case: use step 4 of Path B (the test writer fixes its own file, no clarifier call).
 
 ## Path A: you have the `run_workflow` tool (orchestrator chat)
 Launch the workflow at `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` with the task ID as its input. For a batch, launch it for the first task in the list, and launch the next task only after the previous run reports success. Use the run label "spec-task-tdd-X", with X replaced by the task ID. Tell the user the run has started and that progress will arrive as notifications.
-If the `write_tests` step reports a question (a `warning` notification), follow "Test writer questions" above: run the custom agent with `run_workflow` and `workflowPath: "agent://spec-clarifier"` and the prompt "Task ID: X. Question: <the question>", then answer the paused step by calling `send_message` with that step's session id and the clarifier's answer. Do this once per task; for a second question, or a `NEEDS_HUMAN:` answer, ask the user.
+If the `write_tests` step reports a question (a `warning` notification), follow "Test writer questions" above: run the custom agent with `run_workflow` and `workflowPath: "agent://spec-clarifier"` and the prompt "Task ID: X. Question: <the question>", then answer the paused step by calling `send_message` with that step's session id and the clarifier's answer. Follow the same 3-call budget and `NEEDS_HUMAN:` rules; when the budget is used up or the answer is `NEEDS_HUMAN:`, ask the user.
 
 ## Path B: no `run_workflow`, but you have `invoke_sub_agent` (task button chat)
 TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/console-runtime/tasks.md`. Pass `specTask: { taskId: "X", tasksFilePath: TASKS }` on every `invoke_sub_agent` call. If a call is rejected because of `specTask`, retry it once without `specTask` and note this in the final report.
 
 1. Call `task_update` with TASKS, task X, status `in_progress`. If `task_update` is not available in this session, do not stop: continue, tick the task's checkbox in TASKS yourself in the logging step, and say in the final report that `task_update` was missing.
 2. Read the task's entry in TASKS. If it names a `CR-P` property, invoke the custom agent `spec-test-writer`; otherwise invoke `spec-test-writer-simple`. Prompt for both: "Task ID: X". If it is not available, stop and tell the user to type "do task X" in the orchestrator chat. Do not fall back to a built-in agent.
-3. If its final message starts with `QUESTION:`, follow "Test writer questions" below.
+3. If its final message starts with `QUESTION:`, follow "Questions from the test writer or the implementer" above.
    - Stay in your role: you only call `task_update`, read files, run `invoke_sub_agent` for `spec-test-writer`, `spec-clarifier` and `spec-implementer`, and write the run log. Never edit source or test files yourself, and never call any other agent (`spec-task-execution` and the other built-in agents included). If something fails that the steps below do not cover, stop and report it to the user.
 4. Invoke the custom agent `spec-implementer` with the prompt "Task ID: X" plus the test writer's final message (commit sha and test paths). After it returns, read `/home/user/Desktop/retro-genie/.agents/tasks/spec-task-impl/result.json`.
    - If it says `PASSED`, go to step 5.
-   - If its final message starts with `QUESTION:` and says a test file fails lint (or typecheck), invoke `spec-test-writer` once with the prompt "Task ID: X. Fix the lint errors in your own test files: <paste the question>. Commit only those files." Then invoke `spec-implementer` again. This does not count as a failed attempt. Any other `QUESTION:`: relay it and stop.
+   - If its final message starts with `QUESTION:` and says a test file fails lint (or typecheck), invoke `spec-test-writer` once with the prompt "Task ID: X. Fix the lint errors in your own test files: <paste the question>. Commit only those files." Then invoke `spec-implementer` again. This does not count as a failed attempt, and uses no clarifier call. Any other `QUESTION:`: follow "Questions from the test writer or the implementer" above.
    - If it says `FAILED`, invoke `spec-implementer` again, up to 3 attempts in total. After 3 failed attempts, set the task back to `not_started` with `task_update` and the error, then tell the user that the task needs escalation to Sonnet 5.5 or Opus 5.5, as `model-routing.md` says.
 5. Verify before you complete: run `npx vitest run` in the task's package, then `tsc -p tsconfig.json` in that package (`../../node_modules/.bin/tsc`), then `node_modules/.bin/biome check <package>/src` from the repo root. How to run them, because `execute_bash` returns `Exit Code: -1` with no output for commands longer than a few seconds:
    - First try `load_resource` with `tool::control_bash_process` and `tool::get_process_output`, then call them through `tool_call`. Start each command with `cwd` set, and read its output until it finishes.
