@@ -15,7 +15,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
 | Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | planned | |
-| Custom agents | Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | planned | |
+| Custom agents | `spec-test-writer` (Opus) and `spec-implementer` (Haiku) run spec tasks from the task button; planned: Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | in use (button run untested) | #018 |
 | Workflows | design-and-review run for the architecture; later multi-step implement-and-review runs | in use | #003 |
 | Kiro IDE | spec and steering work | in use | #001 |
 | Agent skills | `architecture-diagram` from `microsoft/github-copilot-modernization`, installed project-scoped; its Mermaid rules shape every diagram in `docs/architecture.md` | in use | #002, #003 |

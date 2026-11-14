@@ -193,3 +193,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The orchestrator suggested using the task button for later tasks. Entry #016 says the button opens a chat that cannot launch workflows, so that advice does not work. Typed "do task X" remains the way to run the workflow.
 - **Evidence:** commits de2a079, 97d2ea0, 64c41cb; `tasks.meta.json` has no 2.1 key.
 - **Judge questions:** Q4 (spec task evidence), Q1 (surface differences)
+### #018 · 2026-11-14 · Task button runs the TDD split through two custom agents
+- **Surface:** Kiro IDE · orchestrator chat (vibe) · claude-opus-5.5
+- **Features:** [agent] [steering] [workflow] [correction]
+- **Goal:** Make the Kiro task button run spec tasks with the Opus-tests and Haiku-implementation split, so tasks get the IDE's own record and our TDD evidence.
+- **What happened:** We clicked the button on 2.2 and asked the chat what tools it had. It had `invoke_sub_agent` and `task_update` but no `run_workflow`, which confirms #016. The Kiro docs say custom agents in `.kiro/agents/` can run as sub-agents and that an agent config has a `model` field. Added `.kiro/agents/spec-test-writer.md` (model `claude-opus-5.5`) and `.kiro/agents/spec-implementer.md` (model `claude-haiku-5.5`), with the same instructions as the workflow steps. Rewrote `.kiro/steering/task-workflow-trigger.md` with two paths: A, the orchestrator launches the workflow; B, the button chat calls the two agents, retries the implementer up to 3 times, and calls `task_update`. Added the run ledger `docs/kiro/spec-task-runs.md`, with a backfilled 2.1 row, and made the workflow's `log_run` step add a row to it.
+- **Went wrong / surprised us:** The docs don't say whether a sub-agent runs on its own `model` setting. The 2.2 button chat's `task_get` showed an execution that `tasks.meta.json` didn't have, so the IDE seems to keep its own store and write it to the file later. Path B has not been run yet.
+- **Evidence:** the files above (commit with this entry). Screenshot needed: the 2.2 button run showing the sub-agents' models, and `tasks.meta.json` after it ends.
+- **Judge questions:** Q2 (custom agents with pinned models), Q5 (steering that changes by surface), Q1 (button chat vs orchestrator tools), Q4 (traceable spec task runs)
