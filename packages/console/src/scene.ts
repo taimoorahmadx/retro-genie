@@ -69,7 +69,12 @@ export function hudGlyph(g: number): number {
 
 // Returns a copy. Text is clipped at the row end rather than wrapped, so a line of text
 // never lands on the row below it.
-export function withHudText(hud: Uint16Array, col: number, row: number, text: string): Uint16Array {
+export function withHudText(
+  hud: Uint16Array,
+  col: number,
+  row: number,
+  text: string,
+): Uint16Array<ArrayBuffer> {
   const out = new Uint16Array(hud);
   if (row < 0 || row >= LIMITS.screenTilesY) {
     return out;
