@@ -105,7 +105,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 7.2, 7.3, 7.8_
 
-- [ ] 5.3 Add the input latch in `input-latch.ts`
+- [x] 5.3 Add the input latch in `input-latch.ts`
   - Add `emptyLatch`, `latchDown`, `latchUp`, `latchReleaseAll`, and `latchSample`.
   - Unit tests: a tap inside one frame, a hold across frames, two keys for one button, a finger sliding between buttons, and key auto-repeat.
   - Add `arbLatchScript` to the arbitraries.
