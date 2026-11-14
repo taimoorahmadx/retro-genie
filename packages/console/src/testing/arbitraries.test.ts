@@ -614,69 +614,97 @@ describe("arbBackgroundScene", () => {
 
 describe("arbCrowdedScene", () => {
   const scenes = lazy(() => sample(arbCrowdedScene));
-  it("yields 0..80 sprites at integer positions x -16..175 and y -16..159", () => {
-    for (const scene of scenes()) {
-      expect(scene.sprites.length).toBeLessThanOrEqual(80);
-      for (const s of scene.sprites) {
-        expect(Number.isInteger(s.x)).toBe(true);
-        expect(Number.isInteger(s.y)).toBe(true);
-        expect(s.x).toBeGreaterThanOrEqual(-16);
-        expect(s.x).toBeLessThanOrEqual(175);
-        expect(s.y).toBeGreaterThanOrEqual(-16);
-        expect(s.y).toBeLessThanOrEqual(159);
-        expect(typeof s.flipX).toBe("boolean");
-        expect(typeof s.flipY).toBe("boolean");
+  it(
+    "yields 0..80 sprites at integer positions x -16..175 and y -16..159",
+    () => {
+      for (const scene of scenes()) {
+        expect(scene.sprites.length).toBeLessThanOrEqual(80);
+        for (const s of scene.sprites) {
+          expect(Number.isInteger(s.x)).toBe(true);
+          expect(Number.isInteger(s.y)).toBe(true);
+          expect(s.x).toBeGreaterThanOrEqual(-16);
+          expect(s.x).toBeLessThanOrEqual(175);
+          expect(s.y).toBeGreaterThanOrEqual(-16);
+          expect(s.y).toBeLessThanOrEqual(159);
+          expect(typeof s.flipX).toBe("boolean");
+          expect(typeof s.flipY).toBe("boolean");
+        }
       }
-    }
-  });
-  it("uses a bank of 1..16 tiles and sprite tiles that exist in it", () => {
-    for (const scene of scenes()) {
-      expect(scene.tiles.length % LIMITS.tileBytes).toBe(0);
-      const count = tileCountOf(scene);
-      expect(count).toBeGreaterThanOrEqual(1);
-      expect(count).toBeLessThanOrEqual(16);
-      for (const s of scene.sprites) {
-        expect(Number.isInteger(s.tile)).toBe(true);
-        expect(s.tile).toBeGreaterThanOrEqual(0);
-        expect(s.tile).toBeLessThan(count);
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "uses a bank of 1..16 tiles and sprite tiles that exist in it",
+    () => {
+      for (const scene of scenes()) {
+        expect(scene.tiles.length % LIMITS.tileBytes).toBe(0);
+        const count = tileCountOf(scene);
+        expect(count).toBeGreaterThanOrEqual(1);
+        expect(count).toBeLessThanOrEqual(16);
+        for (const s of scene.sprites) {
+          expect(Number.isInteger(s.tile)).toBe(true);
+          expect(s.tile).toBeGreaterThanOrEqual(0);
+          expect(s.tile).toBeLessThan(count);
+        }
       }
-    }
-  });
-  it("has no background and no HUD, and a backdrop of 0..3", () => {
-    for (const scene of scenes()) {
-      expect(scene.background).toBeUndefined();
-      expect(scene.hud).toBeUndefined();
-      expect(Number.isInteger(scene.backdrop)).toBe(true);
-      expect(scene.backdrop).toBeGreaterThanOrEqual(0);
-      expect(scene.backdrop).toBeLessThanOrEqual(3);
-    }
-  });
-  it("only ever raises the two sprite-limit warnings in checkScene", () => {
-    const allowed: SceneIssueCode[] = ["sprites_over_screen_limit", "sprites_over_line_limit"];
-    for (const scene of scenes()) {
-      for (const issue of checkScene(scene)) {
-        expect(allowed).toContain(issue.code);
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "has no background and no HUD, and a backdrop of 0..3",
+    () => {
+      for (const scene of scenes()) {
+        expect(scene.background).toBeUndefined();
+        expect(scene.hud).toBeUndefined();
+        expect(Number.isInteger(scene.backdrop)).toBe(true);
+        expect(scene.backdrop).toBeGreaterThanOrEqual(0);
+        expect(scene.backdrop).toBeLessThanOrEqual(3);
       }
-    }
-  });
-  it("puts more than 40 sprites in at least 5% of scenes", () => {
-    const list = scenes();
-    const over = list.filter((s) => s.sprites.length > LIMITS.spritesPerScreen).length;
-    expect(over / list.length).toBeGreaterThanOrEqual(0.05);
-  });
-  it("puts more than 10 eligible sprites on one line, among the first 40, in at least 5% of scenes", () => {
-    const list = scenes();
-    const crowded = list.filter((s) => maxEligibleOnALine(s) > LIMITS.spritesPerLine).length;
-    expect(crowded / list.length).toBeGreaterThanOrEqual(0.05);
-  });
-  it("sometimes clusters many sprites in a narrow y band", () => {
-    const clustered = scenes().some((s) => {
-      if (s.sprites.length <= LIMITS.spritesPerLine) return false;
-      const ys = s.sprites.map((sp) => sp.y);
-      return Math.max(...ys) - Math.min(...ys) <= 32;
-    });
-    expect(clustered).toBe(true);
-  });
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "only ever raises the two sprite-limit warnings in checkScene",
+    () => {
+      const allowed: SceneIssueCode[] = ["sprites_over_screen_limit", "sprites_over_line_limit"];
+      for (const scene of scenes()) {
+        for (const issue of checkScene(scene)) {
+          expect(allowed).toContain(issue.code);
+        }
+      }
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "puts more than 40 sprites in at least 5% of scenes",
+    () => {
+      const list = scenes();
+      const over = list.filter((s) => s.sprites.length > LIMITS.spritesPerScreen).length;
+      expect(over / list.length).toBeGreaterThanOrEqual(0.05);
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "puts more than 10 eligible sprites on one line, among the first 40, in at least 5% of scenes",
+    () => {
+      const list = scenes();
+      const crowded = list.filter((s) => maxEligibleOnALine(s) > LIMITS.spritesPerLine).length;
+      expect(crowded / list.length).toBeGreaterThanOrEqual(0.05);
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
+  it(
+    "sometimes clusters many sprites in a narrow y band",
+    () => {
+      const clustered = scenes().some((s) => {
+        if (s.sprites.length <= LIMITS.spritesPerLine) return false;
+        const ys = s.sprites.map((sp) => sp.y);
+        return Math.max(...ys) - Math.min(...ys) <= 32;
+      });
+      expect(clustered).toBe(true);
+    },
+    SAMPLE_TIMEOUT_MS,
+  );
 });
 
 describe("arbAnyScene", () => {
