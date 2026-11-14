@@ -285,3 +285,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** #023 required the checks without checking that the button chat could run them. Whether the button chat can load `control_bash_process` with `load_resource` is unconfirmed.
 - **Evidence:** `.kiro/steering/task-workflow-trigger.md`; test commit d5ff1d8.
 - **Judge questions:** Q5, Q4
+
+### #027 · 2026-11-14 · Spec task 3.4: trig identity property tests (CR-P16, button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (opus-5.5, haiku-5.5), not confirmed at runtime
+- **Features:** [spec] [pbt] [agent]
+- **Goal:** Write the CR-P16 trig identity property test in `fx-trig.prop.test.ts`, then run it against the existing `fx-trig.ts`.
+- **What happened:** The test writer committed `packages/console/src/fx-trig.prop.test.ts` (d5ff1d8) with six property tests at 1,000 runs each: period, cosine as a shifted sine, half-turn negation, mirror symmetry, range, and the sum-of-squares bound. The implementer passed on attempt 1 without changing any file, because `fx-trig.ts` from 3.3 already satisfied the tests. The user then ran `npx vitest run` (116 of 116 passed) and `tsc -p tsconfig.json` (clean) in a terminal.
+- **Went wrong / surprised us:** In this chat the shell tool returned exit -1 with no output for vitest and tsc, and the process tools were not in the catalogue, so the orchestrator could not run the checks. Its first attempt correctly left 3.4 in progress. The user ran the checks and confirmed them, which allowed completion. Biome passed on `packages/console/src` (14 files). The test writer and implementer commits did not include the IDE-written `tasks.meta.json`, which stays uncommitted.
+- **Evidence:** commit d5ff1d8; `packages/console/src/fx-trig.prop.test.ts`; `docs/kiro/spec-task-runs.md` (3.4 row).
+- **Judge questions:** Q7 (property test for trig identities), Q2 (custom agents), Q4 (check before completion)

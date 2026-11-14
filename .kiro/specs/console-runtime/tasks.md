@@ -63,7 +63,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: test passes, and `pnpm lint` shows no banned `Math` call in `src`.
   - _Requirements: 8.4, 8.5_
 
-- [ ] 3.4 Write property test CR-P16: trig identities
+- [x] 3.4 Write property test CR-P16: trig identities
   - In `fx-trig.prop.test.ts`.
   - Check: passes.
   - _Requirements: 8.4_
