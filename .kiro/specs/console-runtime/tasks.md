@@ -39,7 +39,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: test passes.
   - _Requirements: 1.1, 1.2, 1.3_
 
-- [~] 2.2 Add the base arbitraries
+- [x] 2.2 Add the base arbitraries
   - In `src/testing/arbitraries.ts`: `arbShade`, `arbInt32` (biased to edges and the 2^26 boundaries), `arbU32`, `arbBytes(n)`, `arbButtons`, and `arbButtonLog`.
   - Check: a smoke test samples each one and checks its range.
   - _Requirements: 7.2, 8.2, 9.1, 12.2_

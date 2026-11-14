@@ -9,3 +9,4 @@ This file has one row per spec task run, so you can trace each task from its tes
 | Date | Task | Path | Run / session ID | Tests model | Impl model | Attempts | Escalation | Test commit | Impl commit | Result |
 |---|---|---|---|---|---|---|---|---|---|---|
 | 2026-11-14 | 2.1 | workflow | wf_0daf094265682ba0 | claude-opus-5.5 | claude-haiku-5.5 | 1 | no | de2a079 | 97d2ea0 | PASSED |
+| 2026-11-14 | 2.2 | button | sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d | opus-5.5 (configured) | haiku-5.5 (configured) | 1, then a Sonnet lint fix | yes (lint fix by Sonnet 5.5) | 357f0e7 | db4539f, 2d8d230 | PASSED |

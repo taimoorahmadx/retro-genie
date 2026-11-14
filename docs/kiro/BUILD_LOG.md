@@ -201,3 +201,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The docs don't say whether a sub-agent runs on its own `model` setting. The 2.2 button chat's `task_get` showed an execution that `tasks.meta.json` didn't have, so the IDE seems to keep its own store and write it to the file later. Path B has not been run yet.
 - **Evidence:** the files above (commit with this entry). Screenshot needed: the 2.2 button run showing the sub-agents' models, and `tasks.meta.json` after it ends.
 - **Judge questions:** Q2 (custom agents with pinned models), Q5 (steering that changes by surface), Q1 (button chat vs orchestrator tools), Q4 (traceable spec task runs)
+
+### #019 · 2026-11-14 · Spec task 2.2: base arbitraries, first run through the button path
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models as configured in the agent files (opus-5.5, haiku-5.5), not confirmed at runtime; Sonnet 5.5 for the lint fix
+- **Features:** [spec] [agent] [correction] [bug-caught]
+- **Goal:** Add `arbShade`, `arbInt32`, `arbU32`, `arbBytes`, `arbButtons`, `arbButtonLog` in `packages/console/src/testing`.
+- **What happened:** The test writer committed `arbitraries.test.ts` (357f0e7, 14 tests). The implementer added `arbitraries.ts` and `testing/index.ts` on attempt 1 (db4539f) and reported PASSED. No correctness property IDs are covered yet; this task only supplies generators. The first `tasks.md` update failed because the button needs the full task id, "2.2 Add the base arbitraries".
+- **Went wrong / surprised us:** The implementer's PASSED did not include a lint run. `biome check` found 13 errors: the determinism rule bans `**` (used in both the implementation and the test file), plus import order and formatting. Sonnet 5.5 replaced `**` with literals and a shift, ran `biome check --write`, and committed 2d8d230. It also edited the test file, which the implementer rules forbid, because the test itself failed the lint. `tsc --noEmit` is still unverified. `execute_bash` returned no output, so results were read from redirected log files. `task_get` showed a 2.2 execution that `tasks.meta.json` lacked (see #018).
+- **Evidence:** commits 357f0e7, db4539f, 2d8d230; `docs/kiro/spec-task-runs.md`. Screenshot needed: the button chat showing the spec-test-writer and spec-implementer calls.
+- **Judge questions:** Q2 (custom agents ran as sub-agents), Q4 (spec task with a traceable commit trail), Q5 (steering did not cover lint before "PASSED")

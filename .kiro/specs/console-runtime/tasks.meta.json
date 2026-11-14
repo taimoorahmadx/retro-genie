@@ -36,6 +36,28 @@
         "chatSessionId": "sess_9d493cfc-d2f7-4df1-aebd-40cf2692a442",
         "timestamp": 1794643315943
       }
+    ],
+    "2.2 Add the base arbitraries": [
+      {
+        "executionId": "aaee8559-2914-410d-b239-f5cb8cd39632",
+        "chatSessionId": "sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d",
+        "timestamp": 1794651735826
+      },
+      {
+        "executionId": "aaee8559-2914-410d-b239-f5cb8cd39632",
+        "chatSessionId": "sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d",
+        "timestamp": 1794651986900
+      },
+      {
+        "executionId": "aaee8559-2914-410d-b239-f5cb8cd39632",
+        "chatSessionId": "sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d",
+        "timestamp": 1794652014700
+      },
+      {
+        "executionId": "5f12bb3b-d8eb-493c-84d9-27169102a260",
+        "chatSessionId": "sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d",
+        "timestamp": 1794652209392
+      }
     ]
   }
 }
