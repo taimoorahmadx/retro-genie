@@ -219,3 +219,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Same defect as #019. `fx.test.ts` uses `**` in 15 places, which the determinism lint bans, so `biome check` fails on the test file. The test writer does not know the lint rule, and the implementer may not edit tests. Not fixed in this run. Suggest a steering or agent-prompt note: tests must use literals or shifts instead of `**`. The first `task_update` also needed the full task id.
 - **Evidence:** commits 7f6b29c, 8247bd2; `docs/kiro/spec-task-runs.md`.
 - **Judge questions:** Q2, Q4, Q5
+### #021 · 2026-11-14 · Correction: determinism lint failure repeated in 3.1, agent prompts changed
+- **Surface:** Kiro IDE · orchestrator chat (vibe) · stronger model for the test edit
+- **Features:** [correction] [agent] [steering]
+- **Goal:** Fix the biome failure in `fx.test.ts` and stop the test writer and implementer from repeating it.
+- **What happened:** The 3.1 lint failure (15 uses of `**` in `fx.test.ts`) repeated the 2.2 failure from #019. A stronger model replaced the `**` with numeric literals (209bcfd) and kept all 37 tests passing. `spec-test-writer.md` now lists what the determinism plugin and `biome.json` ban and requires `biome check` on its test files before committing. `spec-implementer.md` now requires `biome check` and the package typecheck (`tsc -p tsconfig.json` in `packages/console`) before it commits and writes `PASSED`, and ends with `QUESTION:` if a test file fails lint.
+- **Went wrong / surprised us:** The same defect needed two runs to get a prompt fix. The fix is unverified until the next task runs through the button path.
+- **Evidence:** commit 209bcfd; `.kiro/agents/spec-test-writer.md`, `.kiro/agents/spec-implementer.md`.
+- **Judge questions:** Q2, Q5
