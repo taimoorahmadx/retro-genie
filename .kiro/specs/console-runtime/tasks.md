@@ -166,7 +166,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `scene.test.ts` passes.
   - _Requirements: 4.4, 4.7, 5.7, 5.8_
 
-- [ ] 8.2 Add the scene arbitraries
+- [x] 8.2 Add the scene arbitraries
   - Add to `src/testing/arbitraries.ts` and re-export from `src/testing/index.ts`: `arbSpritePos`, `arbOnScreenPos16`, `arbOverlappingPair`, `arbHud`, `arbBackgroundScene`, `arbScroll`, `arbOffset`, `arbCrowdedScene` (often more than 40 sprites and more than 10 on a line), and `arbAnyScene` (includes broken references, non-integers, extreme values, and malformed HUD and background).
   - Also re-export `arbGlyphText` from `src/testing/index.ts`. Task 7.2 added it to `arbitraries.ts` but not to the index.
   - Check: a smoke test in `src/testing/arbitraries.test.ts` samples each one.
