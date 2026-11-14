@@ -69,9 +69,7 @@ describe("PALETTES", () => {
   });
 
   it("has the colors from art-style.md for every palette", () => {
-    for (let i = 0; i < EXPECTED.length; i++) {
-      expect(Array.from(PALETTES[i].colors)).toEqual(EXPECTED[i].colors);
-    }
+    expect(PALETTES.map((p) => Array.from(p.colors))).toEqual(EXPECTED.map((e) => e.colors));
   });
 
   it("has one color per shade, each an integer from 0x000000 to 0xFFFFFF", () => {

@@ -279,11 +279,17 @@ describe("arbFramebuffer", () => {
     for (const fb of sample(arbFramebuffer, 20)) {
       expect(fb).toBeInstanceOf(Uint8Array);
       expect(fb.length).toBe(LIMITS.framebufferSize);
-      for (const v of fb) {
-        expect(v).toBeGreaterThanOrEqual(0);
-        expect(v).toBeLessThanOrEqual(LIMITS.shadeCount - 1);
+      // One assertion per buffer: per-pixel expect calls over 20 x 23,040 values are too slow.
+      let min = Number.POSITIVE_INFINITY;
+      let max = Number.NEGATIVE_INFINITY;
+      for (let i = 0; i < fb.length; i++) {
+        const v = fb[i] as number;
+        if (v < min) min = v;
+        if (v > max) max = v;
         seen.add(v);
       }
+      expect(min).toBeGreaterThanOrEqual(0);
+      expect(max).toBeLessThanOrEqual(LIMITS.shadeCount - 1);
     }
     expect(seen).toEqual(new Set([0, 1, 2, 3]));
   });

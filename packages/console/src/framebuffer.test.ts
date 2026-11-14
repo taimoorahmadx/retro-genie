@@ -149,7 +149,8 @@ describe("toRgba", () => {
       fb[3] = 3;
       const rgba = toRgba(fb, p.colors);
       for (let shade = 0; shade < LIMITS.shadeCount; shade++) {
-        const c = p.colors[shade];
+        const c = Array.from(p.colors)[shade];
+        if (c === undefined) throw new Error(`palette ${p.id} has no color for shade ${shade}`);
         expect(rgbaAt(rgba, shade)).toEqual([(c >> 16) & 0xff, (c >> 8) & 0xff, c & 0xff, 255]);
       }
     }
