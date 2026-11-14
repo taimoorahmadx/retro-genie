@@ -24,7 +24,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `pnpm --filter @retrogenie/console test` and `typecheck` pass.
   - _Requirements: 1.4, 1.5_
 
-- [ ] 1.3 Add the determinism guard
+- [x] 1.3 Add the determinism guard
   - Biome `noRestrictedGlobals` overrides for `packages/{console,engines,link}/src/**`, plus the DOM globals for `packages/console/src/**`.
   - Add the GritQL plugin `biome-plugins/determinism.grit` for the banned `Math` functions and `**` (design section 13). First confirm that the pinned Biome version can scope plugins by path. If it cannot, write `tests/determinism-guard.test.ts` instead, and note the outcome in design open point O-11.
   - Add `packages/console/lint-fixtures/determinism-bad.ts`, which breaks every rule, and a `lint:guard-selftest` script that fails unless every break is reported.
