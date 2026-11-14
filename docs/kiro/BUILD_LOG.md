@@ -354,3 +354,16 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The gap was in a guard that task 1.3 had described as complete. The first fix was broader than the approval: it turned off the determinism and DOM bans in test files. Review caught that, and the second pass narrowed the exemption to the Node entries only.
 - **Evidence:** `biome.json`, committed with this entry as `chore(console): ban Node globals and imports in the console runtime`. Screenshot needed: none.
 - **Judge questions:** Q7 (a lint guard checked against its own self-test), Q5 (a config rule tightened after review)
+
+### #033 · 2026-11-14 · Spec task 4.4: CR-P18 word hash property test (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (Opus 5.5 for tests, Haiku 5.5 for implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Add the CR-P18 property test: word hash equals the byte hash of the little-endian words, and changing one word changes the hash.
+- **What happened:**
+  - Test commit `e3fb75b` adds `packages/console/src/hash.prop.test.ts` with 3 tests, each run 1,000 times with fast-check. Word lists mix generated u32 values with fixed edge values (0, 1, 0x7fffffff, 0x80000000, 0xfffffffe, 0xffffffff).
+  - The implementer found the existing `hashWords` already passed, so no source commit was needed.
+  - Step 5 checks: vitest 190 of 190 across 11 files, `tsc -p tsconfig.json` exit 0, `biome check packages/console/src` clean (20 files).
+- **Went wrong / surprised us:** Nothing. The property holds on the code from task 4.3, which the murmurhash3js cross-check had already checked against the vectors.
+- **Evidence:** commit `e3fb75b`; `packages/console/src/hash.prop.test.ts`; `docs/kiro/spec-task-runs.md` (4.4 row). Screenshot needed: none.
+- **Judge questions:** Q7 (property test that the word and byte paths agree), Q2 (custom agents, with the implementer finding nothing to change)
+- 2026-11-14 | spec task 4.4 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED

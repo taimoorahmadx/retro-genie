@@ -87,7 +87,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `hash.test.ts` passes.
   - _Requirements: 10.1, 10.4_
 
-- [ ] 4.4 Write property test CR-P18: word hash equals byte hash, and a single-word change changes it
+- [x] 4.4 Write property test CR-P18: word hash equals byte hash, and a single-word change changes it
   - In `hash.prop.test.ts`.
   - Check: passes.
   - _Requirements: 10.1, 10.2, 10.3_
