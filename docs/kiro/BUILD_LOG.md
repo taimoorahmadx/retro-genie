@@ -368,3 +368,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q7 (property test that the word and byte paths agree), Q2 (custom agents, with the implementer finding nothing to change)
 - 2026-11-14 | spec task 4.4 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
 - 2026-11-14 | spec task 5.1 | tests: sonnet-5.5 (configured) | implementation: haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
+
+### #034 · 2026-11-14 · Spec task 5.1: buttons, mask helpers, keyboard map (button path)
+- **Surface:** Kiro IDE · spec (task button chat, agents: spec-test-writer-simple, spec-implementer) · models configured, unverified
+- **Features:** [spec] [agent]
+- **Goal:** Add `input.ts` with `BUTTON`, mask helpers, host-reserved buttons, and `KEY_MAP` (console-runtime, task 5.1).
+- **What happened:** Test writer committed `packages/console/src/input.test.ts` (a450c48). Implementer added `packages/console/src/input.ts` on attempt 1 (b8a9b50). Checks: vitest 223 of 223, tsc exit 0, biome clean on 22 files. No CR-P property in this task (CR-P13 is task 5.2).
+- **Went wrong / surprised us:** `execute_bash` returned `Exit Code: -1` and `control_bash_process` could not be loaded, so checks ran as background jobs with polled logs. My first tsc run used the wrong working directory (exit 127) and was rerun from the package.
+- **Evidence:** commits a450c48, b8a9b50; `docs/kiro/spec-task-runs.md` (5.1 row).
+- **Judge questions:** Q2, Q4

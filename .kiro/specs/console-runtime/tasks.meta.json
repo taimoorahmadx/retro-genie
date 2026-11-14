@@ -154,6 +154,13 @@
         "chatSessionId": "sess_dfa9a145-4826-400b-b824-351cadfde3a1",
         "timestamp": 1794664737666
       }
+    ],
+    "5.1 Add buttons, mask helpers, and the keyboard map in `input.ts`": [
+      {
+        "executionId": "d6b38c77-715e-45cd-9f4e-919fe32ecfaf",
+        "chatSessionId": "sess_71c2550b-954b-4561-b0d4-d7843aff5cea",
+        "timestamp": 1794666734000
+      }
     ]
   }
 }
