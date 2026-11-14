@@ -1,15 +1,16 @@
-# Tasks: console-runtime (CR)
+# Implementation Plan: Console Runtime
+
+**Spec:** console-runtime (CR).
+
+## Overview
 
 **Status:** approved, 2026-11-13. Requirements and design are approved, and D-39 to D-42 are recorded in `docs/decisions.md`. Ready to start at task 1.1.
 
-How to work these tasks:
-- Do them in order. Each task ends with a check you can run.
-- Tests run once, headless in Node: `pnpm --filter @retrogenie/console test` (which runs `vitest run`). Never use watch mode.
-- Commands that take more than 3 seconds go through background processes (`shell-command-usage.md`).
-- Commit after each task with Conventional Commits, for example `feat(console): add fixed-point arithmetic`, and put `Spec: console-runtime, task N.M` in the commit body.
-- A property test task is done when the test passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
+This plan builds `packages/console` (spec CR) in 12 groups, from the workspace scaffold to the public API. The groups cover constants, fixed-point math, PRNG and hashing, input, tiles and palettes, font, the renderer, audio, the step/render runner, and replay files. Each correctness property, CR-P1 to CR-P23 in design.md, has its own property test task.
 
-## 1. Workspace and package scaffold
+## Tasks
+
+### 1. Workspace and package scaffold
 
 - [ ] 1.1 Scaffold the pnpm workspace root
   - Add root `package.json` (private, `packageManager` pinned), `pnpm-workspace.yaml` (`apps/*`, `packages/*`, `tools/*`), `.nvmrc` with the current Node LTS, `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, ES2022 target), `biome.json`, and a root Vitest config. Pin every version.
@@ -30,7 +31,7 @@ How to work these tasks:
   - Check: `pnpm lint` passes on `src`; `pnpm lint:guard-selftest` passes.
   - _Requirements: 14.1, 14.2, 14.3_
 
-## 2. Constants and test generators
+### 2. Constants and test generators
 
 - [ ] 2.1 Add `limits.ts` and `result.ts`
   - Add `LIMITS` and the other constants from design section 2, frozen, plus `Result<T, E>`.
@@ -43,7 +44,7 @@ How to work these tasks:
   - Check: a smoke test samples each one and checks its range.
   - _Requirements: 7.2, 8.2, 9.1, 12.2_
 
-## 3. Fixed-point math
+### 3. Fixed-point math
 
 - [ ] 3.1 Add fixed-point arithmetic in `fx.ts`
   - Add `FX_ONE`, `FX_MAX`, `FX_MIN`, `fxFromInt`, `fxFloor`, `fxAdd`, `fxSub`, `fxMul` (fast path plus exact path), and `fxDiv` (with exact remainder correction and the divide-by-zero rule).
@@ -67,7 +68,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 8.4_
 
-## 4. PRNG and hashing
+### 4. PRNG and hashing
 
 - [ ] 4.1 Add `rngNext` and `rngInt` in `rng.ts`
   - Unit test with frozen known-answer vectors: the first 5 outputs for seeds 0, 1, and 0xFFFFFFFF, cross-checked against a published mulberry32 reference (cite it in a test comment). Also test that `rngInt` clamps bounds.
@@ -89,7 +90,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 10.1, 10.2, 10.3_
 
-## 5. Input
+### 5. Input
 
 - [ ] 5.1 Add buttons, mask helpers, and the keyboard map in `input.ts`
   - Add `BUTTON`, `BUTTON_ORDER`, `toMask`, `isDown`, `pressedEdges`, `releasedEdges`, `HOST_RESERVED_BUTTONS`, `toSimMask`, `KEY_MAP`, and `buttonForKeyCode`.
@@ -114,7 +115,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 7.4, 7.5, 7.6_
 
-## 6. Tiles, palettes, framebuffer
+### 6. Tiles, palettes, framebuffer
 
 - [ ] 6.1 Add the tile format in `tile.ts`
   - Add `packTile`, `unpackTile`, `tilePixel`, `flipPixelsX`, and `flipPixelsY`.
@@ -140,7 +141,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 2.5, 2.7_
 
-## 7. Font and text
+### 7. Font and text
 
 - [ ] 7.1 Draw the font and add the text helpers
   - Write `font-data.ts` with 96 8 × 8 glyphs as row strings: convert glyphs U+0020 to U+007E from the public-domain `font8x8_basic` (D-44), retouch any that read poorly, and draw the fallback box. Never use a font from a Nintendo product or other console ROM (L-06). Add the credit to `NOTICE.md`.
@@ -155,7 +156,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 6.3, 6.4_
 
-## 8. Scene and renderer
+### 8. Scene and renderer
 
 - [ ] 8.1 Add scene types and helpers in `scene.ts`
   - Add `Scene`, `Sprite`, `BackgroundMap`, `HUD_EMPTY`, `HUD_TILE_BASE`, `HUD_GLYPH_BASE`, `hudTile`, `hudGlyph`, `withHudText`, `metaSprite`, and `checkScene` with every issue code in design section 5.
@@ -218,7 +219,7 @@ How to work these tasks:
   - Check: `vitest bench --run` prints a result; the corpus test passes.
   - _Requirements: 15.1_
 
-## 9. Audio
+### 9. Audio
 
 - [ ] 9.1 Add audio types and channel state
   - `audio/types.ts`: `CHANNEL`, `AudioEvent`, sound data types, `CELL_HOLD`, `CELL_REST`, and the limits.
@@ -260,7 +261,7 @@ How to work these tasks:
   - Check: test passes; the human listens to each preset in the web app or a WAV preview (screenshot needed: none).
   - _Requirements: 11.2, 11.10_
 
-## 10. Step/render contract and runner
+### 10. Step/render contract and runner
 
 - [ ] 10.1 Add `sim.ts` and the fixture simulations
   - Add `Simulation`, `StepResult`, `Checkpoint`, `runFrames`, and `checkSimulationContract`, plus `chainSim`, `mutatingSim`, and `flakySim` in `src/testing/`.
@@ -273,7 +274,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 12.2, 12.4_
 
-## 11. Replay files
+### 11. Replay files
 
 - [ ] 11.1 Add the replay codec and verifier in `replay.ts`
   - Add an internal base64url codec, `encodeReplay` with fixed key order, `decodeReplay` with every check and error code in design section 12, and `verifyReplay`.
@@ -291,7 +292,7 @@ How to work these tasks:
   - Check: passes.
   - _Requirements: 13.4_
 
-## 12. Wrap-up
+### 12. Wrap-up
 
 - [ ] 12.1 Finish the public API and package README
   - Make every export in design sections "Components and Interfaces" a named export from `src/index.ts`, and remove anything else.
@@ -303,3 +304,80 @@ How to work these tasks:
   - The test expects the console-spec lines that record D-39 to D-42. `console-spec.md` was updated on 2026-11-13, so the test can check those lines as written.
   - Check: the test passes once `console-spec.md` has those lines.
   - _Requirements: 1.1, 1.3, 6.1_
+
+## Notes
+
+How to work these tasks:
+- Do them in order. Each task ends with a check you can run.
+- Tests run once, headless in Node: `pnpm --filter @retrogenie/console test` (which runs `vitest run`). Never use watch mode.
+- Commands that take more than 3 seconds go through background processes (`shell-command-usage.md`).
+- Commit after each task with Conventional Commits, for example `feat(console): add fixed-point arithmetic`, and put `Spec: console-runtime, task N.M` in the commit body.
+- A property test task is done when the test passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
+
+## Task Dependency Graph
+
+Groups run in order: 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 → 11 → 12. Within a group, tasks run in numeric order, and each task follows the one before it. The task text also states these dependencies:
+
+- 1.2 needs 1.1 (the workspace root). 1.3 needs 1.2 (it lints the package source).
+- Each property test follows the module task it tests in the same group: 3.2 after 3.1, 3.4 after 3.3, 4.2 after 4.1, 4.4 after 4.3, 5.2 after 5.1, 5.4 after 5.3, 6.2 after 6.1, 6.4 after 6.3, 7.2 after 7.1, 8.4 to 8.12 after 8.3, 9.5 and 9.6 after 9.4, 10.2 after 10.1, 11.2 and 11.3 after 11.1.
+- 5.4 uses `arbLatchScript`, which task 5.3 adds.
+- 8.13 needs the renderer from 8.3.
+- 12.1 checks every property from CR-P1 to CR-P23, so it runs after all other tasks.
+- 12.2 reads `LIMITS` from 2.1 and the console-spec lines that already exist.
+
+```json
+{
+  "waves": [
+    {"wave": 1, "tasks": ["1.1"]},
+    {"wave": 2, "tasks": ["1.2"]},
+    {"wave": 3, "tasks": ["1.3"]},
+    {"wave": 4, "tasks": ["2.1"]},
+    {"wave": 5, "tasks": ["2.2"]},
+    {"wave": 6, "tasks": ["3.1"]},
+    {"wave": 7, "tasks": ["3.2"]},
+    {"wave": 8, "tasks": ["3.3"]},
+    {"wave": 9, "tasks": ["3.4"]},
+    {"wave": 10, "tasks": ["4.1"]},
+    {"wave": 11, "tasks": ["4.2"]},
+    {"wave": 12, "tasks": ["4.3"]},
+    {"wave": 13, "tasks": ["4.4"]},
+    {"wave": 14, "tasks": ["5.1"]},
+    {"wave": 15, "tasks": ["5.2"]},
+    {"wave": 16, "tasks": ["5.3"]},
+    {"wave": 17, "tasks": ["5.4"]},
+    {"wave": 18, "tasks": ["6.1"]},
+    {"wave": 19, "tasks": ["6.2"]},
+    {"wave": 20, "tasks": ["6.3"]},
+    {"wave": 21, "tasks": ["6.4"]},
+    {"wave": 22, "tasks": ["7.1"]},
+    {"wave": 23, "tasks": ["7.2"]},
+    {"wave": 24, "tasks": ["8.1"]},
+    {"wave": 25, "tasks": ["8.2"]},
+    {"wave": 26, "tasks": ["8.3"]},
+    {"wave": 27, "tasks": ["8.4"]},
+    {"wave": 28, "tasks": ["8.5"]},
+    {"wave": 29, "tasks": ["8.6"]},
+    {"wave": 30, "tasks": ["8.7"]},
+    {"wave": 31, "tasks": ["8.8"]},
+    {"wave": 32, "tasks": ["8.9"]},
+    {"wave": 33, "tasks": ["8.10"]},
+    {"wave": 34, "tasks": ["8.11"]},
+    {"wave": 35, "tasks": ["8.12"]},
+    {"wave": 36, "tasks": ["8.13"]},
+    {"wave": 37, "tasks": ["9.1"]},
+    {"wave": 38, "tasks": ["9.2"]},
+    {"wave": 39, "tasks": ["9.3"]},
+    {"wave": 40, "tasks": ["9.4"]},
+    {"wave": 41, "tasks": ["9.5"]},
+    {"wave": 42, "tasks": ["9.6"]},
+    {"wave": 43, "tasks": ["9.7"]},
+    {"wave": 44, "tasks": ["10.1"]},
+    {"wave": 45, "tasks": ["10.2"]},
+    {"wave": 46, "tasks": ["11.1"]},
+    {"wave": 47, "tasks": ["11.2"]},
+    {"wave": 48, "tasks": ["11.3"]},
+    {"wave": 49, "tasks": ["12.1"]},
+    {"wave": 50, "tasks": ["12.2"]}
+  ]
+}
+```

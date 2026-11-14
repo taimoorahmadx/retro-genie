@@ -1,5 +1,6 @@
-# Requirements: console-runtime (CR)
+# Requirements Document
 
+**Spec:** console-runtime (CR).
 **Status:** approved, 2026-11-13.
 **Owns:** `packages/console`.
 **Depends on:** no other spec. Follows `docs/architecture.md` sections 5, 7, 17, and 19.

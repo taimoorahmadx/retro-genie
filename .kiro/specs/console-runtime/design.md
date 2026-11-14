@@ -445,6 +445,236 @@ All property tests are `*.prop.test.ts` in `packages/console/src`, run once with
 | CR-P22 | For any valid replay r, `decodeReplay(encodeReplay(r))` is ok and deep-equals r; for any string or value t (random, truncated, or field-mutated valid encodings, oversized text), `decodeReplay(t)` does not throw, and when it returns ok, the result re-encodes and decodes to itself. | R13.2, R13.3, R13.5 | `arbReplayFile`, `arbReplayText` |
 | CR-P23 | For any seed and input log, a replay recorded from `chainSim` verifies ok; after flipping any input byte at frame k, verification reports the first checkpoint whose frame is greater than k. | R13.4 | `arbU32`, `arbButtonLog`, `fc.nat` |
 
+### Property 1: Framebuffer totality
+
+**Validates: Requirements 2.1, 2.2, 4.4, 4.7, 5.6, 5.8**
+
+ID: CR-P1
+
+For any scene, including broken references, extreme values, and malformed HUD and background, `renderScene` does not throw and returns 23,040 shade indices, each from 0 to 3.
+
+Validates R2.1, R2.2, R4.4, R4.7, R5.6, R5.8. Generator: `arbAnyScene`.
+
+### Property 2: Render purity
+
+**Validates: Requirements 2.3, 2.4**
+
+ID: CR-P2
+
+For any scene and any prior contents of a target buffer, rendering into the target equals rendering without one, and the scene is unchanged.
+
+Validates R2.3, R2.4. Generators: `arbAnyScene`, `arbBytes(23040)`.
+
+### Property 3: Palette mapping
+
+**Validates: Requirements 2.5, 2.7**
+
+ID: CR-P3
+
+For any framebuffer and palette, each `toRgba` pixel is the palette color of its shade, with alpha 255.
+
+Validates R2.5, R2.7. Generators: `arbFramebuffer`, `arbPalette`.
+
+### Property 4: Tile pack round trip
+
+**Validates: Requirements 3.2**
+
+ID: CR-P4
+
+Unpacking then packing a tile's bytes returns the same bytes, and packing then unpacking a tile's pixels returns the same pixels.
+
+Validates R3.2. Generators: `arbTilePixels`, `arbTileBytes`.
+
+### Property 5: Single-sprite placement, flips, and transparency
+
+**Validates: Requirements 3.3, 5.1, 5.2, 5.6**
+
+ID: CR-P5
+
+For any tile, position near or across the screen edge, and flip flags, a one-sprite scene shows the flipped tile's non-zero pixels inside the sprite box and the backdrop everywhere else.
+
+Validates R3.3, R5.1, R5.2, R5.6. Generators: `arbTileBytes`, `arbSpritePos`, `fc.boolean`, `arbShade`.
+
+### Property 6: Sprite priority
+
+**Validates: Requirements 5.5**
+
+ID: CR-P6
+
+For any two overlapping sprites, every pixel where the earlier sprite is non-zero shows the earlier sprite's pixel.
+
+Validates R5.5. Generator: `arbOverlappingPair`.
+
+### Property 7: Per-screen sprite cap
+
+**Validates: Requirements 5.3**
+
+ID: CR-P7
+
+For any scene, rendering it equals rendering it with the sprite list cut to the first `spritesPerScreen` entries.
+
+Validates R5.3. Generator: `arbCrowdedScene`.
+
+### Property 8: Per-line sprite cap
+
+**Validates: Requirements 5.4**
+
+ID: CR-P8
+
+For any scene and screen line, that line matches the same line rendered with only the first `spritesPerLine` sprites eligible on it.
+
+Validates R5.4. Generators: `arbCrowdedScene`, `fc.integer(0..143)`.
+
+### Property 9: Metasprite flip
+
+**Validates: Requirements 5.7**
+
+ID: CR-P9
+
+For any four tiles, position, and flips, the flipped 16 × 16 metasprite equals the unflipped one with its area mirrored on the same axes.
+
+Validates R5.7. Generators: `arbTileBank(4)`, `arbOnScreenPos16`, `fc.boolean`.
+
+### Property 10: Background scroll translation
+
+**Validates: Requirements 4.2, 4.3, 4.5**
+
+ID: CR-P10
+
+For any background-only scene, scroll, and offset, a pixel at scroll plus offset equals the pixel shifted by the offset at scroll, whenever both are on screen. Pixels that map outside the background show the backdrop.
+
+Validates R4.2, R4.3, R4.5. Generators: `arbBackgroundScene`, `arbScroll`, `arbOffset`.
+
+### Property 11: HUD layering
+
+**Validates: Requirements 4.1, 4.6**
+
+ID: CR-P11
+
+For any scene, an empty HUD renders the same as no HUD. Each non-empty HUD cell shows exactly its tile or glyph pixels over whatever lies below.
+
+Validates R4.1, R4.6. Generators: `arbAnyScene`, `arbHud`.
+
+### Property 12: Text to glyphs
+
+**Validates: Requirements 6.3, 6.4**
+
+ID: CR-P12
+
+For any string, `textToGlyphs` returns one glyph index per code point, using the fallback exactly for characters outside `GLYPHS`. `isRenderableText` is true exactly when no fallback appears.
+
+Validates R6.3, R6.4. Generators: `fc.string({ unit: "binary" })`, `arbGlyphText`.
+
+### Property 13: Input mask reduction and edges
+
+**Validates: Requirements 7.2, 7.3, 7.8**
+
+ID: CR-P13
+
+For any number, `toMask` gives a value from 0 to 255 and is idempotent. For any previous and current masks, the pressed and released edges are exact set differences that never overlap, and `toSimMask` never contains a host-reserved button.
+
+Validates R7.2, R7.3, R7.8. Generators: `fc.double`, `fc.integer`, `arbButtons`.
+
+### Property 14: Input latch model
+
+**Validates: Requirements 7.4, 7.5, 7.6**
+
+ID: CR-P14
+
+For any script of down, up, release-all, and sample events, a sample holds a button exactly when a source holds it or a press for it arrived since the previous sample. Repeated downs from one source change nothing.
+
+Validates R7.4, R7.5, R7.6. Generator: `arbLatchScript`.
+
+### Property 15: Fixed-point matches the BigInt reference
+
+**Validates: Requirements 8.1, 8.2, 8.3**
+
+ID: CR-P15
+
+For any pair of int32 values, `fxAdd`, `fxSub`, `fxMul`, and `fxDiv` equal a BigInt reference (floor, then clamp), including the divide-by-zero rule. `fxFloor(fxFromInt(n))` equals n across the representable range.
+
+Validates R8.1, R8.2, R8.3. Generator: `arbInt32`, biased to edges and the 2^26 boundaries.
+
+### Property 16: Trig identities
+
+**Validates: Requirements 8.4**
+
+ID: CR-P16
+
+For any integer angle, `fxSin` and `fxCos` satisfy the table's period, symmetry, and quarter-turn identities. Values stay within ±256, and sin² + cos² stays within the stated tolerance of one.
+
+Validates R8.4. Generator: `fc.integer`.
+
+### Property 17: PRNG determinism and range
+
+**Validates: Requirements 9.1, 9.2, 9.3**
+
+ID: CR-P17
+
+For any seed, `rngNext` returns the same pair on repeated calls, both values are u32, and the next seed differs. For any seed and bound, `rngInt` returns a value from 0 up to, but not including, the clamped bound.
+
+Validates R9.1, R9.2, R9.3. Generators: `arbU32`, `fc.integer`.
+
+### Property 18: Word hash equals byte hash
+
+**Validates: Requirements 10.1, 10.2, 10.3**
+
+ID: CR-P18
+
+For any word list, `hashWords` equals `hashBytes` of its little-endian bytes and is a u32. Changing any single word to a different value changes the hash.
+
+Validates R10.1, R10.2, R10.3. Generators: `fc.array(arbU32)`, `arbU32`.
+
+### Property 19: Audio totality and event ranges
+
+**Validates: Requirements 11.3, 11.6, 11.7**
+
+ID: CR-P19
+
+For any sound bank, including out-of-range values and missing items, and any command log, `audioStep` never throws. Every event field is in range, and each channel gets at most `audioEventsPerChannelMax` events per frame.
+
+Validates R11.3, R11.6, R11.7. Generators: `arbAnySoundBank`, `arbAudioCommandLog`.
+
+### Property 20: Borrow and give back
+
+**Validates: Requirements 11.3, 11.4, 11.5**
+
+ID: CR-P20
+
+For any valid sound bank, music started at frame 0, and log of effect commands, a channel that no effect holds matches the music-only run. A channel that an effect holds matches that effect played alone from its start frame.
+
+Validates R11.3, R11.4, R11.5. Generators: `arbSoundBank`, `arbSfxLog`.
+
+### Property 21: Runner determinism and checkpoint frames
+
+**Validates: Requirements 12.2, 12.4**
+
+ID: CR-P21
+
+For any seed, input log, and checkpoint interval, two runs of the fixture simulation give identical checkpoints. The checkpoint frames are the multiples of the interval up to the log length, plus the log length itself, and `frames` equals the log length.
+
+Validates R12.2, R12.4. Generators: `arbU32`, `arbButtonLog`, `fc.integer(1..600)`.
+
+### Property 22: Replay round trip and total decoding
+
+**Validates: Requirements 13.2, 13.3, 13.5**
+
+ID: CR-P22
+
+For any valid replay, decoding its encoding succeeds and returns an equal replay. For any text, including truncated, mutated, and oversized encodings, `decodeReplay` does not throw, and any successful result round-trips again.
+
+Validates R13.2, R13.3, R13.5. Generators: `arbReplayFile`, `arbReplayText`.
+
+### Property 23: Replay verification finds the first divergence
+
+**Validates: Requirements 13.4**
+
+ID: CR-P23
+
+For any seed and input log, a replay recorded from the fixture simulation verifies. After flipping an input byte at frame k, verification reports the first checkpoint whose frame is greater than k.
+
+Validates R13.4. Generators: `arbU32`, `arbButtonLog`, `fc.nat`.
+
 Not properties, but unit tests: `LIMITS` values (R1.1, R1.2), known-answer vectors for the PRNG, hash, and sine table (R9.4, R10.4), golden hashes for a few hand-made scenes, `checkScene` issue codes, `checkSimulationContract` catching `mutatingSim` and `flakySim` (R12.3), the keyboard map (R7.7), the font glyph count and art preview (R6.1), and the guard self-test (R14).
 
 **Generators** live in `src/testing/arbitraries.ts`, exported from `@retrogenie/console/testing`. Spec GS re-exports `arbButtons` and `arbButtonLog` from `packages/schema`, so the shared generator list in architecture section 17 stays true. Scenes keep maps small by default (1 to 32 tiles per axis) with occasional full-size maps, so 200 runs stay fast.
