@@ -102,3 +102,23 @@ const arbLatchEvent: fc.Arbitrary<LatchScriptEvent> = fc.oneof(
 export const arbLatchScript: fc.Arbitrary<readonly LatchScriptEvent[]> = fc.array(arbLatchEvent, {
   maxLength: LATCH_SCRIPT_MAX,
 });
+
+// Tile generators (task 6.1, CR-P4, CR-P5, CR-P9). Pixels and bytes are drawn
+// uniformly because every 2-bit pattern is a valid tile.
+const TILE_PIXEL_COUNT = LIMITS.tileSize * LIMITS.tileSize;
+
+/** 64 shade indices (0 to 3) for one 8 × 8 tile, row-major. */
+export const arbTilePixels: fc.Arbitrary<Uint8Array> = fc.uint8Array({
+  minLength: TILE_PIXEL_COUNT,
+  maxLength: TILE_PIXEL_COUNT,
+  min: 0,
+  max: LIMITS.shadeCount - 1,
+});
+
+/** The 16 packed bytes of one tile. */
+export const arbTileBytes: fc.Arbitrary<Uint8Array> = arbBytes(LIMITS.tileBytes);
+
+/** A tile bank of exactly n packed tiles, so 16 * n bytes. */
+export function arbTileBank(n: number): fc.Arbitrary<Uint8Array> {
+  return arbBytes(LIMITS.tileBytes * n);
+}

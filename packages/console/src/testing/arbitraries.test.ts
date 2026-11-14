@@ -13,6 +13,9 @@ import {
   arbInt32,
   arbLatchScript,
   arbShade,
+  arbTileBank,
+  arbTileBytes,
+  arbTilePixels,
   arbU32,
 } from "./arbitraries";
 
@@ -226,5 +229,44 @@ describe("arbLatchScript", () => {
       return false;
     });
     expect(matched).toBe(true);
+  });
+});
+
+// Tile arbitraries (task 6.1). Requirements 3.1, 3.3.
+describe("arbTilePixels", () => {
+  it("yields a Uint8Array of 64 shades from 0 to 3 and covers all four", () => {
+    const seen = new Set<number>();
+    for (const pixels of sample(arbTilePixels, 200)) {
+      expect(pixels).toBeInstanceOf(Uint8Array);
+      expect(pixels.length).toBe(LIMITS.tileSize * LIMITS.tileSize);
+      for (const p of pixels) {
+        expect(p).toBeGreaterThanOrEqual(0);
+        expect(p).toBeLessThanOrEqual(LIMITS.shadeCount - 1);
+        seen.add(p);
+      }
+    }
+    expect(seen).toEqual(new Set([0, 1, 2, 3]));
+  });
+});
+
+describe("arbTileBytes", () => {
+  it("yields a Uint8Array of one tile's bytes across the full 0 to 255 range", () => {
+    const seen = new Set<number>();
+    for (const bytes of sample(arbTileBytes, 200)) {
+      expect(bytes).toBeInstanceOf(Uint8Array);
+      expect(bytes.length).toBe(LIMITS.tileBytes);
+      for (const b of bytes) seen.add(b);
+    }
+    expect(Math.min(...seen)).toBe(0);
+    expect(Math.max(...seen)).toBe(255);
+  });
+});
+
+describe("arbTileBank(n)", () => {
+  it.each([0, 1, 4, LIMITS.tileBankMax])("yields a Uint8Array of exactly %i tiles", (n) => {
+    for (const bank of sample(arbTileBank(n), 10)) {
+      expect(bank).toBeInstanceOf(Uint8Array);
+      expect(bank.length).toBe(LIMITS.tileBytes * n);
+    }
   });
 });

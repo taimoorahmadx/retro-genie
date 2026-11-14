@@ -7,6 +7,9 @@ export {
   arbInt32,
   arbLatchScript,
   arbShade,
+  arbTileBank,
+  arbTileBytes,
+  arbTilePixels,
   arbU32,
   type LatchScriptEvent,
 } from "./arbitraries";
