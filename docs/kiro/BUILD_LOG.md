@@ -277,3 +277,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Not yet run. The workspace permissions file location and schema were copied from the user-level file, since the docs pages for it returned 404. Check that the next button run shows fewer prompts.
 - **Evidence:** `.kiro/settings/permissions.yaml`, `.kiro/agents/spec-test-writer-simple.md`, `.kiro/steering/model-routing.md`.
 - **Judge questions:** Q2, Q5
+### #026 · 2026-11-14 · Button chat could not run long checks; steering gives two ways
+- **Surface:** Kiro IDE · orchestrator chat · claude-opus-5.5
+- **Features:** [steering] [correction]
+- **Goal:** Let the task button chat finish the vitest and tsc checks that #023 requires.
+- **What happened:** On task 3.4 the button chat's `execute_bash` returned `Exit Code: -1` with no output for vitest and tsc. It said `control_bash_process` was not in its tool list, and its redirected log was read before vitest finished. It correctly stopped without marking 3.4 complete. The orchestrator ran both checks through `control_bash_process`: vitest 116 of 116 passed, and tsc was clean. Path B step 5 now tells the chat to load the process tools with `load_resource` first. If that fails, it runs each check with `nohup` and polls the log until an `EXIT=` line appears.
+- **Went wrong / surprised us:** #023 required the checks without checking that the button chat could run them. Whether the button chat can load `control_bash_process` with `load_resource` is unconfirmed.
+- **Evidence:** `.kiro/steering/task-workflow-trigger.md`; test commit d5ff1d8.
+- **Judge questions:** Q5, Q4
