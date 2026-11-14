@@ -295,6 +295,25 @@
         "chatSessionId": "sess_39298e3a-9c1a-4e75-b815-7e0d0dd422c6",
         "timestamp": 1794686673692
       }
+    ],
+    "8.4 Write property tests CR-P1, CR-P2, CR-P10, CR-P11: framebuffer, purity, scroll, HUD": [
+      {
+        "executionId": "dc5bc3bf-4553-475d-b0bf-f0a0dbd2a3c3",
+        "chatSessionId": "sess_dd32325b-ae74-4d7e-92c1-a1a4d5fda338",
+        "timestamp": 1794687055365
+      }
+    ],
+    "8.5 Write property tests CR-P5 to CR-P9: sprites": [
+      {
+        "executionId": "13b0b1b2-9517-4287-94ff-22d621a75c29",
+        "chatSessionId": "sess_990f0c6e-4a63-4644-8011-70c27d2663c5",
+        "timestamp": 1794688045117
+      },
+      {
+        "executionId": "13b0b1b2-9517-4287-94ff-22d621a75c29",
+        "chatSessionId": "sess_990f0c6e-4a63-4644-8011-70c27d2663c5",
+        "timestamp": 1794688287739
+      }
     ]
   }
 }

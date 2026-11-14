@@ -185,7 +185,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Generators, all from `src/testing/arbitraries.ts`: CR-P1 `arbAnyScene`; CR-P2 `arbAnyScene` and `arbBytes(LIMITS.framebufferSize)` for the prior target contents (not `arbFramebuffer`, which only yields shades 0 to 3); CR-P10 `arbBackgroundScene`, `arbScroll`, `arbOffset`; CR-P11 `arbAnyScene`, `arbHud`.
   - Check: all four pass, with 200 runs each.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 5.6, 5.8_
-- [ ] 8.5 Write property tests CR-P5 to CR-P9: sprites
+- [x] 8.5 Write property tests CR-P5 to CR-P9: sprites
   - In `src/render-sprites.prop.test.ts`. One test per property, and each test name starts with its ID: CR-P5 single sprite placement, flips, and transparency; CR-P6 sprite priority; CR-P7 per-screen sprite cap; CR-P8 per-line sprite cap; CR-P9 metasprite flip.
   - Generators (as in the design table): CR-P5 `arbTileBytes`, `arbSpritePos`, `fc.boolean()`, `arbShade`; CR-P6 `arbOverlappingPair`; CR-P7 `arbCrowdedScene`; CR-P8 `arbCrowdedScene`, `fc.integer({ min: 0, max: 143 })`; CR-P9 `arbTileBank(4)`, `arbOnScreenPos16`, `fc.boolean()`.
   - Check: all five pass.

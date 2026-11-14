@@ -483,3 +483,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The test writer chose a rule the design does not state: a HUD tile index past the tile bank draws as an opaque blank tile (shade 0). The existing renderer already did this, so the tests passed, but a human should confirm the rule. Nothing was caught by these properties.
 - **Evidence:** commit 0c254d0 (tests), d502e44 (logs and checkbox); `packages/console/src/render-framebuffer.prop.test.ts`; `docs/kiro/spec-task-runs.md` (8.4 row). Screenshot needed: none.
 - **Judge questions:** Q2 (test writer and implementer ran as separate custom agents), Q4 (spec task with a traceable commit trail), Q7 (four property tests written against the spec's requirement IDs)
+
+### #045 · 2026-11-15 · Spec task 8.5: sprite property tests CR-P5 to CR-P9 (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (Opus 5.5 for tests, Haiku 5.5 for implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write the five sprite property tests (single sprite placement and flips, sprite priority, per-screen cap, per-line cap, metasprite flip) before the renderer work they check.
+- **What happened:** The test writer committed `packages/console/src/render-sprites.prop.test.ts` (commit 79dccd4), one test per property at 200 runs each. The implementer found that the existing `renderScene` already satisfied all five, so it made no source change and passed on attempt 1. Verification ran in background jobs: vitest 526 of 526, tsc exit 0, biome clean on `packages/console/src`.
+- **Went wrong / surprised us:** The process-control tools could not be loaded in this session, so every check ran as a background job that wrote an `EXIT=` marker. The task was already marked `[~]` in `tasks.md`. Its `task_update` to `in_progress` was accepted only after the 8.3 dependency was confirmed completed.
+- **Evidence:** commit 79dccd4 (tests); `packages/console/src/render-sprites.prop.test.ts`; `docs/kiro/spec-task-runs.md` (8.5 row). Screenshot needed: none.
+- **Judge questions:** Q2 (test writer and implementer ran as separate custom agents), Q4 (spec task with a traceable commit trail), Q7 (five sprite property tests written against the spec's requirement IDs)
