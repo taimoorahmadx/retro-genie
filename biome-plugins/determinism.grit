@@ -1,0 +1,38 @@
+language js(typescript)
+
+// Simulation code must give the same result on every device. These Math functions
+// can differ between browser engines, so they are banned. See console-runtime design, section 13.
+or {
+  `Math.$fn` as $call where {
+    $fn <: or {
+      `random`,
+      `sin`,
+      `cos`,
+      `tan`,
+      `asin`,
+      `acos`,
+      `atan`,
+      `atan2`,
+      `sinh`,
+      `cosh`,
+      `tanh`,
+      `asinh`,
+      `acosh`,
+      `atanh`,
+      `pow`,
+      `exp`,
+      `expm1`,
+      `log`,
+      `log1p`,
+      `log2`,
+      `log10`,
+      `cbrt`,
+      `hypot`,
+      `sqrt`
+    },
+    register_diagnostic(span=$call, message="This Math function is banned in simulation code because its result can differ between browsers. Use fixed-point integers and the seeded PRNG instead. Allowed: floor, ceil, trunc, round, abs, min, max, sign, imul, clz32.")
+  },
+  `$left ** $right` as $expr where {
+    register_diagnostic(span=$expr, message="The ** operator is banned in simulation code because Math.pow can differ between browsers. Use repeated integer multiplication instead.")
+  }
+}

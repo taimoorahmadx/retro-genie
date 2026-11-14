@@ -737,4 +737,4 @@ These resolve the `(proposed)` markers in `console-spec.md` that architecture se
 | O-8 | Background map ceiling of 256 × 256 tiles in console, while spec GS owns the recipe level size. | Console sets the hardware ceiling; spec GS may choose a smaller level limit. |
 | O-9 | The cross-engine (Chromium, WebKit) render check needs Playwright, which tech-conventions plans for later. | CR ships the corpus and the Node check; the browser run comes with the Playwright layer. |
 | O-10 | Workspace package scope | `@retrogenie/<package>`. |
-| O-11 | Biome GritQL plugin scoping | Verify on the pinned Biome version during task 1.3; fall back to the scan test if needed, and record the outcome here. |
+| O-11 | Biome GritQL plugin scoping | Resolved in task 1.3. Biome 2.6.7 accepts `plugins` inside `overrides`, so `biome-plugins/determinism.grit` loads only for `packages/{console,engines,link}/src/**` and the fixture. The scan fallback (`tests/determinism-guard.test.ts`) was not needed. Verified by `pnpm lint:guard-selftest` (36 of 36 breaks reported) and by probe files inside and outside the scope. |

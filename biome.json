@@ -16,7 +16,8 @@
       "!.agents",
       "!.kiro",
       "!docs",
-      "!ideation"
+      "!ideation",
+      "!**/lint-fixtures"
     ]
   },
   "formatter": {
@@ -47,5 +48,62 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": [
+        "packages/console/src/**",
+        "packages/engines/src/**",
+        "packages/link/src/**",
+        "packages/console/lint-fixtures/**"
+      ],
+      "plugins": ["./biome-plugins/determinism.grit"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "performance": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "setTimeout": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "setInterval": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "requestAnimationFrame": "Frame callbacks depend on the browser. Step the simulation by frame instead.",
+                  "crypto": "Use the seeded PRNG stored in game state."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["packages/console/src/**", "packages/console/lint-fixtures/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "Date": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "performance": "Wall-clock time breaks determinism. Use the fixed 60 Hz frame count.",
+                  "setTimeout": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "setInterval": "Timers depend on wall-clock time. Step the simulation by frame instead.",
+                  "requestAnimationFrame": "Frame callbacks depend on the browser. Step the simulation by frame instead.",
+                  "crypto": "Use the seeded PRNG stored in game state.",
+                  "window": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "document": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "navigator": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "self": "console has no DOM access. It outputs a framebuffer and audio events only.",
+                  "localStorage": "console has no DOM access. It outputs a framebuffer and audio events only."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
 }
