@@ -320,3 +320,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The process-control tools were not in the catalogue, so the orchestrator polled log files, and the shell returned no output for several commands. The test writer kept `rngInt` bounds inside int32, since `n | 0` wraps values such as 2^32 to 0. The design says "any integer n", so that wording needs a fix before a later task relies on it.
 - **Evidence:** commit 6b0d68d; `packages/console/src/rng.prop.test.ts`; `docs/kiro/spec-task-runs.md` (4.2 row).
 - **Judge questions:** Q7 (property test for PRNG range and determinism), Q2 (custom agents), Q4 (checks before completion)
+### #030 · 2026-11-14 · "Run all required tasks" button bypassed the TDD workflow; steering now covers batches
+- **Surface:** Kiro IDE · orchestrator chat (vibe) · claude-sonnet-5.5
+- **Features:** [steering] [correction] [agent]
+- **Goal:** Make one task, "run all tasks", "run all required tasks", and "run all required and optional tasks" all go through the test-first pipeline (strong model writes tests, Haiku implements, 3 attempts).
+- **What happened:** The run-all button chat (Haiku 5.5, no `run_workflow`) read "Run all required tasks" as not matching `task-workflow-trigger.md`, which only named single-task phrases. Its first call was the built-in `spec-task-execution` agent, which Path B forbids. It then corrected itself and used `spec-test-writer-simple` for 4.3, and found `task_update` missing. The rule now covers batch wording, builds the task list from `tasks.md` (required only, or with optional `- [ ]*` tasks), runs tasks one at a time, stops on the first failure, forbids the built-in agents explicitly, and says to continue when `task_update` is missing (tick the checkbox in the logging step).
+- **Went wrong / surprised us:** The button chat cannot launch the workflow file at all, so Path B imitates it step by step. Not yet re-tested with the button: the next run-all click is the test. `tasks.md` has no optional tasks marked, so that branch is untested. The state of task 4.3 from the interrupted run was not checked.
+- **Evidence:** `.kiro/steering/task-workflow-trigger.md`
+- **Judge questions:** Q5, Q2

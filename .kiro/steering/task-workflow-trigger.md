@@ -1,18 +1,41 @@
 # Task Workflow Trigger
 
-This rule applies when the user says "do task X", "run task X", or "Execute Task: X" with a spec task ID. Examples: "do task 1.2", or "Execute Task: 1.2 Create the @retrogenie/console package", which the Kiro task button sends.
+This rule applies whenever the user asks to run spec tasks, in any chat, in any wording. Every task goes through the same test-first pipeline, whatever started it.
 
-- Act only when the user asks in this way. Do not start a task on your own.
-- If the task ID does not appear in `.kiro/specs/console-runtime/tasks.md`, ask the user which spec and task they mean.
-- Both paths below keep the same split: Opus 5.5 writes the tests, and Haiku 5.5 makes them pass in at most 3 attempts. Do not write tests or implementation code yourself.
+Triggers:
+- **One task:** "do task X", "run task X", or "Execute Task: X" with a spec task ID. Example: "Execute Task: 1.2 Create the @retrogenie/console package", which the Kiro task button sends.
+- **A batch:** "Run all tasks", "Run all required tasks", "Run all required and optional tasks", or similar wording from the Kiro run-all button or the user. The wording of the request never changes the pipeline.
+
+Rules for every trigger:
+- Act only when the user asks in one of these ways. Do not start a task on your own.
+- If a task ID does not appear in `.kiro/specs/console-runtime/tasks.md`, ask the user which spec and task they mean.
+- Opus 5.5 writes the tests, and Haiku 5.5 makes them pass in at most 3 attempts. Do not write tests or implementation code yourself.
+- Never use the built-in `spec-task-execution` agent, the built-in task queue, or any other built-in agent to run a task, even when the request is "run all" and even when the first step looks easier that way. If your first move would be to call one, stop and use the paths below.
+
+## Batch requests
+TASKS = `.kiro/specs/console-runtime/tasks.md`. Build the list yourself by reading TASKS:
+- **Run all tasks** and **Run all required tasks**: every task still marked `- [ ] ` or `- [~] `, in file order, skipping optional tasks (marked `- [ ]* `).
+- **Run all required and optional tasks**: the same list, with optional tasks included in file order.
+- Skip `- [x] ` tasks. If the list is empty, say so and stop.
+- Tell the user the list (task IDs only) before starting.
+
+Run the tasks **one at a time, in order**, each through the full per-task path below (A or B, whichever you have). Never run two tasks at once, because each task depends on the one before it. Do not start the next task until the current one is finished: on Path A, wait for the run's completion notification; on Path B, wait until step 7 is done.
+
+Stop the whole batch, and report the task ID and the reason, when any task:
+- ends with a `QUESTION:` message,
+- fails 3 implementation attempts (escalation needed),
+- fails the step 5 checks, or
+- hits a failure the steps do not cover.
+
+Do not skip a failed task and continue with the next one. When the batch ends, report which tasks passed, which stopped it, and which were not started.
 
 ## Path A: you have the `run_workflow` tool (orchestrator chat)
-Launch the workflow at `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` with the task ID as its input. Use the run label "spec-task-tdd-X", with X replaced by the task ID. Tell the user the run has started and that progress will arrive as notifications.
+Launch the workflow at `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` with the task ID as its input. For a batch, launch it for the first task in the list, and launch the next task only after the previous run reports success. Use the run label "spec-task-tdd-X", with X replaced by the task ID. Tell the user the run has started and that progress will arrive as notifications.
 
 ## Path B: no `run_workflow`, but you have `invoke_sub_agent` (task button chat)
 TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/console-runtime/tasks.md`. Pass `specTask: { taskId: "X", tasksFilePath: TASKS }` on every `invoke_sub_agent` call. If a call is rejected because of `specTask`, retry it once without `specTask` and note this in the final report.
 
-1. Call `task_update` with TASKS, task X, status `in_progress`.
+1. Call `task_update` with TASKS, task X, status `in_progress`. If `task_update` is not available in this session, do not stop: continue, tick the task's checkbox in TASKS yourself in the logging step, and say in the final report that `task_update` was missing.
 2. Read the task's entry in TASKS. If it names a `CR-P` property, invoke the custom agent `spec-test-writer`; otherwise invoke `spec-test-writer-simple`. Prompt for both: "Task ID: X". If it is not available, stop and tell the user to type "do task X" in the orchestrator chat. Do not fall back to a built-in agent.
 3. If its final message starts with `QUESTION:`, relay the question to the user and stop.
    - Stay in your role: you only call `task_update`, read files, run `invoke_sub_agent` for `spec-test-writer` and `spec-implementer`, and write the run log. Never edit source or test files yourself, and never call any other agent (`spec-task-execution` and the other built-in agents included). If something fails that the steps below do not cover, stop and report it to the user.
