@@ -28,3 +28,4 @@ rules:
       - spec-test-writer
       - spec-implementer
       - spec-test-writer-simple
+      - spec-clarifier
