@@ -52,7 +52,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `fx.test.ts` passes.
   - _Requirements: 8.1, 8.2, 8.3_
 
-- [ ] 3.2 Write property test CR-P15: fixed-point matches the BigInt reference
+- [x] 3.2 Write property test CR-P15: fixed-point matches the BigInt reference
   - In `fx.prop.test.ts`, test named `CR-P15 ...`. The reference uses BigInt with floor division and clamping, inside the test only.
   - Check: passes with 1,000 runs.
   - _Requirements: 8.1, 8.2, 8.3_

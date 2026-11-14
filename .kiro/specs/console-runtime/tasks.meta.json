@@ -80,6 +80,18 @@
         "chatSessionId": "sess_d6934978-911c-48ca-b717-409fcce83df6",
         "timestamp": 1794652802140
       }
+    ],
+    "3.2 Write property test CR-P15: fixed-point matches the BigInt reference": [
+      {
+        "executionId": "776ee8c7-35c3-4c04-b072-eda1ac3ee2b8",
+        "chatSessionId": "sess_561aac47-a047-48d3-a9a8-d63252bf2cae",
+        "timestamp": 1794653601194
+      },
+      {
+        "executionId": "776ee8c7-35c3-4c04-b072-eda1ac3ee2b8",
+        "chatSessionId": "sess_561aac47-a047-48d3-a9a8-d63252bf2cae",
+        "timestamp": 1794653782805
+      }
     ]
   }
 }
