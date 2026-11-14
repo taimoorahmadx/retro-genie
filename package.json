@@ -1,0 +1,18 @@
+{
+  "name": "retro-genie",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "typecheck": "tsc -p tsconfig.json && pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" --filter \"./tools/**\" --if-present typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "typescript": "7.0.2",
+    "vitest": "5.1.0"
+  }
+}
