@@ -136,3 +136,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** file `.kiro/steering/model-routing.md` (uncommitted). Screenshot needed: none.
 - **Time (optional):** not measured.
 - **Judge questions:** Q5 (steering that separates planning from execution), Q1 (model choice per task)
+
+### #012 · 2026-11-14 · Steering file: task-workflow-trigger.md
+- **Surface:** Kiro IDE · Claude Haiku 5.5 · session type: workflow
+- **Features:** [steering] [workflow]
+- **Goal:** Let the user start the spec task workflow by typing a short phrase such as "do task 1.2", without typing a file path.
+- **What happened:** Added `.kiro/steering/task-workflow-trigger.md`. It tells the orchestrator to launch `.kiro/workflows/spec-task-tdd.json` with the task ID as input when the user says "do task X". It only launches when asked, and it asks the user to clarify when the task ID is not in `tasks.md`. Hooks were considered and rejected: they fire on events, not on user intent.
+- **Went wrong / surprised us:** The first idea was a hook. A steering rule was simpler and fits the "launch only when asked" setting. Not yet tested on a real run.
+- **Evidence:** file `.kiro/steering/task-workflow-trigger.md` (committed with this entry). Screenshot needed: none.
+- **Time (optional):** not measured.
+- **Judge questions:** Q5 (steering that controls when a workflow starts), Q3 (hook considered and rejected for this job)
