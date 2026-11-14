@@ -228,6 +228,18 @@
         "chatSessionId": "sess_ee4d385a-701a-406a-819b-9f43bfaf981b",
         "timestamp": 1794678375771
       }
+    ],
+    "6.4 Write property test CR-P3: palette mapping": [
+      {
+        "executionId": "bbc034c2-8df0-4304-9758-4c255f0b1296",
+        "chatSessionId": "sess_31c74f8c-9a54-4739-b6b6-f3e184d27f41",
+        "timestamp": 1794678457764
+      },
+      {
+        "executionId": "66a246e4-baa1-494b-8756-0597ceffb180",
+        "chatSessionId": "sess_6fa66504-c84e-4d3f-90b6-115fe0237fac",
+        "timestamp": 1794678717885
+      }
     ]
   }
 }

@@ -413,3 +413,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The test writer did not run the tests itself, so the orchestrator ran them. The process-control tools could not be loaded, so checks ran as background jobs with `EXIT=` markers. After `in_progress`, `tasks.md` showed `[-]` instead of `[~]`, so the checkbox was ticked by hand.
 - **Evidence:** test commit `923203a`; log commit `ae2ea79`; `packages/console/src/framebuffer.prop.test.ts`; `docs/kiro/spec-task-runs.md` (6.4 row). Screenshot needed: none.
 - **Judge questions:** Q7 (property test for palette mapping), Q2 (custom test-writer and implementer agents)
+
+### #038 · 2026-11-14 · Correction: task 6.4 started twice from one button click
+- **Surface:** Kiro IDE · task button chat (two windows for one task) · models not confirmed at runtime
+- **Features:** [workflow] [correction]
+- **Goal:** Record and clean up a duplicate run of task 6.4.
+- **What happened:** One click on the task "Start task" button opened two chat windows for 6.4. The first run completed and committed (#037). The second window started the task again and reset the checkbox in `tasks.md` to `[ ]`, uncommitted. We stopped the second run, restored `tasks.md` from the committed version, and marked 6.4 completed. Its record is in `tasks.meta.json` as two executions. Code was not changed: the tests were re-run and still pass (vitest 346 of 346, tsc exit 0, biome clean).
+- **Went wrong / surprised us:** The button can launch the same task twice on a double click, and nothing prevents it. The second run overwrote a tracked file without a commit.
+- **Evidence:** commits `923203a`, `ae2ea79`, `d6123f1`; `.kiro/specs/console-runtime/tasks.meta.json` (two 6.4 executions). Screenshot needed: none.
+- **Judge questions:** Q3 (button trigger and hooks), Q4 (the IDE task state can drift from the git state)
