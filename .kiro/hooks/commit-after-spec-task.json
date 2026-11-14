@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Log and commit after spec task",
+      "trigger": "PostTaskExec",
+      "action": {
+        "type": "agent",
+        "prompt": "A spec task was just marked completed. Do these steps in order, as the last steps of this turn:\n1. Append the BUILD_LOG entry for this task to docs/kiro/BUILD_LOG.md, following the format in .kiro/steering/kiro-logging.md. If an entry for this work already exists, update it instead of adding a duplicate. Never renumber or delete entries.\n2. Check that the task's own checks pass (lint, typecheck, and tests the task named). If any fail, do not commit. Report the failure to the user and stop.\n3. Stage only the files this task changed, plus .kiro/specs/<spec>/tasks.md, tasks.meta.json, and docs/kiro/BUILD_LOG.md. Do not use git add -A or git add .. Check git status first and never stage unrelated files.\n4. Commit with a Conventional Commit message, scoped to the package or area. Put \"Spec: <spec-name>, task <id>\" in the body. Do not use --no-verify, do not amend, do not push, and do not change git config.\n5. Report the commit hash and the list of committed files in one short line. If there was nothing to commit, say so.\nNever include secrets in the log or the commit."
+      }
+    }
+  ]
+}
