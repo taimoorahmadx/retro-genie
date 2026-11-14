@@ -1,15 +1,25 @@
 // Smoke test for the base fast-check arbitraries: samples each one with a fixed
 // seed and checks every value stays in its documented range. Later property
 // tests (CR-P2, CR-P13, CR-P14, CR-P15, CR-P17, CR-P21, CR-P23) rely on these ranges.
-// Spec: console-runtime, tasks 2.2, 5.3, and 8.2. Requirements 7.2, 7.4, 7.5, 7.6, 8.2, 9.1, 12.2.
+// Spec: console-runtime, tasks 2.2, 5.3, 8.2, and 9.4. Requirements 7.2, 7.4, 7.5, 7.6, 8.2,
+// 9.1, 11.2, 11.7, 12.2.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import {
+  type AudioCommand,
+  CELL_HOLD,
+  CELL_REST,
+  type Instrument,
+  type SoundBank,
+} from "../audio/types";
 import { GLYPHS, isRenderableText } from "../font";
 import { BUTTON_ORDER } from "../input";
 import { LIMITS } from "../limits";
 import { checkScene, type Scene, type SceneIssueCode } from "../scene";
 import {
   arbAnyScene,
+  arbAnySoundBank,
+  arbAudioCommandLog,
   arbBackgroundScene,
   arbButtonLog,
   arbButtons,
@@ -24,7 +34,9 @@ import {
   arbOverlappingPair,
   arbPalette,
   arbScroll,
+  arbSfxLog,
   arbShade,
+  arbSoundBank,
   arbSpritePos,
   arbTileBank,
   arbTileBytes,
@@ -787,5 +799,496 @@ describe("arbGlyphText (re-exported from the testing index)", () => {
   it("includes the empty string and non-empty strings", () => {
     expect(texts.some((t) => t === "")).toBe(true);
     expect(texts.some((t) => t.length > 0)).toBe(true);
+  });
+});
+
+// Audio arbitraries (task 9.4). Requirements 11.2, 11.7.
+//
+// Shapes pinned here, because CR-P19 (task 9.5) and CR-P20 (task 9.6) rely on them:
+// - arbSoundBank: a SoundBank with every value inside the sound data limits, 1 to
+//   sfxPerBankMax effects and 1 to musicPerBankMax patterns (never empty, so a property
+//   test always has something to play).
+// - arbAnySoundBank: a SoundBank typed value that may break any limit (out-of-range,
+//   fractional, NaN, or infinite numbers; missing, extra, or empty items). The object shape
+//   stays well formed: every list is an array, every instrument has all its fields, and every
+//   pattern has 4 tracks. About a fifth or more of the draws are fully valid.
+// - arbAudioCommandLog: one entry per frame, each entry the commands for that frame, so an
+//   entry is the `commands` argument of one audioStep call. Indexes may be unknown.
+// - arbSfxLog: the same shape, but every command is `play_sfx` with an integer index from 0 to
+//   sfxPerBankMax - 1. The index does not depend on the bank. A property test reduces it with
+//   `index % bank.sfx.length`, or lets audioStep ignore indexes that are not in the bank.
+const AUDIO_SAMPLES = 300;
+const AUDIO_TIMEOUT_MS = 60_000;
+
+type CommandLog = readonly (readonly AudioCommand[])[];
+
+function isIntIn(value: number, min: number, max: number): boolean {
+  return Number.isInteger(value) && value >= min && value <= max;
+}
+
+function instrumentsOf(bank: SoundBank): Instrument[] {
+  return [
+    ...bank.sfx.map((s) => s.instrument),
+    ...bank.music.flatMap((p) => p.tracks.map((t) => t.instrument)),
+  ];
+}
+
+function isValidInstrument(i: Instrument): boolean {
+  return (
+    isIntIn(i.volume, 0, LIMITS.volumeMax) &&
+    [-1, 0, 1].includes(i.envelope.dir) &&
+    isIntIn(i.envelope.period, 0, LIMITS.envelopePeriodMax) &&
+    isIntIn(i.duty, 0, 3) &&
+    i.wave.length === LIMITS.waveSamples &&
+    i.wave.every((s) => isIntIn(s, 0, LIMITS.waveLevels - 1)) &&
+    isIntIn(i.noiseMode, 0, 1) &&
+    isIntIn(i.sweep.delta, -LIMITS.sweepDeltaMax, LIMITS.sweepDeltaMax) &&
+    isIntIn(i.sweep.period, 0, LIMITS.sweepPeriodMax)
+  );
+}
+
+function isValidBank(bank: SoundBank): boolean {
+  return (
+    bank.sfx.length <= LIMITS.sfxPerBankMax &&
+    bank.music.length <= LIMITS.musicPerBankMax &&
+    bank.sfx.every(
+      (s) =>
+        isIntIn(s.channel, 0, LIMITS.audioChannels - 1) &&
+        isValidInstrument(s.instrument) &&
+        s.steps.length >= 1 &&
+        s.steps.length <= LIMITS.sfxStepsMax &&
+        s.steps.every(
+          (step) =>
+            (step.pitch === CELL_REST || isIntIn(step.pitch, 0, LIMITS.pitchMax)) &&
+            isIntIn(step.frames, 1, LIMITS.sfxStepFramesMax),
+        ),
+    ) &&
+    bank.music.every(
+      (p) =>
+        isIntIn(p.rowFrames, 1, LIMITS.rowFramesMax) &&
+        isIntIn(p.rows, 1, LIMITS.musicRowsMax) &&
+        p.tracks.length === LIMITS.audioChannels &&
+        p.tracks.every(
+          (t) =>
+            isValidInstrument(t.instrument) &&
+            t.cells.length === p.rows &&
+            t.cells.every((c) => isIntIn(c, CELL_REST, LIMITS.pitchMax)),
+        ),
+    )
+  );
+}
+
+// Every number a bank holds, so a test can look for fractional and non-finite values.
+function numbersOf(bank: SoundBank): number[] {
+  const out: number[] = [];
+  for (const i of instrumentsOf(bank)) {
+    out.push(
+      i.volume,
+      i.envelope.dir,
+      i.envelope.period,
+      i.duty,
+      i.noiseMode,
+      i.sweep.delta,
+      i.sweep.period,
+      ...i.wave,
+    );
+  }
+  for (const s of bank.sfx) {
+    out.push(s.channel);
+    for (const step of s.steps) out.push(step.pitch, step.frames);
+  }
+  for (const p of bank.music) {
+    out.push(p.rowFrames, p.rows);
+    for (const t of p.tracks) out.push(...t.cells);
+  }
+  return out;
+}
+
+// The shape the sequencer reads without guarding: arrays and objects exist, all numbers are
+// numbers, and a pattern has 4 tracks.
+// A plain boolean check: Array.isArray would narrow readonly arrays to any[].
+function isArr(value: unknown): boolean {
+  return Array.isArray(value);
+}
+
+function isWellFormed(bank: SoundBank): boolean {
+  const instrumentOk = (i: Instrument): boolean =>
+    typeof i === "object" &&
+    i !== null &&
+    typeof i.envelope === "object" &&
+    i.envelope !== null &&
+    typeof i.sweep === "object" &&
+    i.sweep !== null &&
+    isArr(i.wave);
+  return (
+    isArr(bank.sfx) &&
+    isArr(bank.music) &&
+    bank.sfx.every(
+      (s) =>
+        typeof s === "object" &&
+        s !== null &&
+        instrumentOk(s.instrument) &&
+        isArr(s.steps) &&
+        s.steps.every((step) => typeof step === "object" && step !== null),
+    ) &&
+    bank.music.every(
+      (p) =>
+        typeof p === "object" &&
+        p !== null &&
+        isArr(p.tracks) &&
+        p.tracks.length === LIMITS.audioChannels &&
+        p.tracks.every(
+          (t) =>
+            typeof t === "object" && t !== null && instrumentOk(t.instrument) && isArr(t.cells),
+        ),
+    ) &&
+    numbersOf(bank).every((n) => typeof n === "number")
+  );
+}
+
+function sfxLength(steps: readonly { frames: number }[]): number {
+  return steps.reduce((sum, step) => sum + step.frames, 0);
+}
+
+const validBanks = lazy(() => sample(arbSoundBank, AUDIO_SAMPLES));
+const anyBanks = lazy(() => sample(arbAnySoundBank, AUDIO_SAMPLES));
+
+describe("audio arbitraries are re-exported from the testing index", () => {
+  it.each([
+    ["arbSoundBank", arbSoundBank],
+    ["arbAnySoundBank", arbAnySoundBank],
+    ["arbAudioCommandLog", arbAudioCommandLog],
+    ["arbSfxLog", arbSfxLog],
+  ] as const)("%s", (name, arb) => {
+    expect((testingIndex as Record<string, unknown>)[name]).toBe(arb);
+  });
+});
+
+describe("arbSoundBank", () => {
+  it(
+    "yields banks with every value inside the sound data limits",
+    () => {
+      for (const bank of validBanks()) {
+        expect(isWellFormed(bank)).toBe(true);
+        expect(isValidBank(bank)).toBe(true);
+      }
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "holds 1 to sfxPerBankMax effects and 1 to musicPerBankMax patterns, and the counts vary",
+    () => {
+      const banks = validBanks();
+      for (const bank of banks) {
+        expect(bank.sfx.length).toBeGreaterThanOrEqual(1);
+        expect(bank.sfx.length).toBeLessThanOrEqual(LIMITS.sfxPerBankMax);
+        expect(bank.music.length).toBeGreaterThanOrEqual(1);
+        expect(bank.music.length).toBeLessThanOrEqual(LIMITS.musicPerBankMax);
+      }
+      expect(new Set(banks.map((b) => b.sfx.length)).size).toBeGreaterThan(3);
+      expect(new Set(banks.map((b) => b.music.length)).size).toBeGreaterThan(2);
+      expect(banks.some((b) => b.sfx.length >= 2)).toBe(true);
+      expect(banks.some((b) => b.music.length >= 2)).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "uses all 4 channels for effects and every instrument setting",
+    () => {
+      const banks = validBanks();
+      const channels = new Set(banks.flatMap((b) => b.sfx.map((s) => s.channel)));
+      expect(channels).toEqual(new Set([0, 1, 2, 3]));
+      const instruments = banks.flatMap(instrumentsOf);
+      expect(new Set(instruments.map((i) => i.envelope.dir))).toEqual(new Set([-1, 0, 1]));
+      expect(new Set(instruments.map((i) => i.duty))).toEqual(new Set([0, 1, 2, 3]));
+      expect(new Set(instruments.map((i) => i.noiseMode))).toEqual(new Set([0, 1]));
+      expect(instruments.some((i) => i.envelope.dir !== 0 && i.envelope.period > 0)).toBe(true);
+      expect(instruments.some((i) => i.sweep.delta > 0 && i.sweep.period > 0)).toBe(true);
+      expect(instruments.some((i) => i.sweep.delta < 0 && i.sweep.period > 0)).toBe(true);
+      expect(instruments.some((i) => i.volume === 0)).toBe(true);
+      expect(instruments.some((i) => i.volume === LIMITS.volumeMax)).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "gives effects rest steps, pitch steps, and several steps, with mostly short effects",
+    () => {
+      const sfx = validBanks().flatMap((b) => b.sfx);
+      const steps = sfx.flatMap((s) => s.steps);
+      expect(steps.some((s) => s.pitch === CELL_REST)).toBe(true);
+      expect(steps.some((s) => s.pitch >= 0)).toBe(true);
+      expect(sfx.some((s) => s.steps.length >= 2)).toBe(true);
+      expect(sfx.some((s) => s.steps.length === 1)).toBe(true);
+      // Long effects must stay possible, but most are short so a property run is fast.
+      const short = sfx.filter((s) => sfxLength(s.steps) <= 60).length;
+      expect(short / sfx.length).toBeGreaterThanOrEqual(0.5);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "gives patterns several rows, hold, rest, and pitch cells, and varied row lengths",
+    () => {
+      const patterns = validBanks().flatMap((b) => b.music);
+      const cells = patterns.flatMap((p) => p.tracks.flatMap((t) => t.cells));
+      expect(patterns.some((p) => p.rows >= 2)).toBe(true);
+      expect(patterns.some((p) => p.rows === 1)).toBe(true);
+      expect(cells.some((c) => c === CELL_HOLD)).toBe(true);
+      expect(cells.some((c) => c === CELL_REST)).toBe(true);
+      expect(cells.some((c) => c >= 0)).toBe(true);
+      expect(new Set(patterns.map((p) => p.rowFrames)).size).toBeGreaterThan(3);
+      expect(new Set(patterns.map((p) => p.rows)).size).toBeGreaterThan(3);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "reaches the edge values of the limits",
+    () => {
+      const banks = validBanks();
+      const instruments = banks.flatMap(instrumentsOf);
+      const steps = banks.flatMap((b) => b.sfx.flatMap((s) => s.steps));
+      expect(instruments.some((i) => i.wave.some((s) => s === LIMITS.waveLevels - 1))).toBe(true);
+      expect(instruments.some((i) => i.wave.some((s) => s === 0))).toBe(true);
+      expect(steps.some((s) => s.frames === 1)).toBe(true);
+      expect(steps.some((s) => s.pitch === 0)).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+});
+
+describe("arbAnySoundBank", () => {
+  it(
+    "keeps the object shape well formed",
+    () => {
+      for (const bank of anyBanks()) expect(isWellFormed(bank)).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "is mostly broken but often valid: at least 20% of banks are fully valid, and some are not",
+    () => {
+      const banks = anyBanks();
+      const valid = banks.filter(isValidBank).length;
+      expect(valid / banks.length).toBeGreaterThanOrEqual(0.2);
+      expect(valid).toBeLessThan(banks.length);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "produces fractional numbers and non-finite numbers",
+    () => {
+      const numbers = anyBanks().flatMap(numbersOf);
+      expect(numbers.some((n) => Number.isFinite(n) && !Number.isInteger(n))).toBe(true);
+      expect(numbers.some((n) => Number.isNaN(n))).toBe(true);
+      expect(
+        numbers.some((n) => n === Number.POSITIVE_INFINITY || n === Number.NEGATIVE_INFINITY),
+      ).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+  it(
+    "still produces ordinary, nonempty banks with effects and patterns",
+    () => {
+      const banks = anyBanks();
+      expect(banks.some((b) => b.sfx.length > 0 && b.music.length > 0 && isValidBank(b))).toBe(
+        true,
+      );
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+
+  // Each entry names one way a bank can break a limit or lose an item. Every way must show up
+  // in the samples, so CR-P19 exercises the sequencer's clamping and its handling of gaps.
+  const range = (n: number, min: number, max: number): boolean =>
+    Number.isFinite(n) && (n < min || n > max);
+  const DEFECTS: readonly (readonly [string, (bank: SoundBank) => boolean])[] = [
+    ["more effects than sfxPerBankMax", (b) => b.sfx.length > LIMITS.sfxPerBankMax],
+    ["more patterns than musicPerBankMax", (b) => b.music.length > LIMITS.musicPerBankMax],
+    ["no effects", (b) => b.sfx.length === 0],
+    ["no patterns", (b) => b.music.length === 0],
+    ["an effect with no steps", (b) => b.sfx.some((s) => s.steps.length === 0)],
+    [
+      "an effect with more than sfxStepsMax steps",
+      (b) => b.sfx.some((s) => s.steps.length > LIMITS.sfxStepsMax),
+    ],
+    [
+      "a step with frames out of range",
+      (b) => b.sfx.some((s) => s.steps.some((st) => range(st.frames, 1, LIMITS.sfxStepFramesMax))),
+    ],
+    [
+      "a step with pitch out of range",
+      (b) =>
+        b.sfx.some((s) =>
+          s.steps.some((st) => st.pitch !== CELL_REST && range(st.pitch, 0, LIMITS.pitchMax)),
+        ),
+    ],
+    [
+      "an effect on a channel that does not exist",
+      (b) => b.sfx.some((s) => range(s.channel, 0, LIMITS.audioChannels - 1)),
+    ],
+    [
+      "a wave that is not waveSamples long",
+      (b) => instrumentsOf(b).some((i) => i.wave.length !== LIMITS.waveSamples),
+    ],
+    [
+      "a wave sample out of range",
+      (b) => instrumentsOf(b).some((i) => i.wave.some((s) => range(s, 0, LIMITS.waveLevels - 1))),
+    ],
+    [
+      "a volume out of range",
+      (b) => instrumentsOf(b).some((i) => range(i.volume, 0, LIMITS.volumeMax)),
+    ],
+    ["a duty out of range", (b) => instrumentsOf(b).some((i) => range(i.duty, 0, 3))],
+    [
+      "an envelope period out of range",
+      (b) => instrumentsOf(b).some((i) => range(i.envelope.period, 0, LIMITS.envelopePeriodMax)),
+    ],
+    [
+      "an envelope direction other than -1, 0, or 1",
+      (b) => instrumentsOf(b).some((i) => range(i.envelope.dir, -1, 1)),
+    ],
+    [
+      "a sweep delta out of range",
+      (b) =>
+        instrumentsOf(b).some((i) =>
+          range(i.sweep.delta, -LIMITS.sweepDeltaMax, LIMITS.sweepDeltaMax),
+        ),
+    ],
+    [
+      "a sweep period out of range",
+      (b) => instrumentsOf(b).some((i) => range(i.sweep.period, 0, LIMITS.sweepPeriodMax)),
+    ],
+    ["a noise mode out of range", (b) => instrumentsOf(b).some((i) => range(i.noiseMode, 0, 1))],
+    [
+      "a pattern with rows out of range",
+      (b) => b.music.some((p) => range(p.rows, 1, LIMITS.musicRowsMax)),
+    ],
+    [
+      "a pattern with rowFrames out of range",
+      (b) => b.music.some((p) => range(p.rowFrames, 1, LIMITS.rowFramesMax)),
+    ],
+    [
+      "a track with fewer cells than rows",
+      (b) => b.music.some((p) => p.tracks.some((t) => t.cells.length < p.rows)),
+    ],
+    [
+      "a track with more cells than rows",
+      (b) => b.music.some((p) => p.tracks.some((t) => t.cells.length > p.rows)),
+    ],
+    [
+      "a cell out of range",
+      (b) =>
+        b.music.some((p) =>
+          p.tracks.some((t) => t.cells.some((c) => range(c, CELL_REST, LIMITS.pitchMax))),
+        ),
+    ],
+  ];
+  it.each(DEFECTS)(
+    "produces banks with %s",
+    (_name, hasDefect) => {
+      expect(anyBanks().some(hasDefect)).toBe(true);
+    },
+    AUDIO_TIMEOUT_MS,
+  );
+});
+
+describe("arbAudioCommandLog", () => {
+  const logs = lazy(() => sample(arbAudioCommandLog, 500) as CommandLog[]);
+  const commands = lazy(() => logs().flat(2));
+  it("yields arrays of per-frame command arrays, at most 300 frames and 4 commands a frame", () => {
+    for (const log of logs()) {
+      expect(Array.isArray(log)).toBe(true);
+      expect(log.length).toBeLessThanOrEqual(300);
+      for (const frame of log) {
+        expect(Array.isArray(frame)).toBe(true);
+        expect(frame.length).toBeLessThanOrEqual(4);
+      }
+    }
+  });
+  it("yields only the four command types, with a numeric index where one is carried", () => {
+    for (const cmd of commands()) {
+      expect(["play_sfx", "play_music", "stop_music", "silence"]).toContain(cmd.type);
+      if (cmd.type === "play_sfx") expect(typeof cmd.sfx).toBe("number");
+      if (cmd.type === "play_music") expect(typeof cmd.music).toBe("number");
+    }
+  });
+  it("uses all four command types", () => {
+    expect(new Set(commands().map((c) => c.type))).toEqual(
+      new Set(["play_sfx", "play_music", "stop_music", "silence"]),
+    );
+  });
+  it("produces empty logs, non-empty logs, empty frames, and frames with several commands", () => {
+    expect(logs().some((l) => l.length === 0)).toBe(true);
+    expect(logs().some((l) => l.length >= 20)).toBe(true);
+    const frames = logs().flat();
+    expect(frames.some((f) => f.length === 0)).toBe(true);
+    expect(frames.some((f) => f.length >= 2)).toBe(true);
+  });
+  it("keeps most frames quiet, so effects and music get time to play", () => {
+    const frames = logs().flat();
+    const quiet = frames.filter((f) => f.length === 0).length;
+    expect(quiet / frames.length).toBeGreaterThanOrEqual(0.5);
+  });
+  it("names indexes that are in range, past the limits, negative, and not whole numbers", () => {
+    const sfx = commands().flatMap((c) => (c.type === "play_sfx" ? [c.sfx] : []));
+    const music = commands().flatMap((c) => (c.type === "play_music" ? [c.music] : []));
+    expect(sfx.some((n) => isIntIn(n, 0, LIMITS.sfxPerBankMax - 1))).toBe(true);
+    expect(sfx.some((n) => n >= LIMITS.sfxPerBankMax)).toBe(true);
+    expect(sfx.some((n) => n < 0)).toBe(true);
+    expect(sfx.some((n) => !Number.isInteger(n))).toBe(true);
+    expect(music.some((n) => isIntIn(n, 0, LIMITS.musicPerBankMax - 1))).toBe(true);
+    expect(music.some((n) => n >= LIMITS.musicPerBankMax)).toBe(true);
+    expect(music.some((n) => n < 0)).toBe(true);
+    expect(music.some((n) => !Number.isInteger(n))).toBe(true);
+  });
+  it("mostly names indexes that are in range", () => {
+    const indexes = commands().flatMap((c) =>
+      c.type === "play_sfx"
+        ? [isIntIn(c.sfx, 0, LIMITS.sfxPerBankMax - 1)]
+        : c.type === "play_music"
+          ? [isIntIn(c.music, 0, LIMITS.musicPerBankMax - 1)]
+          : [],
+    );
+    expect(indexes.filter(Boolean).length / indexes.length).toBeGreaterThanOrEqual(0.5);
+  });
+});
+
+describe("arbSfxLog", () => {
+  const logs = lazy(() => sample(arbSfxLog, 500) as CommandLog[]);
+  const commands = lazy(() => logs().flat(2));
+  it("yields arrays of per-frame command arrays, at most 200 frames and 3 commands a frame", () => {
+    for (const log of logs()) {
+      expect(Array.isArray(log)).toBe(true);
+      expect(log.length).toBeLessThanOrEqual(200);
+      for (const frame of log) {
+        expect(Array.isArray(frame)).toBe(true);
+        expect(frame.length).toBeLessThanOrEqual(3);
+      }
+    }
+  });
+  it("holds only play_sfx commands with integer indexes from 0 to sfxPerBankMax - 1", () => {
+    for (const cmd of commands()) {
+      expect(cmd.type).toBe("play_sfx");
+      if (cmd.type === "play_sfx") {
+        expect(isIntIn(cmd.sfx, 0, LIMITS.sfxPerBankMax - 1)).toBe(true);
+      }
+    }
+  });
+  it("varies the index, and reaches the first and the last index", () => {
+    const indexes = new Set(commands().flatMap((c) => (c.type === "play_sfx" ? [c.sfx] : [])));
+    expect(indexes.size).toBeGreaterThan(8);
+    expect(indexes.has(0)).toBe(true);
+    expect(indexes.has(LIMITS.sfxPerBankMax - 1)).toBe(true);
+  });
+  it("produces empty logs, logs with commands, empty frames, and frames with commands", () => {
+    expect(logs().some((l) => l.length === 0)).toBe(true);
+    expect(logs().some((l) => l.some((f) => f.length > 0))).toBe(true);
+    const frames = logs().flat();
+    expect(frames.some((f) => f.length === 0)).toBe(true);
+    expect(frames.some((f) => f.length > 0)).toBe(true);
+  });
+  it("keeps most frames quiet, so an effect usually plays to its end", () => {
+    const frames = logs().flat();
+    const quiet = frames.filter((f) => f.length === 0).length;
+    expect(quiet / frames.length).toBeGreaterThanOrEqual(0.5);
   });
 });
