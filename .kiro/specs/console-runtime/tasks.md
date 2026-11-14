@@ -33,7 +33,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 2. Constants and test generators
 
-- [ ] 2.1 Add `limits.ts` and `result.ts`
+- [x] 2.1 Add `limits.ts` and `result.ts`
   - Add `LIMITS` and the other constants from design section 2, frozen, plus `Result<T, E>`.
   - Unit test `limits.test.ts` asserts each value against design section 2.
   - Check: test passes.

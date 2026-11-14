@@ -185,3 +185,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** file `.kiro/workflows/spec-task-tdd.workflow.json`, file `.kiro/steering/task-workflow-trigger.md`, `.gitignore`. Screenshot needed: Kiro task list showing task 2.2 checked after a passing workflow run.
 - **Time (optional):** not measured.
 - **Judge questions:** Q3 (workflow launch by chat phrase), Q4 (checkbox tied to a passing run), Q5 (steering path and trigger rule)
+### #017 · 2026-11-14 · Task 2.1 has no tasks.meta.json record
+- **Surface:** Kiro IDE · workflow (`spec-task-tdd-2.1`, started from a typed "do task 2.1") · opus-5.5 tests, haiku-5.5 implementation
+- **Features:** [workflow] [spec] [correction]
+- **Goal:** Check that task 2.1 shows up in `.kiro/specs/console-runtime/tasks.meta.json`.
+- **What happened:** It does not. The file only holds `executionHistory` for 1.1 to 1.3. We think the IDE writes these entries when a task is started from its own task UI (unconfirmed). A workflow launched from typed chat leaves no entry. We did not hand-edit the file, so the record stays honest. The checkbox for 2.1 was ticked by hand afterwards.
+- **Went wrong / surprised us:** The orchestrator suggested using the task button for later tasks. Entry #016 says the button opens a chat that cannot launch workflows, so that advice does not work. Typed "do task X" remains the way to run the workflow.
+- **Evidence:** commits de2a079, 97d2ea0, 64c41cb; `tasks.meta.json` has no 2.1 key.
+- **Judge questions:** Q4 (spec task evidence), Q1 (surface differences)
