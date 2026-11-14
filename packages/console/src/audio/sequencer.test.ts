@@ -540,7 +540,14 @@ describe("audioStep: commands", () => {
     ["silence", SILENCE],
   ])("%s turns off every playing channel and keeps the music stopped", (_name, stop) => {
     const bank = bankOf(pattern(4, 2, [track([P, Q]), track([P, Q])]));
-    const frames = run(bank, 16, new Map([[5, [stop]]]));
+    const frames = run(
+      bank,
+      16,
+      new Map([
+        [0, [PLAY]],
+        [5, [stop]],
+      ]),
+    );
     expect(byChannel(at(frames, 5).events)).toEqual([noteOff(0), noteOff(1)]);
     for (const channel of [0, 1, 2, 3] as const) {
       expect(channelAt(frames, 5, channel).on).toBe(false);
@@ -551,7 +558,14 @@ describe("audioStep: commands", () => {
 
   it("does not start a row in the frame that stops the music", () => {
     const bank = bankOf(pattern(4, 2, [track([P, Q]), track([P, Q])]));
-    const frames = run(bank, 6, new Map([[4, [STOP]]]));
+    const frames = run(
+      bank,
+      6,
+      new Map([
+        [0, [PLAY]],
+        [4, [STOP]],
+      ]),
+    );
     expect(byChannel(at(frames, 4).events)).toEqual([noteOff(0), noteOff(1)]);
   });
 
@@ -578,7 +592,14 @@ describe("audioStep: commands", () => {
 
   it("does not emit a note-off for a channel that is already off", () => {
     const bank = bankOf(pattern(4, 2, [track([P, CELL_REST])]));
-    const frames = run(bank, 8, new Map([[5, [STOP]]]));
+    const frames = run(
+      bank,
+      8,
+      new Map([
+        [0, [PLAY]],
+        [5, [STOP]],
+      ]),
+    );
     expectEvents(frames, { 0: [noteOn(0, P, 9)], 4: [noteOff(0)] });
   });
 
