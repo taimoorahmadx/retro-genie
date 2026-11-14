@@ -294,3 +294,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** In this chat the shell tool returned exit -1 with no output for vitest and tsc, and the process tools were not in the catalogue, so the orchestrator could not run the checks. Its first attempt correctly left 3.4 in progress. The user ran the checks and confirmed them, which allowed completion. Biome passed on `packages/console/src` (14 files). The test writer and implementer commits did not include the IDE-written `tasks.meta.json`, which stays uncommitted.
 - **Evidence:** commit d5ff1d8; `packages/console/src/fx-trig.prop.test.ts`; `docs/kiro/spec-task-runs.md` (3.4 row).
 - **Judge questions:** Q7 (property test for trig identities), Q2 (custom agents), Q4 (check before completion)
+
+### #028 · 2026-11-14 · Spec task 4.1: mulberry32 PRNG (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` and `spec-implementer`) · models configured (opus-5.5, haiku-5.5), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Task 4.1: `rngNext` and `rngInt` in `packages/console/src/rng.ts`, with known-answer vectors.
+- **What happened:** Test writer committed `rng.test.ts` (commit 4e27a0b) with 13 tests: vectors for seeds 0, 1, and 0xFFFFFFFF, plus bound clamping. The implementer passed it on attempt 1 (commit 01a6836). The orchestrator reran the package-scoped Vitest run (13 of 13), `tsc` (exit 0), and Biome (clean).
+- **Went wrong / surprised us:** The orchestrator could not load the process-control tools, so it used background `nohup` jobs and polled log files. A first root-level Vitest run and a `tsc` run with a relative path gave misleading results (wrong working directory). Both were rerun with absolute paths. The implementer reported that it used `if` statements instead of `Math.min` and `Math.max`, to keep the determinism guard and the Math allow-list simple.
+- **Evidence:** commits 4e27a0b (tests), 01a6836 (`packages/console/src/rng.ts`); `docs/kiro/spec-task-runs.md`.
+- **Judge questions:** Q2 (custom agents, first PRNG task), Q7 (known-answer vectors frozen before the implementation).

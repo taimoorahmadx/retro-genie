@@ -70,7 +70,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 4. PRNG and hashing
 
-- [ ] 4.1 Add `rngNext` and `rngInt` in `rng.ts`
+- [x] 4.1 Add `rngNext` and `rngInt` in `rng.ts`
   - Unit test with frozen known-answer vectors: the first 5 outputs for seeds 0, 1, and 0xFFFFFFFF, cross-checked against a published mulberry32 reference (cite it in a test comment). Also test that `rngInt` clamps bounds.
   - Check: `rng.test.ts` passes.
   - _Requirements: 9.1, 9.2, 9.3, 9.4_

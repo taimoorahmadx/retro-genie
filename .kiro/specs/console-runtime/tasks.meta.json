@@ -111,6 +111,18 @@
         "chatSessionId": "sess_8f6baf25-666c-4a79-b110-5663c8402cd0",
         "timestamp": 1794657707839
       }
+    ],
+    "4.1 Add `rngNext` and `rngInt` in `rng.ts`": [
+      {
+        "executionId": "15788d76-7d9d-4edf-8ac7-0e908573e772",
+        "chatSessionId": "sess_3143c616-a960-405f-b7b8-9d4066886e55",
+        "timestamp": 1794659604313
+      },
+      {
+        "executionId": "15788d76-7d9d-4edf-8ac7-0e908573e772",
+        "chatSessionId": "sess_3143c616-a960-405f-b7b8-9d4066886e55",
+        "timestamp": 1794659931746
+      }
     ]
   }
 }
