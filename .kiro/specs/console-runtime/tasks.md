@@ -138,7 +138,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: tests pass.
   - _Requirements: 2.5, 2.6, 2.7_
 
-- [ ] 6.4 Write property test CR-P3: palette mapping
+- [x] 6.4 Write property test CR-P3: palette mapping
   - In `framebuffer.prop.test.ts`.
   - Check: passes.
   - _Requirements: 2.5, 2.7_
