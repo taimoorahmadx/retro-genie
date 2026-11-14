@@ -122,3 +122,34 @@ export const arbTileBytes: fc.Arbitrary<Uint8Array> = arbBytes(LIMITS.tileBytes)
 export function arbTileBank(n: number): fc.Arbitrary<Uint8Array> {
   return arbBytes(LIMITS.tileBytes * n);
 }
+
+// Framebuffer and palette generators (task 6.3). CR-P3 uses both.
+// fast-check builds a 23,040-element array per draw, which is too slow for
+// repeated sampling. This draws a 32-bit seed instead and fills the buffer from a
+// small PRNG, so the shades are still uniform and shrinking acts on the seed.
+function fillShades(seed: number): Uint8Array {
+  const out = new Uint8Array(LIMITS.framebufferSize);
+  let a = seed >>> 0;
+  for (let i = 0; i < out.length; i++) {
+    // mulberry32: 32-bit state, Math.imul only, no floats.
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    out[i] = (t ^ (t >>> 14)) >>> 30;
+  }
+  return out;
+}
+
+export const arbFramebuffer: fc.Arbitrary<Uint8Array> = fc
+  .integer({ min: 0, max: U32_MAX })
+  .map(fillShades);
+
+const arbRgb: fc.Arbitrary<number> = fc.integer({ min: 0, max: 0xffffff });
+
+/** Four 0xRRGGBB colors, one per shade. Not limited to the built-in palettes. */
+export const arbPalette: fc.Arbitrary<readonly [number, number, number, number]> = fc.tuple(
+  arbRgb,
+  arbRgb,
+  arbRgb,
+  arbRgb,
+);
