@@ -404,3 +404,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - 2026-11-14 | spec task 6.2 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
 - 2026-11-14 | spec task 6.3 | tests: claude-sonnet-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 1 implementation, 1 test-fix round | escalation: no | result: PASSED
 - 2026-11-14 | spec task 6.4 | tests: claude-opus-5.5 (configured) | implementation: claude-haiku-5.5 (configured) | fix attempts: 0 | escalation: no | result: PASSED
+
+### #037 · 2026-11-14 · Spec task 6.4: CR-P3 palette mapping (button path)
+- **Surface:** Kiro IDE · task button chat · spec-test-writer and spec-implementer (configured models, not confirmed at runtime)
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write the CR-P3 property test for palette mapping in `framebuffer.prop.test.ts`, then make it pass against `toRgba`.
+- **What happened:** The test writer added four CR-P3 tests at 200 runs each: the main palette-mapping property (R2.5), out-of-range entries masked with `value & 3`, a reused output buffer, and framebuffer unchanged across palettes (R2.7). The implementer passed on attempt 1 with no source change. Package vitest 346 of 346, tsc exit 0, biome clean on `packages/console/src`.
+- **Went wrong / surprised us:** The test writer did not run the tests itself, so the orchestrator ran them. The process-control tools could not be loaded, so checks ran as background jobs with `EXIT=` markers. After `in_progress`, `tasks.md` showed `[-]` instead of `[~]`, so the checkbox was ticked by hand.
+- **Evidence:** test commit `923203a`; log commit `ae2ea79`; `packages/console/src/framebuffer.prop.test.ts`; `docs/kiro/spec-task-runs.md` (6.4 row). Screenshot needed: none.
+- **Judge questions:** Q7 (property test for palette mapping), Q2 (custom test-writer and implementer agents)
