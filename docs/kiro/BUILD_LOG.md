@@ -155,3 +155,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `2abe19c`; files `packages/console/package.json`, `packages/console/tsconfig.json`, `packages/console/src/index.ts`, `packages/console/src/testing/index.ts`, `packages/console/src/placeholder.test.ts`, `pnpm-lock.yaml`. Screenshot needed: none.
 - **Time (optional):** not measured.
 - **Judge questions:** Q4 (a spec task run against its own checks, with the strict-config issue found by the typecheck, not by a guess)
+
+### #014 · 2026-11-14 · Steering fix: Kiro task button now launches the workflow
+- **Surface:** Kiro IDE · Kiro task "Start task" button · session type: workflow · model unknown (human to confirm)
+- **Features:** [steering] [workflow] [correction]
+- **Goal:** Make the "Start task" button on a spec task launch `spec-task-tdd.json`, not run the task directly in chat.
+- **What happened:** Clicking the button on task 1.2 opened a new chat with the fixed prompt "Execute Task: 1.2 Create the @retrogenie/console package". The steering rule in `.kiro/steering/task-workflow-trigger.md` only matched "do task X" and "run task X", so the workflow did not launch. Added "Execute Task: X" to the trigger list in that file. Not yet tested by clicking the button.
+- **Went wrong / surprised us:** The button wording did not match our trigger phrases, so the steering rule never fired. Task 1.2 had already been run directly before the workflow path was in place (see #013), so it did not go through the Opus-tests and Haiku-implementation split.
+- **Evidence:** file `.kiro/steering/task-workflow-trigger.md` (committed with this entry). Screenshot needed: the new chat after clicking "Start task" on task 1.3, showing whether the workflow launches.
+- **Time (optional):** not measured.
+- **Judge questions:** Q3 (button and steering as a trigger), Q5 (steering matching the exact prompt a Kiro surface sends)
