@@ -46,7 +46,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 3. Fixed-point math
 
-- [ ] 3.1 Add fixed-point arithmetic in `fx.ts`
+- [x] 3.1 Add fixed-point arithmetic in `fx.ts`
   - Add `FX_ONE`, `FX_MAX`, `FX_MIN`, `fxFromInt`, `fxFloor`, `fxAdd`, `fxSub`, `fxMul` (fast path plus exact path), and `fxDiv` (with exact remainder correction and the divide-by-zero rule).
   - Write unit tests first: zero, ±1, the int32 extremes, negative floor rounding (`fxMul(-1, 1)` is -1, not 0), and saturation.
   - Check: `fx.test.ts` passes.

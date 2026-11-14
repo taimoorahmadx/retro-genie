@@ -58,6 +58,28 @@
         "chatSessionId": "sess_766c6a83-460a-4a2f-84b1-eec5fe5b240d",
         "timestamp": 1794652209392
       }
+    ],
+    "3.1 Add fixed-point arithmetic in `fx.ts`": [
+      {
+        "executionId": "3e8da16f-7f73-40c5-8117-737096827da4",
+        "chatSessionId": "sess_d6934978-911c-48ca-b717-409fcce83df6",
+        "timestamp": 1794652273651
+      },
+      {
+        "executionId": "3e8da16f-7f73-40c5-8117-737096827da4",
+        "chatSessionId": "sess_d6934978-911c-48ca-b717-409fcce83df6",
+        "timestamp": 1794652522205
+      },
+      {
+        "executionId": "a59bf857-2e7b-4fb4-af9e-ab649f2666f5",
+        "chatSessionId": "sess_d6934978-911c-48ca-b717-409fcce83df6",
+        "timestamp": 1794652664546
+      },
+      {
+        "executionId": "a59bf857-2e7b-4fb4-af9e-ab649f2666f5",
+        "chatSessionId": "sess_d6934978-911c-48ca-b717-409fcce83df6",
+        "timestamp": 1794652802140
+      }
     ]
   }
 }
