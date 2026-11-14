@@ -5,6 +5,8 @@ export {
   arbButtons,
   arbBytes,
   arbInt32,
+  arbLatchScript,
   arbShade,
   arbU32,
+  type LatchScriptEvent,
 } from "./arbitraries";

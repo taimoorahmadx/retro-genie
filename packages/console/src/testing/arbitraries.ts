@@ -1,6 +1,7 @@
 // Base fast-check arbitraries shared by console, schema, and link tests.
 // Spec: console-runtime, task 2.2. Requirements 7.2, 8.2, 9.1, 12.2.
 import fc from "fast-check";
+import { BUTTON_ORDER, type ButtonName } from "../input";
 import { LIMITS } from "../limits";
 
 const INT32_MIN = -2_147_483_648;
@@ -66,3 +67,38 @@ export const arbButtonLog: fc.Arbitrary<Uint8Array> = fc.oneof(
     }),
   },
 );
+
+// Input latch scripts (task 5.3, CR-P14). Sources come from a pool of 12 ids, so repeated
+// downs, slides, and ups of a live source are common.
+export type LatchScriptEvent =
+  | { readonly kind: "down"; readonly source: string; readonly button: ButtonName }
+  | { readonly kind: "up"; readonly source: string }
+  | { readonly kind: "releaseAll" }
+  | { readonly kind: "sample" };
+
+const LATCH_SOURCE_POOL: readonly string[] = Array.from({ length: 12 }, (_, i) => `pointer:${i}`);
+const LATCH_SCRIPT_MAX = 200;
+
+const arbLatchEvent: fc.Arbitrary<LatchScriptEvent> = fc.oneof(
+  {
+    weight: 4,
+    arbitrary: fc.record({
+      kind: fc.constant("down" as const),
+      source: fc.constantFrom(...LATCH_SOURCE_POOL),
+      button: fc.constantFrom(...BUTTON_ORDER),
+    }),
+  },
+  {
+    weight: 3,
+    arbitrary: fc.record({
+      kind: fc.constant("up" as const),
+      source: fc.constantFrom(...LATCH_SOURCE_POOL),
+    }),
+  },
+  { weight: 1, arbitrary: fc.constant({ kind: "releaseAll" as const }) },
+  { weight: 3, arbitrary: fc.constant({ kind: "sample" as const }) },
+);
+
+export const arbLatchScript: fc.Arbitrary<readonly LatchScriptEvent[]> = fc.array(arbLatchEvent, {
+  maxLength: LATCH_SCRIPT_MAX,
+});
