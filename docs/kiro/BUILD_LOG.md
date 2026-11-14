@@ -252,3 +252,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Nothing in the run record shows which model a sub-agent used, and `inspect_workflow` has no model field either.
 - **Evidence:** `.kiro/steering/task-workflow-trigger.md`. Screenshot needed: the IDE's model display during the 3.3 button run.
 - **Judge questions:** Q5, Q4
+### #024 · 2026-11-14 · Sub-agent models verified from session logs
+- **Surface:** Kiro IDE · orchestrator chat · claude-sonnet-5.5
+- **Features:** [agent] [evidence]
+- **Goal:** Prove which model each button-path sub-agent ran on, since the IDE does not show it.
+- **What happened:** Kiro saves every sub-agent run under `~/.kiro/sessions/<workspace>/<session>/sub-executions/<id>.jsonl`. The reasoning records carry `"reasoningModelId"`. Task 2.2 button session `sess_766c6a83`: the test writer run shows `qdev::claude-opus-5.5` (6 records) and the `spec-implementer` run shows `qdev::claude-haiku-5.5` (10 records). Task 3.2 session `sess_561aac47`: the test writer run shows opus-5.5 (4) and the `spec-implementer` run shows haiku-5.5 (5). So the custom agents' `model` setting is honored. Ledger rows marked "configured" for 2.2 and 3.2 are now verified. Check any run with: `grep -o 'reasoningModelId":"[^"]*' <file>.jsonl | sort | uniq -c`.
+- **Went wrong / surprised us:** Neither the IDE nor `inspect_workflow` shows the model. The session logs do.
+- **Evidence:** the jsonl files above (outside the repo, in `~/.kiro`). 3.1 was not checked.
+- **Judge questions:** Q2 (custom agents pinned to models, with proof)
