@@ -454,3 +454,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q2, Q5, Q4
 - 2026-11-15 | clarifier | spec task 8.2 | model: claude-sonnet-5.5 | question: exact shapes and ranges of the nine scene arbitraries | answer: proposal accepted except arbBackgroundScene maps must be 1..32 per axis mostly with occasional full-size maps up to 256; arbCrowdedScene sprite position range and frequency thresholds set | source: design.md Testing section (Generators paragraph), Scene and layers, CR-P5 to CR-P11; requirements R4.5 | spec gap: tasks.md 8.2 and design.md should list each arbitrary's output shape and range (the ranges were chosen here, spec was silent)
 - 2026-11-15 | task 8.2 | scene arbitraries added (9 plus arbGlyphText re-export) | test writer Sonnet 5.5 (configured), implementer Haiku 5.5 (configured) | fix attempts: 1, plus a test-timeout fix round | escalation: no | clarifier calls: 1
+
+### #042 · 2026-11-15 · Spec task 8.2: scene arbitraries
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple, spec-clarifier, spec-implementer · models configured, unverified
+- **Features:** [spec] [agent] [pbt] [correction]
+- **Goal:** Add nine scene arbitraries for console-runtime and re-export them and `arbGlyphText` from the testing index.
+- **What happened:** The test writer asked what ranges each arbitrary covers. The clarifier (1 of 3 calls) accepted its proposal and corrected one value: `arbBackgroundScene` maps are 1..256 per axis, mostly 1..32. Files: `packages/console/src/testing/arbitraries.ts`, `index.ts`, `arbitraries.test.ts`. The implementer passed on attempt 1. Final checks: vitest 468 of 468, tsc exit 0, biome clean. No CR-P property is owned by this task. The arbitraries feed CR-P5 to CR-P11.
+- **Went wrong / surprised us:** The implementer reported PASSED, but the orchestrator's own run failed on a 5 s timeout in the `arbCrowdedScene` test, which samples 2,000 scenes. The test writer fixed its own file (60 s timeout on all 7 tests in that block, commit `df43a00`). The spec was silent on the ranges, which is logged in the clarifier line above.
+- **Evidence:** commits `78086db`, `df17dde`, `df43a00`; `docs/kiro/spec-task-runs.md`.
+- **Judge questions:** Q2, Q4, Q7
