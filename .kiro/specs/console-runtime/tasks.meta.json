@@ -123,6 +123,13 @@
         "chatSessionId": "sess_3143c616-a960-405f-b7b8-9d4066886e55",
         "timestamp": 1794659931746
       }
+    ],
+    "4.2 Write property test CR-P17: PRNG determinism and range": [
+      {
+        "executionId": "877150ed-ba85-4528-9a30-fc38f76aaae4",
+        "chatSessionId": "sess_e5f40d86-0ca3-41ee-99cb-9e9a2ed8d93a",
+        "timestamp": 1794661324821
+      }
     ]
   }
 }
