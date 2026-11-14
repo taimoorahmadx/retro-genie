@@ -100,7 +100,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `input.test.ts` passes.
   - _Requirements: 7.1, 7.7, 7.8_
 
-- [ ] 5.2 Write property test CR-P13: mask reduction and edges
+- [x] 5.2 Write property test CR-P13: mask reduction and edges
   - In `input.prop.test.ts`.
   - Check: passes.
   - _Requirements: 7.2, 7.3, 7.8_

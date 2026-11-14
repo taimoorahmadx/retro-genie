@@ -161,6 +161,18 @@
         "chatSessionId": "sess_71c2550b-954b-4561-b0d4-d7843aff5cea",
         "timestamp": 1794666734000
       }
+    ],
+    "5.2 Write property test CR-P13: mask reduction and edges": [
+      {
+        "executionId": "5023b9f7-6a89-4fd9-8c34-9ae88c591df5",
+        "chatSessionId": "sess_001657b4-926b-404d-bc33-01126f3d906d",
+        "timestamp": 1794672502163
+      },
+      {
+        "executionId": "5023b9f7-6a89-4fd9-8c34-9ae88c591df5",
+        "chatSessionId": "sess_001657b4-926b-404d-bc33-01126f3d906d",
+        "timestamp": 1794672708882
+      }
     ]
   }
 }
