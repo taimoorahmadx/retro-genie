@@ -115,3 +115,14 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `c77c1a3`; files `package.json`, `pnpm-workspace.yaml`, `.nvmrc`, `biome.json`, `tsconfig.base.json`, `tsconfig.json`, `vitest.config.ts`, `pnpm-lock.yaml`. Screenshot needed: none.
 - **Time (optional):** not measured.
 - **Judge questions:** Q4 (a spec task run against its own checks, with a fix loop on lint before commit)
+
+
+### #010 · 2026-11-14 · Hierarchical Model Routing Strategy
+- **Surface:** Kiro IDE · Claude Haiku 5.5 / Opus 5.5
+- **Features:** [steering] [strategy]
+- **Goal:** Maximize development velocity and credit efficiency across the multi-week hackathon build.
+- **What happened:** Established and locked a tiered model routing strategy that decouples high-level specification from low-level implementation:
+  1. **Opus 5.5:** Front-loaded heavy architectural reasoning to author the system blueprint (`docs/architecture.md`), mathematical contracts (Q23.8 fixed-point math), and formal EARS specifications.
+  2. **Haiku 5.5:** Selected as the primary coding workhorse to implement individual package tasks against the strict test suites at ~1/20th the credit cost (0.06x multiplier).
+  3. **Sonnet 5.5 / Opus 5.5:** Reserved as an escalation tier for complex Property-Based Tests (PBT) or multi-file bug debugging if smaller models fail tests twice.
+- **Judge questions:** Q1 (IDE model selection and credit economics), Q5 (steering strategy that separates planning from execution)
