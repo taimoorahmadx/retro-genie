@@ -139,7 +139,7 @@ renderScene(scene: Scene, target?: Framebuffer): Framebuffer
    - `HUD_TILE_BASE + t` (0x100 + t, t from 0 to 255): an opaque tile from the bank.
    - `HUD_GLYPH_BASE + g` (0x200 + g, g from 0 to 95): an opaque font glyph.
 
-   Any other value is treated as empty and reported. A non-empty HUD cell covers all 64 of its pixels, including shade 0 (open point O-4), so text stays readable over busy backgrounds. A HUD array of the wrong length is ignored and reported.
+   Any other value is treated as empty and reported. A non-empty HUD cell covers all 64 of its pixels, including shade 0 (open point O-4), so text stays readable over busy backgrounds. A HUD tile cell whose tile is not in the bank draws as an opaque blank tile (shade 0), the same as a background cell; this is not reported by `checkScene` in v1. A HUD array of the wrong length is ignored and reported.
 
 **Helpers.**
 - `hudTile(t)`, `hudGlyph(g)`, and `withHudText(hud, col, row, text) -> Uint16Array` (returns a copy; text clips at the row end and never wraps).
