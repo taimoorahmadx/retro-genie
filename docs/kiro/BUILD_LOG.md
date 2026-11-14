@@ -269,3 +269,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The shell tool returned exit -1 with no output for the vitest run, and the `cwd` argument was ignored once. The output was redirected to files and read back. The `control_bash_process` tool that the shell rule names was not in this session.
 - **Evidence:** commits 50e298e, c05dadc; `packages/console/src/fx-trig.ts`, `packages/console/scripts/gen-sin-table.ts`
 - **Judge questions:** Q2, Q4 (the test writer and implementer ran as separate agents)
+### #025 · 2026-11-14 · Fewer approvals, cheaper test writer for simple tasks
+- **Surface:** Kiro IDE · orchestrator chat · claude-sonnet-5.5
+- **Features:** [steering] [agent] [correction]
+- **Goal:** Cut approval prompts and credits on spec task runs without losing the test-first split.
+- **What happened:** Added `.kiro/settings/permissions.yaml` (workspace scope): allow rules for the repo's test, lint, typecheck and git commands, writes under `packages/`, `docs/kiro/`, `.agents/` and `.kiro/specs/`, and the three custom agents. Added the custom agent `spec-test-writer-simple` (Sonnet 5.5, same instructions as the Opus one). `task-workflow-trigger.md` path B and `model-routing.md` now pick the Opus writer when a task names a `CR-P` property and the Sonnet one otherwise. The user-level permissions file already had "approve-for-me" and `shell: *`.
+- **Went wrong / surprised us:** Not yet run. The workspace permissions file location and schema were copied from the user-level file, since the docs pages for it returned 404. Check that the next button run shows fewer prompts.
+- **Evidence:** `.kiro/settings/permissions.yaml`, `.kiro/agents/spec-test-writer-simple.md`, `.kiro/steering/model-routing.md`.
+- **Judge questions:** Q2, Q5

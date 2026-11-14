@@ -1,0 +1,30 @@
+rules:
+  - capability: shell
+    effect: allow
+    match:
+      - pnpm *
+      - npx vitest *
+      - npx biome *
+      - node_modules/.bin/biome *
+      - ../../node_modules/.bin/tsc *
+      - git add *
+      - git commit *
+      - git status*
+      - git log *
+      - git diff *
+      - git show *
+      - date *
+      - mkdir -p *
+  - capability: fs_write
+    effect: allow
+    match:
+      - /home/user/Desktop/retro-genie/packages/**
+      - /home/user/Desktop/retro-genie/docs/kiro/**
+      - /home/user/Desktop/retro-genie/.agents/**
+      - /home/user/Desktop/retro-genie/.kiro/specs/**
+  - capability: subagent
+    effect: allow
+    match:
+      - spec-test-writer
+      - spec-implementer
+      - spec-test-writer-simple
