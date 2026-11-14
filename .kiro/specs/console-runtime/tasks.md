@@ -12,7 +12,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 1. Workspace and package scaffold
 
-- [ ] 1.1 Scaffold the pnpm workspace root
+- [x] 1.1 Scaffold the pnpm workspace root
   - Add root `package.json` (private, `packageManager` pinned), `pnpm-workspace.yaml` (`apps/*`, `packages/*`, `tools/*`), `.nvmrc` with the current Node LTS, `tsconfig.base.json` (strict, `noUncheckedIndexedAccess`, `exactOptionalPropertyTypes`, ES2022 target), `biome.json`, and a root Vitest config. Pin every version.
   - Root scripts: `test`, `lint`, `format`, `typecheck`, all running recursively.
   - Check: `pnpm install`, `pnpm lint`, and `pnpm typecheck` succeed.
