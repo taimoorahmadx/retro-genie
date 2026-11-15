@@ -558,3 +558,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit d463b89; `packages/console/src/sim.prop.test.ts`; `docs/kiro/spec-task-runs.md` (10.2 row).
 - **Time (optional):** not measured.
 - **Judge questions:** Q7 (property test for runner determinism), Q2 (test writer and implementer ran as separate custom agents), Q4 (task traced from test commit to passing run)
+- 2026-11-15 | spec task 12.1 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED

@@ -257,7 +257,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 No tasks in this group for the hackathon build. The replay codec and verifier (`replay.ts`, `base64url.ts`, `arbReplayFile`, `arbReplayText`) and the properties CR-P22 and CR-P23 stay specified in requirements R13 and design section 12, and are scheduled after the hackathon. Group 10's `runFrames` and `Checkpoint` stay in scope, and spec LC replays its own turn log without this codec.
 ### 12. Wrap-up
 
-- [ ] 12.1 Finish the public API and package README
+- [x] 12.1 Finish the public API and package README
   - Make `src/index.ts` a list of named re-exports (no `export *`) of every public export of these modules: `limits`, `result`, `framebuffer`, `palette`, `tile`, `font`, `font-data`, `scene`, `render`, `input`, `input-latch`, `fx`, `fx-trig`, `rng`, `hash`, `audio/types`, `audio/channel-state`, `audio/sequencer`, `audio/presets`, and `sim`. Read the real export lists from those files; do not work from memory.
   - Do not export `testing/` (it has its own `./testing` entry), `scripts/`, or anything from the deferred `replay.ts` and `base64url.ts`. Export no read accessors for `AudioState` (task 9.2).
   - Remove the "exports nothing" placeholder.
