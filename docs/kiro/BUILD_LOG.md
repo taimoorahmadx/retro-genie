@@ -614,3 +614,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `docs/deferred.md`; `.kiro/specs/game-schema-and-template-system/tasks.md` (42 `[DEFERRED]` tags); `.kiro/workflows/spec-task-tdd.workflow.json`; `docs/decisions.md` D-71.
 - **Judge questions:** Q4, Q5
 - 2026-11-16 | spec game-schema-and-template-system task 1.1 | tests: claude-opus-5.5 | implementation: claude-haiku-5.5 | fix attempts: 0 | escalation: no | result: PASSED
+
+### #058 · 2026-11-16 · Route spec tasks to Sonnet or Opus test writer by property; medium effort on Opus step
+- **Surface:** Kiro IDE · vibe · claude-haiku-5.5 (orchestrator chat)
+- **Features:** [steering] [workflow] [correction]
+- **Goal:** Stop every spec task from running its tests on Opus, which the credit plan does not allow, and stop Opus steps from inheriting a high effort level from the parent session.
+- **What happened:** Found that no agent or workflow step sets an effort level, so steps inherit the launching session's effort. Added `"effort": "medium"` to the `write_tests` step of `spec-task-tdd.workflow.json` (commit `19213f6`). Added `.kiro/workflows/spec-task-tdd-simple.workflow.json`, the same pipeline with Sonnet 5.5 for `write_tests` at medium effort, and the log line naming Sonnet. Updated the Path A section of `task-workflow-trigger.md`: a task whose entry names `<CODE>-P<n>` uses the Opus workflow, and any other task uses the Sonnet workflow.
+- **Went wrong / surprised us:** The first commit attempt reported a clean tree, and the effort change was not in HEAD until a second commit. The Opus workflow was running every task, simple ones included, so the Sonnet rule in `model-routing.md` was not enforced before this change.
+- **Evidence:** commit `19213f6`; `.kiro/workflows/spec-task-tdd-simple.workflow.json`; `.kiro/steering/task-workflow-trigger.md` (Path A).
+- **Judge questions:** Q4, Q5

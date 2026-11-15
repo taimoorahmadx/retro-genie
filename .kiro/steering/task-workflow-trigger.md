@@ -53,7 +53,10 @@ Always go to the human, without calling the clarifier, when the question is abou
 The lint or typecheck failure of a test file is not a clarifier case: use step 4 of Path B (the test writer fixes its own file, no clarifier call).
 
 ## Path A: you have the `run_workflow` tool (orchestrator chat)
-Launch the workflow at `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` with `spec_folder` (SPEC) and `task_id` as its inputs. For a batch, launch it for the first task in the list, and launch the next task only after the previous run reports success. Use the run label "spec-task-tdd-<SPEC>-X", with X replaced by the task ID. Tell the user the run has started and that progress will arrive as notifications.
+Pick the workflow by the task's entry in TASKS:
+- The entry names a correctness property (`<CODE>-P<n>`): launch `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` (Opus 5.5 writes the tests, medium effort). Run label "spec-task-tdd-<SPEC>-X".
+- The entry names no property: launch `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd-simple.workflow.json` (Sonnet 5.5 writes the tests, medium effort). Run label "spec-task-tdd-simple-<SPEC>-X".
+Pass `spec_folder` (SPEC) and `task_id` as inputs either way, with X replaced by the task ID. For a batch, launch the workflow for the first task in the list, and launch the next task only after the previous run reports success. Each task picks its own workflow. Tell the user the run has started and that progress will arrive as notifications.
 If the `write_tests` step reports a question (a `warning` notification), follow "Test writer questions" above: run the custom agent with `run_workflow` and `workflowPath: "agent://spec-clarifier"` and the prompt "Spec: <SPEC>. Task ID: X. Question: <the question>", then answer the paused step by calling `send_message` with that step's session id and the clarifier's answer. Follow the same 3-call budget and `NEEDS_HUMAN:` rules; when the budget is used up or the answer is `NEEDS_HUMAN:`, ask the user.
 
 ## Path B: no `run_workflow`, but you have `invoke_sub_agent` (task button chat)
