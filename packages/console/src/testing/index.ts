@@ -29,3 +29,4 @@ export {
   arbU32,
   type LatchScriptEvent,
 } from "./arbitraries";
+export { chainSim, flakySim, mutatingSim } from "./sim-fixtures";
