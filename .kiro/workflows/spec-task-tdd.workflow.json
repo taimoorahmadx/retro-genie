@@ -1,6 +1,6 @@
 {
   "name": "spec-task-tdd",
-  "description": "Runs one spec task from any spec folder under .kiro/specs/. Opus 5.5 writes and commits the tests. Haiku 5.5 then makes them pass, with at most three attempts before the run pauses for a human. One line is then logged to docs/kiro/BUILD_LOG.md. Works on main with no worktree. Steps commit by explicit path only.",
+  "description": "Runs one spec task from any spec folder under .kiro/specs/. Opus 5.5 writes and commits the tests. Haiku 5.5 then makes them pass, with at most two attempts before the run pauses for a human. One line is then logged to docs/kiro/BUILD_LOG.md. Works on main with no worktree. Steps commit by explicit path only.",
   "inputs": {
     "spec_folder": "string",
     "task_id": "string"
@@ -16,7 +16,7 @@
     {
       "type": "repeat",
       "id": "build_loop",
-      "maxIterations": 3,
+      "maxIterations": 2,
       "onMaxIterations": "pause",
       "stopCondition": {
         "fileCheck": {

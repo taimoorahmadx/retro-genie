@@ -1,0 +1,44 @@
+# Deferred work ledger
+
+Nothing here is dropped. Each item was postponed on 2026-11-16 to save Kiro credits (shared budget with a second project). To resume an item, follow its "Resume" step, then delete its row. Reason for all rows: credit plan, demo path first.
+
+## Spec 2: game-schema-and-template-system (`tasks.md`)
+Tasks tagged `[DEFERRED]` and marked `- [ ]*`. Resume: remove the tag, change `- [ ]*` to `- [ ]`, then run "do task X in game-schema-and-template-system" (or ask for "include deferred" in a batch).
+
+| Tasks | What | Why it can wait | Watch when resuming |
+|---|---|---|---|
+| 5.4, 5.5 | `maxLimitRecipe`, `worstCaseRecipe`, mutation generators | Only property tests GS-P6, P7, P8 use them | Live tasks 9.x or 11.7 may import them; the implementer stops and asks if so |
+| 6.2, 6.3, 6.4, 6.6 to 6.10 | Properties GS-P3, P4, P5, P6, P7, P8, P9, P10 | Validator unit tests (4.x) already cover the behavior | 6.6 needs 5.5, 6.7 needs 5.4 |
+| 7.5, 7.6, 7.9, 7.10 | Properties GS-P13, P14, P17, P42 | GS-P15 and P16 stay live and back the "Genie cannot break a game" claim | none |
+| 8.2 | JSON Schema document tests | 8.1 (generation) stays live | Needed before the genie sends the schema to the LLM in structured mode |
+| 9.2 | GS-P12 asset conversion matches console | 9.1 unit tests stay live | Bug here shows as wrong art; goldens in 14.x would catch gross cases |
+| 10.2, 10.3, 10.5, 10.7 | Properties GS-P31 to P34 (movement) | Engines themselves (10.1, 10.4, 10.6) stay live | none |
+| 10.12, 10.13, 10.14 | Properties GS-P35 to P37 (battle) | GS-P38 (10.15) stays live and backs "both phones stay in sync" | none |
+| 10.16 | Engine version registry test | small guard | none |
+| 11.1 to 11.6, 11.8 to 11.13 | Engine-wide properties GS-P18 to P23, P25 to P30 | GS-P24 determinism (11.7) and the determinism scan (11.14) stay live | Highest value to resume first: GS-P25 snapshot resume, GS-P29 bounds |
+| 12.2 to 12.6 | Catalog generators and properties GS-P11, P39 to P41 | `buildCatalog` (12.1) and host checks (12.7) stay live | none |
+| 15.2 | Check `architecture.md` against design | docs polish | none |
+| 14.6 to 14.9, 15.4 | Human play tests, perf script | optional before the plan | Human task. Play-test at least the demo templates before judging |
+
+Live in spec 2: 68 tasks. Live properties: GS-P1, P2, P15, P16, P24, P38.
+
+## Specs not yet written (docs not generated)
+| Spec | Scope for the demo | Deferred | Resume |
+|---|---|---|---|
+| 3 cartridge-format | Lean core: canonical JSON, deflate, 64 KB envelope, content ID, decode guards, `#c=` hash loader | Multi-tier KV migration, extra version handling | Generate the full spec after the lean one ships |
+| 4 ai-edit-pipeline | `matchPreset` offline wishes, simple Workers AI route | Budget Durable Object, rate-limit DO, full kid-safety filter set | Safety filters before any public share. Do not ship a public genie without them |
+| 5 camera-to-sprite | Dither + `photoToSprite`; Bayer vibe vs Atkinson spec experiment (`docs/kiro/experiments/spec-vs-vibe.md`) | Extra palettes, extra dither modes | none |
+| 6 link-cable | Demo path only, see "Link Cable v1" below | `packages/link` full protocol, PartyServer Durable Object relay | Full spec + D-06 relay (about 400 credits) |
+| 7 apps/web | Vibe-coded studio: handheld frame, genie drawer, camera modal, shelf, QR share | Spec docs, gallery, PWA polish, remix UI | Write the spec, port the vibe code under it |
+
+### Link Cable v1 (decided 2026-11-16, D-71)
+The pitch needs: phone 1 saves a cartridge, phone 2 scans the QR code (`#c=` hash), a "Link Cable Connected!" banner shows on both phones, a turn-based battle starts. v1 is client-side with a polled sync of turn messages (a Worker route plus KV, no Durable Object). The battle engine is already deterministic and hash-checked (GS-P38), so both phones run the same seed.
+Gaps the demo script must handle:
+- The pitch says "WebSockets". With polling it should say "over the network" unless the DO relay is built.
+- "Two real phones" means the sync needs a real transport. A same-device mock does not meet the pitch; polling does.
+
+## Pitch vs spec gaps (decided 2026-11-16)
+- **Flappy Kiro:** resolved by changing the demo. The video taps the `haunted-forest-runner` cartridge instead. No new template.
+- **Ghost-dash:** no new ability. The dash is a rule (`button_pressed` B, `set_velocity`) built from existing blocks. **Risk, unverified:** design.md "Blockers" says `ghost` *entities* ignore blockers. The player is not an entity, so a player `set_velocity` is still stopped by solid tiles and `wall` entities. Passing through walls may not work for the player. Check this when task 14.1 and the genie preset exist (render the dash on `haunted-forest-runner`). If it fails, options: make the dash `destroy` a tower entity on `touch` while a flag is on, or reword the pitch line to "dash past enemies".
+- **Spoken Link Cable line:** says "over the network", not "WebSockets" (D-71).
+- **Coin Collector, shelf of many games:** only four starter templates exist. Shelf cartridge labels beyond those four are cosmetic until more templates are authored.

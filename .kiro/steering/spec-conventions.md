@@ -43,6 +43,7 @@ The PWA shell (manifest, service worker, on-screen controls, portrait layout) is
 - Write tests alongside or before the code they cover.
 - If the spec changes a limit or the vocabulary, the last task updates `console-spec.md`, `ai-edit-rules.md`, and the schema together.
 
+- Credit plan: a new spec is written lean. Tag tasks that the demo does not need `[DEFERRED]` with an optional checkbox (`- [ ]*`) when writing `tasks.md`, and record them in `docs/deferred.md`. Do not delete them.
 ## Change control
 - A new engine, trigger, action, condition, entity kind, ability, or limit starts as a change to the owning spec. Never add one ad hoc in code.
 - Once the Spec Reviewer custom agent exists, run it on every new or changed spec before implementation.

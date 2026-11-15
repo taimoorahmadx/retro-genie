@@ -21,6 +21,13 @@ Which model does which work. Keep this short; check it before each task.
 - Two failed fix attempts on the same task: stop and hand the task to a stronger model.
 - Any change needed outside the task's package: stop and ask.
 
+## Credit plan (2026-11-16)
+The budget is shared with a second project, so work is deferred, never dropped (ledger: `docs/deferred.md`).
+- A spec keeps at most about 6 showcase property tasks live (for example the ones that back a pitch claim). Other property tasks are tagged `[DEFERRED]` and marked optional in `tasks.md`.
+- Opus 5.5 is for live property tasks and specs 2 and 4 contracts. New specs 3, 5 and 7 are written lean with Sonnet 5.5: at most about 10 requirements and 20 tasks.
+- Every deferral gets a row in `docs/deferred.md` with the reason and the resume step.
+- Haiku gets 2 attempts per task, then the task stops for escalation.
+
 ## Logging
 - After each task, add one line to `docs/kiro/BUILD_LOG.md` or the task's log entry: task ID, model used, fix attempts, escalations (yes/no).
 

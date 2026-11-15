@@ -17,21 +17,21 @@ Tell the user the resolved SPEC in your first message. Pass it on every agent an
 Rules for every trigger:
 - Act only when the user asks in one of these ways. Do not start a task on your own.
 - If a task ID does not appear in `.kiro/specs/<SPEC>/tasks.md`, ask the user which spec and task they mean.
-- Opus 5.5 writes the tests, and Haiku 5.5 makes them pass in at most 3 attempts. Do not write tests or implementation code yourself.
+- Opus 5.5 writes the tests, and Haiku 5.5 makes them pass in at most 2 attempts (credit plan, 2026-11-16). Do not write tests or implementation code yourself.
 - Never use the built-in `spec-task-execution` agent, the built-in task queue, or any other built-in agent to run a task, even when the request is "run all" and even when the first step looks easier that way. If your first move would be to call one, stop and use the paths below.
 
 ## Batch requests
 TASKS = `.kiro/specs/<SPEC>/tasks.md`. Build the list yourself by reading TASKS:
 - **Run all tasks** and **Run all required tasks**: every task still marked `- [ ] ` or `- [~] `, in file order, skipping optional tasks (marked `- [ ]* `).
 - **Run all required and optional tasks**: the same list, with optional tasks included in file order.
-- Skip `- [x] ` tasks. If the list is empty, say so and stop.
+- Skip `- [x] ` tasks, and skip every task tagged `[DEFERRED]` in all three batch kinds, including "required and optional", unless the user says "include deferred". A single task the user names runs even when deferred. Deferred tasks are tracked in `docs/deferred.md`. If the list is empty, say so and stop.
 - Tell the user the list (task IDs only) before starting.
 
 Run the tasks **one at a time, in order**, each through the full per-task path below (A or B, whichever you have). Never run two tasks at once, because each task depends on the one before it. Do not start the next task until the current one is finished: on Path A, wait for the run's completion notification; on Path B, wait until step 7 is done.
 
 Stop the whole batch, and report the task ID and the reason, when any task:
 - ends with a `QUESTION:` message that the clarifier could not settle (`NEEDS_HUMAN:` or budget used up),
-- fails 3 implementation attempts (escalation needed),
+- fails 2 implementation attempts (escalation needed),
 - fails the step 5 checks, or
 - hits a failure the steps do not cover.
 
@@ -66,7 +66,7 @@ TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/<SPEC>/tasks.md`. Pass `spec
 4. Invoke the custom agent `spec-implementer` with the prompt "Spec: <SPEC>. Task ID: X" plus the test writer's final message (commit sha and test paths). After it returns, read `/home/user/Desktop/retro-genie/.agents/tasks/spec-task-impl/result.json`.
    - If it says `PASSED`, go to step 5.
    - If its final message starts with `QUESTION:` and says a test file fails lint (or typecheck), invoke `spec-test-writer` once with the prompt "Spec: <SPEC>. Task ID: X. Fix the lint errors in your own test files: <paste the question>. Commit only those files." Then invoke `spec-implementer` again. This does not count as a failed attempt, and uses no clarifier call. Any other `QUESTION:`: follow "Questions from the test writer or the implementer" above.
-   - If it says `FAILED`, invoke `spec-implementer` again, up to 3 attempts in total. After 3 failed attempts, set the task back to `not_started` with `task_update` and the error, then tell the user that the task needs escalation to Sonnet 5.5 or Opus 5.5, as `model-routing.md` says.
+   - If it says `FAILED`, invoke `spec-implementer` again, up to 2 attempts in total. After 2 failed attempts, set the task back to `not_started` with `task_update` and the error, then tell the user that the task needs escalation to Sonnet 5.5 or Opus 5.5, as `model-routing.md` says.
 5. Verify before you complete: run `npx vitest run` in the task's package, then `tsc -p tsconfig.json` in that package (`../../node_modules/.bin/tsc`), then `node_modules/.bin/biome check <package>/src` from the repo root. How to run them, because `execute_bash` returns `Exit Code: -1` with no output for commands longer than a few seconds:
    - First try `load_resource` with `tool::control_bash_process` and `tool::get_process_output`, then call them through `tool_call`. Start each command with `cwd` set, and read its output until it finishes.
    - If those cannot be loaded, run each check in the background and poll it: `execute_bash` with `nohup sh -c 'npx vitest run > /tmp/verify-X-vitest.log 2>&1; echo EXIT=$? >> /tmp/verify-X-vitest.log' > /dev/null 2>&1 &` (working directory: the package). Then, in separate calls, run `sleep 5; cat /tmp/verify-X-vitest.log` until the log ends with an `EXIT=` line. Do the same for tsc. `EXIT=0` means it passed. A log without `EXIT=` means the command is still running, not that it failed.
