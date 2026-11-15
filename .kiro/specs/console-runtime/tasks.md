@@ -234,7 +234,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: passes.
   - _Requirements: 11.3, 11.4, 11.5_
 
-- [ ] 9.7 Add the sound effect presets
+- [x] 9.7 Add the sound effect presets
   - Add `src/audio/presets.ts` exporting `SFX_PRESETS: readonly { id: string; sfx: Sfx }[]` (D-43), where `Sfx` comes from `audio/types.ts`. Ids: `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`.
   - Unit test: ids are unique snake_case, and every preset is within the sound data limits.
   - Check: test passes; the human listens to each preset in the web app or a WAV preview (screenshot needed: none).
