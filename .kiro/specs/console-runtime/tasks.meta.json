@@ -402,6 +402,18 @@
         "chatSessionId": "sess_1317f225-aa95-44a0-8e06-e9fc8835642c",
         "timestamp": 1794723411325
       }
+    ],
+    "10.2 Write property test CR-P21: runner determinism and checkpoint frames": [
+      {
+        "executionId": "432d114e-1d82-4018-a5c5-333c9cc075d4",
+        "chatSessionId": "sess_a91d91e9-bf7d-4f8b-b889-2ccc18a6f831",
+        "timestamp": 1794725322032
+      },
+      {
+        "executionId": "432d114e-1d82-4018-a5c5-333c9cc075d4",
+        "chatSessionId": "sess_a91d91e9-bf7d-4f8b-b889-2ccc18a6f831",
+        "timestamp": 1794725651890
+      }
     ]
   }
 }

@@ -548,3 +548,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commits 6ad9308, fe62717, b7b43df, d96d9ec; packages/console/src/sim.test.ts (25 tests, CR-P21 and CR-P23 are referenced by design, not yet by test names); docs/kiro/spec-task-runs.md (10.1 row); docs/kiro/BUILD_LOG.md clarifier line for 10.1.
 - **Time (optional):** not measured
 - **Judge questions:** Q2 (clarifier agent answered a test writer's question from the spec), Q4 (a spec gap surfaced before code), Q7 (fixtures for property tests of the runner)
+
+### #051 · 2026-11-15 · Spec task 10.2: CR-P21 runner determinism and checkpoint frames (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer` then `spec-implementer`) · models configured as Opus 5.5 (tests) and Haiku 5.5 (implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write the CR-P21 property test for `runFrames`: same seed and input log give the same checkpoints and final state, checkpoint frames follow the interval, and the input log is not mutated.
+- **What happened:** The test writer committed four property tests in `packages/console/src/sim.prop.test.ts` (commit d463b89), each at 100 runs. The implementer passed them on the first attempt with no source change, because `runFrames` from task 10.1 already satisfied them. Full package run: vitest 771 of 771 in 35 files, exit 0; tsc exit 0; biome clean on `packages/console/src`.
+- **Went wrong / surprised us:** Nothing. The process-control tools could not be loaded, so checks ran as background jobs with EXIT markers. Model names are configured, not confirmed at runtime.
+- **Evidence:** commit d463b89; `packages/console/src/sim.prop.test.ts`; `docs/kiro/spec-task-runs.md` (10.2 row).
+- **Time (optional):** not measured.
+- **Judge questions:** Q7 (property test for runner determinism), Q2 (test writer and implementer ran as separate custom agents), Q4 (task traced from test commit to passing run)

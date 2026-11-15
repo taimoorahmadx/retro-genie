@@ -248,7 +248,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
   - Check: `sim.test.ts` passes.
   - _Requirements: 12.1, 12.3, 12.4_
 
-- [ ] 10.2 Write property test CR-P21: runner determinism and checkpoint frames
+- [x] 10.2 Write property test CR-P21: runner determinism and checkpoint frames
   - In `src/sim.prop.test.ts`, with `arbU32`, `arbButtonLog`, and `fc.integer({ min: 1, max: 600 })` for the checkpoint interval.
   - Check: passes.
   - _Requirements: 12.2, 12.4_
