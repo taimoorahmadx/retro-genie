@@ -230,6 +230,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 - [x] 9.6 Write property test CR-P20: borrow and give back
   - In `src/audio/sequencer.prop.test.ts` (same file as 9.5), with `arbSoundBank` and `arbSfxLog`.
+  - Compare audible state: `on` always; `pitch`, `volume`, and the channel's own parameter only while `on` is true. The holding effect is the latest `play_sfx` whose effect uses that channel.
   - Check: passes.
   - _Requirements: 11.3, 11.4, 11.5_
 
