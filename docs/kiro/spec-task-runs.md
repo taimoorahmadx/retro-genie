@@ -3,6 +3,7 @@
 This file has one row per spec task run, so you can trace each task from its tests to its implementation commit and see which model did each part. The IDE's `tasks.meta.json` records only task-button runs, and it has no models, attempts, or commits.
 
 - **Path:** `button` means the Kiro task button chat ran the task through the custom agents `spec-test-writer` and `spec-implementer`. `workflow` means the orchestrator chat ran it through `.kiro/workflows/spec-task-tdd.workflow.json`.
+- **Task:** from the second spec on, written `<spec-folder>/<task-id>`. Rows without a folder belong to `console-runtime`.
 - **Attempts:** the number of implementation tries; 1 means it passed the first time.
 - Tasks 1.1 to 1.3 ran directly in chat, before this split existed (see BUILD_LOG #013 to #015).
 

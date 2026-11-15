@@ -570,3 +570,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit 73915cf; packages/console/src/limits-sync.test.ts; docs/kiro/spec-task-runs.md (12.2 row).
 - **Time (optional):** not measured.
 - **Judge questions:** Q2, Q4
+
+### #053 · 2026-11-16 · Made the spec-task agents, workflow and steering spec-agnostic
+- **Surface:** Kiro IDE · vibe · claude-sonnet-5.5
+- **Features:** [agent] [steering] [workflow] [correction]
+- **Goal:** Stop the four spec agents from being hardcoded to `console-runtime` before spec 2 starts.
+- **What happened:** `spec-test-writer`, `spec-test-writer-simple`, `spec-implementer` and `spec-clarifier` now take "Spec folder + Task ID" (fallback `console-runtime`), read `.kiro/specs/<spec-folder>/`, and write the commit footer `Spec: <spec-folder>, task <task-id>`. Found more hardcoding on review: `spec-task-tdd.workflow.json` (new `spec_folder` input, used in every prompt and path), `task-workflow-trigger.md` (new "Resolving the spec folder" section, because task IDs like 1.1 repeat in every spec), `model-routing.md` (`CR-P` examples), commit-scope examples (`feat(console)`), and the `spec-task-runs.md` Task column (`<spec>/<task>`).
+- **Went wrong / surprised us:** I built the agent change first and only found the workflow and steering hardcoding when the user asked me to check callers. The agents alone would have silently run spec 2 tasks against spec 1's task list.
+- **Evidence:** `.kiro/agents/*.md`, `.kiro/workflows/spec-task-tdd.workflow.json`, `.kiro/steering/task-workflow-trigger.md`, `.kiro/steering/model-routing.md`.
+- **Judge questions:** Q2, Q4, Q5

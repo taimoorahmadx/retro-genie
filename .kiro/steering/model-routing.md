@@ -5,8 +5,8 @@ Which model does which work. Keep this short; check it before each task.
 ## Tiers
 | Work | Model |
 |---|---|
-| Architecture, contracts, specs, property-based tests (any task with a `CR-P` property) | Opus 5.5 |
-| Simple tests only: constants, scaffolding, smoke tests, no `CR-P` property | Sonnet 5.5 |
+| Architecture, contracts, specs, property-based tests (any task with a correctness property, `<CODE>-P<n>`, e.g. `CR-P`, `GS-P`) | Opus 5.5 |
+| Simple tests only: constants, scaffolding, smoke tests, no correctness property | Sonnet 5.5 |
 | Implementing code to make the existing tests pass | Haiku 5.5 |
 | Answering a test writer's or implementer's question (names, sizes, which reading is right, which side of a test dispute the spec backs) | Sonnet 5.5 (`spec-clarifier`) |
 | Escalation: failing property-based tests, multi-file bugs, or Haiku failing twice | Sonnet 5.5 or Opus 5.5 |
@@ -25,7 +25,7 @@ Which model does which work. Keep this short; check it before each task.
 - After each task, add one line to `docs/kiro/BUILD_LOG.md` or the task's log entry: task ID, model used, fix attempts, escalations (yes/no).
 
 ## Test writer per task
-- A task whose entry names a `CR-P` property uses `spec-test-writer` (Opus 5.5).
+- A task whose entry names a correctness property uses `spec-test-writer` (Opus 5.5).
 - A task without one uses `spec-test-writer-simple` (Sonnet 5.5). It has the same instructions.
 - The button chat coordinating the run only needs Haiku 5.5.
 - A `QUESTION:` from a test writer or the implementer goes to `spec-clarifier` (up to 3 calls per task) before it reaches the human (see `task-workflow-trigger.md`).
