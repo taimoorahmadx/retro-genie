@@ -1,0 +1,50 @@
+{
+  "name": "@retrogenie/schema",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RetroGenie game schema: recipe vocabulary, Zod validator, edit ops, and test generators.",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./vocabulary": {
+      "types": "./src/vocabulary.ts",
+      "default": "./src/vocabulary.ts"
+    },
+    "./testing": {
+      "types": "./src/testing/index.ts",
+      "default": "./src/testing/index.ts"
+    },
+    "./stand-in": {
+      "types": "./src/stand-in.ts",
+      "default": "./src/stand-in.ts"
+    },
+    "./json-schema": {
+      "types": "./src/generated/index.ts",
+      "default": "./src/generated/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/console": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "fast-check": "^4.10.2"
+  },
+  "peerDependenciesMeta": {
+    "fast-check": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "fast-check": "4.10.2"
+  }
+}
