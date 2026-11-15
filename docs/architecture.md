@@ -275,7 +275,7 @@ Solid arrows are the nine package-to-package edges allowed by `tech-conventions.
 Fixed-point helpers, the seeded PRNG, and state hashing live in `packages/console`. Console has no internal dependencies, every deterministic package already depends on it directly or through engines, and the services are "hardware" in spirit: they define how the virtual console computes. `link` must not import console, so `engines` exports `hashGameState` (a fixed-order serialization of `GameState` passed to console's `hashWords`) and re-exports `rngNext`, and link takes them from there. `link` also cannot import `cartridge`, so its messages carry a battle cartridge as an opaque base64url string, and `apps/web` decodes it through `packages/cartridge` before handing the recipe to `link`. The alternative, a new `packages/sim` package, would add a package and an edge that `tech-conventions.md` does not list, so it would need a steering change first.
 
 ### How apps get the template catalog (decided, D-23)
-Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, encodedSize })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
+Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, sizeFns })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
 
 | Host | How it builds the catalog |
 |---|---|
@@ -460,12 +460,12 @@ erDiagram
     CARTRIDGE ||--|| RECIPE : "contains"
     CARTRIDGE ||--|| LABEL : "has"
     CARTRIDGE ||--o| LINEAGE : "records"
-    CARTRIDGE ||--o{ ASSET : "bundles"
     RECIPE ||--|| PLAYER : "defines"
     RECIPE ||--o{ ENTITY_DEF : "declares"
     RECIPE ||--o{ RULE : "lists"
     RECIPE ||--|{ WIN_LOSE : "ends with"
     RECIPE ||--|{ LEVEL : "has"
+    RECIPE ||--o{ ASSET : "holds, D-56"
     RECIPE ||--o{ ART_SLOT : "maps"
     RECIPE ||--o{ AUDIO_SLOT : "maps"
     RECIPE ||--|| SKIN : "wears"
@@ -544,7 +544,7 @@ erDiagram
 | Entity definition | One of the 8 entity kinds. Levels place instances of definitions. |
 | Rule | One trigger, at most one condition (decided, D-11), one or more actions, all from the console-spec vocabulary. Rules keep recipe order. |
 | Win and lose | The goals listed in console-spec.md. "Survive N seconds" is stored and checked as N × 60 frames. |
-| Asset | Tiles (2bpp shade indices) and sound data. Art and audio slots point to assets by id, so the camera can swap a sprite without touching rules. |
+| Asset | Part of the recipe (decided, D-56). Tiles stored as 8 strings of shade digits, and sound data in the console sound formats, all plain JSON. Art and audio slots point to assets by id, so the camera can swap a sprite without touching rules. |
 | Skin | One palette and one label style. |
 
 ### Engines
@@ -574,9 +574,9 @@ This section decides that every change to a recipe, from any source, goes throug
 | Link Cable trade | The receiver gets `add` ops for the item and its art; the giver gets a `remove` op. |
 | Undo | Undo restores the previous recipe snapshot. It is not an edit op, so it can never fail. |
 
-`applyOps(recipe, ops, ctx) -> EditResult` lives in `packages/schema`. `ctx` carries the template catalog, the limits, and an `encodedSize` function. `schema` cannot import `cartridge`, so the caller passes in a function built on `cartridge.encodedSize` that measures the whole cartridge (recipe, assets, label, lineage) with the new recipe in place. The type makes it required, so no caller can skip the size check.
+`applyOps(recipe, ops, ctx) -> EditResult` lives in `packages/schema`. `ctx` carries the template catalog, the limits, and `sizeFns` (a decompressed-size function and an `encodedSize` function). `schema` cannot import `cartridge`, so the caller passes in functions built on `cartridge` that measure the whole cartridge (recipe, label, lineage) with the new recipe in place. The type makes all three required, so no caller can skip the size check. Until spec CF ships, tests and hosts pass stand-in size functions from `@retrogenie/schema/stand-in`.
 
-Camera sprites and trades add tile assets, and assets sit beside the recipe in the cartridge (section 8). So the edit target is the recipe together with the cartridge's asset table, and `add` ops can create assets. Whether the asset table is part of the recipe type or a sibling that `applyOps` also receives is finalized by specs GS and CF (section 23). Steps:
+Camera sprites and trades add tile assets. The asset table is part of the recipe (decided, D-56), so the edit target is the recipe alone, and `add` ops create assets with one `applyOps` call. Steps:
 1. Parse the ops with the edit-op schema (decided, D-15). Unknown op types or paths fail here.
 2. Apply all ops to a structural copy of the recipe. The input recipe is never mutated.
 3. Validate the whole result: schema shape; semantic checks (every reference points to something that exists, ids are unique, rules use only vocabulary the engine supports, every console limit holds); the canonical JSON byte length at or under the decompressed cap (512 KB, budget, the same constant the decode guard uses); and `encodedSize(result)` at or under the compressed cap (decided, D-12). Both size checks are synchronous and give the same number on every host, because encoding uses one pinned deflate implementation with fixed settings (decided, D-26). So a cartridge that passes here on one phone also opens on every other phone.
@@ -1449,11 +1449,11 @@ This section lists what is unresolved, each with a next step and a decision or o
 
 | # | Question or risk | Next step | Where |
 |---|---|---|---|
-| 1 | Battle content is undefined. The mockups show Attack, Magic, Item, Run, and HP, but the vocabulary has only `turn_start` and generic actions. What is a fighter, and what battle actions exist? | Spec GS defines the battle engine's data; if new actions or triggers are needed, that is a change to the vocabulary through GS, then console-spec.md and ai-edit-rules.md | GS, LC |
-| 2 | Trade needs an item model. The vocabulary has the `item` entity kind and the `has_item` condition, but no inventory or "give item" action. | Spec GS decides how a held item is stored; any new action is a vocabulary change | GS, LC |
+| 1 | Battle content is undefined. The mockups show Attack, Magic, Item, Run, and HP, but the vocabulary has only `turn_start` and generic actions. What is a fighter, and what battle actions exist? | **Closed (D-55).** Battle is engine data (two fighters, moves as lists of existing actions) with no new vocabulary. Details in the GS design. | GS, LC |
+| 2 | Trade needs an item model. The vocabulary has the `item` entity kind and the `has_item` condition, but no inventory or "give item" action. | **Closed (D-57).** Touching an `item` or `key` adds its definition id to a fixed-size inventory; no new action. | GS, LC |
 | 3 | Camera portrait size (battle screens, labels) is not in console-spec.md and uses tile bank space. | Spec CS proposes a size; if it is a new limit, update console-spec.md | CS, CR |
 | 4 | This design follows art-style.md and stretches contrast before downscaling. A second stretch on the final 16 × 16 image might read better. | Spec CS compares both on real selfies and updates art-style.md if the order changes | CS |
-| 5 | The 8 × 8 font's character set is undefined. It limits what titles and names can contain and how the filter works. | Spec CR defines the glyph set; schema limits text to it | CR, GS |
+| 5 | The 8 × 8 font's character set is undefined. It limits what titles and names can contain and how the filter works. | **Closed (D-42).** The glyph set is printable ASCII plus a fallback; the schema limits text to `GLYPHS`. | CR, GS |
 | 6 | No spec owns the `apps/api` shell: router, guards, headers, deploy config, budget object. | Add it to the D-17 decision (shell spec) or to spec CF | D-17 |
 | 7 | Does `switch_template` keep camera sprites and the label? | Spec AI decides carry-over rules | AI |
 | 8 | ai-edit-rules.md allows the genie to ask one question, but the response has no question field. | Spec AI: a question is a `say` with empty ops and no refusal | AI |
@@ -1465,7 +1465,7 @@ This section lists what is unresolved, each with a next step and a decision or o
 | 14 | Link Cable over mobile networks: sockets drop when a phone locks or switches networks. | Reconnect within 60 s; test on two real phones early | LC |
 | 15 | Trademark risk of the name "Link Cable" in the UI. | Decide D-18 before UI copy is final | D-18 |
 | 16 | Risk: the genie prompt grows with the vocabulary and costs more per wish. | Measure tokens once the prompt build exists; trim the catalog metadata | AI |
-| 17 | console-spec.md puts art and audio data beside the recipe in the cartridge, but camera sprites and trades must add assets through edit ops. Is the asset table part of the recipe type, or a sibling that `applyOps` also receives? | Specs GS and CF decide together; edit ops (D-15) must be able to add and remove assets either way | GS, CF |
+| 17 | console-spec.md puts art and audio data beside the recipe in the cartridge, but camera sprites and trades must add assets through edit ops. Is the asset table part of the recipe type, or a sibling that `applyOps` also receives? | **Closed (D-56).** The asset table is part of the recipe; spec CF's envelope holds recipe, label, and lineage. | GS, CF |
 | 18 | console-spec.md has 5 `(proposed)` markers with no decision ID: the layer order, the 256-tile bank, the 256 × 256 level size, the keyboard map, and "Select is free for game use". tech-conventions.md says proposed choices are tracked by ID. The genie's release prompt build fails until every marker in console-spec.md and ai-edit-rules.md is resolved, so these block spec AI from shipping. | Give each one an owner (CR: layers, tile bank, keyboard, Select; GS: level size) or a decision row, and settle them before spec AI ships | CR, GS, AI |
 | 19 | On iPhone, a tapped share link opens in Safari or a chat app's browser, not the installed app, and storage is separate (verify). A cartridge opened there does not land on the installed app's shelf. | Spec UI designs the hand-over, for example "Add to shelf" through a fragment link or a file | UI |
 

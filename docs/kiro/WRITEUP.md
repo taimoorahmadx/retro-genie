@@ -9,7 +9,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Feature | Planned use | Status | Evidence |
 |---|---|---|---|
 | Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt | in use | #001 |
-| Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (CR drafted, in review) | #005 |
+| Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (CR drafted, in review; GS requirements drafted) | #005, #054 |
 | Vibe coding | one feature built by vibe coding for the spec vs vibe experiment | in use | #001 |
 | Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003 |
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
