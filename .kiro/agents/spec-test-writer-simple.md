@@ -1,6 +1,6 @@
 ---
 name: spec-test-writer-simple
-description: Same as spec-test-writer, on Sonnet 5.5, for tasks with no correctness property (CR-P, GS-P and so on): constants, scaffolding, smoke tests.
+description: Same as spec-test-writer, on Sonnet 5.5, for tasks with no correctness property (CR-P, GS-P and so on). Used for constants, scaffolding, smoke tests.
 model: claude-sonnet-5.5
 tools: ["read", "write", "shell"]
 ---
