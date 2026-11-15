@@ -28,7 +28,7 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
   - Check: `pnpm --filter @retrogenie/schema test` and `typecheck` pass, and the Zod version in `package.json` has no range prefix.
   - _Requirements: 1.3, 2.1, 22.1, 22.6_
 
-- [ ] 1.2 Scaffold the `@retrogenie/engines` package
+- [x] 1.2 Scaffold the `@retrogenie/engines` package
   - Owns `packages/engines`. Add `package.json` (name `@retrogenie/engines`, exports `.` and `./testing`; dependencies `@retrogenie/console` and `@retrogenie/schema` as `workspace:*`; dev and optional peer dependency `fast-check`), `tsconfig.json`, empty `src/index.ts` and `src/testing/index.ts`, a placeholder test, scripts `test` and `typecheck`. Update `packages/engines/README.md`.
   - Check: `pnpm --filter @retrogenie/engines test` and `typecheck` pass.
   - _Requirements: 10.1, 10.9, 18.9_

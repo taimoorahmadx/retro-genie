@@ -632,3 +632,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The agent looked "not found", not "invalid". The file was on disk, so the real cause took a parser check to find. A YAML check in the same batch as the edit read the old text, so verify edits in a separate step.
 - **Evidence:** commit ee5a1f9; `.kiro/agents/spec-test-writer-simple.md` front matter parses (python yaml, exit 0).
 - **Judge questions:** Q2 (custom agents), Q5 (steering/config changes need a parse check)
+- Spec game-schema-and-template-system task 1.2 (scaffold @retrogenie/engines): test writer spec-test-writer-simple, implementer passed on attempt 1, no escalation. Commits 010ddda (test), 3533368 (feat).
