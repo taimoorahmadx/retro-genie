@@ -185,6 +185,22 @@ importers:
         specifier: 4.10.2
         version: 4.10.2
 
+  packages/engines:
+    dependencies:
+      '@retrogenie/console':
+        specifier: workspace:*
+        version: link:../console
+      '@retrogenie/schema':
+        specifier: workspace:*
+        version: link:../schema
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      fast-check:
+        specifier: 4.10.2
+        version: 4.10.2
+
   packages/schema:
     dependencies:
       '@retrogenie/console':
