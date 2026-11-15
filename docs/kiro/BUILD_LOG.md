@@ -559,3 +559,14 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Time (optional):** not measured.
 - **Judge questions:** Q7 (property test for runner determinism), Q2 (test writer and implementer ran as separate custom agents), Q4 (task traced from test commit to passing run)
 - 2026-11-15 | spec task 12.1 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED
+- 2026-11-15 | spec task 12.2 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 0 | escalation: no | result: PASSED
+
+### #052 · 2026-11-15 · Console runtime task 12.2: LIMITS sync test against console-spec.md
+- **Surface:** Kiro IDE · session type (spec: console-runtime, button chain) · model configured, unverified
+- **Features:** [spec] [agent] [hook]
+- **Goal:** Add a test that fails when LIMITS and console-spec.md disagree on screen size, tile size, shade count, sprite limits, or tile bank size, and check the D-39 to D-42 lines.
+- **What happened:** spec-test-writer-simple committed packages/console/src/limits-sync.test.ts (73915cf). The test writer added no source. spec-implementer passed it on attempt 1 with no source change. Verified: vitest 817 of 817 in 36 files (14 in limits-sync), tsc exit 0, biome clean on packages/console/src.
+- **Went wrong / surprised us:** Process-control tools were not loadable, so checks ran as background jobs with EXIT markers. The task-state update left the checkbox as [-] instead of [x]; I fixed it by hand. The hook asked for a full entry, so this is one entry on top of the one-line run row.
+- **Evidence:** commit 73915cf; packages/console/src/limits-sync.test.ts; docs/kiro/spec-task-runs.md (12.2 row).
+- **Time (optional):** not measured.
+- **Judge questions:** Q2, Q4

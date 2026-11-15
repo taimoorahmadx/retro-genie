@@ -264,7 +264,7 @@ No tasks in this group for the hackathon build. The replay codec and verifier (`
   - Check: `pnpm typecheck`, `pnpm lint`, and `pnpm --filter @retrogenie/console test` all pass, with every test from CR-P1 to CR-P21 present (`vitest run` output lists all 21 IDs; CR-P22 and CR-P23 are deferred, D-48).
   - _Requirements: 1.1, 1.3, 1.4_
 
-- [ ] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
+- [x] 12.2 Add a sync test between `LIMITS` and `console-spec.md`
   - Write `src/limits-sync.test.ts` (next to `limits.test.ts`; it is a single-package test, so not in a top-level `tests/` folder). It reads `.kiro/steering/console-spec.md` by a path relative to the package and asserts that its screen size, tile size, shade count, sprite limits, and glyph-set line match `LIMITS`, so a limit cannot change in one place only.
   - Compare numbers, not prose. Capture them with regexes and compare to `LIMITS`: `- Screen: (\d+) × (\d+) pixels, which is (\d+) × (\d+) tiles` to `screenWidth`, `screenHeight`, `screenTilesX`, `screenTilesY`; `- Tile: (\d+) × \d+ pixels` to `tileSize`; `- Exactly (\d+) shades` to `shadeCount`; `- Up to (\d+) sprites on screen and up to (\d+) on one horizontal line` to `spritesPerScreen`, `spritesPerLine`; `- Tile bank: up to (\d+) unique tiles` to `tileBankMax`.
   - The test also expects the console-spec lines that record D-39 to D-42, checked as substrings: `Layers, drawn back to front (D-39)`, `(D-40)` on the tile bank line, `Select = Shift (D-41)`, and `Any other character shows as a box (D-42)`. `console-spec.md` was updated on 2026-11-13, so these exist as written.
