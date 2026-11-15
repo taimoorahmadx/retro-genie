@@ -623,3 +623,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first commit attempt reported a clean tree, and the effort change was not in HEAD until a second commit. The Opus workflow was running every task, simple ones included, so the Sonnet rule in `model-routing.md` was not enforced before this change.
 - **Evidence:** commit `19213f6`; `.kiro/workflows/spec-task-tdd-simple.workflow.json`; `.kiro/steering/task-workflow-trigger.md` (Path A).
 - **Judge questions:** Q4, Q5
+
+### #059 · 2026-11-16 · Fix YAML front matter that stopped spec-test-writer-simple from loading
+- **Surface:** Kiro IDE · session type: spec (task button, spec 2 task 1.2) · model: Claude Haiku 5.5 (fix), diagnosed with Sonnet 5.5
+- **Features:** [agent] [correction]
+- **Goal:** Find out why the "Start task" button failed for task 1.2 with "agent not found in registry", and fix it.
+- **What happened:** Commit 66638fc reworded the `description:` line of `.kiro/agents/spec-test-writer-simple.md` and left a second `: ` in an unquoted YAML value. The front matter failed to parse, so Kiro dropped the agent. `spec-test-writer`, `spec-implementer` and `spec-clarifier` still parse. Fixed the line (`... and so on). Used for constants, ...`) and checked it with a YAML parser. Fix committed as ee5a1f9. Tasks that name a correctness property were not affected, because they use `spec-test-writer`.
+- **Went wrong / surprised us:** The agent looked "not found", not "invalid". The file was on disk, so the real cause took a parser check to find. A YAML check in the same batch as the edit read the old text, so verify edits in a separate step.
+- **Evidence:** commit ee5a1f9; `.kiro/agents/spec-test-writer-simple.md` front matter parses (python yaml, exit 0).
+- **Judge questions:** Q2 (custom agents), Q5 (steering/config changes need a parse check)
