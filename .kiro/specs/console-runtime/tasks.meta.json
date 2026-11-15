@@ -395,6 +395,13 @@
         "chatSessionId": "sess_590a992d-8fbf-46db-b551-681c0bc414c1",
         "timestamp": 1794723006877
       }
+    ],
+    "10.1 Add `sim.ts` and the fixture simulations": [
+      {
+        "executionId": "a33ae03b-7202-4cdc-809a-211baba2c76d",
+        "chatSessionId": "sess_1317f225-aa95-44a0-8e06-e9fc8835642c",
+        "timestamp": 1794723411325
+      }
     ]
   }
 }
