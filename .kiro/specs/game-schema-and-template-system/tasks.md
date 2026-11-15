@@ -21,7 +21,7 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
 
 ### 1. Scaffolds and guards
 
-- [ ] 1.1 Scaffold the `@retrogenie/schema` package
+- [x] 1.1 Scaffold the `@retrogenie/schema` package
   - Owns `packages/schema`. Add `package.json` (name `@retrogenie/schema`, `"sideEffects": false`, no `main`). Exports: `.`, `./vocabulary`, `./testing`, `./stand-in`, `./json-schema`, each pointing at its `src/` file as in `packages/console/package.json`. Dependencies: `@retrogenie/console` (`workspace:*`) and `zod` pinned to one exact 4.x version. Dev and optional peer dependency: `fast-check` at the same version the console uses.
   - Add `tsconfig.json` (as the console's), empty entry files `src/index.ts`, `src/vocabulary.ts`, `src/testing/index.ts`, `src/stand-in.ts`, `src/generated/index.ts`, and a placeholder test that passes. Scripts: `test` (`vitest run`) and `typecheck`.
   - Update `packages/schema/README.md` with the entry points. Run `pnpm install` to refresh the lockfile.

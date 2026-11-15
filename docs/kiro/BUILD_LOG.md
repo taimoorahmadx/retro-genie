@@ -613,3 +613,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The pitch shows a flap game ("Flappy Kiro") and a ghost-dash ability that the approved specs do not define (no flap template in D-58, no `ghost_dash` ability). Logged as open decisions in `docs/deferred.md`. A "scaffold tasks skip test-first" idea was not done: the workflow and implementer agent require committed tests, and the saving is about 10 credits.
 - **Evidence:** `docs/deferred.md`; `.kiro/specs/game-schema-and-template-system/tasks.md` (42 `[DEFERRED]` tags); `.kiro/workflows/spec-task-tdd.workflow.json`; `docs/decisions.md` D-71.
 - **Judge questions:** Q4, Q5
+- 2026-11-16 | spec game-schema-and-template-system task 1.1 | tests: claude-opus-5.5 | implementation: claude-haiku-5.5 | fix attempts: 0 | escalation: no | result: PASSED
