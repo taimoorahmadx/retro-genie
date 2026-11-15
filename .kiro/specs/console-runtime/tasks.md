@@ -242,7 +242,7 @@ This plan builds `packages/console` (spec CR) in 12 groups, from the workspace s
 
 ### 10. Step/render contract and runner
 
-- [ ] 10.1 Add `sim.ts` and the fixture simulations
+- [x] 10.1 Add `sim.ts` and the fixture simulations
   - Add `Simulation`, `StepResult`, `Checkpoint`, `runFrames`, and `checkSimulationContract`, plus `chainSim`, `mutatingSim`, and `flakySim` in `src/testing/`.
   - Unit tests: the checker reports `mutated_input` for `mutatingSim` and `nondeterministic` for `flakySim`, and reports nothing for `chainSim`.
   - Check: `sim.test.ts` passes.
