@@ -55,7 +55,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - _Requirements: 1.7, 1.8_
 
 
-- [ ] 2.3 Rework the vocabulary, compatibility tables, and sync test for the Arcade engine
+- [x] 2.3 Rework the vocabulary, compatibility tables, and sync test for the Arcade engine
   - Owns `packages/schema`. In `src/vocabulary.ts` replace the lists with those in design "Vocabulary and compatibility tables": `ENGINE_IDS` (`arcade`), `CONTROL_STYLES`, `ABILITIES`, `ENTITY_KINDS`, `ROLES`, `BEHAVIORS`, `TRIGGERS`, `CONDITIONS`, `ACTIONS`, `WIN_GOALS`, `LOSE_GOALS`; keep `LABEL_STYLE_IDS`, `PALETTE_IDS`, `SFX_PRESET_IDS`, and `deepFreeze`. `SUPPORT_MATRIX` becomes one row, `arcade`, listing every id of every list. Add the frozen tables `KIND_ROLES`, `CONTROL_ABILITIES`, and `KIND_BEHAVIORS` with the contents in the design.
   - Rewrite `vocabulary.test.ts`: list contents and order, no duplicates, writes throw in strict mode two levels deep (lists, matrix, tables), one matrix row per engine id, every id of every list in the matrix, every table id in its list, every kind has a `KIND_ROLES` entry and a `KIND_BEHAVIORS` entry, every control style has a `CONTROL_ABILITIES` entry.
   - Rewrite `vocabulary-sync.test.ts` for the new `console-spec.md` anchors: the `## Engines (v1)` table, the `- **Controls:**`, `- **Player:**` (abilities only), `- **Entities:**`, `- **Roles:**`, and `- **Behaviors:**` lines, the `Triggers:` and `Actions:` tables, the `Conditions` line, and the win and lose lines (4 win goals and 3 lose goals). Keep the self-check of the comparison function.
