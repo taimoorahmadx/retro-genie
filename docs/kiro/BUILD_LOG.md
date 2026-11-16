@@ -643,4 +643,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commits 9e2b9b7, e518c49, 8701081; `pnpm lint` exit 0; `pnpm lint:guard-selftest:engines` reports 10 of 10 breaks; `packages/engines` vitest 20 of 20.
 - **Judge questions:** Q4 (spec-driven, one-task gate caught a real blocker), Q2 (custom agents)
 
-- 2026-11-16 · spec game-schema-and-template-system task 1.4: tests workspace and PLAYTESTS.md scaffold. Models: test writer Sonnet 5.5 (simple, no property), implementer Haiku 5.5, 1 attempt, no escalation. Clarifier calls: 0. Human decision: pnpm 12 blocked the esbuild install script; allowBuilds esbuild: true chosen. Commits 0496286 (test), 244dbf7 (impl). Result: PASSED.
+
+### #061 · 2026-11-16 · Spec game-schema-and-template-system task 1.4: tests workspace and PLAYTESTS.md
+- **Surface:** Kiro IDE · session type (spec, button path) · models: test writer Sonnet 5.5 (simple, no property), implementer Haiku 5.5
+- **Features:** [spec] [agent]
+- **Goal:** Scaffold the top-level tests/ workspace and templates/PLAYTESTS.md, as a button-path task run.
+- **What happened:** Test writer committed tests/placeholder.test.ts (0496286). The implementer's first run stopped on a pnpm 12 install-script block for esbuild (tsx dependency). The human chose allowBuilds esbuild: true; the resumed run committed 244dbf7 with tests/package.json, tests/tsconfig.json, pnpm-workspace.yaml, pnpm-lock.yaml, templates/PLAYTESTS.md and templates/README.md. Orchestrator re-ran pnpm --filter tests test (1 of 1), typecheck (exit 0), and biome on the 3 new files (clean).
+- **Went wrong / surprised us:** pnpm 12 blocks dependency install scripts by default, so pnpm install failed until allowBuilds was set. The implementer stopped and asked, which is the intended path for a supply-chain choice.
+- **Evidence:** commits 0496286, 244dbf7, d0272a9; docs/kiro/spec-task-runs.md row for game-schema-and-template-system/1.4; result.json PASSED.
+- **Judge questions:** Q2, Q4

@@ -66,6 +66,18 @@
         "chatSessionId": "sess_9c29e17e-bdba-41e6-922a-cf0e5291e2fc",
         "timestamp": 1794800866269
       }
+    ],
+    "1.4 Scaffold the top-level `tests/` workspace and `templates/PLAYTESTS.md`": [
+      {
+        "executionId": "664c3752-b02f-4845-9a3b-04762eca40f7",
+        "chatSessionId": "sess_ef12d012-58f0-4753-8bb2-581da6ebc43a",
+        "timestamp": 1794800972870
+      },
+      {
+        "executionId": "8340705a-5525-486f-941c-bd0f73bfdd7e",
+        "chatSessionId": "sess_ef12d012-58f0-4753-8bb2-581da6ebc43a",
+        "timestamp": 1794801516885
+      }
     ]
   }
 }

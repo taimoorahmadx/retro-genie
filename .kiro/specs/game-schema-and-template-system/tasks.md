@@ -39,7 +39,7 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
   - Check: `pnpm lint` passes and `pnpm lint:guard-selftest:engines` passes (it fails if any marker goes unreported).
   - _Requirements: 18.5, 18.9_
 
-- [ ] 1.4 Scaffold the top-level `tests/` workspace and `templates/PLAYTESTS.md`
+- [x] 1.4 Scaffold the top-level `tests/` workspace and `templates/PLAYTESTS.md`
   - Owns `tests/` and `templates/`. Add `tests` to `pnpm-workspace.yaml`. Add `tests/package.json` (name `tests`, private, scripts `test` and `typecheck`, dependencies `@retrogenie/console`, `@retrogenie/schema`, `@retrogenie/engines` as `workspace:*`, dev dependency `fast-check`, `tsx` pinned exactly for later scripts), `tests/tsconfig.json`, and a placeholder test. Add `templates/PLAYTESTS.md` with the table header from 21.7: template id, date, tester, verdict (`ship`, `fix`, `cut`), fun checklist notes, content review pass or fail. Update `templates/README.md` status.
   - Check: `pnpm install` succeeds and `pnpm --filter tests test` and `typecheck` pass.
   - _Requirements: 20.6, 21.7_
