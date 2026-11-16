@@ -108,6 +108,18 @@
         "executionId": "8abf79ed-8ceb-4309-b211-e2cc6ed12143",
         "chatSessionId": "sess_38a8d411-3b7c-46a9-a5a6-5c9afb9b1b1a",
         "timestamp": 1794847795675
+      },
+      {
+        "executionId": "8abf79ed-8ceb-4309-b211-e2cc6ed12143",
+        "chatSessionId": "sess_38a8d411-3b7c-46a9-a5a6-5c9afb9b1b1a",
+        "timestamp": 1794848434729
+      }
+    ],
+    "3.1 Write the Zod recipe schema": [
+      {
+        "executionId": "dad9ed86-b0bd-4cac-9476-c7141899d80b",
+        "chatSessionId": "sess_45075874-5d58-4156-9abe-ce9e61eba916",
+        "timestamp": 1794848577061
       }
     ]
   }
