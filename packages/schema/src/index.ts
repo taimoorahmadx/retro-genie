@@ -1,2 +1,29 @@
-// Public entry point of @retrogenie/schema. Filled in by the validator and vocabulary tasks.
-export {};
+// Public entry point of @retrogenie/schema. Named re-exports only, so every export is listed here
+// on purpose. The validator and the other schemas are added by later tasks.
+export {
+  ABILITIES,
+  type Ability,
+  ACTIONS,
+  type Action,
+  CONDITIONS,
+  type Condition,
+  deepFreeze,
+  ENGINE_IDS,
+  ENTITY_KINDS,
+  type EngineId,
+  type EntityKind,
+  LABEL_STYLE_IDS,
+  type LabelStyleId,
+  LOSE_GOALS,
+  type LoseGoal,
+  PALETTE_IDS,
+  type PaletteId,
+  SFX_PRESET_IDS,
+  type SfxPresetId,
+  SUPPORT_MATRIX,
+  type SupportEntry,
+  TRIGGERS,
+  type Trigger,
+  WIN_GOALS,
+  type WinGoal,
+} from "./vocabulary";
