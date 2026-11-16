@@ -54,6 +54,18 @@
         "chatSessionId": "sess_804cf694-08ff-4eaf-8a3f-9a86dd28a5c9",
         "timestamp": 1794773208249
       }
+    ],
+    "1.3 Extend the determinism guard self-test to `packages/engines`": [
+      {
+        "executionId": "57bd39c7-0501-4594-ac8b-cbcf1a728c4b",
+        "chatSessionId": "sess_9c29e17e-bdba-41e6-922a-cf0e5291e2fc",
+        "timestamp": 1794799945980
+      },
+      {
+        "executionId": "51640003-8982-4096-9eb0-15cf4dba6031",
+        "chatSessionId": "sess_9c29e17e-bdba-41e6-922a-cf0e5291e2fc",
+        "timestamp": 1794800866269
+      }
     ]
   }
 }

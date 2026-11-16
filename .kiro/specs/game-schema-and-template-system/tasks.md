@@ -33,7 +33,7 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
   - Check: `pnpm --filter @retrogenie/engines test` and `typecheck` pass.
   - _Requirements: 10.1, 10.9, 18.9_
 
-- [ ] 1.3 Extend the determinism guard self-test to `packages/engines`
+- [x] 1.3 Extend the determinism guard self-test to `packages/engines`
   - Owns `packages/engines/lint-fixtures/` and the root `biome.json`, `package.json` scripts. The Biome override and the GritQL plugin from console task 1.3 already include `packages/engines/src/**`. Add `packages/engines/lint-fixtures/determinism-bad.ts` (one `// expect:` marker per banned item: `Date`, `performance`, `setTimeout`, `crypto`, `Math.random`, `Math.sin`, `Math.cos`, `Math.pow`, `Math.exp`, and `**`), `biome.selftest.json`, and `guard-selftest.mjs` modeled on the console's. Add `packages/engines/lint-fixtures/**` to the override `includes` in `biome.json`, and add the script `lint:guard-selftest:engines` to the root `package.json`.
   - Do not edit files in `packages/console`. If the console self-test needs a change, stop and ask.
   - Check: `pnpm lint` passes and `pnpm lint:guard-selftest:engines` passes (it fails if any marker goes unreported).

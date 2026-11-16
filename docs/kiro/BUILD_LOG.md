@@ -633,3 +633,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit ee5a1f9; `.kiro/agents/spec-test-writer-simple.md` front matter parses (python yaml, exit 0).
 - **Judge questions:** Q2 (custom agents), Q5 (steering/config changes need a parse check)
 - Spec game-schema-and-template-system task 1.2 (scaffold @retrogenie/engines): test writer spec-test-writer-simple, implementer passed on attempt 1, no escalation. Commits 010ddda (test), 3533368 (feat).
+### #060 · 2026-11-16 · Spec game-schema-and-template-system task 1.3: engines determinism guard self-test
+- **Surface:** Kiro IDE · session type: spec (task button, spec 2 task 1.3) · model: Claude Sonnet 5.5 (test writer), Claude Haiku 5.5 (implementer)
+- **Features:** [spec] [correction]
+- **Goal:** Extend the console's determinism guard self-test to `packages/engines`.
+- **What happened:** Test writer committed `packages/engines/src/determinism-guard.test.ts` (9e2b9b7). Implementer added the engines lint fixture, `biome.selftest.json`, `guard-selftest.mjs`, the `biome.json` override entry and the `lint:guard-selftest:engines` script (e518c49). The first run stopped because `pnpm lint` failed on `packages/console/test-fixtures/render-corpus.json`, a file that failed Biome formatting at HEAD.
+- **Approved exception:** The human approved a formatting-only change to `packages/console/test-fixtures/render-corpus.json`, outside the task's package, for this task only. Committed as 8701081 (`style(console): format render corpus fixture`). The 202 hash values match before and after.
+- **Went wrong / surprised us:** Lint was red at HEAD before this task started. The fixture under `packages/console` broke `pnpm lint` for every later task. Options: formatting exception, Biome exclusion, or accept red lint. We chose the formatting exception.
+- **Evidence:** commits 9e2b9b7, e518c49, 8701081; `pnpm lint` exit 0; `pnpm lint:guard-selftest:engines` reports 10 of 10 breaks; `packages/engines` vitest 20 of 20.
+- **Judge questions:** Q4 (spec-driven, one-task gate caught a real blocker), Q2 (custom agents)
