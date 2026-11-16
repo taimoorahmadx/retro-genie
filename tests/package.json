@@ -1,0 +1,20 @@
+{
+  "name": "tests",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cross-package test suites: template health, golden hashes, end-to-end. Runs headless in Node.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/console": "workspace:*",
+    "@retrogenie/engines": "workspace:*",
+    "@retrogenie/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "fast-check": "4.10.2",
+    "tsx": "4.23.15"
+  }
+}
