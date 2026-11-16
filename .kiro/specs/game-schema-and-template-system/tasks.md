@@ -69,7 +69,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - _Requirements: 3.1, 3.2, 3.4, 3.5, 3.6, 3.7, 3.9_
 
 ### 3. Recipe schema and validator
-- [ ] 3.1 Write the Zod recipe schema
+- [x] 3.1 Write the Zod recipe schema
   - Owns `packages/schema`. In `src/recipe.ts` write the strict Zod objects from design "Recipe shape": top level, world, player, counters, entity definitions with behaviors, role fields, and reward, rules with triggers, conditions, actions, Match and Selector, goals, levels with legend, rows, areas, placements, and spawners, assets (tile, sfx, music, with the console format ranges), art and audio slots, skin, and starting items. Derive `Recipe` from the schema. Export the schema objects for the op parser and the JSON Schema build. No hand-written recipe type.
   - Unit tests with one hand-written minimal valid recipe: it parses; for each object, an extra key, a missing key, and a wrong type are rejected; each numeric limit is accepted at its bound and rejected one above; the console data formats accept their min and max and reject one outside (R2.18); an art slot with a frame of the wrong tile count is detected in 3.2, not here.
   - Check: `pnpm --filter @retrogenie/schema test` and `typecheck` pass.
