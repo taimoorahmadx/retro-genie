@@ -90,6 +90,13 @@
         "chatSessionId": "sess_b983ac53-6921-4af8-a137-4d2b84d09b40",
         "timestamp": 1794802116111
       }
+    ],
+    "2.2 Add the vocabulary sync test against `console-spec.md`": [
+      {
+        "executionId": "9a47108c-a753-4c12-8e3a-8d99d415fa79",
+        "chatSessionId": "sess_72da12bd-e057-4183-9698-4776b5b3e9c0",
+        "timestamp": 1794804043691
+      }
     ]
   }
 }

@@ -52,7 +52,7 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
   - Check: test passes.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10_
 
-- [ ] 2.2 Add the vocabulary sync test against `console-spec.md`
+- [-] 2.2 Add the vocabulary sync test against `console-spec.md`
   - Owns `packages/schema`. Write `src/vocabulary-sync.test.ts` in the style of `packages/console/src/limits-sync.test.ts`. It reads `.kiro/steering/console-spec.md` by a path relative to the package, parses the engine table, the abilities and entity kinds lines, the trigger table, the condition line, and the action table, and compares ids and order with the schema lists. It also compares the number of win and lose goal ids with the number of win and lose conditions in the file. Each failure message names the list or engine and the id.
   - Add a self-check: a copy of the parsed data with one id removed, one added, and two swapped makes the comparison function report an error (test the comparison function, not the file).
   - Check: test passes.
