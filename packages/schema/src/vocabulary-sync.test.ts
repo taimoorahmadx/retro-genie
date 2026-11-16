@@ -2,16 +2,19 @@
 // the genie's prompt, so an id added or renamed in only one place would mislead the genie.
 // Ids and their order are compared; prose is not. The comparison function has its own
 // self-check, so a broken comparison cannot hide a drift.
-// Spec: game-schema-and-template-system, task 2.2. Requirements 1.7, 1.8.
+// Spec: game-schema-and-template-system, task 2.3 (first written in task 2.2). Requirements 1.8, 1.9.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ABILITIES,
   ACTIONS,
+  BEHAVIORS,
   CONDITIONS,
+  CONTROL_STYLES,
   ENGINE_IDS,
   ENTITY_KINDS,
   LOSE_GOALS,
+  ROLES,
   TRIGGERS,
   WIN_GOALS,
 } from "./vocabulary";
@@ -22,8 +25,11 @@ const specLines = readFileSync(SPEC_URL, "utf8").split("\n");
 /** The id lists and goal-condition counts, in the shape both the schema and the file produce. */
 interface VocabularyData {
   engines: string[];
+  controlStyles: string[];
   abilities: string[];
   entityKinds: string[];
+  roles: string[];
+  behaviors: string[];
   triggers: string[];
   conditions: string[];
   actions: string[];
@@ -35,8 +41,11 @@ type ListKey = Exclude<keyof VocabularyData, "winConditionCount" | "loseConditio
 
 const LIST_KEYS: readonly ListKey[] = [
   "engines",
+  "controlStyles",
   "abilities",
   "entityKinds",
+  "roles",
+  "behaviors",
   "triggers",
   "conditions",
   "actions",
@@ -45,8 +54,11 @@ const LIST_KEYS: readonly ListKey[] = [
 // Names used in failure messages, so the reader sees the list as the spec calls it.
 const LIST_NAMES: Record<ListKey, string> = {
   engines: "engine ids",
+  controlStyles: "control styles",
   abilities: "abilities",
   entityKinds: "entity kinds",
+  roles: "roles",
+  behaviors: "behaviors",
   triggers: "triggers",
   conditions: "conditions",
   actions: "actions",
@@ -91,8 +103,11 @@ function countConditions(prefix: string): number {
 function parseSpec(): VocabularyData {
   return {
     engines: tableIds("## Engines (v1)"),
+    controlStyles: backtickIds(lineStartingWith("- **Controls:**")),
     abilities: backtickIds(lineStartingWith("- **Player:**")),
     entityKinds: backtickIds(lineStartingWith("- **Entities:**")),
+    roles: backtickIds(lineStartingWith("- **Roles:**")),
+    behaviors: backtickIds(lineStartingWith("- **Behaviors:**")),
     triggers: tableIds("Triggers:"),
     conditions: backtickIds(lineStartingWith("Conditions")),
     actions: tableIds("Actions:"),
@@ -104,8 +119,11 @@ function parseSpec(): VocabularyData {
 function schemaData(): VocabularyData {
   return {
     engines: [...ENGINE_IDS],
+    controlStyles: [...CONTROL_STYLES],
     abilities: [...ABILITIES],
     entityKinds: [...ENTITY_KINDS],
+    roles: [...ROLES],
+    behaviors: [...BEHAVIORS],
     triggers: [...TRIGGERS],
     conditions: [...CONDITIONS],
     actions: [...ACTIONS],
@@ -167,9 +185,13 @@ describe("console-spec.md vocabulary matches the schema lists (R1.7)", () => {
     expect(spec[key].length, `no ids parsed for ${LIST_NAMES[key]}`).toBeGreaterThan(0);
   });
 
-  it("the parser finds win and lose conditions", () => {
-    expect(spec.winConditionCount).toBeGreaterThan(0);
-    expect(spec.loseConditionCount).toBeGreaterThan(0);
+  it("the parser finds 4 win conditions and 3 lose conditions", () => {
+    expect(spec.winConditionCount).toBe(4);
+    expect(spec.loseConditionCount).toBe(3);
+  });
+
+  it("the parser reads only ids from the Player line (abilities, not rule prose)", () => {
+    expect(spec.abilities).toEqual(["jump", "double_jump", "dash", "phase", "shoot"]);
   });
 
   it.each(LIST_KEYS)("%s: same ids in the same order", (key) => {
@@ -208,7 +230,7 @@ describe("the comparison function reports drift (R1.8 self-check)", () => {
   it.each(LIST_KEYS)("%s: one id removed is reported with the list and the id", (key) => {
     let removed = "";
     const errors = drifted((copy) => {
-      removed = copy[key].splice(1, 1)[0] ?? "";
+      removed = copy[key].splice(0, 1)[0] ?? "";
     });
     expect(removed).not.toBe("");
     expect(errors.length).toBeGreaterThan(0);
@@ -241,7 +263,10 @@ describe("the comparison function reports drift (R1.8 self-check)", () => {
     );
   });
 
-  it.each(LIST_KEYS)("%s: two ids swapped are reported with the list and the id", (key) => {
+  // A one-id list (engines) cannot have two ids swapped.
+  const SWAPPABLE_KEYS = LIST_KEYS.filter((key) => schemaData()[key].length >= 2);
+
+  it.each(SWAPPABLE_KEYS)("%s: two ids swapped are reported with the list and the id", (key) => {
     let first = "";
     const errors = drifted((copy) => {
       const list = copy[key];
