@@ -513,34 +513,74 @@ Rejection happens only at trust boundaries. Inside the engine every numeric oper
 | Odd runtime input (masks outside 8 bits, a `spawn` over the limit, a full inventory, an unknown audio slot) | Nothing is thrown; the action is clamped or skipped (D-62) | Nothing visible, or the item stays in the level | The game continues |
 Hosts never show raw codes; they map a code group to a message key owned by spec UI and spec AI (haunted-voice.md): `edit.too_big` (size codes), `edit.over_limit` (`limit_*`), `edit.missing_piece` (reference and unknown-entry codes), `edit.cant_do_that` (compatibility, selector, and Start codes), `edit.bad_art`, `edit.bad_name`, `edit.no_ending`, `edit.out_of_place`, `edit.bad_number`, `edit.garbled` (everything else), `cartridge.future` (newer versions), and `cartridge.cursed` (any failure of a recipe from a share link).
 
+## Data Models
+
+Recipes are plain JSON, defined once in Zod in `packages/schema`. Engine state is plain data in `packages/engines`. The table gives each main type and the section that defines it.
+
+| Type | Package | Defined in |
+|---|---|---|
+| `Recipe`, `RecipeSchema` | schema | Recipe shape (R2) |
+| `ValidRecipe` | schema | Validation algorithm (branded; only `validateRecipe` returns it) |
+| `EditOp` | schema | Edit operations (R5) |
+| `ErrorCode`, `EditError` | schema | Error codes (D-69) |
+| `Result<T, E>` | console | Components and Interfaces, console design |
+| `CompiledGame` | engines | Engine API (R7) |
+| `GameState` | engines | Game state |
+
 ## Correctness Properties
 *A property is a characteristic or behavior that should hold true across all valid executions of a system. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
 Six properties are live (credit plan, 2026-11-16). All are `*.prop.test.ts` files with fast-check and Vitest, run once headless in Node. Test names start with the property ID. Recipe and op properties run 100 times; engine properties that step up to 600 frames run 50 times. All are Opus-tier. Generators come from `@retrogenie/schema/testing` and `@retrogenie/console/testing`. The IDs GS-P1 to GS-P6 are new; the 42 properties of revision 1 are archived and their deferred status is in `docs/deferred.md`.
 
-### Property 1: The validator is total and faithful (R3.8, R4.1, R4.2, R4.3, R4.13, R4.15)
+### Property 1: The validator is total and faithful
+**Validates: Requirements 3.8, 4.1, 4.2, 4.3, 4.13, 4.15**
+
 *For any* JavaScript value `x`, `validateRecipe(x, ctx)` returns without throwing, leaves `x` unchanged, and gives the same result twice; every error entry holds a code from the fixed list and a well-formed path. *For any* valid recipe `r`, `validateRecipe(r, ctx)` is ok and deep-equal to `r`, also after a JSON round trip.
-**Validates:** R3.8, R4.1, R4.2, R4.3, R4.13, R4.15. **Generators:** `arbRecipe`, `arbHostile`. File: `packages/schema/src/validate.prop.test.ts`.
 
-### Property 2: Broken recipes are rejected with the right code and path (R4.4 to R4.12)
+**Generators:** `arbRecipe`, `arbHostile`. File: `packages/schema/src/validate.prop.test.ts`.
+
+### Property 2: Broken recipes are rejected with the right code and path
+**Validates: Requirements 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12**
+
 *For any* valid recipe and any one mutation from a fixed list (dangle a reference, duplicate an id, break a compatibility table, break a role field rule, use the Start button in a trigger, break a tile map row, move a position outside its level, remove every win path, exceed a limit by one), `validateRecipe` rejects it with the code and path that mutation names.
-**Validates:** R4.4 to R4.12. **Generators:** `arbRecipe`, `arbMutation` (defined in the test file). File: `packages/schema/src/validate-mutations.prop.test.ts`.
 
-### Property 3: `applyOps` is atomic, pure, deterministic, and its output is valid (R5.11 to R5.16)
+**Generators:** `arbRecipe`, `arbMutation` (defined in the test file). File: `packages/schema/src/validate-mutations.prop.test.ts`.
+
+### Property 3: `applyOps` is atomic, pure, deterministic, and its output is valid
+
+**Validates: Requirements 5.6, 5.11, 5.12, 5.13, 5.14, 5.15, 5.16**
+
 *For any* valid recipe `r` and any value `ops` (a list from `arbEditOps`, a malformed one, or a hostile value), `applyOps` does not throw and does not change `r`, `ops`, or the context. If it is ok, the recipe passes `validateRecipe`. If it is an error, there is no recipe. Calling it twice gives deep-equal results. An empty op list on a valid recipe gives an equal recipe, and a `compose` of a valid recipe gives that recipe.
-**Validates:** R5.6, R5.11 to R5.16. **Generators:** `arbRecipe`, `arbEditOps`, `arbMalformedOps`, `arbHostile`. File: `packages/schema/src/ops.prop.test.ts`.
 
-### Property 4: The same recipe, seed, and inputs always give the same game (R7.9)
+**Generators:** `arbRecipe`, `arbEditOps`, `arbMalformedOps`, `arbHostile`. File: `packages/schema/src/ops.prop.test.ts`.
+
+### Property 4: The same recipe, seed, and inputs always give the same game
+
+**Validates: Requirements 7.3, 7.7, 7.9**
+
 *For any* valid recipe, seed, and input log of 0 to 600 frames, two runs give equal `hashGameState` on every frame, and a run resumed from a `structuredClone` snapshot taken at any frame continues with the same hashes as the original.
-**Validates:** R7.3, R7.7, R7.9. **Generators:** `arbRecipe`, `fc.integer`, `arbButtonLog`. File: `packages/engines/src/determinism.prop.test.ts`.
 
-### Property 5: The engine never breaks (R7.10, R7.11)
+**Generators:** `arbRecipe`, `fc.integer`, `arbButtonLog`. File: `packages/engines/src/determinism.prop.test.ts`.
+
+### Property 5: The engine never breaks
+
+**Validates: Requirements 7.10, 7.11, 8.12, 11.4**
+
 *For any* valid recipe and input log of 0 to 600 frames, `stepGame` does not throw and finishes every frame, and every state stays inside its bounds (counters from 0 to `max`, health from 0 to `healthMax`, live entities at most `liveEntitiesMax`, finite integers in range, entities inside the level or removed, a valid shade at every pixel), and `checkSimulationContract` reports no violation.
-**Validates:** R7.10, R7.11, R8.12, R11.4. **Generators:** `arbRecipe`, `arbButtonLog`. File: `packages/engines/src/bounds.prop.test.ts`.
 
-### Property 6: Rule order never changes which rules fire (R8.3)
+**Generators:** `arbRecipe`, `arbButtonLog`. File: `packages/engines/src/bounds.prop.test.ts`.
+
+### Property 6: Rule order never changes which rules fire
+
+**Validates: Requirements 8.2, 8.3**
+
 *For any* valid recipe whose rule actions commute (only `add_counter` with non-negative amounts, `set_flag` with value true, and `play_sound`), any permutation of its rules, and any input log, the set of rule ids that fire in each frame is the same, and the counters and flags are equal after every frame. (Compared by rule id, because `ruleFires` is indexed by rule position.)
-**Validates:** R8.2, R8.3. **Generators:** `arbRecipe` (restricted to commuting actions), `fc.shuffledSubarray`, `arbButtonLog`. File: `packages/engines/src/rules.prop.test.ts`.
+
+**Generators:** `arbRecipe` (restricted to commuting actions), `fc.shuffledSubarray`, `arbButtonLog`. File: `packages/engines/src/rules.prop.test.ts`.
+
+## Testing Strategy
+
+Every test runs once, headless in Node, through Vitest, with fast-check for properties. None runs in watch mode. Unit tests sit beside the code as `*.test.ts`. Property tests are `*.prop.test.ts`, and each test name starts with its property ID (for example `GS-P1`). Recipe and op properties run 100 times, and engine properties that step up to 600 frames run 50 times. The shared generators are exported from `@retrogenie/schema/testing` and `@retrogenie/console/testing`. The seed health test in `tests/` validates and boots each seed headless for 600 frames, using the stand-in size functions.
 
 ## Open decisions and open points
 | ID | Item | Assumed | What changes if different |
