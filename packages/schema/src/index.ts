@@ -1,5 +1,14 @@
 // Public entry point of @retrogenie/schema. Named re-exports only, so every export is listed here
-// on purpose. The validator and the other schemas are added by later tasks.
+// on purpose. Later tasks add the edit ops and the JSON Schema export.
+export { type EditError, ERROR_CODES, type ErrorCode } from "./errors";
+export {
+  type EditContext,
+  type SizeFns,
+  type TemplateCatalog,
+  type ValidationResult,
+  type ValidRecipe,
+  validateRecipe,
+} from "./validate";
 export {
   ABILITIES,
   type Ability,

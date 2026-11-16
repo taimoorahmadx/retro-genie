@@ -18,6 +18,10 @@ const DESIGN_CODES = Object.freeze([
   "bad_text",
   "bad_number",
   "out_of_range",
+  // Console bank counts (D-83): the console's own limits, not SCHEMA_LIMITS
+  "limit_tile_bank_max",
+  "limit_sfx_bank_max",
+  "limit_music_bank_max",
   // References
   "unknown_reference",
   "wrong_kind_reference",

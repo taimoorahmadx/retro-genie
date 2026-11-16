@@ -352,7 +352,7 @@ const tileAsset = z.strictObject({
   id: id(),
   kind: z.literal("tile"),
   // Eight rows of eight shade digits, 0 (lightest) to 3 (darkest).
-  rows: z.array(z.string().regex(/^[0-3]{8}$/)).length(8),
+  rows: z.array(z.string().regex(/^[0-3]{8}$/, { message: "bad_tile_row" })).length(8),
 });
 
 const sfxAsset = z.strictObject({
