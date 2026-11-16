@@ -67,9 +67,9 @@ flowchart LR
 ```
 op list (any source)  ->  parseOps (shape, paths, limits)  ->  applyOps:
     copy recipe -> start op replaces copy -> apply ops in order -> validateRecipe (final copy only)
-    -> ok { recipe } | error { entries }
+    -> `{ ok: true, value }` | `{ ok: false, error }` (D-82)
 ```
-`compose` and `switch_template` are start ops: they may only be first, and at most one per list. After a start op, ordinary ops may refine the result. A host never writes the recipe except with the `recipe` from an ok result.
+`compose` and `switch_template` are start ops: they may only be first, and at most one per list. After a start op, ordinary ops may refine the result. A host never writes the recipe except with the `value` from an ok result.
 
 ### Frame phases
 `stepGame` runs these phases once each, in order (R8.1):
@@ -355,7 +355,7 @@ Behaviors run in list order. A later behavior that sets a velocity on an axis re
 | Group | Codes |
 |---|---|
 | Shape | `wrong_type`, `unknown_key`, `missing_key`, `bad_enum`, `not_json`, `too_large` |
-| Values | `bad_id`, `bad_template_id`, `bad_text`, `bad_number`, `out_of_range`, `limit_<name>` (one per limit) |
+| Values | `bad_id`, `bad_template_id`, `bad_text`, `bad_number`, `out_of_range`, `limit_<name>` (one per limit), plus `limit_tile_bank_max`, `limit_sfx_bank_max`, and `limit_music_bank_max` for the console bank counts (D-83) |
 | References | `unknown_reference`, `wrong_kind_reference`, `duplicate_id`, `reserved_id` |
 | Compatibility | `unsupported_for_engine`, `incompatible_kind_role`, `incompatible_control_ability`, `incompatible_kind_behavior`, `ability_needs_jump`, `ability_conflict`, `shoot_needs_projectile`, `role_fields_mismatch`, `selector_not_allowed`, `start_button_reserved` |
 | Art and map | `art_size_mismatch`, `bad_tile_row`, `tile_map_size`, `tile_map_cell`, `audio_slot_source` |
@@ -380,7 +380,7 @@ type TemplateCatalog = readonly { id: string; recipe: ValidRecipe }[]   // plain
 3. **Zod parse.** Strict objects, types, ranges, ids, text, limits (R2, R3).
 4. **Semantic checks**, in order: duplicate ids and reserved ids; references; support matrix and compatibility tables; role field rules; ability cross-checks; selectors and Start button; art sizes; tile maps; positions; endings; counts the schema cannot see (tile bank, sound banks, distinct flags).
 5. **Size gate.** Only when stages 1 to 4 passed, call the size functions (R4.16).
-Success returns `{ ok: true, recipe }` where `recipe` is the input value branded `ValidRecipe` (not a copy), so R4.2 holds by construction.
+Success returns `{ ok: true, value }` where `value` is the input value branded `ValidRecipe` (not a copy), so R4.2 holds by construction. Failure returns `{ ok: false, error }`, the `EditError` list of the first failing stage (D-82). Spawn and teleport coordinates are not checked here, because the engine removes entities outside the level (D-84).
 
 ### Edit operations (R5)
 ```ts

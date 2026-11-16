@@ -609,7 +609,7 @@ Camera sprites and trades add tile assets. The asset table is part of the recipe
 1. Parse the ops with the edit-op schema (decided, D-15). Unknown op types or paths fail here.
 2. Apply all ops to a structural copy of the recipe. The input recipe is never mutated.
 3. Validate the whole result: schema shape; semantic checks (every reference points to something that exists, ids are unique, rules use only vocabulary the engine supports, every console limit holds); the canonical JSON byte length at or under the decompressed cap (512 KB, budget, the same constant the decode guard uses); and `encodedSize(result)` at or under the compressed cap (decided, D-12). Both size checks are synchronous and give the same number on every host, because encoding uses one pinned deflate implementation with fixed settings (decided, D-26). So a cartridge that passes here on one phone also opens on every other phone.
-4. Return `{ ok: true, recipe }` or `{ ok: false, errors }`. Errors are a list of codes with recipe paths, never free text from the input.
+4. Return `{ ok: true, value }` or `{ ok: false, error }` (D-82). Errors are a list of codes with recipe paths, never free text from the input.
 
 The editor store is the only writer of the working recipe. On `ok`, it pushes the old recipe onto the undo stack (50 entries, budget), replaces the recipe, saves the draft to IndexedDB, and tells the host to reboot the game from the new recipe. On failure, nothing changes and the UI shows a message from the error codes.
 
