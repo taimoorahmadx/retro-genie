@@ -102,6 +102,13 @@
         "chatSessionId": "sess_72da12bd-e057-4183-9698-4776b5b3e9c0",
         "timestamp": 1794804267856
       }
+    ],
+    "2.4 Add `SCHEMA_LIMITS`, the fixed-point ranges, the error codes, and the primitives": [
+      {
+        "executionId": "8abf79ed-8ceb-4309-b211-e2cc6ed12143",
+        "chatSessionId": "sess_38a8d411-3b7c-46a9-a5a6-5c9afb9b1b1a",
+        "timestamp": 1794847795675
+      }
     ]
   }
 }
