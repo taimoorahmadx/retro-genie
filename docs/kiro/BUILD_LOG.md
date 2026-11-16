@@ -697,3 +697,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `chore(kiro): route property-based tests to Sonnet 5.5 for credit plan` (the commit that adds this entry); the four changed config files. screenshot needed: none.
 - **Judge questions:** Q5 (steering sets which model does which work, and the config changed to match a budget decision)
 - Spec game-schema-and-template-system task 4.2 (applyOps): test commit fffa28b, implementation b52e333, 1 attempt, no escalation, PASSED. Sonnet 5.5 test writer (simple), Haiku 5.5 implementer, both configured and unverified.
+
+### #066 · 2026-11-16 · GS task 4.2: applyOps
+- **Surface:** Kiro CLI · task button path (orchestrator chat, spec-test-writer-simple then spec-implementer) · models configured (Sonnet 5.5 tests, Haiku 5.5 implementation), not verified from tool results
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Implement applyOps in packages/schema (parse, copy, start op, ordered ops, validate final copy only).
+- **What happened:** test commit fffa28b adds packages/schema/src/apply.test.ts (53 tests). Implementation commit b52e333 adds src/apply.ts and exports applyOps from src/index.ts. Passed on attempt 1: vitest 953 of 953 in packages/schema, tsc exit 0, biome clean on packages/schema/src. Log commit 7dea9d3.
+- **Went wrong / surprised us:** process-control tools were not loadable, so checks ran as background jobs with EXIT markers. applyOps returns the first failing op only, not every failing op; the design leaves that open and the tests accept it. The index-past-end test accepts op_bad_index or op_unknown_entry, because the design leaves the code open. Neither is a bug yet.
+- **Evidence:** commits fffa28b, b52e333, 7dea9d3; packages/schema/src/apply.ts; packages/schema/src/apply.test.ts. screenshot needed: none.
+- **Judge questions:** Q2, Q4 (test writer and implementer split across custom agents, spec task ran test-first)
