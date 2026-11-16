@@ -86,7 +86,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - Unit tests: each op type accepts a valid example; for each rule in R5.7 a rejecting example; the empty array parses; a 65-op list is rejected without reading an op (Proxy); a valid list round-trips through JSON unchanged (R5.10); errors never copy free text from the input.
   - Check: `pnpm --filter @retrogenie/schema test` and `typecheck` pass.
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9, 5.10_
-- [ ] 4.2 Write `applyOps`
+- [x] 4.2 Write `applyOps`
   - Owns `packages/schema`. In `src/apply.ts`: `applyOps(recipe, ops, ctx)` that parses, copies the recipe with `structuredClone`, applies a start op first (catalog lookup for `switch_template`, a copy of the value for `compose`), applies the other ops in order by resolving ids in paths against the working copy, runs `validateRecipe` on the final copy only, and returns an ok recipe or errors with op positions. Export it from `src/index.ts`.
   - Unit tests: each op type applies; `compose` of a valid recipe returns an equal recipe; `compose` of an invalid recipe is rejected; an unknown template id gives `op_unknown_template` with its position; `set` and `remove` on a missing entry and `add` of a duplicate id give `op_unknown_entry` and `op_duplicate_entry`; a `remove` that leaves a dangling reference is rejected, and is accepted when a later op in the same list fixes every reference (R5.19); an intermediate invalid state is allowed (R5.15); an edit over the size cap is rejected; the input recipe, ops, and catalog are unchanged after ok and after error; an ok recipe shares no mutable object with the catalog.
   - Check: `pnpm --filter @retrogenie/schema test` and `typecheck` pass.

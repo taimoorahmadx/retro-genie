@@ -696,3 +696,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Nothing observed yet. No property-based task has run through the new routing. The escalation rule still allows Opus 5.5 for failing property tests, so Opus is still reachable.
 - **Evidence:** commit `chore(kiro): route property-based tests to Sonnet 5.5 for credit plan` (the commit that adds this entry); the four changed config files. screenshot needed: none.
 - **Judge questions:** Q5 (steering sets which model does which work, and the config changed to match a budget decision)
+- Spec game-schema-and-template-system task 4.2 (applyOps): test commit fffa28b, implementation b52e333, 1 attempt, no escalation, PASSED. Sonnet 5.5 test writer (simple), Haiku 5.5 implementer, both configured and unverified.
