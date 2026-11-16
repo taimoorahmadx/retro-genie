@@ -1,5 +1,6 @@
 // Public entry point of @retrogenie/schema. Named re-exports only, so every export is listed here
-// on purpose. Later tasks add the edit ops and the JSON Schema export.
+// on purpose. Later tasks add the JSON Schema export.
+export { type ApplyResult, applyOps } from "./apply";
 export { type EditError, ERROR_CODES, type ErrorCode } from "./errors";
 export {
   type EditContext,
