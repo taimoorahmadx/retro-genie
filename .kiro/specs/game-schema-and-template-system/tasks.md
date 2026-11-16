@@ -81,7 +81,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - _Requirements: 3.3, 3.8, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12, 4.13, 4.14, 4.15, 4.16, 4.17, 4.18, 5.20_
 
 ### 4. Edit operations, generators, schema properties, and JSON Schema
-- [ ] 4.1 Write the edit op parser
+- [x] 4.1 Write the edit op parser
   - Owns `packages/schema`. In `src/ops.ts`: the op schemas for `set`, `add`, `remove`, `switch_template`, and `compose`; the settable and addable path tables derived from the recipe schema (design "Edit operations"); and `parseOps(value)`, which checks the list length before reading any op, rejects the whole list on any bad op, enforces the start-op rules, and returns errors with codes, op positions, and paths (R5.9).
   - Unit tests: each op type accepts a valid example; for each rule in R5.7 a rejecting example; the empty array parses; a 65-op list is rejected without reading an op (Proxy); a valid list round-trips through JSON unchanged (R5.10); errors never copy free text from the input.
   - Check: `pnpm --filter @retrogenie/schema test` and `typecheck` pass.
