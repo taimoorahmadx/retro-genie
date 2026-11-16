@@ -55,7 +55,8 @@
         "packages/console/src/**",
         "packages/engines/src/**",
         "packages/link/src/**",
-        "packages/console/lint-fixtures/**"
+        "packages/console/lint-fixtures/**",
+        "packages/engines/lint-fixtures/**"
       ],
       "plugins": ["./biome-plugins/determinism.grit"],
       "linter": {
