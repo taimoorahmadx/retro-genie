@@ -7,5 +7,6 @@ export default defineConfig({
     passWithNoTests: true,
     exclude: ["**/node_modules/**", "**/dist/**", ".worktrees/**"],
     testTimeout: 30000,
+    bail: 1,
   },
 });
