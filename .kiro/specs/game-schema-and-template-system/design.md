@@ -258,7 +258,7 @@ All Zod objects are `z.strictObject`. Numbers are `intIn(min, max)`. JSON keys a
 | `projectileDef` | id or `null` | entity definition of kind `projectile` |
 Every field is required whatever the control style (unused ones hold a harmless value), so `toggle_ability` and edits never create a missing field.
 
-**Counter** `{ id, label, start, max }`: `label` is `text(counterLabelMax)`, `start` from 0 to `max`, `max` from 1 to `scoreMax`. `counters[0]` is the score.
+**Counter** `{ id, label, start, max }`: `label` is `text(counterLabelMax)`, `start` from 0 to `max` (D-79: `start` must not exceed `max`), `max` from 1 to `scoreMax`. `counters[0]` is the score.
 
 **EntityDef** `{ id, kind, role, size, artSlot, gravity, health, damage, reward, behaviors }`.
 | Field | Rule |
@@ -325,7 +325,7 @@ Behaviors run in list order. A later behavior that sets a velocity on an axis re
 | `screen_shake` | `frames` 1 to `screenShakeFramesMax` |
 | `win`, `lose` | none |
 
-**Goals**:
+**Goals** (discriminated on `type`, D-78):
 | Id | List | Parameters |
 |---|---|---|
 | `collect_all` | win | `kind` |
@@ -346,8 +346,8 @@ Behaviors run in list order. A later behavior that sets a velocity on an axis re
 | `placements` | `{ id, def, x, y }[]` tile coordinates of the top-left tile |
 | `spawners` | `{ id, def, startFrames, everyFrames, x, y, spreadX, maxAlive }[]`; `startFrames` 0 to `timerFramesMax`, `everyFrames` 1 to `timerFramesMax`, `maxAlive` 1 to `liveEntitiesMax` |
 
-**Assets** (discriminated on `kind`, each with `id`): `tile` (`rows`: exactly 8 strings matching `^[0-3]{8}$`, D-64; index 0 is transparent in sprites, D-09), `sfx` (the console `Sfx` shape), `music` (the console `MusicPattern` shape). The tile bank is the recipe's tile assets in table order, at most `LIMITS.tileBankMax`.
-**ArtSlot** `{ id, frames }`: 1 to `artFramesMax` frames of 1 id (8 × 8) or 4 ids in `metaSprite` order (16 × 16).
+**Assets** (discriminated on `kind`, each with `id`): `tile` (`rows`: exactly 8 strings matching `^[0-3]{8}$`, D-64; index 0 is transparent in sprites, D-09), `sfx` (the console `Sfx` shape), `music` (the console `MusicPattern` shape). Both are flat: `id` and `kind` sit next to the console fields, and the sfx envelope and sweep `period` may be 0, as in the console (D-80, D-81). The tile bank is the recipe's tile assets in table order, at most `LIMITS.tileBankMax`.
+**ArtSlot** `{ id, frames }`: 1 to `artFramesMax` frames of 1 id (8 × 8) or 4 ids in `metaSprite` order (16 × 16). Zod checks the shape only; the validator checks each frame's tile count (task 3.2, D-81).
 **AudioSlot** `{ id, asset, preset }`: exactly one non-null; `preset` is one of `SFX_PRESETS` (D-43).
 
 ### Error codes (D-69)
