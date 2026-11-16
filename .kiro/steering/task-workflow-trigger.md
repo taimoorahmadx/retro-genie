@@ -17,7 +17,7 @@ Tell the user the resolved SPEC in your first message. Pass it on every agent an
 Rules for every trigger:
 - Act only when the user asks in one of these ways. Do not start a task on your own.
 - If a task ID does not appear in `.kiro/specs/<SPEC>/tasks.md`, ask the user which spec and task they mean.
-- Opus 5.5 writes the tests, and Haiku 5.5 makes them pass in at most 2 attempts (credit plan, 2026-11-16). Do not write tests or implementation code yourself.
+- Sonnet 5.5 writes the tests for property tasks (Opus 5.5 is reserved for architecture and contracts), and Haiku 5.5 makes them pass in at most 2 attempts (credit plan, 2026-11-16). Do not write tests or implementation code yourself.
 - Never use the built-in `spec-task-execution` agent, the built-in task queue, or any other built-in agent to run a task, even when the request is "run all" and even when the first step looks easier that way. If your first move would be to call one, stop and use the paths below.
 
 ## Batch requests
@@ -56,7 +56,7 @@ The lint or typecheck failure of a test file is not a clarifier case: use step 4
 
 ## Path A: you have the `run_workflow` tool (orchestrator chat)
 Pick the workflow by the task's entry in TASKS:
-- The entry names a correctness property (`<CODE>-P<n>`): launch `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` (Opus 5.5 writes the tests, medium effort). Run label "spec-task-tdd-<SPEC>-X".
+- The entry names a correctness property (`<CODE>-P<n>`): launch `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd.workflow.json` (Sonnet 5.5 writes the tests, medium effort). Run label "spec-task-tdd-<SPEC>-X".
 - The entry names no property: launch `/home/user/Desktop/retro-genie/.kiro/workflows/spec-task-tdd-simple.workflow.json` (Sonnet 5.5 writes the tests, medium effort). Run label "spec-task-tdd-simple-<SPEC>-X".
 Pass `spec_folder` (SPEC) and `task_id` as inputs either way, with X replaced by the task ID. For a batch, launch the workflow for the first task in the list, and launch the next task only after the previous run reports success. Each task picks its own workflow. Tell the user the run has started and that progress will arrive as notifications.
 If the `write_tests` step reports a question (a `warning` notification), follow "Test writer questions" above: run the custom agent with `run_workflow` and `workflowPath: "agent://spec-clarifier"` and the prompt "Spec: <SPEC>. Task ID: X. Question: <the question>", then answer the paused step by calling `send_message` with that step's session id and the clarifier's answer. Follow the same 3-call budget and `NEEDS_HUMAN:` rules; when the budget is used up or the answer is `NEEDS_HUMAN:`, ask the user.
