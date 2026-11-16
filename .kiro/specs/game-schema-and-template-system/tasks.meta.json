@@ -78,6 +78,18 @@
         "chatSessionId": "sess_ef12d012-58f0-4753-8bb2-581da6ebc43a",
         "timestamp": 1794801516885
       }
+    ],
+    "2.1 Add the vocabulary and the support matrix": [
+      {
+        "executionId": "2a48556a-7453-4fe1-8449-2fb2b0780cc0",
+        "chatSessionId": "sess_b983ac53-6921-4af8-a137-4d2b84d09b40",
+        "timestamp": 1794801636302
+      },
+      {
+        "executionId": "2a48556a-7453-4fe1-8449-2fb2b0780cc0",
+        "chatSessionId": "sess_b983ac53-6921-4af8-a137-4d2b84d09b40",
+        "timestamp": 1794802116111
+      }
     ]
   }
 }

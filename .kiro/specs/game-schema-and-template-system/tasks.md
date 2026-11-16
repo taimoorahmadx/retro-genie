@@ -46,8 +46,8 @@ All 42 correctness properties GS-P1 to GS-P42 are in scope, and each has its own
 
 ### 2. Schema foundations: vocabulary, limits, errors, primitives, canonical JSON
 
-- [ ] 2.1 Add the vocabulary and the support matrix
-  - Owns `packages/schema`. In `src/vocabulary.ts` (the `./vocabulary` entry, no Zod import): the frozen lists `ENGINE_IDS`, `ABILITIES`, `ENTITY_KINDS`, `TRIGGERS`, `CONDITIONS`, `ACTIONS`, `WIN_GOALS`, `LOSE_GOALS`, `LABEL_STYLE_IDS` (D-63), `PALETTE_IDS` and `SFX_PRESET_IDS` (read from the console's exported `PALETTES` and `SFX_PRESETS`, constants only), the derived id types, a `deepFreeze` helper, and `SUPPORT_MATRIX` exactly as the table in design "Vocabulary and support matrix". Re-export the vocabulary from `src/index.ts`.
+- [x] 2.1 Add the vocabulary and the support matrix
+  - Owns `packages/schema`. In `src/vocabulary.ts` (the `./vocabulary` entry, no Zod import): the frozen lists `ENGINE_IDS`, `ABILITIES`, `ENTITY_KINDS`, `TRIGGERS`, `CONDITIONS`, `ACTIONS`, `WIN_GOALS`, `LOSE_GOALS`, `LABEL_STYLE_IDS` (D-63), `PALETTE_IDS` and `SFX_PRESET_IDS` (read from the console's exported `PALETTES` and `SFX_PRESETS`, constants only), the derived id types, a `deepFreeze` helper, and `SUPPORT_MATRIX` exactly as the table in design "Vocabulary and support matrix". Re-export the vocabulary from `src/index.ts`. 
   - Unit test `vocabulary.test.ts`: list contents and order, no duplicates, writes throw in strict mode on lists and on the matrix two levels deep, one matrix entry per engine, every matrix id is in its list, every vocabulary id appears under at least one engine, and the battle entry accepts no goals and no `win` or `lose` action.
   - Check: test passes.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.9, 1.10_
