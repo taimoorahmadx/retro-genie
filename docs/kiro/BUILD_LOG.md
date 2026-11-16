@@ -642,3 +642,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Lint was red at HEAD before this task started. The fixture under `packages/console` broke `pnpm lint` for every later task. Options: formatting exception, Biome exclusion, or accept red lint. We chose the formatting exception.
 - **Evidence:** commits 9e2b9b7, e518c49, 8701081; `pnpm lint` exit 0; `pnpm lint:guard-selftest:engines` reports 10 of 10 breaks; `packages/engines` vitest 20 of 20.
 - **Judge questions:** Q4 (spec-driven, one-task gate caught a real blocker), Q2 (custom agents)
+
+- 2026-11-16 · spec game-schema-and-template-system task 1.4: tests workspace and PLAYTESTS.md scaffold. Models: test writer Sonnet 5.5 (simple, no property), implementer Haiku 5.5, 1 attempt, no escalation. Clarifier calls: 0. Human decision: pnpm 12 blocked the esbuild install script; allowBuilds esbuild: true chosen. Commits 0496286 (test), 244dbf7 (impl). Result: PASSED.
