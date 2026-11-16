@@ -48,6 +48,8 @@ A `QUESTION:` from `spec-test-writer`, `spec-test-writer-simple`, or `spec-imple
 4. If the 3-call budget is used up, relay the next question to the user and stop.
 5. The clarifier logs each resolution to `docs/kiro/BUILD_LOG.md` itself. Mention in the final report each clarifier answer in one line, so the human can review them.
 
+Tooling setup, workspace config, and build-script approvals (for example `allowBuilds` in `pnpm-workspace.yaml`) are clarifier cases. The clarifier decides them under `spec-clarifier.md` section 3b before they reach the human. Its limits still apply: a new dependency always goes to the human, and the clarifier never changes a test assertion.
+
 Always go to the human, without calling the clarifier, when the question is about: a license, security or kids' safety, a new dependency, a product or gameplay choice, a change to a limit, format, or public API shape, or an edit to `requirements.md`, `design.md`, `decisions.md`, or `tasks.md`. The clarifier also answers `NEEDS_HUMAN:` for these, and for any test dispute where the spec does not clearly say which side is wrong.
 
 The lint or typecheck failure of a test file is not a clarifier case: use step 4 of Path B (the test writer fixes its own file, no clarifier call).

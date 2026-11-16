@@ -1,0 +1,1 @@
+- Task 2.1: SUPPORT_MATRIX is a frozen Record<EngineId, SupportEntry> with fields: abilities, entityKinds, triggers, conditions, actions, goals. Derived types: EngineId, Ability, EntityKind, Trigger, Condition, Action, WinGoal, LoseGoal.
