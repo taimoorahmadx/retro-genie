@@ -1,6 +1,8 @@
 # RetroGenie Architecture and System Design
 
-**Status:** draft v0, 2026-11-12. Design only: there is no application code yet. Each spec in `.kiro/specs/` finalizes the details for the parts it owns.
+**Status:** draft v0, 2026-11-12. Revised 2026-11-16 for the Arcade pivot (D-72 to D-77). Each spec in `.kiro/specs/` finalizes the details for the parts it owns.
+
+> **Pivot note (2026-11-16).** The game model is now one composable Arcade Behavior Engine (`engine: "arcade"`), and the genie composes whole recipes from a wish (D-72, D-76). Sections 5, 6, 8, and 22 are updated. The Link Cable (section 13), the battle engine, and the relay are deferred (D-73, `docs/deferred.md`); wherever other sections still mention four engines, a battle engine, or the Link Cable, read them as deferred design that is kept, not removed. Sharing is a short link plus a QR code of that link.
 
 This document decides how RetroGenie is put together: which parts exist, where each one runs, what data flows between them, and how the system stays safe, deterministic, and usable offline. It builds on the steering files in `.kiro/steering/` and the register in [`decisions.md`](decisions.md). Where this document and steering disagree, steering wins and this document is wrong.
 
@@ -217,9 +219,9 @@ flowchart TD
         depMcp["tools/retrogenie-mcp"]
     end
     subgraph depPkgs["Packages"]
-        depLink["link"]
+        depLink["link, deferred"]
         depGenie["genie"]
-        depEngines["engines"]
+        depEngines["engines, arcade"]
         depCartridge["cartridge"]
         depCamera["camera"]
         depSchema["schema"]
@@ -258,24 +260,24 @@ flowchart TD
     depTpl -.->|"read as catalog"| depMcp
 ```
 
-Solid arrows are the nine package-to-package edges allowed by `tech-conventions.md`, and no others. Dotted arrows show what each app and tool imports. Packages never import `apps/`, `tools/`, or `templates/`. The top-level `tests/` folder (template health, end-to-end) may import every package, like an app.
+Solid arrows are the nine package-to-package edges allowed by `tech-conventions.md`, and no others. The `link` package stays scaffolded and empty while the Link Cable is deferred (D-73); its edges are kept so the rules do not change when it resumes. Dotted arrows show what each app and tool imports. Packages never import `apps/`, `tools/`, or `templates/`. The top-level `tests/` folder (template health, end-to-end) may import every package, like an app.
 
 ### Package responsibilities
 | Package | Responsibility | Main exports (sketches) | Consumers | Owning spec | Schema ownership |
 |---|---|---|---|---|---|
 | `console` | Hardware model: limits, tiles, sprites, layers, renderer, audio event model, input mask, and shared simulation services. No DOM. | `LIMITS`; `renderScene(scene) -> Framebuffer`; `AudioEvent`; `Buttons` bit constants; `fx` fixed-point helpers; `rngNext(seed) -> [value, seed]`; `hashWords(words) -> u32` | schema (types only), engines, camera, web, mcp | CR | Hardware constants and data-format types (tile, palette, framebuffer). No game types. |
-| `schema` | Single source of truth for game data: recipe, vocabulary, edit ops, validator, edit application, generators. | `Recipe`, `EditOp`, `Vocabulary`; `validateRecipe(x, ctx) -> Result`; `applyOps(recipe, ops, ctx) -> EditResult`; `toJsonSchema(...)`; fast-check `arbRecipe`, `arbEditOps` | every package except console and camera; all apps | GS | Owns recipe, vocabulary, edit ops, and template metadata. |
-| `engines` | The four engines and the shared engine core (rule interpreter, collision, evaluation order). | `createGame(recipe, seed) -> GameState`; `stepGame(state, buttons) -> StepResult`; `renderGame(state) -> Framebuffer`; `hashGameState(state) -> u32`; re-exports `rngNext` | link, web, mcp, tests | GS | Uses schema types. Owns runtime `GameState`, which is not persisted in cartridges. |
+| `schema` | Single source of truth for game data: recipe, vocabulary and compatibility tables, edit ops (`set`, `add`, `remove`, `switch_template`, `compose`), validator, edit application, generators. | `Recipe`, `EditOp`, `Vocabulary`; `validateRecipe(x, ctx) -> Result`; `applyOps(recipe, ops, ctx) -> EditResult`; `toJsonSchema(...)`; fast-check `arbRecipe`, `arbEditOps` | every package except console and camera; all apps | GS | Owns recipe, vocabulary, edit ops, and template metadata. |
+| `engines` | The single Arcade Behavior Engine (`engine: "arcade"`): player control styles, entity behaviors and roles, counters, spawners, the rule interpreter, collision, and the scene builder (D-72). Further engines, such as the battle engine, are deferred. | `createGame(recipe, seed) -> GameState`; `stepGame(state, buttons) -> StepResult`; `renderGame(state) -> Framebuffer`; `hashGameState(state) -> u32`; re-exports `rngNext` | link, web, mcp, tests | GS | Uses schema types. Owns runtime `GameState`, which is not persisted in cartridges. |
 | `cartridge` | Envelope, canonical JSON, compression, ids, migrations, size checks, lineage. | `encodeCartridge(c) -> Bytes`; `decodeCartridge(input, limits) -> Result`; `cartridgeId(c) -> Id`; `encodedSize(c) -> number`; `toShareText`, `fromShareText` | genie, web, api, mcp | CF | Owns the envelope and lineage. The recipe inside is a schema type. |
 | `genie` | Prompt assembly, genie request and response schemas, response parsing, preset matcher, retry and fallback logic. Pure, no network. | `matchPreset(wish, recipe) -> EditOp[]` or none; `buildPrompt(recipe, wish, level, catalog) -> Prompt`; `parseGenieReply(text) -> Result`; `runGenie(input, llmCall, ctx) -> GenieResponse` | web, api, mcp | AI | Owns `GenieRequest`, `GenieResponse`. Reuses `EditOp`. |
 | `camera` | Pure image functions: crop, luminance, downscale, level stretch, dither, tile packing. | `photoToSprite(pixels, options) -> SpriteTiles` | web | CS | Owns `DitherOptions`. Outputs console tile format. Never imports schema. |
-| `link` | Link Cable protocol: messages, session rules, turn log, replay, trade handshake. | `LinkMessage` schemas; `replayTurns(recipe, seed, log) -> BattleState`; `sessionReducer(session, event) -> session` | web, api | LC | Owns protocol messages. Reuses schema types and engine state hashing. |
+| `link` | **Deferred (D-73).** Link Cable protocol: messages, session rules, turn log, replay, trade handshake. | `LinkMessage` schemas; `replayTurns(recipe, seed, log) -> BattleState`; `sessionReducer(session, event) -> session` | web, api | LC | Owns protocol messages. Reuses schema types and engine state hashing. |
 
 ### Where shared simulation services live (decided, D-24)
 Fixed-point helpers, the seeded PRNG, and state hashing live in `packages/console`. Console has no internal dependencies, every deterministic package already depends on it directly or through engines, and the services are "hardware" in spirit: they define how the virtual console computes. `link` must not import console, so `engines` exports `hashGameState` (a fixed-order serialization of `GameState` passed to console's `hashWords`) and re-exports `rngNext`, and link takes them from there. `link` also cannot import `cartridge`, so its messages carry a battle cartridge as an opaque base64url string, and `apps/web` decodes it through `packages/cartridge` before handing the recipe to `link`. The alternative, a new `packages/sim` package, would add a package and an edge that `tech-conventions.md` does not list, so it would need a steering change first.
 
-### How apps get the template catalog (decided, D-23)
-Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, sizeFns })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
+### How apps get the seed catalog (decided, D-23)
+Seeds are the four starter recipes in `templates/` (D-72); the genie uses them as few-shot examples and as `switch_template` targets, not as the product. Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, sizeFns })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
 
 | Host | How it builds the catalog |
 |---|---|
@@ -284,7 +286,7 @@ Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog
 | `tools/retrogenie-mcp` | Reads `templates/` from disk at start and validates every file. |
 | `tests/` | Reads `templates/` from disk. The template health suite fails on any invalid file. |
 
-A template that fails validation fails the build. The catalog carries a content hash, so the API can tell when a client used a different catalog version (section 19).
+A seed that fails validation fails the build. The content hash that lets the API detect a different catalog version (section 19) is deferred (D-75); in v1 the catalog is a plain list.
 
 ## 6. Component Relationships
 This section shows the main components inside each container, aggregated by package or module, and how they call each other.
@@ -304,22 +306,22 @@ flowchart LR
         cEditor["Editor store and undo"]
         cShelf["Shelf repository"]
         cGenieClient["Genie client"]
-        cLinkClient["Link session client"]
+        cLinkClient["Link session client, deferred"]
     end
     subgraph cDomain["Domain packages"]
-        cEngines["engines"]
+        cEngines["engines, arcade"]
         cConsole["console"]
         cSchema["schema"]
         cCartridge["cartridge"]
         cGenie["genie"]
         cCamera["camera"]
-        cLink["link"]
+        cLink["link, deferred"]
     end
     subgraph cServer["Server, apps/api"]
         cRouter["Router and guards"]
         cGenieRoute["Genie route"]
         cCartRoute["Cartridge routes"]
-        cRoom["Room relay object"]
+        cRoom["Room relay object, deferred"]
         cLlmAdapter["LLM adapter"]
         cStore["Storage adapter"]
     end
@@ -339,7 +341,7 @@ flowchart LR
     cGenieClient -->|"ops"| cEditor
     cShelf -->|"encode and decode"| cCartridge
     cLinkClient -->|"messages and replay"| cLink
-    cLink -->|"battle engine"| cEngines
+    cLink -->|"engine state hash"| cEngines
     cGenieClient -->|"POST /api/genie"| cRouter
     cShelf -->|"publish and fetch"| cRouter
     cLinkClient -->|"WebSocket"| cRouter
@@ -356,7 +358,7 @@ flowchart LR
 ### Component Inventory
 | Component | Layer | Type | Responsibility |
 |---|---|---|---|
-| Studio screens | Presentation | React components | Play, Templates, Camera, Shelf, Link, Recipe view. Text only for user content. |
+| Studio screens | Presentation | React components | Wish, Play, Camera, Shelf, Share, Recipe view. A Link screen is deferred (D-73). Text only for user content. |
 | Touch and keyboard input | Presentation | Input adapter | Multi-touch on-screen buttons and the keyboard map, merged into one 8-bit mask. |
 | Canvas blitter | Presentation | Output adapter | Shade indices to palette colors to a 160 × 144 canvas, scaled by an integer. |
 | Web Audio synth adapter | Presentation | Output adapter | Turns console audio events into Web Audio nodes on 4 channels. Unlocks on the first tap. |
@@ -364,19 +366,19 @@ flowchart LR
 | Game host loop | Application logic | Plain TypeScript class | `requestAnimationFrame`, fixed-step accumulator, input sampling, input log, snapshots. Runs outside React. |
 | Editor store and undo | Application logic | Store | Holds the working recipe and the undo stack. The only writer of the recipe. Calls `applyOps`. |
 | Shelf repository | Application logic | Persistence | IndexedDB reads and writes; publish and fetch through the API. |
-| Genie client | Application logic | Service | Speech and text input, preset matching, `/api/genie` calls, degraded mode. |
-| Link session client | Application logic | Service | WebSocket, session state, replay, reconnect. |
-| engines | Domain | Package | Game rules and engine core. Deterministic. |
+| Genie client | Application logic | Service | Speech and text input, preset matching, `/api/genie` calls (a wish becomes a `compose` or edit op list), degraded mode. |
+| Link session client | Application logic | Service | **Deferred (D-73).** WebSocket, session state, replay, reconnect. |
+| engines | Domain | Package | The Arcade Behavior Engine: game rules, behaviors, roles, and engine core. Deterministic. |
 | console | Domain | Package | Hardware model, renderer, audio events, simulation services. Deterministic, no DOM. |
 | schema | Domain | Package | Types, validator, `applyOps`, generators. |
 | cartridge | Domain | Package | Envelope, ids, compression, migrations, guards. |
 | genie | Domain | Package | Prompt, response parsing, presets, retry and fallback. |
 | camera | Domain | Package | Photo to 2bpp tiles. Pure. |
-| link | Domain | Package | Protocol messages, session reducer, replay. |
+| link | Domain | Package | **Deferred (D-73).** Protocol messages, session reducer, replay. |
 | Router and guards | Server | Worker module | Routing, body size caps, rate limits, error format, security headers. |
 | Genie route | Server | Worker module | Budget check, `runGenie` with the LLM adapter, timeout. |
 | Cartridge routes | Server | Worker module | Validate before store, publish, fetch, delete. |
-| Room relay object | Server | Durable Object class | Room code, two sockets, turn order, turn log, expiry alarm. |
+| Room relay object | Server | Durable Object class | **Deferred (D-73).** Room code, two sockets, turn order, turn log, expiry alarm. |
 | LLM adapter | Server | Adapter | The only code that knows the provider's API (D-07). |
 | Storage adapter | Server | Adapter | The only code that knows KV. |
 
@@ -452,7 +454,7 @@ flowchart LR
 ```
 
 ## 8. Game model
-This section fixes the shape of the data every other part reads: the cartridge, the recipe inside it, and how engines and templates use it. Field names are finalized by spec GS; the parts come from console-spec.md and add nothing new.
+This section fixes the shape of the data every other part reads: the cartridge, the recipe inside it, and how engines and templates use it. Field names are finalized by spec GS (revision 2, `.kiro/specs/game-schema-and-template-system/design.md`); the parts come from console-spec.md and add nothing new.
 
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
@@ -460,7 +462,9 @@ erDiagram
     CARTRIDGE ||--|| RECIPE : "contains"
     CARTRIDGE ||--|| LABEL : "has"
     CARTRIDGE ||--o| LINEAGE : "records"
+    RECIPE ||--|| WORLD : "sets"
     RECIPE ||--|| PLAYER : "defines"
+    RECIPE ||--|{ COUNTER : "counts with"
     RECIPE ||--o{ ENTITY_DEF : "declares"
     RECIPE ||--o{ RULE : "lists"
     RECIPE ||--|{ WIN_LOSE : "ends with"
@@ -473,6 +477,9 @@ erDiagram
     RULE ||--o| CONDITION : "if"
     RULE ||--|{ ACTION : "then"
     LEVEL ||--o{ PLACEMENT : "places"
+    LEVEL ||--o{ SPAWNER : "runs"
+    ENTITY_DEF ||--o{ BEHAVIOR : "moves by"
+    SPAWNER }o--|| ENTITY_DEF : "creates"
     PLACEMENT }o--|| ENTITY_DEF : "instance of"
     ART_SLOT }o--|| ASSET : "points to"
     AUDIO_SLOT }o--|| ASSET : "points to"
@@ -496,13 +503,30 @@ erDiagram
         string title
         string artSlot
     }
+    WORLD {
+        int gravity
+        bool wrap
+    }
     PLAYER {
+        string control
         string abilities
         int health
+    }
+    COUNTER {
+        string id
+        int max
     }
     ENTITY_DEF {
         string id
         string kind
+        string role
+    }
+    BEHAVIOR {
+        string type
+    }
+    SPAWNER {
+        string id
+        int everyFrames
     }
     RULE {
         string id
@@ -539,28 +563,33 @@ erDiagram
 | Part | Notes |
 |---|---|
 | Cartridge | The unit that is saved, shared, and remixed: recipe, assets, label, lineage, inside a versioned envelope (section 11). |
-| Recipe | `engine` is one of `platformer`, `top_down`, `catcher_runner`, `battle`. `engineVersion` pins engine behavior (decided, D-36). |
-| Player | Abilities from `jump`, `double_jump`, `walk_4way`, `flap`, `auto_run`. |
-| Entity definition | One of the 8 entity kinds. Levels place instances of definitions. |
+| Recipe | `engine` is `arcade`, the only engine in v1 (D-72). `engineVersion` is kept so a later engine change can be pinned (D-36 is narrowed; pinning is deferred). |
+| World | Gravity (0 means none) and a wrap flag. |
+| Player | One control style (`platform`, `four_way`, `flap`, `auto_run`) and abilities from `jump`, `double_jump`, `dash`, `phase`, `shoot`. |
+| Counters | One to four named numbers. The first is the score. Races and goals use them ("first to 10"). |
+| Entity definition | One of the 8 entity kinds, a role (`hazard`, `collectible`, `solid`, `neutral`), and up to three behaviors (`drift`, `patrol`, `wander`, `seek`, `flee`, `bounce`, `shoot`, `lifetime`). Levels place instances of definitions, and per-level spawners create more. |
 | Rule | One trigger, at most one condition (decided, D-11), one or more actions, all from the console-spec vocabulary. Rules keep recipe order. |
-| Win and lose | The goals listed in console-spec.md. "Survive N seconds" is stored and checked as N × 60 frames. |
+| Win and lose | The goals listed in console-spec.md, including `reach_counter` for races. "Survive N seconds" is stored and checked as N × 60 frames. |
 | Asset | Part of the recipe (decided, D-56). Tiles stored as 8 strings of shade digits, and sound data in the console sound formats, all plain JSON. Art and audio slots point to assets by id, so the camera can swap a sprite without touching rules. |
 | Skin | One palette and one label style. |
 
 ### Engines
-Each engine is a module in `packages/engines` that supplies movement and physics for its world type. All four share an engine core:
+There is one engine, the Arcade Behavior Engine, in `packages/engines` (D-72). It supplies movement and physics from recipe settings: the player's control style, world gravity, and each entity's behaviors and role. Genre is a combination of settings, so the genie can compose a game no template covers. Its parts:
 
-| Engine core part | What it does |
+| Engine part | What it does |
 |---|---|
-| Rule interpreter | Evaluates rules each frame in recipe order. Each trigger type has one defined check point in the frame. |
-| Collision | Tile and entity overlap with fixed-point boxes. Pairs are checked in a fixed order (lower spawn index first). |
-| Evaluation order | Input, then player movement, then entity movement, then collisions, then rules, then spawn and destroy queues, then win and lose checks. Actions queue changes that apply at the end of the frame, so rule order inside one frame cannot depend on earlier actions in the same frame. Finalized by spec GS. |
+| Rule interpreter | Evaluates rules each frame in recipe order against the state at the start of the rules phase. Each trigger type has one defined check point in the frame. |
+| Player control | Four control styles and five abilities (jump, double jump, dash, phase, shoot). |
+| Behaviors and roles | Eight entity behaviors; roles decide what touching an entity does by default (hurt, collect, block, nothing). |
+| Collision | Tile and entity overlap with fixed-point boxes and swept per-axis moves. Pairs are checked in a fixed order (lower spawn index first). |
+| Counters and spawners | Named counters, per-level spawners, and win and lose goals. |
+| Evaluation order | Input, player movement, entity movement, spawners, collisions, rules, spawn and destroy queues, win and lose checks, then level change. Actions queue changes, so rule order inside one frame cannot depend on earlier actions in the same frame. Finalized by spec GS. |
 | Scene builder | Turns game state into a console scene (background map, sprites, HUD) for `renderScene`. Sprite limits from D-08 apply here. |
 
-The `battle` engine is turn-based. A turn advances only when an action arrives, from the local player, a simple AI opponent, or the Link Cable. The 60 Hz loop still runs for animation.
+The turn-based battle engine and the separate platformer, top-down, and catcher engines are deferred (`docs/deferred.md`). They return as extra engine rows in the schema's support matrix.
 
-### Templates
-Templates are JSON recipes in `templates/`, one per file, named by template id. They are data, so they ship as part of the template catalog (decided, D-23). Every template must pass schema validation and a 600-frame headless boot in the template health suite before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
+### Seed recipes (templates)
+Seed recipes are JSON recipes in `templates/`, one per file, named by template id. There are four in v1 (`haunted-forest-runner`, `crypt-crawler`, `falling-pumpkins`, `cat-pizza-race`). They are data, they ship as the seed catalog (decided, D-23), and the genie uses them as few-shot examples and as a fallback. A seed is a starting point, not the product: the genie composes a whole recipe from a wish with one `compose` op (D-76). Every seed must pass schema validation and a 600-frame headless boot in the seed health test before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
 
 ## 9. One edit path
 This section decides that every change to a recipe, from any source, goes through the same function and the same checks, so "an edit can never break a game" is enforced in one place.
@@ -650,8 +679,8 @@ The client then applies the ops through `applyOps` again. The server check guard
 | Level | What the model may emit | When |
 |---|---|---|
 | 1 Edit | `set`, `add`, `remove` on the current recipe | Default. Lowest level that grants the wish. |
-| 2 Bend the closest template | `switch_template` followed by `set`, `add`, `remove` | The wish is a different game an existing engine can do. |
-| 3 Compose from blocks | A new recipe built from vocabulary | Only when enabled (stretch). Falls back to level 2. |
+| 2 Start from the closest seed | `switch_template` followed by `set`, `add`, `remove` | The wish is close to a seed recipe. |
+| 3 Compose from blocks | One `compose` op holding a whole new recipe built from the vocabulary (D-76), optionally followed by `set`, `add`, `remove` | The wish describes a new game. Core to the product since the pivot (D-72). Falls back to level 2 when validation still fails after the allowed retries. |
 
 The server rejects a reply whose `level` is above the level the request allowed.
 
@@ -921,6 +950,8 @@ flowchart LR
 The step order follows art-style.md: grayscale and contrast stretch, then downscale, then dither. Stretching again on the final small image might read better at 16 × 16; section 23 raises this for spec CS.
 
 ## 13. Link Cable: battle and trade
+> **Deferred (D-73, 2026-11-16).** Nothing in this section is built for the demo. It is kept as the design to resume from (`docs/deferred.md`, "Link Cable"). The battle engine it relies on is also deferred, so resuming needs GS task 7.10 first.
+
 This section decides the Link Cable topology and protocol: two phones, one relay room per session, a turn-based action log, and state hashes to detect desync. The in-app name is "Link Cable" (D-18, decided with a noted trademark risk).
 
 ### Topology (decided, D-06, D-33)
@@ -1430,17 +1461,17 @@ This section maps each component to its owning spec and the decisions it depends
 | Component | Owning spec | Decisions it depends on (assumed option) |
 |---|---|---|
 | `packages/console` | CR | D-08 (40 per screen, 10 per line), D-09, D-10 (2 pulse, wave, noise), D-13 (fixed-point), D-24 (shared services here) |
-| `packages/schema` | GS | D-03 (Zod 4), D-11 (minimal if), D-15 (restricted ops), D-23 (catalog argument) |
-| `packages/engines` | GS | D-13, D-24, D-36 (engine versioning) |
-| `templates/` | GS | D-16 (Graveyard Green default), D-23 |
+| `packages/schema` | GS | D-03 (Zod 4), D-11 (minimal if), D-15 (restricted ops) amended by D-76 (`compose`), D-23 (catalog argument), D-72, D-77 (proposed limits) |
+| `packages/engines` | GS | D-13, D-24, D-72 (one Arcade engine); D-36 narrowed, version pinning deferred |
+| `templates/` (four seed recipes) | GS | D-16 (Graveyard Green default), D-23, D-58 narrowed by D-72 |
 | `packages/cartridge` | CF | D-12 (64 KB), D-25 (JCS and SHA-256 ids), D-26 (deflate-raw), D-27 (fragment links) |
 | Cartridge routes in `apps/api` | CF | D-05 (KV), D-29 (publish rules), D-30 (lifetime and deletion, decided) |
-| `packages/genie` | AI | D-07, D-15, D-34 (deferred: text filter), D-38 (Web Speech only); the release prompt build also needs every proposed marker in `console-spec.md` and `ai-edit-rules.md` resolved (section 23, row 18) |
+| `packages/genie` | AI | D-07, D-76 (the `compose` op and its reply size, GS design O-1), D-15, D-34 (deferred: text filter), D-38 (Web Speech only); the release prompt build also needs every proposed marker in `console-spec.md` and `ai-edit-rules.md` resolved (section 23, row 18) |
 | Genie route in `apps/api` | AI | D-07, D-31 (budget guard), D-35 (Free plan, decided) |
 | `packages/camera` | CS | D-09 |
-| `packages/link` | LC | D-06 (relay), D-18 (name, decided), D-32 (room rules), D-33 (relay only) |
-| Relay in `apps/api` | LC | D-06, D-32, D-33 |
-| `apps/web` | UI | D-02 (Vite, React), D-16, D-17 (small shell spec, decided), D-22 (main thread), D-37 (update policy) |
+| `packages/link` | LC, **deferred (D-73)** | D-06 (relay), D-18 (name, decided), D-32 (room rules), D-33 (relay only) |
+| Relay in `apps/api` | LC, **deferred (D-73)** | D-06, D-32, D-33 |
+| `apps/web` | UI | D-27 and D-45 (share by short link and a QR of the link, D-73), D-02 (Vite, React), D-16, D-17 (small shell spec, decided), D-22 (main thread), D-37 (update policy) |
 | Deployment and router in `apps/api` | not owned yet (section 23) | D-04 (Cloudflare), D-21 (one Worker), D-28 (no accounts), D-35 |
 | `tools/retrogenie-mcp` | none yet; built after CR and GS | D-20 (folder name) |
 
@@ -1481,7 +1512,7 @@ This section lists what is unresolved, each with a next step and a decision or o
 | Cartridge id | First 16 bytes of SHA-256 over the cartridge's stored canonical JSON, as base64url. Migrating in memory does not change it. |
 | Degraded mode | Presets-only genie, used offline, when the genie is resting, or when the model fails. |
 | Desync | The two phones' state hashes differ after the same turn. |
-| Edit op | One change to a recipe (`set`, `add`, `remove`, `switch_template`), D-15. |
+| Edit op | One change to a recipe (`set`, `add`, `remove`, `switch_template`, `compose`), D-15 and D-76. |
 | Engine | One of the 4 world types that run a recipe. |
 | Envelope | Magic bytes, format version, flags, and the compressed canonical JSON. |
 | Fighter | The data a player brings into a Link Cable battle (definition open, section 23). |

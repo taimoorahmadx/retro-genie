@@ -6,6 +6,7 @@ DEV NOTES (stripped before this file is used as a prompt):
 - Dual use: Kiro steering AND part of the in-app genie's system prompt, together with ai-edit-rules.md. The genie pipeline strips front matter and HTML comments. Keep the body about what the console can do; dev-only notes go in HTML comments, tech-conventions.md, or docs/decisions.md.
 - Values marked (proposed) are finalized by the console-runtime and game-schema-and-template-system specs. Resolve every (proposed) marker before this file ships as a prompt.
 - Once packages/console and packages/schema exist, their constants and vocabulary are the source of truth and this file must match them. A hook will check this.
+- Pivot (D-72, 2026-11-16): one `arcade` engine replaced the four genre engines. The vocabulary changed with it; `packages/schema` follows in GS task 2.3, so the vocabulary-sync test is red until then. Shelved engines and the battle trigger are in docs/deferred.md.
 - Change control: adding an engine, trigger, action, condition, entity kind, ability, or limit is a spec change. Update the owning spec, the schema, the validator, the tests, this file, and ai-edit-rules.md together. Never add a block ad hoc.
 -->
 
@@ -49,23 +50,25 @@ The RetroGenie console is a Game Boy-inspired virtual handheld. Every game runs 
 - Phone: on-screen D-pad, A, B, Start, Select, multi-touch.
 - Keyboard: arrows or WASD; A = X or K; B = Z or J; Start = Enter; Select = Shift (D-41).
 - Start opens the pause menu. Select is free for game use (D-41).
-- Every engine and template is fully playable with these 8 buttons. No tapping the game screen, no mouse, no tilt.
+- The engine and every seed recipe are fully playable with these 8 buttons. No tapping the game screen, no mouse, no tilt.
 
 ## Engines (v1)
 | Engine ID | How the world works |
 |---|---|
-| `platformer` | gravity and jumping; side-scrolling or single-screen levels |
-| `top_down` | 4-direction movement; rooms, doors, keys, mazes |
-| `catcher_runner` | simple arcade play: falling objects, auto-run, flap |
-| `battle` | turn-based duel, single player or over the Link Cable |
+| `arcade` | one composable 2D arcade engine: optional gravity, four ways to steer the player, and things that move by simple behaviors. Platformers, mazes, catchers, chasers, and races are all built from the same blocks |
 
-Anything else (racing, 3D, open worlds, physics puzzles, real-time online play) is out of reach. Offer the nearest engine instead.
+Other engines, such as a turn-based battle engine, do not exist yet. Racing with several human players, 3D, open worlds, physics puzzles, and real-time online play are out of reach. Never just refuse: build the nearest game the arcade engine can make and say what you changed.
 
 ## Game recipe
 A game is a recipe made of these parts and nothing else:
-- **Engine:** one engine ID from the table above.
-- **Player:** movement and abilities: `jump`, `double_jump`, `walk_4way`, `flap`, `auto_run`.
+- **Engine:** `arcade`, the one engine ID in the table above.
+- **Controls:** how the player is steered, pick one: `platform` (left and right, gravity, jumping), `four_way` (up, down, left, right, no gravity), `flap` (A flaps against gravity, left and right move), `auto_run` (runs right by itself, A jumps).
+- **Player:** abilities that rules can switch on or off: `jump`, `double_jump`, `dash`, `phase`, `shoot`. Dash and shoot both use B, so a player has only one of them. Phase lets the player pass through walls.
 - **Entities:** `enemy`, `coin`, `door`, `key`, `ghost`, `wall`, `projectile`, `item`.
+- **Roles:** what touching an entity does by default: `hazard` (hurts the player), `collectible` (is picked up), `solid` (blocks), `neutral` (nothing; rules decide).
+- **Behaviors:** up to 3 on each entity: `drift`, `patrol`, `wander`, `seek`, `flee`, `bounce`, `shoot`, `lifetime`.
+- **Counters:** up to 4 named numbers. The first is the score. Races and goals use them, for example "first to 10 wins".
+- **Spawners:** make entities again and again on a schedule, for each level.
 - **Rules:** "when TRIGGER, if CONDITION, do ACTIONS".
 - **Win and lose conditions.**
 - **Levels:** a tile map plus entity placement.
@@ -82,19 +85,18 @@ Triggers:
 | `touch` | two given kinds of things touch |
 | `timer` | a timer fires, once or repeating |
 | `health_zero` | an entity's health reaches zero |
-| `score_reached` | the score reaches a given number |
+| `counter_reached` | a counter reaches a given number |
 | `area_entered` | the player enters a given area |
 | `all_collected` | every entity of a given kind is collected |
 | `entity_destroyed` | an entity is destroyed |
-| `turn_start` | a battle turn starts |
 
 Conditions, optional (D-11): `flag_is` (a flag is on or off), `has_item` (the player holds an item, e.g. a key).
 
 Actions:
 | ID | Does |
 |---|---|
-| `add_score` | adds to the score |
-| `set_score` | sets the score |
+| `add_counter` | adds to a counter (the score is the first counter) |
+| `set_counter` | sets a counter |
 | `change_health` | raises or lowers an entity's health |
 | `spawn` | creates an entity |
 | `destroy` | removes an entity |
@@ -111,8 +113,8 @@ Actions:
 | `lose` | the player loses |
 
 ## Win and lose conditions (v1 draft)
-- Win: collect all of a kind, reach the exit, survive N seconds, or reach score N.
-- Lose: health reaches zero, or a timer runs out.
+- Win: collect all of a kind, reach the exit, survive N seconds, or reach a counter value.
+- Lose: health reaches zero, a timer runs out, or a counter reaches a value.
 - Rules can also trigger `win` and `lose` directly.
 
 ## Cartridges

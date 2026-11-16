@@ -2,7 +2,7 @@
 
 > Make a retro game by talking to a genie, then share it like a cartridge.
 
-RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-inspired games. Pick a starter game, say or type a wish to the genie, and play the result right away. Save it as a cartridge, send the link to a friend, and they can play it, remix it, or battle you over a virtual Link Cable. You can also turn a selfie into a four-shade pixel sprite and drop it into your game.
+RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-inspired games. Say or type a wish to the genie, and play the result right away. It builds a whole game from your wish. Starter games are there if you want a head start. Save it as a cartridge, send the link to a friend, and they can play it or remix it. You can also turn a selfie into a four-shade pixel sprite and drop it into your game.
 
 The genie never writes code. Every game is data built from blocks the console understands, and the genie edits that data through validated, all-or-nothing changes. Generated games can't break, and when a wish is out of reach, the genie says so and offers the closest thing it can make.
 
@@ -12,7 +12,7 @@ Built for the **Kiroween Hackathon 2026** (category: Resurrection).
 Planning and design. No application code yet. The architecture and system design are in [`docs/architecture.md`](docs/architecture.md).
 
 ## Architecture
-The game runs entirely on the phone as a deterministic simulation. A single Cloudflare Worker serves the app and a small API: the genie route, cartridge storage, and the Link Cable relay. These are the main diagrams. Each is copied from the full design doc, which is the source of truth. Choices marked D-xx are tracked in [`docs/decisions.md`](docs/decisions.md).
+The game runs entirely on the phone as a deterministic simulation. A single Cloudflare Worker serves the app and a small API: the genie route and cartridge storage. The Link Cable relay is deferred. These are the main diagrams. Each is copied from the full design doc, which is the source of truth. Choices marked D-xx are tracked in [`docs/decisions.md`](docs/decisions.md).
 
 ### System overview
 The phone does almost all the work. The server only does what needs a secret key, shared storage, or a meeting point for two phones.
@@ -55,7 +55,7 @@ flowchart TD
 ```
 
 ### Packages and dependency rules
-Solid arrows are the only imports allowed between packages. `console` has no dependencies and no DOM access, so the app, tests, hooks, and the MCP server all run the same code.
+Solid arrows are the only imports allowed between packages. The `link` package is deferred (D-73) and stays empty. `console` has no dependencies and no DOM access, so the app, tests, hooks, and the MCP server all run the same code.
 
 <!-- Source: docs/architecture.md, section 5. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
@@ -67,9 +67,9 @@ flowchart TD
         depMcp["tools/retrogenie-mcp"]
     end
     subgraph depPkgs["Packages"]
-        depLink["link"]
+        depLink["link, deferred"]
         depGenie["genie"]
-        depEngines["engines"]
+        depEngines["engines, arcade"]
         depCartridge["cartridge"]
         depCamera["camera"]
         depSchema["schema"]
@@ -183,7 +183,9 @@ sequenceDiagram
     FriendPwa->>Api: POST /api/cartridges for the remix
 ```
 
-### Link Cable battle
+### Link Cable battle (deferred)
+> The Link Cable is deferred (D-73): no battle, trade, or relay in the demo. Sharing is a short link and a QR code of that link. This diagram is kept as the design to resume from.
+
 Both phones run the same deterministic battle from the same seed and turn log. The relay orders turns and compares state hashes to catch a desync.
 
 <!-- Source: docs/architecture.md, section 13. Keep this copy identical. -->
@@ -272,8 +274,8 @@ The [full design](docs/architecture.md) also covers the frame loop and determini
 |---|---|
 | `.kiro/` | Kiro steering, specs, hooks, custom agents, MCP settings |
 | `apps/web/` | the PWA |
-| `apps/api/` | serverless routes and the Link Cable relay |
-| `packages/` | console runtime, schema, engines, cartridge format, genie, camera, Link Cable |
+| `apps/api/` | serverless routes (the Link Cable relay is deferred) |
+| `packages/` | console runtime, schema, the Arcade engine, cartridge format, genie, camera (Link Cable deferred) |
 | `templates/` | starter games as JSON recipes |
 | `assets/` | original art and sound data |
 | `tools/retrogenie-mcp/` | custom MCP server so Kiro can validate, boot, and see cartridges |

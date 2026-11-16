@@ -7,38 +7,39 @@ inclusion: always
 RetroGenie is a mobile-first PWA where anyone can make a tiny Game Boy-inspired game by talking or typing to a genie, play it instantly, save it as a cartridge, and share it. A friend can play it, remix it, or battle over a virtual Link Cable.
 
 - **Pitch:** Make a retro game by talking to a genie, then share it like a cartridge.
-- **Tagline:** We resurrected the cartridge, the Link Cable, and the Game Boy Camera, and gave them an AI brain.
+- **Tagline:** We resurrected the Game Boy. (D-74. The cartridge, the camera, and the genie are what players find inside.)
 - **Background:** the original plan is in `ideation/idea.md`. It is historical. Where it disagrees with steering or `docs/decisions.md`, steering and decisions win.
 
 ## Who it is for
 - Kids and first-time game makers who find real game engines overwhelming.
 - Retro gaming fans.
-- Friends who want to make, trade, and battle with small games.
+- Friends who want to make, share, and remix small games.
 
 Design for a 10-year-old holding a phone: big touch targets, short words, no setup, nothing that can break.
 
 ## The core loop
-Pick a template → say or type a wish to the genie → play instantly → save as a cartridge → share a link → a friend plays, remixes, or battles.
+Say or type a wish to the genie (or start from a seed game) → play instantly → save as a cartridge → share a link or QR code → a friend plays or remixes.
 
 ## The key design choice: games are data
-- A game is a **recipe**: JSON built only from blocks the console runtime understands (engine, player, entities, rules, win/lose, levels, art slots, audio slots, skin).
-- The genie never writes code. It emits **edit operations** on the recipe. Every edit is schema-validated and applied atomically, or rejected and the cartridge stays unchanged.
+- A game is a **recipe**: JSON built only from blocks the console runtime understands (one `arcade` engine, controls, player abilities, entities with roles and behaviors, counters, spawners, rules, win/lose, levels, art slots, audio slots, skin).
+- The genie never writes code. It emits **edit operations** on the recipe, including one `compose` operation that builds a whole new game from a wish (D-76). Every edit is schema-validated and applied atomically, or rejected and the cartridge stays unchanged.
 - So generated games never break. When a wish is out of reach, the genie says so and offers the nearest thing it can do.
 
 ## Product pillars
 | Pillar | Resurrects | v1 scope |
 |---|---|---|
 | Virtual console | the handheld | limits in `console-spec.md`; on-screen D-pad, A, B, Start, Select |
-| Templates + genie | (new: the AI brain) | 4 engines, 8–10 play-tested templates, 3 levels of genie power |
-| Cartridges | the cartridge | versioned compressed format, share link, QR, remix lineage |
+| Genie | (new: the AI brain) | one composable Arcade engine, 4 seed recipes, 3 levels of genie power with composing a whole game as the main one |
+| Cartridges | the cartridge | versioned compressed format, share link, QR code of the link, remix lineage |
 | Camera-to-sprite | the Game Boy Camera | photo → dithered 4-shade sprite → into the game |
-| Link Cable | the Link Cable | turn-based battle and item trade between two phones |
+| Link Cable | the Link Cable | **deferred (D-73)**: turn-based battle and item trade between two phones |
 
 The whole app wears a haunted retro skin: cursed templates, eerie cartridge labels. Spooky-cute, never gory.
 
 ## Priority tiers
-- **Must work flawlessly:** installable mobile PWA with touch controls, console runtime, template system (3 engines, 6+ templates), camera-to-sprite, voice and text edits, share link and remix.
-- **Simple but solid:** Link Cable (battle and trade), gallery, haunted skin.
+- **Must work flawlessly:** installable mobile PWA with touch controls, console runtime, the Arcade engine with 4 seed recipes, the genie composing a game from a voice or text wish, camera-to-sprite, share link with QR code, and remix.
+- **Simple but solid:** gallery, haunted skin.
+- **Deferred, not dropped:** Link Cable (battle and trade), separate genre engines, golden hashes, migrations (`docs/deferred.md`).
 - **Stretch:** genie level 3 (compose from blocks), Game Boy Printer export, QR polish, Kiro Crew app, community gallery.
 
 Polish beats breadth. When time is short, cut from the stretch tier first.

@@ -13,7 +13,7 @@ There is no application code yet. Do not scaffold packages or write implementati
 - **Repo:** pnpm workspaces monorepo (D-01).
 - **Web app:** Vite + React PWA, vite-plugin-pwa for the manifest and service worker (D-02).
 - **Schema and validation:** Zod as the single source of truth. Generate JSON Schema from it for LLM structured output and MCP tool inputs (D-03).
-- **Hosting, routes, storage, relay:** Cloudflare: static hosting, Workers routes, KV for cartridges, Durable Objects for the Link Cable relay (D-04, D-05, D-06).
+- **Hosting, routes, storage, relay:** Cloudflare: static hosting, Workers routes, KV for cartridges, Durable Objects for the Link Cable relay, which is deferred (D-04, D-05, D-06, D-73).
 - **Genie LLM:** undecided, called server-side only (D-07).
 - **Tests:** Vitest and fast-check. A few Playwright smoke tests for the PWA later.
 - **Lint and format:** Biome (D-14).
@@ -23,14 +23,14 @@ There is no application code yet. Do not scaffold packages or write implementati
 ```
 .kiro/                  steering, specs, hooks, agents, MCP settings (always committed)
 apps/web/               the PWA: studio, editor, gallery, shelf, on-screen controls, camera capture
-apps/api/               serverless routes (genie, cartridges) and the Link Cable relay
+apps/api/               serverless routes (genie, cartridges); the Link Cable relay is deferred
 packages/console/       virtual console runtime: display, palette, tiles, sprites, audio, input
 packages/schema/        recipe schema, rule vocabulary, edit operations, validator
-packages/engines/       platformer, top_down, catcher_runner, battle
+packages/engines/       the Arcade Behavior Engine (engine id `arcade`, D-72)
 packages/cartridge/     encode/decode, versioning, compression, remix lineage
 packages/genie/         AI edit pipeline core: prompt assembly, op parsing, presets, refusals
 packages/camera/        image → 4-shade sprite: dithering and palettes (pure functions)
-packages/link/          Link Cable protocol: sessions, turn log, deterministic replay
+packages/link/          Link Cable protocol (deferred, D-73): sessions, turn log, deterministic replay
 templates/              starter template recipes (JSON data, not code)
 assets/                 source art and sound data
 tools/retrogenie-mcp/   custom MCP server wrapping console, schema, engines, genie

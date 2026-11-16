@@ -1,8 +1,33 @@
 # Deferred work ledger
 
-Nothing here is dropped. Each item was postponed on 2026-11-16 to save Kiro credits (shared budget with a second project). To resume an item, follow its "Resume" step, then delete its row. Reason for all rows: credit plan, demo path first.
+Nothing here is dropped. Each item was postponed, not removed, and its text is kept. To resume an item, follow its "Resume" step, then delete its row.
 
-## Spec 2: game-schema-and-template-system (`tasks.md`)
+Two waves of deferral are recorded:
+- **2026-11-16, credit plan:** work postponed to save Kiro credits (shared budget with a second project).
+- **2026-11-16, Arcade pivot (D-72 to D-77):** the product moved from four genre engines and a Link Cable to one composable Arcade Behavior Engine and a genie that composes whole games. The first revision of spec GS is archived in `docs/archive/gs-v1-four-engines/` (requirements, design, tasks). Everything shelved by the pivot is below.
+
+## Pivot deferrals (spec GS and the Link Cable)
+Resume tasks refer to `.kiro/specs/game-schema-and-template-system/tasks.md`, group 7. The revision 1 text of each item is in the archive folder named above.
+
+| Item | What it is | Why it can wait | Resume |
+|---|---|---|---|
+| Battle engine | The turn-based duel engine, battle config (two fighters, moves as lists of actions), `turn_start`, the turn API, and the logical-state hash (D-55, D-68; revision 1 R17, GS-P35 to P38) | The demo is one composable engine. Battle only matters with the Link Cable | Task 7.10. Adds an engine row to the support matrix, `turn_start` to the vocabulary (a spec change with console-spec.md and ai-edit-rules.md), and the battle config to the recipe |
+| Separate platformer, top-down, and catcher-runner engines | Revision 1 R14 to R16, GS-P31 to P34 | The Arcade engine covers their play patterns through control style, gravity, and behaviors | Task 7.11, only if a play pattern cannot be composed. Each is an extra engine row |
+| Link Cable | `packages/link`, the Room Durable Object relay (D-06, D-32, D-33), the polled v1 sync (D-71), item trade, the protocol, "Link Cable Connected" banner. Spec 6 | Sharing is a link and a QR code for now (D-73). The relay and the battle engine are the largest unbuilt pieces | Write spec LC after task 7.10. The "Link Cable v1" section below keeps the decided demo path |
+| Golden hashes and win and lose logs | Revision 1 R20, the update script, `golden:update` | The engine is new. Goldens would be re-recorded on every behavior change | Task 7.6, after the seeds are play-tested |
+| Schema migrations and engine version pinning | Revision 1 R8.3 to R8.13, decision D-36 (old behavior stays selectable) | `schemaVersion` and `engineVersion` are 1. Nothing exists to migrate yet | Task 7.7, the first time a version is raised after a cartridge was shared |
+| Template catalog builder and content hash | Revision 1 R19, decision D-65 (canonical string, `contentHash`) | Seeds are four plain JSON files; the catalog is a plain list | Task 7.8 |
+| Other six seed recipes and human play tests | Revision 1 decision D-58 (ten templates), the template guide's full starter set | Four seeds are enough for few-shot examples and the demo | Task 7.9 |
+| Max-limit and worst-case recipe builders, size measurement | Revision 1 requirement 3.2, 3.6 and tasks 5.4, 5.5 | Needs spec CF's real size functions | Task 7.5 |
+| Retired properties | Revision 1 GS-P3, P4, P5, P7, P8 (task 7.1); P13, P14, P17 (7.2); P18 to P23, P27 to P30 (7.4); and the rest of P1 to P42 not listed in the new design. The new live set is GS-P1 to GS-P6 | The validator, ops, and engine unit tests cover the behavior. The six live properties back the showcase claims | Tasks 7.1, 7.2, 7.4 |
+| JSON Schema document tests | Revision 1 task 8.2: enum equality, strictness, local `$ref`s | The generated file and its byte test are live (task 4.7) | Task 7.3. Do it before the genie sends the schema to the LLM in structured mode |
+| Performance script | Revision 1 R23, task 15.4 | Optional before the demo | Task 7.12 |
+| Cartridge inside a QR code | Putting the whole compressed cartridge in the QR | A QR holds about 2.9 KB at most and scans reliably far below that. The QR carries the short link (D-27, D-45, D-73). The `#c=` fragment link stays as the offline fallback | Not planned. Only for recipes under about 1 KB, if ever |
+
+## Archived plan: spec GS revision 1 (four engines)
+This is the credit-plan table of the first revision, kept as written. Its task numbers refer to `docs/archive/gs-v1-four-engines/tasks.md`, not to the current tasks file. The current deferred tasks are in group 7 of the new file.
+
+### Revision 1 deferrals (archived)
 Tasks tagged `[DEFERRED]` and marked `- [ ]*`. Resume: remove the tag, change `- [ ]*` to `- [ ]`, then run "do task X in game-schema-and-template-system" (or ask for "include deferred" in a batch).
 
 | Tasks | What | Why it can wait | Watch when resuming |
@@ -23,15 +48,18 @@ Tasks tagged `[DEFERRED]` and marked `- [ ]*`. Resume: remove the tag, change `-
 Live in spec 2: 68 tasks. Live properties: GS-P1, P2, P15, P16, P24, P38.
 
 ## Specs not yet written (docs not generated)
+Updated 2026-11-16 for the pivot: spec 4 now owns wish-to-recipe composition (the `compose` op, D-76) and the sprite library question (GS design O-1), spec 6 is deferred whole, and spec 7 shares by short link and QR code only (D-73). The camera-to-sprite demo (spec 5) is one of the three demo moments.
+
 | Spec | Scope for the demo | Deferred | Resume |
 |---|---|---|---|
 | 3 cartridge-format | Lean core: canonical JSON, deflate, 64 KB envelope, content ID, decode guards, `#c=` hash loader | Multi-tier KV migration, extra version handling | Generate the full spec after the lean one ships |
 | 4 ai-edit-pipeline | `matchPreset` offline wishes, simple Workers AI route | Budget Durable Object, rate-limit DO, full kid-safety filter set | Safety filters before any public share. Do not ship a public genie without them |
 | 5 camera-to-sprite | Dither + `photoToSprite`; Bayer vibe vs Atkinson spec experiment (`docs/kiro/experiments/spec-vs-vibe.md`) | Extra palettes, extra dither modes | none |
-| 6 link-cable | Demo path only, see "Link Cable v1" below | `packages/link` full protocol, PartyServer Durable Object relay | Full spec + D-06 relay (about 400 credits) |
+| 6 link-cable | **Deferred whole (D-73).** Nothing is built for the demo. See "Link Cable v1" below for the decided path | `packages/link` full protocol, PartyServer Durable Object relay | Full spec + D-06 relay (about 400 credits) |
 | 7 apps/web | Vibe-coded studio: handheld frame, genie drawer, camera modal, shelf, QR share | Spec docs, gallery, PWA polish, remix UI | Write the spec, port the vibe code under it |
 
-### Link Cable v1 (decided 2026-11-16, D-71)
+### Link Cable v1 (decided 2026-11-16, D-71; deferred with the whole Link Cable, D-73)
+This is the demo path that was decided before the pivot. It stays as the starting point when the Link Cable resumes. It depends on the battle engine (task 7.10).
 The pitch needs: phone 1 saves a cartridge, phone 2 scans the QR code (`#c=` hash), a "Link Cable Connected!" banner shows on both phones, a turn-based battle starts. v1 is client-side with a polled sync of turn messages (a Worker route plus KV, no Durable Object). The battle engine is already deterministic and hash-checked (GS-P38), so both phones run the same seed.
 Gaps the demo script must handle:
 - The pitch says "WebSockets". With polling it should say "over the network" unless the DO relay is built.
@@ -39,6 +67,7 @@ Gaps the demo script must handle:
 
 ## Pitch vs spec gaps (decided 2026-11-16)
 - **Flappy Kiro:** resolved by changing the demo. The video taps the `haunted-forest-runner` cartridge instead. No new template.
-- **Ghost-dash:** no new ability. The dash is a rule (`button_pressed` B, `set_velocity`) built from existing blocks. **Risk, unverified:** design.md "Blockers" says `ghost` *entities* ignore blockers. The player is not an entity, so a player `set_velocity` is still stopped by solid tiles and `wall` entities. Passing through walls may not work for the player. Check this when task 14.1 and the genie preset exist (render the dash on `haunted-forest-runner`). If it fails, options: make the dash `destroy` a tower entity on `touch` while a flag is on, or reword the pitch line to "dash past enemies".
-- **Spoken Link Cable line:** says "over the network", not "WebSockets" (D-71).
+- **Ghost-dash (superseded by the pivot, 2026-11-16):** the Arcade engine has `dash` and `phase` abilities, so "dash through walls" is a recipe and no longer a risk. The text below is the earlier analysis.
+- **Ghost-dash (earlier analysis):** no new ability. The dash is a rule (`button_pressed` B, `set_velocity`) built from existing blocks. **Risk, unverified:** design.md "Blockers" says `ghost` *entities* ignore blockers. The player is not an entity, so a player `set_velocity` is still stopped by solid tiles and `wall` entities. Passing through walls may not work for the player. Check this when task 14.1 and the genie preset exist (render the dash on `haunted-forest-runner`). If it fails, options: make the dash `destroy` a tower entity on `touch` while a flag is on, or reword the pitch line to "dash past enemies".
+- **Spoken Link Cable line:** removed from the pitch with the Link Cable (D-73). Earlier note: said "over the network", not "WebSockets" (D-71).
 - **Coin Collector, shelf of many games:** only four starter templates exist. Shelf cartridge labels beyond those four are cosmetic until more templates are authored.

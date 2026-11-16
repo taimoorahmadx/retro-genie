@@ -11,11 +11,11 @@ Build in this order. A spec starts only when the specs it depends on have approv
 | # | Spec folder | Code | Owns | Depends on |
 |---|---|---|---|---|
 | 1 | `console-runtime` | CR | `packages/console` | none |
-| 2 | `game-schema-and-template-system` | GS | `packages/schema`, `packages/engines`, `templates/` | CR |
+| 2 | `game-schema-and-template-system` | GS | `packages/schema`, `packages/engines` (one Arcade engine, D-72), `templates/` (seed recipes) | CR |
 | 3 | `cartridge-format` | CF | `packages/cartridge`, cartridge routes in `apps/api` | GS |
 | 4 | `ai-edit-pipeline` | AI | `packages/genie`, genie route in `apps/api` | GS, CF |
 | 5 | `camera-to-sprite` | CS | `packages/camera`, capture UI in `apps/web` | CR |
-| 6 | `link-cable` | LC | `packages/link`, relay in `apps/api` | GS (battle engine) |
+| 6 | `link-cable` | LC | `packages/link`, relay in `apps/api` | GS (battle engine), **deferred (D-73)** |
 | 7 | `studio-ui-and-haunted-skin` | UI | `apps/web` | all of the above |
 
 The PWA shell (manifest, service worker, on-screen controls, portrait layout) is needed in week 1. Whether it is its own small spec or the first slice of spec 7 is open (D-17).
