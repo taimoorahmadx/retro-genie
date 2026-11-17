@@ -8,13 +8,13 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 ## Feature coverage tracker
 | Feature | Planned use | Status | Evidence |
 |---|---|---|---|
-| Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt | in use | #001 |
-| Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (CR drafted, in review; GS requirements drafted) | #005, #054 |
+| Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt; goal ids, label styles, and limits synced to the schema by test | in use | #001, #072 |
+| Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (GS built through task 6.2, its last task; CR drafted, in review) | #005, #054, #072 |
 | Vibe coding | one feature built by vibe coding for the spec vs vibe experiment | in use | #001 |
 | Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003 |
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
-| Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | planned | |
+| Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | in use (GS-P1 to GS-P6 live; GS-P5 caught a spawn-outside-level bug) | #071, `docs/kiro/pbt-catches.md` |
 | Custom agents | `spec-test-writer` (Opus), `spec-test-writer-simple` (Sonnet), `spec-implementer` (Haiku) and `spec-clarifier` (Sonnet, answers the test writer's spec questions) run spec tasks from the task button; planned: Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | in use (button run untested) | #018, #040 |
 | Workflows | design-and-review run for the architecture; later multi-step implement-and-review runs | in use | #003 |
 | Kiro IDE | spec and steering work | in use | #001 |
