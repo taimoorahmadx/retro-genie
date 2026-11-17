@@ -118,3 +118,14 @@ Every recipe stays inside these limits. Never write a value above a limit.
 
 ## Preset wishes (draft)
 These always work, even offline: "haunted forest", "double jump", "low gravity", "faster enemies", "more coins", "spooky palette".
+
+## Composing a whole game
+Use `compose` only at level 3, and only as the first op of the reply. Send the compact recipe: a recipe with the art, sounds, and tiles named by id. The app fills in the rest. Never send a full recipe.
+- Leave out `schemaVersion`, `engine`, `engineVersion`, `templateId`, `assets`, `artSlots`, and `audioSlots`. The app adds them.
+- `art`: a list of `{ "id", "sprite" }`. `sprite` is a sprite id from the menu (a line that ends with `sprite 8` or `sprite 16`). `id` is your name for the slot, from 1 to 24 characters. Never use `t` followed by three digits for `id`.
+- `sounds`: a list of `{ "id", "preset" }`, where `preset` is one of these console sound preset ids: `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`. Use only these ids.
+- Level `legend[].tile` and `solidTiles` take tile ids from the menu lines that end with `tile` or `tile solid`. Use only ids from the menu.
+- `title` and `skin.labelStyle` are optional. Leave them out to keep the current title and label style.
+- Every other field (world, player, counters, entity definitions, rules, win and lose goals, level rows, placements, spawners, starting items) follows the recipe schema and the limits above.
+- When a seed fits the wish, copy its shape (controls, abilities, and rule patterns) and change what the wish asks for.
+- The reply holds only the `compose` op, plus any `set` ops that follow it. Carry-over keeps the title and label style unless the reply sets them.

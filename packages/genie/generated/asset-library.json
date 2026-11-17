@@ -1,0 +1,831 @@
+{
+  "tiles": {
+    "cat-pizza-race.cat_a": [
+      "00000000",
+      "03000030",
+      "03333330",
+      "33033033",
+      "33333333",
+      "03333330",
+      "00300300",
+      "00000000"
+    ],
+    "cat-pizza-race.cat_b": [
+      "00000000",
+      "03000030",
+      "03333330",
+      "33033033",
+      "33333333",
+      "03333330",
+      "03000030",
+      "00000000"
+    ],
+    "cat-pizza-race.floor_tile": [
+      "11111111",
+      "10101010",
+      "11111111",
+      "01010101",
+      "11111111",
+      "10101010",
+      "11111111",
+      "11111111"
+    ],
+    "cat-pizza-race.pizza_a": [
+      "00000000",
+      "00333300",
+      "03222230",
+      "32122123",
+      "32211223",
+      "03221230",
+      "00333300",
+      "00000000"
+    ],
+    "cat-pizza-race.rival_a": [
+      "00000000",
+      "10000001",
+      "11111111",
+      "13011031",
+      "11111111",
+      "11333311",
+      "10100101",
+      "00000000"
+    ],
+    "cat-pizza-race.rival_b": [
+      "00000000",
+      "10000001",
+      "11111111",
+      "13011031",
+      "11111111",
+      "11333311",
+      "01000010",
+      "00000000"
+    ],
+    "cat-pizza-race.wall_tile": [
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333",
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333"
+    ],
+    "crypt-crawler.crawler_a": [
+      "00333300",
+      "03322330",
+      "00333300",
+      "00133100",
+      "03333330",
+      "00322300",
+      "00300300",
+      "00000000"
+    ],
+    "crypt-crawler.crawler_b": [
+      "00333300",
+      "03322330",
+      "00333300",
+      "00133100",
+      "03333330",
+      "00322300",
+      "00030030",
+      "00000000"
+    ],
+    "crypt-crawler.door_art": [
+      "33333333",
+      "31111113",
+      "31222213",
+      "31222213",
+      "31222213",
+      "31222213",
+      "31222213",
+      "33333333"
+    ],
+    "crypt-crawler.floor_tile": [
+      "11111111",
+      "10101010",
+      "11111111",
+      "01010101",
+      "11111111",
+      "10101010",
+      "11111111",
+      "11111111"
+    ],
+    "crypt-crawler.ghost_a": [
+      "00111100",
+      "01000010",
+      "10100101",
+      "10000001",
+      "10000001",
+      "10100101",
+      "10010010",
+      "01010100"
+    ],
+    "crypt-crawler.ghost_b": [
+      "00111100",
+      "01000010",
+      "10100101",
+      "10000001",
+      "10000001",
+      "10100101",
+      "01001001",
+      "00101010"
+    ],
+    "crypt-crawler.key_art": [
+      "00000000",
+      "00222000",
+      "02000200",
+      "02000200",
+      "00222000",
+      "00020000",
+      "00023000",
+      "00020000"
+    ],
+    "crypt-crawler.wall_tile": [
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333",
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333"
+    ],
+    "falling-pumpkins.bad_a": [
+      "00000000",
+      "00311300",
+      "03111130",
+      "31101131",
+      "31111131",
+      "31111131",
+      "03111130",
+      "00000000"
+    ],
+    "falling-pumpkins.good_a": [
+      "00000000",
+      "00222200",
+      "02311320",
+      "02311320",
+      "02311320",
+      "02311320",
+      "00222200",
+      "00000000"
+    ],
+    "falling-pumpkins.ground_tile": [
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333",
+      "33333333",
+      "32222223",
+      "32222223",
+      "33333333"
+    ],
+    "falling-pumpkins.kid_a": [
+      "00333300",
+      "00300300",
+      "00333300",
+      "00133100",
+      "03333330",
+      "00322300",
+      "00300300",
+      "00000000"
+    ],
+    "falling-pumpkins.kid_b": [
+      "00333300",
+      "00300300",
+      "00333300",
+      "00133100",
+      "03333330",
+      "00322300",
+      "00030030",
+      "00000000"
+    ],
+    "falling-pumpkins.sky_tile": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "haunted-forest-runner.canopy_bl": [
+      "13333333",
+      "33333333",
+      "13333333",
+      "12333333",
+      "11131123",
+      "11111112",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.canopy_bm": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "13333313",
+      "11333311"
+    ],
+    "haunted-forest-runner.canopy_br": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "13311111",
+      "12111111",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.canopy_tl": [
+      "11111111",
+      "11113231",
+      "11233333",
+      "12333333",
+      "13333333",
+      "33333333",
+      "23333333",
+      "33333333"
+    ],
+    "haunted-forest-runner.canopy_tm": [
+      "13232323",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "haunted-forest-runner.canopy_tr": [
+      "11111111",
+      "31323111",
+      "33333321",
+      "33333332",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "haunted-forest-runner.cloud_l": [
+      "11111111",
+      "11112222",
+      "11222222",
+      "12222222",
+      "12222222",
+      "11222222",
+      "11113333",
+      "11111111"
+    ],
+    "haunted-forest-runner.cloud_m": [
+      "22221111",
+      "22222211",
+      "22222222",
+      "22222222",
+      "22222222",
+      "22222222",
+      "33333333",
+      "11111111"
+    ],
+    "haunted-forest-runner.cloud_r": [
+      "11111111",
+      "11111111",
+      "22111111",
+      "22221111",
+      "22222111",
+      "22221111",
+      "33331111",
+      "11111111"
+    ],
+    "haunted-forest-runner.coin_a": [
+      "00333300",
+      "03112230",
+      "31122223",
+      "31223223",
+      "31223223",
+      "32222233",
+      "03222330",
+      "00333300"
+    ],
+    "haunted-forest-runner.coin_b": [
+      "00033000",
+      "00312300",
+      "00312300",
+      "00322300",
+      "00322300",
+      "00322300",
+      "00323300",
+      "00033000"
+    ],
+    "haunted-forest-runner.goblin_a": [
+      "30000003",
+      "33322333",
+      "32122123",
+      "32222223",
+      "32133123",
+      "03222230",
+      "03233230",
+      "03300330"
+    ],
+    "haunted-forest-runner.goblin_b": [
+      "30000003",
+      "33322333",
+      "32122123",
+      "32222223",
+      "32133123",
+      "03222230",
+      "03233230",
+      "00333300"
+    ],
+    "haunted-forest-runner.ground_tile": [
+      "33333333",
+      "31223122",
+      "32222322",
+      "32222322",
+      "33333333",
+      "22312231",
+      "22322322",
+      "22322322"
+    ],
+    "haunted-forest-runner.ground_top": [
+      "13111311",
+      "33313333",
+      "32333232",
+      "32222322",
+      "33333333",
+      "22312231",
+      "22322322",
+      "22322322"
+    ],
+    "haunted-forest-runner.hero_a_bl": [
+      "00003222",
+      "00032222",
+      "00322223",
+      "00322233",
+      "03222333",
+      "03223333",
+      "03233333",
+      "00333000"
+    ],
+    "haunted-forest-runner.hero_a_br": [
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "33333330",
+      "33333330",
+      "33333330",
+      "00333000"
+    ],
+    "haunted-forest-runner.hero_a_tl": [
+      "00000003",
+      "00000032",
+      "00000322",
+      "00003223",
+      "00003233",
+      "00003333",
+      "00003333",
+      "00000323"
+    ],
+    "haunted-forest-runner.hero_a_tr": [
+      "30000000",
+      "23000000",
+      "23300000",
+      "33330000",
+      "33330000",
+      "13130000",
+      "33330000",
+      "33300000"
+    ],
+    "haunted-forest-runner.hero_b_bl": [
+      "00003222",
+      "00032222",
+      "00322223",
+      "00322233",
+      "03222333",
+      "03223333",
+      "00333333",
+      "00003333"
+    ],
+    "haunted-forest-runner.hero_b_br": [
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "33333330",
+      "33333300",
+      "33333300",
+      "03330000"
+    ],
+    "haunted-forest-runner.hero_b_tl": [
+      "00000003",
+      "00000032",
+      "00000322",
+      "00003223",
+      "00003233",
+      "00003333",
+      "00003333",
+      "00000323"
+    ],
+    "haunted-forest-runner.hero_b_tr": [
+      "30000000",
+      "23000000",
+      "23300000",
+      "33330000",
+      "33330000",
+      "13130000",
+      "33330000",
+      "33300000"
+    ],
+    "haunted-forest-runner.moon_bl": [
+      "10000111",
+      "10000011",
+      "10000001",
+      "10000000",
+      "11000000",
+      "11100000",
+      "11110000",
+      "11111111"
+    ],
+    "haunted-forest-runner.moon_br": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111101",
+      "00000011",
+      "00000111",
+      "00001111",
+      "11111111"
+    ],
+    "haunted-forest-runner.moon_tl": [
+      "11111111",
+      "11110001",
+      "11100011",
+      "11000111",
+      "10000111",
+      "10000111",
+      "10000111",
+      "10000111"
+    ],
+    "haunted-forest-runner.moon_tr": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.platform_tile": [
+      "13131311",
+      "33333333",
+      "31223122",
+      "32222322",
+      "32222322",
+      "33333333",
+      "22322322",
+      "33333333"
+    ],
+    "haunted-forest-runner.sky_star": [
+      "11111111",
+      "11111111",
+      "11101111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.sky_star2": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111011",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.sky_tile": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "haunted-forest-runner.trunk_tile": [
+      "11333311",
+      "11332311",
+      "11333311",
+      "13333311",
+      "11333331",
+      "11323311",
+      "11333311",
+      "11333311"
+    ]
+  },
+  "tileOrder": [
+    "cat-pizza-race.cat_a",
+    "cat-pizza-race.cat_b",
+    "cat-pizza-race.floor_tile",
+    "cat-pizza-race.pizza_a",
+    "cat-pizza-race.rival_a",
+    "cat-pizza-race.rival_b",
+    "cat-pizza-race.wall_tile",
+    "crypt-crawler.crawler_a",
+    "crypt-crawler.crawler_b",
+    "crypt-crawler.door_art",
+    "crypt-crawler.floor_tile",
+    "crypt-crawler.ghost_a",
+    "crypt-crawler.ghost_b",
+    "crypt-crawler.key_art",
+    "crypt-crawler.wall_tile",
+    "falling-pumpkins.bad_a",
+    "falling-pumpkins.good_a",
+    "falling-pumpkins.ground_tile",
+    "falling-pumpkins.kid_a",
+    "falling-pumpkins.kid_b",
+    "falling-pumpkins.sky_tile",
+    "haunted-forest-runner.canopy_bl",
+    "haunted-forest-runner.canopy_bm",
+    "haunted-forest-runner.canopy_br",
+    "haunted-forest-runner.canopy_tl",
+    "haunted-forest-runner.canopy_tm",
+    "haunted-forest-runner.canopy_tr",
+    "haunted-forest-runner.cloud_l",
+    "haunted-forest-runner.cloud_m",
+    "haunted-forest-runner.cloud_r",
+    "haunted-forest-runner.coin_a",
+    "haunted-forest-runner.coin_b",
+    "haunted-forest-runner.goblin_a",
+    "haunted-forest-runner.goblin_b",
+    "haunted-forest-runner.ground_tile",
+    "haunted-forest-runner.ground_top",
+    "haunted-forest-runner.hero_a_bl",
+    "haunted-forest-runner.hero_a_br",
+    "haunted-forest-runner.hero_a_tl",
+    "haunted-forest-runner.hero_a_tr",
+    "haunted-forest-runner.hero_b_bl",
+    "haunted-forest-runner.hero_b_br",
+    "haunted-forest-runner.hero_b_tl",
+    "haunted-forest-runner.hero_b_tr",
+    "haunted-forest-runner.moon_bl",
+    "haunted-forest-runner.moon_br",
+    "haunted-forest-runner.moon_tl",
+    "haunted-forest-runner.moon_tr",
+    "haunted-forest-runner.platform_tile",
+    "haunted-forest-runner.sky_star",
+    "haunted-forest-runner.sky_star2",
+    "haunted-forest-runner.sky_tile",
+    "haunted-forest-runner.trunk_tile"
+  ],
+  "sprites": {
+    "cat-pizza-race.cat_art": {
+      "size": 8,
+      "frames": [
+        [
+          "cat-pizza-race.cat_a"
+        ],
+        [
+          "cat-pizza-race.cat_b"
+        ]
+      ]
+    },
+    "cat-pizza-race.pizza_art": {
+      "size": 8,
+      "frames": [
+        [
+          "cat-pizza-race.pizza_a"
+        ]
+      ]
+    },
+    "cat-pizza-race.rival_art": {
+      "size": 8,
+      "frames": [
+        [
+          "cat-pizza-race.rival_a"
+        ],
+        [
+          "cat-pizza-race.rival_b"
+        ]
+      ]
+    },
+    "crypt-crawler.crawler_art": {
+      "size": 8,
+      "frames": [
+        [
+          "crypt-crawler.crawler_a"
+        ],
+        [
+          "crypt-crawler.crawler_b"
+        ]
+      ]
+    },
+    "crypt-crawler.door_art": {
+      "size": 8,
+      "frames": [
+        [
+          "crypt-crawler.door_art"
+        ]
+      ]
+    },
+    "crypt-crawler.ghost_art": {
+      "size": 8,
+      "frames": [
+        [
+          "crypt-crawler.ghost_a"
+        ],
+        [
+          "crypt-crawler.ghost_b"
+        ]
+      ]
+    },
+    "crypt-crawler.key_art": {
+      "size": 8,
+      "frames": [
+        [
+          "crypt-crawler.key_art"
+        ]
+      ]
+    },
+    "falling-pumpkins.bad_art": {
+      "size": 8,
+      "frames": [
+        [
+          "falling-pumpkins.bad_a"
+        ]
+      ]
+    },
+    "falling-pumpkins.good_art": {
+      "size": 8,
+      "frames": [
+        [
+          "falling-pumpkins.good_a"
+        ]
+      ]
+    },
+    "falling-pumpkins.kid_art": {
+      "size": 8,
+      "frames": [
+        [
+          "falling-pumpkins.kid_a"
+        ],
+        [
+          "falling-pumpkins.kid_b"
+        ]
+      ]
+    },
+    "haunted-forest-runner.coin_art": {
+      "size": 8,
+      "frames": [
+        [
+          "haunted-forest-runner.coin_a"
+        ],
+        [
+          "haunted-forest-runner.coin_b"
+        ]
+      ]
+    },
+    "haunted-forest-runner.goblin_art": {
+      "size": 8,
+      "frames": [
+        [
+          "haunted-forest-runner.goblin_a"
+        ],
+        [
+          "haunted-forest-runner.goblin_b"
+        ]
+      ]
+    },
+    "haunted-forest-runner.hero_art": {
+      "size": 16,
+      "frames": [
+        [
+          "haunted-forest-runner.hero_a_tl",
+          "haunted-forest-runner.hero_a_tr",
+          "haunted-forest-runner.hero_a_bl",
+          "haunted-forest-runner.hero_a_br"
+        ],
+        [
+          "haunted-forest-runner.hero_b_tl",
+          "haunted-forest-runner.hero_b_tr",
+          "haunted-forest-runner.hero_b_bl",
+          "haunted-forest-runner.hero_b_br"
+        ]
+      ]
+    }
+  },
+  "levelTiles": [
+    {
+      "id": "cat-pizza-race.floor_tile",
+      "solid": false
+    },
+    {
+      "id": "cat-pizza-race.wall_tile",
+      "solid": true
+    },
+    {
+      "id": "crypt-crawler.floor_tile",
+      "solid": false
+    },
+    {
+      "id": "crypt-crawler.wall_tile",
+      "solid": true
+    },
+    {
+      "id": "falling-pumpkins.ground_tile",
+      "solid": true
+    },
+    {
+      "id": "falling-pumpkins.sky_tile",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_bl",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_bm",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_br",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_tl",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_tm",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.canopy_tr",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.cloud_l",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.cloud_m",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.cloud_r",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.ground_tile",
+      "solid": true
+    },
+    {
+      "id": "haunted-forest-runner.ground_top",
+      "solid": true
+    },
+    {
+      "id": "haunted-forest-runner.moon_bl",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.moon_br",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.moon_tl",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.moon_tr",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.platform_tile",
+      "solid": true
+    },
+    {
+      "id": "haunted-forest-runner.sky_star",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.sky_star2",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.sky_tile",
+      "solid": false
+    },
+    {
+      "id": "haunted-forest-runner.trunk_tile",
+      "solid": false
+    }
+  ]
+}

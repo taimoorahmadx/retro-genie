@@ -1,3 +1,4 @@
+import { SFX_PRESET_IDS } from "@retrogenie/schema";
 import type { Result } from "./types";
 
 // Compiles the two steering files into the genie system prompt (design C1, R1.1 to R1.3, R1.7, R1.8).
@@ -92,5 +93,8 @@ export function compileSystemPrompt(sources: PromptSources, mode: BuildMode): Pr
   if (mode === "release" && notes.length > 0) {
     return { ok: false, error: notes };
   }
+  // The genie may only name console presets, so the list comes from the schema, never from a copy
+  // typed into the steering text. Console order keeps the prompt stable.
+  bodies.push(`Sound preset ids for sounds[].preset, in this order: ${SFX_PRESET_IDS.join(", ")}.`);
   return { ok: true, value: { prompt: bodies.join("\n\n"), warnings: notes } };
 }

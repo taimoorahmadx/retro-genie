@@ -1,5 +1,9 @@
 import { SCHEMA_LIMITS } from "@retrogenie/schema";
+import { opListJsonSchema } from "@retrogenie/schema/json-schema";
 import { z } from "zod";
+import type { AssetLibrary } from "./asset-library";
+import { compactJsonSchema } from "./compact-compose";
+import type { GenieLevel, JsonSchema } from "./types";
 
 // The wish is a player's short sentence. This cap is a genie input rule, not a recipe limit,
 // so it lives here instead of in SCHEMA_LIMITS.
@@ -46,3 +50,52 @@ export const GenieHttpResponse = z.union([
     error: z.strictObject({ code: z.enum(GENIE_HTTP_ERROR_CODES) }),
   }),
 ]);
+
+// Op variants offered at each level (design C3). Level 3 swaps the full-recipe compose for the
+// compact one, so the full recipe is never sent to the model (requirement 4.3).
+const LEVEL_OP_TYPES: Readonly<Record<GenieLevel, readonly string[]>> = {
+  1: ["set", "add", "remove"],
+  2: ["set", "add", "remove", "switch_template"],
+  3: ["set", "add", "remove", "switch_template", "compose"],
+};
+
+type Json = Record<string, unknown>;
+
+const cache = new WeakMap<AssetLibrary, Map<GenieLevel, JsonSchema>>();
+
+// Memoized per library and level. The schema is large, and the same level repeats on retries.
+export function replyJsonSchema(maxLevel: GenieLevel, library: AssetLibrary): JsonSchema {
+  let byLevel = cache.get(library);
+  if (byLevel === undefined) {
+    byLevel = new Map();
+    cache.set(library, byLevel);
+  }
+  const cached = byLevel.get(maxLevel);
+  if (cached !== undefined) return cached;
+  const built = buildReplySchema(maxLevel, library);
+  byLevel.set(maxLevel, built);
+  return built;
+}
+
+function buildReplySchema(maxLevel: GenieLevel, library: AssetLibrary): JsonSchema {
+  const envelope = z.toJSONSchema(GenieResponse) as Json;
+  const properties = envelope.properties as Json;
+  const ops = properties.ops as Json;
+  const allowed = new Set(LEVEL_OP_TYPES[maxLevel]);
+  const opVariants = (opListJsonSchema.items as Json).oneOf as Json[];
+  const variants: Json[] = [];
+  for (const type of allowed) {
+    if (type === "compose") {
+      variants.push(compactJsonSchema(library));
+      continue;
+    }
+    const variant = opVariants.find((candidate) => {
+      const typeProp = ((candidate.properties as Json).type as Json).const;
+      return typeProp === type;
+    });
+    if (variant === undefined) throw new Error(`replyJsonSchema: no op variant ${type}`);
+    variants.push(variant);
+  }
+  ops.items = { oneOf: variants };
+  return envelope;
+}
