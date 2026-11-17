@@ -2,9 +2,64 @@
 
 Nothing here is dropped. Each item was postponed, not removed, and its text is kept. To resume an item, follow its "Resume" step, then delete its row.
 
-Two waves of deferral are recorded:
+Three waves of deferral are recorded. The newest is the execution roadmap (2026-11-17), the first section below. It orders the remaining work and lists what each phase leaves out.
+- **2026-11-17, execution roadmap after specs 1 and 2 (D-86):** the remaining work in five phases under a hard credit cap. Phase scopes and their cuts are in the next section.
 - **2026-11-16, credit plan:** work postponed to save Kiro credits (shared budget with a second project).
 - **2026-11-16, Arcade pivot (D-72 to D-77):** the product moved from four genre engines and a Link Cable to one composable Arcade Behavior Engine and a genie that composes whole games. The first revision of spec GS is archived in `docs/archive/gs-v1-four-engines/` (requirements, design, tasks). Everything shelved by the pivot is below.
+
+## Execution roadmap after specs 1 and 2 (decided 2026-11-17, D-86)
+Specs 1 (`console-runtime`) and 2 (`game-schema-and-template-system`) are done and green. About 1,300 of 4,000 credits are used. The rest of RetroGenie must cost no more than about 400 credits, so about 2,300 stay for the second project. Nothing below deletes planned work. Every cut is a row in the tables of this file with a "Resume" step.
+
+### Order and why
+Each phase puts something visible on screen first, then hooks its package into the web app. The web shell comes first because it needs only `console`, `schema`, `engines`, and `templates/`, and it gives a playable game on day one.
+
+| Phase | Target | How it is built | Models | Credit cap (estimate) |
+|---|---|---|---|---|
+| 1 Web shell | `apps/web` | Vibe-coded in chat, no spec. Playable 160 × 144 canvas, Web Audio synth hook, touch D-pad and buttons, the 4 seed games from `templates/` through `packages/engines` | Sonnet 5.5 for everything, including the frame loop, touch input, and audio. Haiku only for mechanical files (icons, config) | 120 |
+| 2 AI genie | `packages/genie`, `/api/genie` in `apps/api` | Lean spec (about 6 requirements, 8 tasks, 1 live property). Offline `matchPreset`, the `compose` op (D-76), prompt compiler, Workers AI route (D-07), refusals. Then hook the genie drawer into the web app | Sonnet 5.5 writes the spec and the tests, Haiku 5.5 implements | 110 |
+| 3 Camera-to-sprite | `packages/camera` | Hybrid experiment for Judge Q4: Bayer dither vibe-coded in chat, Atkinson dither spec-driven, results in `docs/kiro/experiments/spec-vs-vibe.md`. Then `photoToSprite` into an art slot, and hook the selfie modal into the web app | Sonnet 5.5 for the vibe half, the spec, and the tests. Haiku 5.5 for the spec half's implementation | 50 |
+| 4 Cartridge mini spec | `packages/cartridge` | 3 to 4 tasks. Untrusted input boundary: canonical JSON and id (D-25), pinned raw deflate (D-26), `#c=` fragment link (D-27), decompression and size guards, 1 round-trip property (`CF-P1`). Then hook the shelf and QR modal into the web app | Sonnet 5.5 writes the spec and the tests, Haiku 5.5 implements | 40 |
+| 5 Submission polish | `templates/PLAYTESTS.md`, `docs/kiro/WRITEUP.md`, demo video, PWA manifest and service worker | Direct work in chat. The human plays the four templates and fills `PLAYTESTS.md`; the PWA basics come from architecture.md section 14 | Sonnet 5.5. Haiku for the manifest and icons | 40 |
+| Reserve |  | Retries, escalation, a fix found in play-testing |  | 40 |
+
+The caps add up to about 400. They are estimates, not measurements. After each phase, write the credits actually spent in its `docs/kiro/BUILD_LOG.md` entry. If a phase passes its cap by a quarter, stop and cut from the "Cut order" below before starting the next phase.
+
+### Decisions made while writing this roadmap
+- **Order of cartridge and genie.** `spec-conventions.md` lists spec 4 as depending on spec 3 (CF). In this order the genie comes first. That works because `applyOps` already takes `sizeFns` from `@retrogenie/schema/stand-in` until CF ships (architecture.md section 5). The genie imports nothing from `packages/cartridge` in Phase 2. When Phase 4 lands, swap the stand-in size functions for the real ones. That swap is the first task of the Phase 4 hook-up.
+- **Cartridge is a mini spec, not a vibe task.** It is the one place untrusted input enters (tech-conventions.md: decode, validate, reject on any error). The spec stays tiny, but the guard tests are real.
+- **Camera is independent.** It depends only on `console`, so Phase 3 can swap places with Phase 2 if the Workers AI account is not ready.
+- **PWA manifest and service worker go in Phase 5.** The product overview lists "installable" as a must, and nothing else scheduled it. `vite-plugin-pwa` is added then (D-02), not in Phase 1.
+- **Credit rules.** Sonnet 5.5 writes all remaining specs and tests. Opus 5.5 is only the 2-strike escalation tier (`.kiro/steering/model-routing.md`).
+
+### Open points to settle before the phase that needs them
+| Point | Needed by | Options | Recommendation |
+|---|---|---|---|
+| QR content. D-45 says the QR encodes the short link (Worker route plus KV). The Phase 4 plan has only the `#c=` fragment link, and `#c=` links of up to 8,000 characters are too long to scan | Start of Phase 4 | (a) Build the short link route and KV, about two small routes. (b) Show the QR only when the `#c=` link is under about 1 KB, else offer Copy link | Measure the encoded size of the four seeds first. If they fit under about 1 KB, take (b) for the demo and defer the short link. If not, take (a) |
+| Workers AI go/no-go (D-07): at least a valid-op rate on 20 recorded wishes, before the AI spec's route task | Phase 2, before its route task | Cloudflare account and token from the human | Human records the 20 wishes. If the rate fails, a hosted model goes behind the same adapter, as D-07 says |
+| Minimal public-genie safety. `ai-edit-rules.md` refusals and a simple per-IP rate limit | Before any public link is shared | Refusals and a request-size limit in Phase 2. The Durable Object limits stay deferred | Do not publish the genie URL until the refusals and the limit are in |
+| New dependencies for `apps/web` (react, react-dom, vite, `@vitejs/plugin-react`) and the chosen QR library (D-45) | Start of Phase 1, start of Phase 4 | Already chosen in D-02 and D-45 | The human approves the install, as the clarifier rules require for any new dependency |
+
+### Deferred by this roadmap
+| Item | What it is | Why it can wait | Resume |
+|---|---|---|---|
+| Full-size specs 3, 4, 5, and 7 | The long requirement and design sets the first plan had for CF, AI, CS, and UI | The lean versions cover the demo. About 6 requirements and 8 tasks each | After the hackathon, expand each spec file in place. Leave the lean tasks as they are and add the rest as `[DEFERRED]` tasks |
+| Opus 5.5 spec authoring for specs 3 to 5 | The earlier credit plan reserved Opus for spec 4 contracts | The edit contract already lives in `packages/schema` (D-76), so spec 4 only consumes it | Use Opus only after Sonnet fails the same task twice |
+| Spec 7 documents for `apps/web` (UI) | `requirements.md`, `design.md`, `tasks.md` under `.kiro/specs/studio-ui-and-haunted-skin/` | Phase 1 is vibe-coded to save about 200 credits | Write the spec after the demo, and port the vibe code under it. Keep the Phase 1 checklist as the starting point |
+| Web screens beyond Play | `/templates` gallery, `/recipe` view, `/shelf` Edit, `/link` tab, bottom tab bar, `/c/<id>` preview page | Phase 1 has one screen with a template picker. Phase 4 adds only what opening a `#c=` link needs | Architecture.md section 14 holds the full screen table and flow |
+| Short links and cartridge routes | `POST` and `GET /api/cartridges`, KV, delete tokens, fresh-link rules | The `#c=` fragment link needs no server (D-27) | Open point "QR content" above. Architecture.md sections 11 and 15 |
+| App update policy and offline matrix polish | D-37 service worker wait rule, `/api/version`, queued publishing | Phase 5 gets only a working manifest and a precache | Architecture.md section 14, "Service worker caching" and "Offline matrix" |
+| Genie extras | Speech input (mic button), Budget and rate-limit Durable Objects, the full kid-safety filter set, power levels beyond presets and compose | The text box and preset chips are enough for the demo | Safety filters before any public share (see the open points). Mic button is a feature-detected add-on |
+| Camera extras | 16 × 16 sprite editor, palette picker, extra dither modes | One photo to one sprite in an art slot is the demo moment | Architecture.md section 12 |
+| Web device extras | Vibration, wake lock, install hint, persistent storage request, shelf export | Not needed to show the loop; all are feature-detected | Architecture.md section 14, "Android Chrome and iPhone Safari" |
+| Property tests beyond the showcase | More than one live property per new spec | Unit tests cover the behavior; one showcase property each | Same resume as the GS retired properties row below |
+| Link Cable, extra engines, golden hashes, migrations | Everything in the pivot table below | Unchanged by this roadmap | Unchanged |
+
+### Cut order if a phase runs over its cap
+1. Phase 5 extras (second `PLAYTESTS.md` pass, WRITEUP polish beyond the coverage table).
+2. Phase 3 Atkinson half of the experiment (keep Bayer and the `photoToSprite` path).
+3. Phase 2 drawer polish (preset chips, wish history, retry wording). Keep `matchPreset`, `compose`, the route, and the refusals, because a genie that cannot compose a game has no demo.
+4. Phase 4 QR modal (keep the Copy link button).
+Never cut: the Phase 1 playable shell, the Phase 4 decode guards, the Phase 2 refusals.
 
 ## Pivot deferrals (spec GS and the Link Cable)
 Resume tasks refer to `.kiro/specs/game-schema-and-template-system/tasks.md`, group 7. The revision 1 text of each item is in the archive folder named above.
@@ -57,6 +112,8 @@ Updated 2026-11-16 for the pivot: spec 4 now owns wish-to-recipe composition (th
 | 5 camera-to-sprite | Dither + `photoToSprite`; Bayer vibe vs Atkinson spec experiment (`docs/kiro/experiments/spec-vs-vibe.md`) | Extra palettes, extra dither modes | none |
 | 6 link-cable | **Deferred whole (D-73).** Nothing is built for the demo. See "Link Cable v1" below for the decided path | `packages/link` full protocol, PartyServer Durable Object relay | Full spec + D-06 relay (about 400 credits) |
 | 7 apps/web | Vibe-coded studio: handheld frame, genie drawer, camera modal, shelf, QR share | Spec docs, gallery, PWA polish, remix UI | Write the spec, port the vibe code under it |
+
+Update 2026-11-17 (D-86): the order of the table above is superseded by "Execution roadmap after specs 1 and 2" at the top of this file. The rows stay as the scope reference. Spec 7 is built in pieces across phases 1 to 4, and spec 3 (cartridge) now comes after specs 4 and 5.
 
 ### Link Cable v1 (decided 2026-11-16, D-71; deferred with the whole Link Cable, D-73)
 This is the demo path that was decided before the pivot. It stays as the starting point when the Link Cable resumes. It depends on the battle engine (task 7.10).

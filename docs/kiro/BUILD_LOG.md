@@ -791,3 +791,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The engines suite failed once (1 of 431) while four package suites ran in parallel. A solo rerun passed 431 of 431. The failing test name was not captured, so this is an open flake to watch. The API-surface tests already passed before the edits, so the public index files needed no code change.
 - **Evidence:** `packages/schema/src/vocabulary-sync.test.ts` (84 tests pass), `packages/schema/src/api-surface.test.ts`, `packages/engines/src/api-surface.test.ts`; full runs: schema 1130 of 1130, console 817 of 817, engines 431 of 431 (solo), tests 34 of 34; `tsc` and `biome check .` exit 0.
 - **Judge questions:** Q4 Q5 Q7
+
+### #073 · 2026-11-17 · Roadmap for the rest of the build, and a credit cap in the routing rule
+- **Surface:** Kiro IDE · vibe (planning chat, no workflow) · Sonnet 5.5
+- **Features:** [steering] [vibe] [correction]
+- **Goal:** Re-plan the remaining work after specs 1 and 2 passed, in an order that shows a playable game first and keeps the rest of the project to about 400 credits.
+- **What happened:** First chat was read-only: checked the import graph (no cycles) and the existing `docs/deferred.md` rows, then answered a plan review. Second chat wrote the plan down: new section "Execution roadmap after specs 1 and 2" in `docs/deferred.md` (five phases, credit caps, open points, deferred items, cut order), decision D-86 in `docs/decisions.md`, and `.kiro/steering/model-routing.md` (Sonnet 5.5 authors all remaining specs, Opus 5.5 is only a 2-strike escalation, Sonnet not Haiku for the web shell loop, touch, and audio). No code and no tests were touched.
+- **Went wrong / surprised us:** The first proposal listed the cartridge phase last but the web shell needed it for the shelf and QR, and `spec-conventions.md` lists spec 4 as depending on spec 3. Both are resolved in the roadmap (hook-ups per phase, stand-in size functions until the cartridge ships). The proposal also said `#cartridge=` and a link without a database, while D-27 says `#c=` and D-45 says the QR encodes a short link. That is left as an open point with a measure-first recommendation, not decided silently. Credit caps per phase are estimates; each phase entry must record the actual spend.
+- **Evidence:** `docs/deferred.md` (section "Execution roadmap after specs 1 and 2"), `docs/decisions.md` (D-86), `.kiro/steering/model-routing.md` (section "Credit plan (2026-11-17, D-86)").
+- **Judge questions:** Q4 Q5
