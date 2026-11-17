@@ -12,7 +12,7 @@ This design follows `docs/architecture.md` section 10 with these trims (credit p
 |---|---|---|
 | 1 | One edit path: every ops list, preset, composed, or model-written, ends in `applyOps` (server and device). | `applyOps` already validates the final recipe atomically (GS R5.11 to R5.21). No second validator. |
 | 2 | Compact_Compose (O-1): a recipe skeleton where art, sound, and level tiles name Asset_Library ids. `expandCompose` fills the assets. | The full recipe JSON Schema is 24 KB and seed assets are about a third of a seed file. Ids keep the reply short and stop the model from inventing pixel data. |
-| 3 | Carry-over (O-2): a pure post-step inserts two `set` ops right after the start op. | Later ops in the same reply override them by order, so "unless the reply sets it" needs no special case. `applyOps` still validates. |
+| 3 | Carry-over (O-2): a pure post-step writes the current title and label style into the compose op's recipe, or inserts two `set` ops after `switch_template`. | Later ops in the same reply override them by order, so "unless the reply sets it" needs no special case. A `set` after `compose` would fail with `op_bad_path`, so compose gets the values in its recipe. `applyOps` still validates. |
 | 4 | The pipeline returns a union and never throws. | R5.8, AI-P1. |
 | 5 | Injected `llm`, `now`, limits, library, and `EditContext`. | Deterministic tests with a mocked model and clock. |
 
@@ -268,15 +268,20 @@ export function expandCompose(compact: unknown, library: AssetLibrary): Result<C
 ### C5. Carry-over (decision for O-2) (R3.8, R3.9)
 
 ```ts
-export const CARRIED_OPS = 2;
+export const CARRIED_OPS = 2; // inserted after switch_template only
 export function carryOver(current: Recipe, ops: readonly EditOp[], composed: ComposeOp | null): EditOp[];
 ```
 
-If `ops[0]` is not a start op (`switch_template` or `compose`), return `ops` unchanged. Otherwise insert at index 1:
-- `set ["title"] current.title`, unless `composed?.recipe.title` is present (the compose op sets it itself);
-- `set ["skin","labelStyle"] current.skin.labelStyle`, unless the composed skin has `labelStyle`.
+If `ops[0]` is not a start op (`switch_template` or `compose`), return `ops` unchanged. Otherwise:
 
-A `switch_template` start always gets both. Any later `set` in the reply that targets the same path runs after the inserted op and wins, which is the "unless the reply sets it" rule. Every other field comes from the start op only (R3.9), because `applyOps` replaces the whole working copy with the start op's recipe. `applyOps` validates the final recipe, so the single edit path holds. The model's ops cap is `opsPerEditMax - CARRIED_OPS` (62) when the reply starts with a start op, so the inserted ops cannot push the list over the limit.
+- **After `compose`.** Write the current values directly into the compose op's recipe. The op to fill is `composed ?? ops[0]`. Copy it (never mutate it) and set:
+  - `recipe.title = current.title`, unless the composed recipe already has a `title`;
+  - `recipe.skin.labelStyle = current.skin.labelStyle`, unless the composed `skin` already has `labelStyle`.
+
+  The output is the filled compose op followed by `ops.slice(1)`. No op is inserted, so the list length is unchanged. This avoids `op_bad_path`: `set` needs its path to exist in the working copy, and a compose op that leaves the fields out replaces the recipe with one where `title` and `skin.labelStyle` do not exist yet (C4 step 7 leaves them out on purpose).
+- **After `switch_template`.** Insert two `set` ops at index 1: `set ["title"] current.title`, then `set ["skin","labelStyle"] current.skin.labelStyle`. The seed recipe already has both paths, so the `set` ops are valid. A `switch_template` start always gets both. `CARRIED_OPS` counts these two ops and applies to `switch_template` only.
+
+Any later `set` in the reply that targets the same path runs after the carried value and wins, which is the "unless the reply sets it" rule. Every other field comes from the start op only (R3.9), because `applyOps` replaces the whole working copy with the start op's recipe. `applyOps` validates the final recipe, so the single edit path holds. The model's ops cap is `opsPerEditMax - CARRIED_OPS` (62) when the reply starts with `switch_template`, so the inserted ops cannot push the list over the limit. After `compose` nothing is inserted, so the cap stays `opsPerEditMax` (64).
 
 ### C6. Reply check (R3.1, R3.3, R3.12, R5.1, R5.9)
 
@@ -579,7 +584,7 @@ Property-based tests are not used for the route (I/O wiring), the drawer (UI), o
 | D-76 | `compose` op | Used as in `packages/schema`. The model sends the compact form and the pipeline expands it. |
 | D-86 | Credit plan | Lean spec, one live property, Sonnet and Haiku routing as in `model-routing.md`. |
 | O-1 | Compact_Compose format | **Decided here (C4):** recipe skeleton with `art` and `sounds`, library ids, expanded by the pure `expandCompose`. No schema change. |
-| O-2 | Carry-over of title and label style | **Decided here (C5):** two `set` ops inserted after the start op, validated by `applyOps`. |
+| O-2 | Carry-over of title and label style | **Decided here (C5):** values written into the compose op's recipe; two `set` ops inserted after `switch_template`. `applyOps` validates both. |
 | OP-1 | CR-1: export types `Recipe` and `EditOp` from `packages/schema` (no runtime change) | **Needs human approval** (the spec lists schema changes as out of scope). Fallback: derive `Recipe` from `applyOps` parameters and declare `EditOp` locally. |
 | OP-2 | Level 3 reply length against the 8 s per-call timeout (R4.9) | A compose reply may be about 1,500 to 2,000 tokens, which a 70B model may not finish in 8 s. The go/no-go test must measure it. If it is too slow, options are a larger per-call timeout at level 3 (one call only), fewer fields in the compact form, or a smaller level 3 scope. Not decided here. |
 | OP-3 | Workers AI JSON mode with `oneOf`, `const`, and long `enum` lists, and a schema of about 5,000 tokens at level 3 | Unverified. Measure in the go/no-go test. If unsupported, flatten the ops schema to one object with optional fields. |
