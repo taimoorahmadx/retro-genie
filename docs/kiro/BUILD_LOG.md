@@ -727,3 +727,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The process-control tools were not available in this session, so every check ran as a background job with an `EXIT=` marker and was polled with `sleep` and `cat`. The test writer's file rests on an assumption: that `arbHostile` never produces a valid recipe. The test relies on it, and it holds only as long as the generator stays that way. No bug was caught, so `pbt-catches.md` is unchanged.
 - **Evidence:** commits c7e88ae (test) and a6ffbe5 (log and checkbox); `packages/schema/src/validate.prop.test.ts`; `docs/kiro/spec-task-runs.md` row for 4.4. Screenshot needed: none.
 - **Judge questions:** Q4 (a property task run through the test-first split), Q7 (GS-P1 property test over hostile input, 100 runs)
+
+- spec game-schema-and-template-system task 4.5 (GS-P2, broken recipes rejected with the right code and path): test writer committed 6908bc9 (about 60 mutations, 100-run property plus 20-run per-mutation tests); implementer needed no source change; vitest 1050 of 1050, tsc and biome clean. Model: configured, unverified. Escalations: none.

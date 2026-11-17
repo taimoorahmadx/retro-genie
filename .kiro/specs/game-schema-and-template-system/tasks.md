@@ -102,7 +102,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - File `packages/schema/src/validate.prop.test.ts`. Test name starts `GS-P1`. Generators: `arbRecipe`, `arbHostile`. 100 runs. Add the comment `Feature: game-schema-and-template-system, Property 1: ...`.
   - Check: passes.
   - _Requirements: 3.8, 4.1, 4.2, 4.3, 4.13, 4.15_
-- [ ] 4.5 Write property test GS-P2: broken recipes are rejected with the right code and path
+- [x] 4.5 Write property test GS-P2: broken recipes are rejected with the right code and path
   - File `packages/schema/src/validate-mutations.prop.test.ts`. Test name starts `GS-P2`. Generators: `arbRecipe` and an `arbMutation` defined in the test file (dangle a reference, duplicate an id, break each compatibility table, break a role field rule, Start button in a trigger, break a tile map row, move a position outside its level, remove every win path, exceed a limit by one). Each mutation names its expected code and path. 100 runs.
   - Check: passes.
   - _Requirements: 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12_

@@ -171,6 +171,18 @@
         "chatSessionId": "sess_be6d3a3b-5208-4b36-933f-de1e7a1cfb4e",
         "timestamp": 1794888661818
       }
+    ],
+    "4.5 Write property test GS-P2: broken recipes are rejected with the right code and path": [
+      {
+        "executionId": "bc1b0666-d3ed-4eb9-acfd-1ddda729953d",
+        "chatSessionId": "sess_f41ca80b-e1db-452c-b7ca-73c036c8d30b",
+        "timestamp": 1794889169923
+      },
+      {
+        "executionId": "bc1b0666-d3ed-4eb9-acfd-1ddda729953d",
+        "chatSessionId": "sess_f41ca80b-e1db-452c-b7ca-73c036c8d30b",
+        "timestamp": 1794889692612
+      }
     ]
   }
 }
