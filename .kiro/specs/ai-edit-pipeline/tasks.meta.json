@@ -58,6 +58,18 @@
         "chatSessionId": "sess_f142bb4d-d697-42ee-bfda-51546f2a13cf",
         "timestamp": 1794946287027
       }
+    ],
+    "1.5 Build `runGenie` and write property test AI-P1": [
+      {
+        "executionId": "99c515b7-a429-4965-90a6-45f50c14b63b",
+        "chatSessionId": "sess_016903fc-5854-4b27-a429-cd53875befb5",
+        "timestamp": 1794946548444
+      },
+      {
+        "executionId": "99c515b7-a429-4965-90a6-45f50c14b63b",
+        "chatSessionId": "sess_016903fc-5854-4b27-a429-cd53875befb5",
+        "timestamp": 1794947378678
+      }
     ]
   }
 }

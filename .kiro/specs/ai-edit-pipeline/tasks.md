@@ -48,7 +48,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 3.5, 3.6, 3.7, 3.8, 3.9, 3.10, 4.2, 4.3_
 
-- [ ] 1.5 Build `runGenie` and write property test AI-P1
+- [x] 1.5 Build `runGenie` and write property test AI-P1
   - Goal: one function turns a wish and a recipe into ops that `applyOps` accepts, or into a refusal, and no model reply can break it.
   - Note: the property is merged into this task on purpose. The test-first pipeline writes `run-genie.prop.test.ts` before the code, which is the point of the merge (deviation from the "own task per property" convention).
   - Files: `packages/genie/src/check-reply.ts`, `run-genie.ts`, `genie-lines.ts` (the fixed line table of design C9 and the pipeline refusal lines), `index.ts` exports, tests `check-reply.test.ts`, `run-genie.test.ts`, `genie-lines.test.ts`, and `run-genie.prop.test.ts`.
