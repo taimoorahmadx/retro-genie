@@ -19,11 +19,68 @@ export interface CompiledArea {
   readonly h: number;
 }
 
+// A spawner from the recipe, with its definition as an index. x and y are tile coordinates.
+export interface CompiledSpawner {
+  readonly def: number;
+  readonly startFrames: number;
+  readonly everyFrames: number;
+  readonly x: number;
+  readonly y: number;
+  readonly spreadX: number;
+  readonly maxAlive: number;
+}
+
+// A recipe match with its id resolved. `kind` is set for "kind" and `def` for "def"; `index` is
+// the definition index for "def" and -1 otherwise.
+export interface CompiledMatch {
+  readonly match: "player" | "kind" | "def";
+  readonly kind: string;
+  readonly def: string;
+  readonly index: number;
+}
+
+export type CompiledBehavior =
+  | { readonly type: "drift"; readonly vx: number; readonly vy: number }
+  | {
+      readonly type: "patrol";
+      readonly axis: "x" | "y";
+      readonly speed: number;
+      readonly ledgeTurn: boolean;
+    }
+  | { readonly type: "wander"; readonly speed: number; readonly everyFrames: number }
+  | { readonly type: "seek"; readonly target: CompiledMatch; readonly speed: number }
+  | { readonly type: "flee"; readonly target: CompiledMatch; readonly speed: number }
+  | { readonly type: "bounce"; readonly vx: number; readonly vy: number }
+  | {
+      readonly type: "shoot";
+      // Index of the projectile definition, or -1 when the recipe does not name one.
+      readonly def: number;
+      readonly everyFrames: number;
+      readonly dir: "left" | "right" | "up" | "down" | "toward_player";
+      readonly speed: number;
+    }
+  | { readonly type: "lifetime"; readonly frames: number };
+
+export interface CompiledEntityDef {
+  readonly id: string;
+  readonly kind: string;
+  readonly role: string;
+  // Size in pixels.
+  readonly size: number;
+  readonly gravity: boolean;
+  readonly health: number;
+  readonly damage: number;
+  // Counter index and amount, or null when the definition pays no reward.
+  readonly reward: { readonly counter: number; readonly amount: number } | null;
+  readonly behaviors: readonly CompiledBehavior[];
+}
+
 export interface CompiledLevel {
   // Start position in fixed-point units.
   readonly startX: number;
   readonly startY: number;
   readonly areas: readonly CompiledArea[];
+  readonly spawners: readonly CompiledSpawner[];
   // Size in tiles.
   readonly width: number;
   readonly height: number;
@@ -64,6 +121,7 @@ export interface CompiledGame {
   // Role and size in pixels, per entity definition, in recipe order.
   readonly entityRoles: readonly string[];
   readonly entitySizes: readonly number[];
+  readonly entityDefs: readonly CompiledEntityDef[];
   readonly startingItems: readonly string[];
   // World wrap: no level edge is solid and positions wrap.
   readonly wrap: boolean;
@@ -113,7 +171,74 @@ function solidGridOf(level: ValidRecipe["levels"][number]): Uint8Array {
   return grid;
 }
 
+function compileMatch(
+  match: { match: "player" } | { match: "kind"; kind: string } | { match: "def"; def: string },
+  defIds: readonly string[],
+): CompiledMatch {
+  if (match.match === "kind") {
+    return Object.freeze({ match: "kind", kind: match.kind, def: "", index: -1 });
+  }
+  if (match.match === "def") {
+    return Object.freeze({
+      match: "def",
+      kind: "",
+      def: match.def,
+      index: defIds.indexOf(match.def),
+    });
+  }
+  return Object.freeze({ match: "player", kind: "", def: "", index: -1 });
+}
+
+function compileBehavior(
+  behavior: ValidRecipe["entityDefs"][number]["behaviors"][number],
+  defIds: readonly string[],
+): CompiledBehavior {
+  switch (behavior.type) {
+    case "seek":
+    case "flee":
+      return Object.freeze({
+        type: behavior.type,
+        target: compileMatch(behavior.target, defIds),
+        speed: behavior.speed,
+      });
+    case "shoot":
+      return Object.freeze({
+        type: "shoot",
+        def: defIds.indexOf(behavior.def),
+        everyFrames: behavior.everyFrames,
+        dir: behavior.dir,
+        speed: behavior.speed,
+      });
+    default:
+      return Object.freeze({ ...behavior });
+  }
+}
+
+function compileEntityDefs(recipe: ValidRecipe): CompiledEntityDef[] {
+  const defIds = recipe.entityDefs.map((def) => def.id);
+  return recipe.entityDefs.map((def) =>
+    Object.freeze({
+      id: def.id,
+      kind: def.kind,
+      role: def.role,
+      size: def.size,
+      gravity: def.gravity,
+      health: def.health,
+      damage: def.damage,
+      reward:
+        def.reward === null
+          ? null
+          : Object.freeze({
+              counter: recipe.counters.findIndex((counter) => counter.id === def.reward?.counter),
+              amount: def.reward.amount,
+            }),
+      behaviors: Object.freeze(def.behaviors.map((behavior) => compileBehavior(behavior, defIds))),
+    }),
+  );
+}
+
 function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
+  const defIds = recipe.entityDefs.map((def) => def.id);
   return recipe.levels.map((level) =>
     Object.freeze({
       startX: level.start.x * PIXELS_PER_TILE * UNITS_PER_PIXEL,
@@ -121,6 +246,19 @@ function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
       areas: Object.freeze(
         level.areas.map((area) =>
           Object.freeze({ id: area.id, x: area.x, y: area.y, w: area.w, h: area.h }),
+        ),
+      ),
+      spawners: Object.freeze(
+        level.spawners.map((spawner) =>
+          Object.freeze({
+            def: defIds.indexOf(spawner.def),
+            startFrames: spawner.startFrames,
+            everyFrames: spawner.everyFrames,
+            x: spawner.x,
+            y: spawner.y,
+            spreadX: spawner.spreadX,
+            maxAlive: spawner.maxAlive,
+          }),
         ),
       ),
       width: level.width,
@@ -164,6 +302,7 @@ export function compileRecipe(recipe: ValidRecipe): CompiledGame {
     entityKinds: Object.freeze(recipe.entityDefs.map((def) => def.kind)),
     entityRoles: Object.freeze(recipe.entityDefs.map((def) => def.role)),
     entitySizes: Object.freeze(recipe.entityDefs.map((def) => def.size)),
+    entityDefs: Object.freeze(compileEntityDefs(recipe)),
     startingItems: Object.freeze([...recipe.startingItems]),
     wrap: recipe.world.wrap,
     player: compilePlayer(recipe),

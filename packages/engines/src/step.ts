@@ -1,9 +1,12 @@
-// One frame of the simulation. Task 5.3 adds the player movement phase. Tasks 5.4 and 5.5 fill in
-// the entity, collision, spawner, and audio phases in the design's order (design "Frame phases").
-// Spec: game-schema-and-template-system, tasks 5.1 to 5.3. Requirements 7.1, 7.5, 7.6, 8.1, 8.12.
+// One frame of the simulation. The phases run in the order the design gives (design "Frame
+// phases"): input, player movement, entity movement, spawners, collisions, rules, the spawn and
+// destroy queues, win and lose, and the level change.
+// Spec: game-schema-and-template-system, tasks 5.1 to 5.4. Requirements 7.1, 7.5, 7.6, 8.1, 8.12.
 import { type StepResult, toSimMask } from "@retrogenie/console";
+import { findPairs, needsEntityPairs } from "./collide";
+import { applySpawnsAndDestroys, moveEntities } from "./entities";
 import { movePlayer } from "./player";
-import { checkGoals, enterLevel, runRules } from "./rules";
+import { checkGoals, enterLevel, runRules, tickSpawners } from "./rules";
 import { cloneState, type GameState } from "./state";
 
 export function stepGame(state: GameState, buttons: number): StepResult<GameState> {
@@ -11,19 +14,29 @@ export function stepGame(state: GameState, buttons: number): StepResult<GameStat
   if (state.outcome !== 0) return { state: cloneState(state), audio: [] };
 
   const next = cloneState(state);
+  // Removals from the last frame are the entity_destroyed events the rules see now. Removals from
+  // this frame wait in next.events for the following frame.
+  const carried = state.events;
+
   // Input phase.
   next.frame += 1;
   next.levelFrame += 1;
   next.prevButtons = state.buttons;
   next.buttons = toSimMask(buttons);
   next.shake = Math.max(0, next.shake - 1);
+  next.hurtFrames = Math.max(0, next.hurtFrames - 1);
   next.events = [];
 
-  // Player movement runs before the rules, so a rule's toggle or gravity change shows up next frame.
-  movePlayer(next);
-
-  // Rule phase, then goals (win before lose), then the level change.
-  const pendingLevel = runRules(next);
+  // Player movement (phase 2). Its block directions tell the collision phase what the player pushes.
+  const push = movePlayer(next);
+  // Entity movement (phase 3), spawners (phase 4), collisions (phase 5).
+  moveEntities(next);
+  tickSpawners(next);
+  const pairs = findPairs(next, needsEntityPairs(next), push);
+  // Rules (phase 6): role reactions, then each recipe rule in order.
+  const pendingLevel = runRules(next, carried, pairs);
+  // Spawn and destroy queues (phase 7), outcome (phase 8), level change (phase 9).
+  applySpawnsAndDestroys(next);
   checkGoals(next);
   if (pendingLevel >= 0) enterLevel(next, pendingLevel);
 

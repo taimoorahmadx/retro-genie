@@ -94,40 +94,46 @@ function collectSpans(
   return spans;
 }
 
+// Which way a move was stopped on one axis: -1 or 1 for the direction of travel, 0 when free.
+export type BlockDir = -1 | 0 | 1;
+
 // Moves one coordinate by `delta` units, stopping flush at the nearest span the box would cross.
-// Returns the new position and whether a span stopped it.
+// Returns the new position and the direction of travel when a span stopped it.
 function sweep(
   spans: Span[],
   pos: number,
   delta: number,
   size: number,
-): { pos: number; blocked: boolean } {
-  if (delta === 0) return { pos, blocked: false };
+): { pos: number; blocked: BlockDir } {
+  if (delta === 0) return { pos, blocked: 0 };
   const p0 = fxFloor(pos);
   const p1 = fxFloor(fxAdd(pos, delta));
+  // A blocker the box reaches exactly at its end counts as hit: the box lands flush, so a fall that
+  // stops against a tile never rests a fraction of a pixel off it.
   if (delta > 0) {
     let best = Number.POSITIVE_INFINITY;
     for (const span of spans) {
-      if (span.a >= p0 + size && span.a < p1 + size && span.a < best) best = span.a;
+      if (span.a >= p0 + size && span.a <= p1 + size && span.a < best) best = span.a;
     }
-    if (best === Number.POSITIVE_INFINITY) return { pos: fxAdd(pos, delta), blocked: false };
-    return { pos: fxFromInt(best - size), blocked: true };
+    if (best === Number.POSITIVE_INFINITY) return { pos: fxAdd(pos, delta), blocked: 0 };
+    return { pos: fxFromInt(best - size), blocked: 1 };
   }
   let best = Number.NEGATIVE_INFINITY;
   for (const span of spans) {
-    if (span.b <= p0 && span.b > p1 && span.b > best) best = span.b;
+    if (span.b <= p0 && span.b >= p1 && span.b > best) best = span.b;
   }
-  if (best === Number.NEGATIVE_INFINITY) return { pos: fxAdd(pos, delta), blocked: false };
-  return { pos: fxFromInt(best), blocked: true };
+  if (best === Number.NEGATIVE_INFINITY) return { pos: fxAdd(pos, delta), blocked: 0 };
+  return { pos: fxFromInt(best), blocked: -1 };
 }
 
 // Moves a box by its velocity: X first, then Y. A blocked axis stops and its velocity becomes 0.
+// Returns the direction each axis was stopped in, so callers can turn a patrol or bounce around.
 export function moveBox(
   state: GameState,
   box: { x: number; y: number; vx: number; vy: number },
   size: number,
   options: MoveOptions,
-): void {
+): { x: BlockDir; y: BlockDir } {
   const xStart = fxFloor(box.x);
   const xEnd = fxFloor(fxAdd(box.x, box.vx));
   const xSpans = collectSpans(
@@ -141,7 +147,7 @@ export function moveBox(
   );
   const x = sweep(xSpans, box.x, box.vx, size);
   box.x = x.pos;
-  if (x.blocked) box.vx = 0;
+  if (x.blocked !== 0) box.vx = 0;
 
   const yStart = fxFloor(box.y);
   const yEnd = fxFloor(fxAdd(box.y, box.vy));
@@ -156,7 +162,123 @@ export function moveBox(
   );
   const y = sweep(ySpans, box.y, box.vy, size);
   box.y = y.pos;
-  if (y.blocked) box.vy = 0;
+  if (y.blocked !== 0) box.vy = 0;
+  return { x: x.blocked, y: y.blocked };
+}
+
+// Pairs of things that touch. The player is PLAYER (-1) and entities use their spawn index. A pair
+// is always stored low first, so the same two things give the same pair in any call.
+export const PLAYER = -1;
+
+export interface Pair {
+  readonly a: number;
+  readonly b: number;
+  // A solid entity the player is pushing against: it touches but does not overlap.
+  readonly contact: boolean;
+}
+
+// The key of a pair, as the design gives it: (low + 1) * 4096 + (high + 1), so the player is 0.
+export function pairKey(a: number, b: number): number {
+  const low = Math.min(a, b);
+  const high = Math.max(a, b);
+  return (low + 1) * 4096 + (high + 1);
+}
+
+// True when a touch rule compares two things that are both entities, or a projectile exists.
+// Only then do entity pairs need testing; player pairs are always tested.
+export function needsEntityPairs(state: GameState): boolean {
+  const twoEntities = state.def.rules.some(
+    (rule) =>
+      rule.trigger.type === "touch" &&
+      rule.trigger.a.match !== "player" &&
+      rule.trigger.b.match !== "player",
+  );
+  if (twoEntities) return true;
+  return state.entities.some((entity) => state.def.entityKinds[entity.def] === "projectile");
+}
+
+function boxesOverlap(
+  ax: number,
+  ay: number,
+  asize: number,
+  bx: number,
+  by: number,
+  bsize: number,
+): boolean {
+  return ax < bx + bsize && bx < ax + asize && ay < by + bsize && by < ay + asize;
+}
+
+// True when the solid box (sx, sy, ssize) is flush with the player box in the direction the player
+// was stopped, and the two share at least one pixel on the other axis.
+function pushingInto(
+  push: { x: BlockDir; y: BlockDir },
+  player: { x: number; y: number; size: number },
+  sx: number,
+  sy: number,
+  ssize: number,
+): boolean {
+  const overlapY = sy < player.y + player.size && player.y < sy + ssize;
+  const overlapX = sx < player.x + player.size && player.x < sx + ssize;
+  if (push.x > 0 && sx === player.x + player.size && overlapY) return true;
+  if (push.x < 0 && sx + ssize === player.x && overlapY) return true;
+  if (push.y > 0 && sy === player.y + player.size && overlapX) return true;
+  if (push.y < 0 && sy + ssize === player.y && overlapX) return true;
+  return false;
+}
+
+// Finds the touching pairs of this frame. The order is part of the contract: player pairs by
+// ascending spawn index, then entity pairs by the lower index and then the higher. `push` is the
+// player's blocked directions this frame, used for contact with solid entities.
+export function findPairs(
+  state: GameState,
+  entityPairs: boolean,
+  push: { x: BlockDir; y: BlockDir },
+): Pair[] {
+  const pairs: Pair[] = [];
+  const player = {
+    x: fxFloor(state.player.x),
+    y: fxFloor(state.player.y),
+    size: state.def.playerSize,
+  };
+  const sizeOf = (entity: Entity) => state.def.entitySizes[entity.def] ?? 0;
+  for (const entity of state.entities) {
+    const size = sizeOf(entity);
+    const ex = fxFloor(entity.x);
+    const ey = fxFloor(entity.y);
+    if (boxesOverlap(player.x, player.y, player.size, ex, ey, size)) {
+      pairs.push({ a: PLAYER, b: entity.index, contact: false });
+    } else if (
+      state.def.entityRoles[entity.def] === "solid" &&
+      pushingInto(push, player, ex, ey, size)
+    ) {
+      pairs.push({ a: PLAYER, b: entity.index, contact: true });
+    }
+  }
+  if (entityPairs) {
+    // Entities are in ascending spawn index, so the outer entity always has the lower index.
+    const list = state.entities;
+    for (let i = 0; i < list.length; i++) {
+      const low = list[i];
+      if (!low) continue;
+      for (let j = i + 1; j < list.length; j++) {
+        const high = list[j];
+        if (!high) continue;
+        if (
+          boxesOverlap(
+            fxFloor(low.x),
+            fxFloor(low.y),
+            sizeOf(low),
+            fxFloor(high.x),
+            fxFloor(high.y),
+            sizeOf(high),
+          )
+        ) {
+          pairs.push({ a: low.index, b: high.index, contact: false });
+        }
+      }
+    }
+  }
+  return pairs;
 }
 
 // True when the box rests on something: a blocker or the level bottom starts exactly under it.

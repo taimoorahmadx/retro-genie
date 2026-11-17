@@ -39,21 +39,37 @@ export interface Entity {
   owner: 0 | 1 | 2;
 }
 
-// Per-rule memory for rising edges and once-per-level triggers. Filled in by the rule
-// interpreter (task 5.2) and the collision events (task 5.4).
+// Per-rule memory for rising edges and once-per-level triggers. touchPrev holds, per rule, the
+// pair keys (see collide.ts pairKey) that were already touching last frame, because one touch
+// rule can match several pairs at once.
 export interface TriggerMemory {
   armed: number[];
-  touchPrev: number[];
+  touchPrev: number[][];
   areaPrev: number[];
   hpPositive: number[];
   seenKind: number[];
 }
 
-// One frame's event for the rule interpreter. Its fields are set by tasks 5.2 and 5.4.
+// Event kind for an entity that was removed. `a` is its definition index and `b` its spawn index.
+export const EVENT_REMOVED = 1;
+
+// Removals that the rules see on the next frame (entity_destroyed).
 export interface GameEvent {
   kind: number;
   a: number;
   b: number;
+}
+
+// An entity waiting for the spawn queue (phase 7). Created by spawners, spawn actions, the
+// player's shot, and shoot behaviors. The queue is empty between steps and is not hashed.
+export interface SpawnRequest {
+  def: number;
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  owner: 0 | 1 | 2;
+  dir: 1 | -1;
 }
 
 export interface GameState {
@@ -86,6 +102,10 @@ export interface GameState {
   ruleFires: number[];
   memory: TriggerMemory;
   events: GameEvent[];
+  // Transient: filled during a step and emptied by phase 7. Not hashed.
+  spawnQueue: SpawnRequest[];
+  // Spawn indices of entities to remove in phase 7, in the order they were queued.
+  destroyQueue: number[];
   hudText: string;
   shake: number;
   // Output only: audio state and queued commands are left out of the hash.
@@ -108,7 +128,7 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
   // Armed rules and health edges start at 1, as the rule interpreter expects.
   const memory: TriggerMemory = {
     armed: recipe.rules.map(() => 1),
-    touchPrev: recipe.rules.map(() => 0),
+    touchPrev: recipe.rules.map(() => []),
     areaPrev: recipe.rules.map(() => 0),
     hpPositive: recipe.rules.map(() => 1),
     seenKind: ENTITY_KINDS.map(() => 0),
@@ -145,6 +165,8 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
     ruleFires: recipe.rules.map(() => 0),
     memory,
     events: [],
+    spawnQueue: [],
+    destroyQueue: [],
     hudText: "",
     shake: 0,
     audio: initialAudioState(),
@@ -165,12 +187,14 @@ export function cloneState(state: GameState): GameState {
     ruleFires: state.ruleFires.slice(),
     memory: {
       armed: state.memory.armed.slice(),
-      touchPrev: state.memory.touchPrev.slice(),
+      touchPrev: state.memory.touchPrev.map((keys) => keys.slice()),
       areaPrev: state.memory.areaPrev.slice(),
       hpPositive: state.memory.hpPositive.slice(),
       seenKind: state.memory.seenKind.slice(),
     },
     events: state.events.map((event) => ({ ...event })),
+    spawnQueue: state.spawnQueue.map((request) => ({ ...request })),
+    destroyQueue: state.destroyQueue.slice(),
     audioQueue: state.audioQueue.slice(),
   };
 }
@@ -234,7 +258,8 @@ export function hashGameState(state: GameState): number {
 
   const { memory } = state;
   putList(memory.armed);
-  putList(memory.touchPrev);
+  put(memory.touchPrev.length);
+  for (const keys of memory.touchPrev) putList(keys);
   putList(memory.areaPrev);
   putList(memory.hpPositive);
   putList(memory.seenKind);

@@ -5,7 +5,7 @@
 // Requirements 9.1 to 9.10.
 import { BUTTON, type ButtonName, fxFloor } from "@retrogenie/console";
 import { ABILITIES } from "@retrogenie/schema";
-import { isGrounded, moveBox, VELOCITY_MAX, wrapUnits } from "./collide";
+import { type BlockDir, isGrounded, moveBox, VELOCITY_MAX, wrapUnits } from "./collide";
 import type { GameState } from "./state";
 
 // Engine constants, pinned by engineVersion 1 (design "Engine constants").
@@ -83,26 +83,22 @@ function applyJump(state: GameState, grounded: boolean): void {
   }
 }
 
-// Spawns the player's projectile one tile ahead of the player, after the move. The spawn queue
-// of task 5.4 is not built yet, so the projectile goes straight into the entity list.
+// Queues the player's projectile one tile ahead of the player. It is created in phase 7, so entity
+// movement in phase 3 does not move it on the frame it spawns.
 function applyShoot(state: GameState): void {
   const body = state.player;
   const p = state.def.player;
   if (!pressed(state, "b") || !hasAbility(state, "shoot")) return;
   if (body.shotCooldown !== 0 || p.projectileDef < 0) return;
-  state.entities.push({
-    index: state.nextIndex,
+  state.spawnQueue.push({
     def: p.projectileDef,
     x: body.x + body.facing * PROJECTILE_OFFSET_PX * PX,
     y: body.y,
     vx: body.facing * p.projectileSpeed,
     vy: 0,
-    hp: 1,
-    dir: body.facing,
-    age: 0,
     owner: 1,
+    dir: body.facing,
   });
-  state.nextIndex += 1;
   body.shotCooldown = SHOOT_COOLDOWN_FRAMES;
 }
 
@@ -155,10 +151,11 @@ function setVelocity(
 
 // One frame of player movement: cooldowns, grounded, control and abilities, the swept move, the
 // wrap, and the pit. Reads the buttons, abilities, and gravity as they are at the start of the frame.
-export function movePlayer(state: GameState): void {
+// Returns the directions the move was stopped in, which the collision phase uses for contact.
+export function movePlayer(state: GameState): { x: BlockDir; y: BlockDir } {
   const body = state.player;
   const level = state.def.levels[state.levelIndex];
-  if (!level) return;
+  if (!level) return { x: 0, y: 0 };
   const size = state.def.playerSize;
   const control = state.def.player.control;
   const phase = hasAbility(state, "phase");
@@ -173,7 +170,7 @@ export function movePlayer(state: GameState): void {
 
   const dashing = updateDash(state);
   setVelocity(state, control, dashing, grounded);
-  moveBox(state, body, size, options);
+  const push = moveBox(state, body, size, options);
   if (control === "four_way") {
     body.vx = 0;
     body.vy = 0;
@@ -190,4 +187,5 @@ export function movePlayer(state: GameState): void {
   }
 
   applyShoot(state);
+  return push;
 }
