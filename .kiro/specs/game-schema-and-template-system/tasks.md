@@ -106,7 +106,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - File `packages/schema/src/validate-mutations.prop.test.ts`. Test name starts `GS-P2`. Generators: `arbRecipe` and an `arbMutation` defined in the test file (dangle a reference, duplicate an id, break each compatibility table, break a role field rule, Start button in a trigger, break a tile map row, move a position outside its level, remove every win path, exceed a limit by one). Each mutation names its expected code and path. 100 runs.
   - Check: passes.
   - _Requirements: 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 4.11, 4.12_
-- [ ] 4.6 Write property test GS-P3: `applyOps` is atomic, pure, deterministic, and its output is valid
+- [x] 4.6 Write property test GS-P3: `applyOps` is atomic, pure, deterministic, and its output is valid
   - File `packages/schema/src/ops.prop.test.ts`. Test name starts `GS-P3`. Generators: `arbRecipe`, `arbEditOps`, `arbMalformedOps`, `arbHostile`. 100 runs. Include the empty-list and `compose`-of-valid-recipe cases.
   - Check: passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
   - _Requirements: 5.6, 5.11, 5.12, 5.13, 5.14, 5.16_

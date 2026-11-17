@@ -183,6 +183,18 @@
         "chatSessionId": "sess_f41ca80b-e1db-452c-b7ca-73c036c8d30b",
         "timestamp": 1794889692612
       }
+    ],
+    "4.6 Write property test GS-P3: `applyOps` is atomic, pure, deterministic, and its output is valid": [
+      {
+        "executionId": "97212c6b-ad9c-4a41-8dc6-a3551204be33",
+        "chatSessionId": "sess_27e7a7d6-1437-47a7-a73c-d83fb3aa0002",
+        "timestamp": 1794890091222
+      },
+      {
+        "executionId": "97212c6b-ad9c-4a41-8dc6-a3551204be33",
+        "chatSessionId": "sess_27e7a7d6-1437-47a7-a73c-d83fb3aa0002",
+        "timestamp": 1794890714872
+      }
     ]
   }
 }
