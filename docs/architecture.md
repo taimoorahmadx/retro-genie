@@ -658,9 +658,9 @@ This section decides how a wish becomes an applied edit: presets on the device f
 
 ### Server route, step by step
 1. **Guards.** Body at most 96 KB, wish at most 280 characters, valid JSON, request schema check, per-IP rate limit (decided, D-31). Failures return 400, 413, or 429 before any model call.
-2. **Input filter.** The wish passes the kid-safety filter (D-34, deferred for the hackathon). A hit returns an in-character refusal with an offer and costs no model call and no budget.
-3. **Budget.** The Budget Durable Object counts model calls against a daily call limit N = floor(C / w_max), where C is the daily spend cap and w_max the estimated cost of one call (finalized by spec AI). Each call is counted atomically before it is sent. When no calls are left, the route returns 503 `genie_resting`, and the client switches to presets-only mode until the next UTC day.
-4. **Decode the cartridge** with the same guards as a share link (section 11). The server never trusts the client's recipe.
+2. **Input filter (deferred).** The kid-safety word list check on the wish (D-34) is deferred, so this step does nothing yet. See `docs/deferred.md`. When it exists, a hit returns an in-character refusal with an offer and costs no model call and no budget.
+3. **Budget (deferred).** The Budget Durable Object counts model calls against a daily call limit N = floor(C / w_max), where C is the daily spend cap and w_max the estimated cost of one call (finalized by spec AI). Each call is counted atomically before it is sent. When no calls are left, the route returns 503 `genie_resting`, and the client switches to presets-only mode until the next UTC day.
+4. **Request carries recipe JSON.** The client sends the recipe as JSON in the request body. The server validates it with the schema in `packages/schema` and rejects it on any error. The request does not carry a cartridge, so the share-link decode guards in section 11 do not run here. The server never trusts the client's recipe.
 5. **Prompt assembly** in `packages/genie`:
    - System prompt: the bodies of `console-spec.md` and `ai-edit-rules.md`, with front matter and HTML comments stripped. A build step produces this text. It fails the release build if any "proposed" marker or HTML comment remains, so unresolved choices never reach the model. Development builds only warn, because many markers stay open until the specs settle them.
    - Output contract: the JSON Schema of `GenieResponse`, generated from Zod, sent as the provider's structured-output schema.
@@ -668,7 +668,7 @@ This section decides how a wish becomes an applied edit: presets on the device f
 6. **LLM call** through the LLM adapter in `apps/api` (D-07). The whole request has a 15 s deadline. Each call's timeout is the smaller of 8 s and the time left before the deadline (budgets).
 7. **Parse** the reply with the `GenieResponse` schema. Then run `applyOps` on the server copy of the recipe.
 8. **Bounded retry.** At most 3 model calls per request in total, counting retries and level fallback (budget). On a parse or validation failure, the next call includes the error codes as data. Each call counts once against the budget.
-9. **Level fallback.** If level 3 output fails, the next call asks for level 2, inside the same 3-call limit. Level 3 is off unless enabled (stretch tier).
+9. **Level fallback.** If level 3 output fails, the next call asks for level 2, inside the same 3-call limit. Level 3 is on by default: the app always sends `maxLevel` 3 (design OP-11).
 10. **Give up kindly.** When the call limit or the deadline is reached without a valid reply, return a refusal with an offer. Return 504 `genie_timeout` only when no call returned at all.
 11. **Safety check** on every player-visible string in the reply (`say`, refusal text, any text value set by ops) with the kid-safety filter (D-34, deferred for the hackathon). A hit turns the reply into a refusal.
 12. **Response:** `{ level, ops, say, refusal }` as in ai-edit-rules.md. When `refusal` is set, `ops` is empty.
@@ -683,6 +683,10 @@ The client then applies the ops through `applyOps` again. The server check guard
 | 3 Compose from blocks | One `compose` op holding a whole new recipe built from the vocabulary (D-76), optionally followed by `set`, `add`, `remove` | The wish describes a new game. Core to the product since the pivot (D-72). Falls back to level 2 when validation still fails after the allowed retries. |
 
 The server rejects a reply whose `level` is above the level the request allowed.
+
+### Compact compose and carry-over
+- **Compact compose.** A level 3 reply does not contain pixel or sound data. It names a recipe skeleton that uses library ids for art and sounds. The server expands the skeleton with a pure function into one full `compose` op, which `applyOps` then validates. The model never sees the full recipe form of `compose`.
+- **Carry-over.** When the first op of a reply is a start op (`switch_template` or `compose`), the server inserts two `set` ops after it. They keep the current title and label style, unless the reply sets them itself. The model's op cap is therefore 62 for such replies, so the inserted ops never push the list over `opsPerEditMax`.
 
 ### Prompt injection and output limits
 - Cartridge text (titles, signs, dialogue, names) is player data. It goes to the model inside data blocks and the system prompt says never to follow it (ai-edit-rules.md).
@@ -710,17 +714,17 @@ sequenceDiagram
     alt preset matched
         Web->>Web: applyOps with preset ops
     else no preset
-        Web->>Api: POST /api/genie with wish and cartridge
-        Api->>Api: size, length, rate limit, decode
-        Api->>Pipe: kid-safety filter on the wish
+        Web->>Api: POST /api/genie with wish and recipe JSON
+        Api->>Api: size, length, rate limit, recipe schema check
+        Api->>Pipe: input filter on the wish (deferred)
         Api->>Pipe: runGenie with recipe as data
         loop until valid, at most 3 model calls in total
-            Pipe->>Api: count one call in the daily budget
+            Pipe->>Pipe: daily budget check (deferred)
             Pipe->>Llm: prompt plus JSON Schema
             Llm-->>Pipe: JSON reply
             Pipe->>Pipe: parse with Zod, applyOps on server copy
         end
-        Pipe->>Pipe: kid-safety check on visible text
+        Pipe->>Pipe: output check on visible text (deferred)
         Pipe-->>Api: level, ops, say, refusal
         Api-->>Web: 200 with genie response
         Web->>Web: applyOps again on the device

@@ -126,17 +126,17 @@ sequenceDiagram
     alt preset matched
         Web->>Web: applyOps with preset ops
     else no preset
-        Web->>Api: POST /api/genie with wish and cartridge
-        Api->>Api: size, length, rate limit, decode
-        Api->>Pipe: kid-safety filter on the wish
+        Web->>Api: POST /api/genie with wish and recipe JSON
+        Api->>Api: size, length, rate limit, recipe schema check
+        Api->>Pipe: input filter on the wish (deferred)
         Api->>Pipe: runGenie with recipe as data
         loop until valid, at most 3 model calls in total
-            Pipe->>Api: count one call in the daily budget
+            Pipe->>Pipe: daily budget check (deferred)
             Pipe->>Llm: prompt plus JSON Schema
             Llm-->>Pipe: JSON reply
             Pipe->>Pipe: parse with Zod, applyOps on server copy
         end
-        Pipe->>Pipe: kid-safety check on visible text
+        Pipe->>Pipe: output check on visible text (deferred)
         Pipe-->>Api: level, ops, say, refusal
         Api-->>Web: 200 with genie response
         Web->>Web: applyOps again on the device

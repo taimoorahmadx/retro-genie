@@ -157,3 +157,5 @@ Thumbs.db
 
 # Workflow run output
 .agents/tasks/
+# AI edit pipeline: compiled system prompt (written by packages/genie/scripts/build-generated.ts)
+packages/genie/generated/system-prompt.ts
