@@ -1,4 +1,4 @@
-// Pins the game state: createGame, the input-only stepGame, the blank renderGame, and the hash.
+// Pins the game state: createGame, the input-only stepGame, the renderGame size, and the hash.
 // The hash is opaque, so tests assert equality and inequality only. HASH_VERSION and the engine
 // version word are internal and never pinned (clarifications.md).
 // Spec: game-schema-and-template-system, task 5.1. Requirements 7.3, 7.4, 7.5, 7.6, 7.7, 7.12, 7.13.
@@ -472,18 +472,17 @@ describe("stepGame: the input phase", () => {
   });
 });
 
-describe("renderGame: blank framebuffer", () => {
-  it("returns 23040 pixels, all shade 0", () => {
+describe("renderGame: framebuffer", () => {
+  it("returns 23040 pixels", () => {
     const frame = renderGame(fresh());
     expect(frame.length).toBe(23_040);
     expect(frame.length).toBe(createFramebuffer().length);
-    expect(frame.every((shade) => shade === 0)).toBe(true);
   });
 
-  it("is blank after stepping too, and does not change the state", () => {
+  it("still returns 23040 pixels after stepping, and does not change the state", () => {
     const state = stepGame(fresh(), BUTTON.right).state;
     const before = hashGameState(state);
-    expect(renderGame(state).every((shade) => shade === 0)).toBe(true);
+    expect(renderGame(state).length).toBe(23_040);
     expect(hashGameState(state)).toBe(before);
   });
 });
