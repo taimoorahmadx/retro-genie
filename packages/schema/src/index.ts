@@ -3,9 +3,9 @@
 
 export { type ApplyResult, applyOps } from "./apply";
 export { type EditError, ERROR_CODES, type ErrorCode } from "./errors";
-export { SCHEMA_LIMITS } from "./limits";
-export type { EditOp } from "./ops";
-export type { Recipe } from "./recipe";
+export { FIXED_RANGES, SCHEMA_LIMITS } from "./limits";
+export { type EditOp } from "./ops";
+export { type Recipe } from "./recipe";
 export {
   type EditContext,
   type SizeFns,
