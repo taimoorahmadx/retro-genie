@@ -887,3 +887,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first implementer call stopped after the docs, and its report said it could not run its own step. Re-invoking the implementer with a narrower prompt fixed it. The implementer also left a `LibraryMenu` placeholder in `user-prompt.ts` in place of `AssetLibrary` (task 1.4 owns that type).
 - **Evidence:** commits 3e3ba1c, c422aba, d27ef3d; `docs/kiro/spec-task-runs.md` row for ai-edit-pipeline/1.2
 - **Judge questions:** Q4, Q7
+
+### #084 · 2026-11-17 · Task 1.3 matchPreset (spec ai-edit-pipeline task 1.3)
+- **Surface:** button chat · spec workflow · configured models
+- **Features:** [spec] [bug-caught]
+- **Goal:** Run task 1.3 through the test-first pipeline: preset matcher and the 6-by-4 preset table.
+- **What happened:** Test writer committed e518cbc. The implementer needed FIXED_RANGES from packages/schema, which was not exported. The human approved the export. A schema api-surface test then pinned the export list, and the human approved adding FIXED_RANGES there. A pre-existing schema test rejected the `export type { ... } from` lines in index.ts, and the human chose to rewrite them as `export { type ... }`. Commits 1180cb1 and 9844f0a. Checks: genie vitest 184 of 184, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** Three approval stops in one task, and the schema suite was red on main before this task. The implementer's first attempt also raised a schema contract question that the test writer's spec did not foresee.
+- **Evidence:** commits e518cbc, 1180cb1, 9844f0a; docs/kiro/spec-task-runs.md row for ai-edit-pipeline/1.3
+- **Judge questions:** Q4, Q7

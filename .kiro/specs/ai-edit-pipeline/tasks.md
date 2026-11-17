@@ -32,7 +32,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 3.2, 5.2, 5.3_
 
-- [ ] 1.3 Add `matchPreset` and the preset table tests
+- [x] 1.3 Add `matchPreset` and the preset table tests
   - Goal: six common wishes work on the device with no network.
   - Files: `packages/genie/src/preset-matcher.ts`, `preset-matcher.test.ts`.
   - Content: `matchPreset(wish, recipe)` with normalization, the six presets, the "returns null when nothing changes" rule, and "more coins" as in design C2. Plain example tests, no property id.
