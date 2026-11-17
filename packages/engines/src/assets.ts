@@ -17,6 +17,8 @@ export interface ConvertedAssets {
   readonly soundBank: SoundBank;
   readonly sfxIndexById: Record<string, number>;
   readonly musicIndexById: Record<string, number>;
+  // A preset's index in soundBank.sfx, after the recipe's own sfx assets.
+  readonly presetIndexById: Record<string, number>;
 }
 
 type Asset = ValidRecipe["assets"][number];
@@ -94,7 +96,12 @@ export function convertAssets(recipe: ValidRecipe): ConvertedAssets {
     musicIndexById[asset.id] = i;
   });
 
-  const sfx = [...sfxAssets.map(copySfx), ...distinctPresetIds(recipe).map(presetSfx)];
+  const presetIds = distinctPresetIds(recipe);
+  const presetIndexById: Record<string, number> = {};
+  presetIds.forEach((id, i) => {
+    presetIndexById[id] = sfxAssets.length + i;
+  });
+  const sfx = [...sfxAssets.map(copySfx), ...presetIds.map(presetSfx)];
 
   return {
     tileBank,
@@ -102,5 +109,6 @@ export function convertAssets(recipe: ValidRecipe): ConvertedAssets {
     soundBank: { sfx, music: musicAssets.map(copyMusic) },
     sfxIndexById,
     musicIndexById,
+    presetIndexById,
   };
 }

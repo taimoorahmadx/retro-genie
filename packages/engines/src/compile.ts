@@ -1,10 +1,11 @@
 // Builds the immutable compiled game that every state shares by reference. Task 5.1 added the asset
 // tables; task 5.2 adds the id-resolved tables the rule interpreter reads (counters, entity ids,
-// rules, goals, levels). Later tasks add their own tables.
-// Spec: game-schema-and-template-system, tasks 5.1 and 5.2. Requirements 7.1, 7.12, 7.13, 8.2.
-import { hashBytes, type SoundBank } from "@retrogenie/console";
+// rules, goals, levels); task 5.5 adds the art slot and audio slot tables the scene and rules read.
+// Spec: game-schema-and-template-system, tasks 5.1, 5.2, and 5.5. Requirements 7.1, 7.12, 7.13,
+// 8.2, 12.1, 12.5.
+import { type AudioCommand, hashBytes, type SoundBank } from "@retrogenie/console";
 import type { ValidRecipe } from "@retrogenie/schema";
-import { convertAssets } from "./assets";
+import { type ConvertedAssets, convertAssets } from "./assets";
 
 // Fixed-point positions: 8 pixels per tile, 256 units per pixel (design "Fixed point").
 const PIXELS_PER_TILE = 8;
@@ -67,6 +68,8 @@ export interface CompiledEntityDef {
   readonly role: string;
   // Size in pixels.
   readonly size: number;
+  // Index into CompiledGame.artSlots.
+  readonly artSlot: number;
   readonly gravity: boolean;
   readonly health: number;
   readonly damage: number;
@@ -86,6 +89,8 @@ export interface CompiledLevel {
   readonly height: number;
   // One byte per tile, row-major: 1 when the tile's asset id is in solidTiles.
   readonly solid: Uint8Array;
+  // One byte per tile, row-major: the tile bank index of the tile's asset.
+  readonly tiles: Uint8Array;
 }
 
 // Player settings the movement phase reads. Speeds and strengths are fixed-point units per frame.
@@ -100,6 +105,22 @@ export interface CompiledPlayer {
   readonly projectileSpeed: number;
   // Index into entityDefIds, or -1 when the recipe has no projectile.
   readonly projectileDef: number;
+  // Index into CompiledGame.artSlots.
+  readonly artSlot: number;
+}
+
+// An art slot with its frames resolved to tile bank indices. Each frame is one tile (8 pixels) or
+// four tiles in the order top left, top right, bottom left, bottom right (16 pixels).
+export interface CompiledArtSlot {
+  readonly id: string;
+  readonly frames: readonly (readonly number[])[];
+}
+
+// An audio slot resolved to the console command it plays. `command` is null when the slot's asset
+// is not in the bank, so playing it does nothing.
+export interface CompiledAudioSlot {
+  readonly id: string;
+  readonly command: AudioCommand | null;
 }
 
 export interface CompiledGame {
@@ -110,10 +131,13 @@ export interface CompiledGame {
   readonly flagNames: readonly string[];
   readonly tileBank: Uint8Array;
   readonly soundBank: SoundBank;
+  readonly artSlots: readonly CompiledArtSlot[];
+  readonly audioSlots: readonly CompiledAudioSlot[];
   // Player box size in pixels.
   readonly playerSize: number;
-  // Counter ids and maxima in recipe order. The first counter is the score.
+  // Counter ids, labels, and maxima in recipe order. The first counter is the score.
   readonly counterIds: readonly string[];
+  readonly counterLabels: readonly string[];
   readonly counterMax: readonly number[];
   // Entity definition ids in recipe order. An entity's `def` and an inventory slot are these indices.
   readonly entityDefIds: readonly string[];
@@ -158,17 +182,25 @@ function flagNamesOf(recipe: ValidRecipe): string[] {
   return [...names].sort();
 }
 
-function solidGridOf(level: ValidRecipe["levels"][number]): Uint8Array {
+// The legend maps each map character to a tile asset. Tile ids are checked by the validator, so
+// every legend entry resolves to a bank index.
+function tileGridOf(
+  level: ValidRecipe["levels"][number],
+  tileIndexById: Record<string, number>,
+): { solid: Uint8Array; tiles: Uint8Array } {
   const solidIds = new Set(level.solidTiles);
   const tileOf = new Map(level.legend.map((entry) => [entry.ch, entry.tile]));
-  const grid = new Uint8Array(level.width * level.height);
+  const solid = new Uint8Array(level.width * level.height);
+  const tiles = new Uint8Array(level.width * level.height);
   level.rows.forEach((row, ty) => {
     for (let tx = 0; tx < level.width; tx++) {
       const tile = tileOf.get(row[tx] ?? "");
-      grid[ty * level.width + tx] = tile !== undefined && solidIds.has(tile) ? 1 : 0;
+      const at = ty * level.width + tx;
+      solid[at] = tile !== undefined && solidIds.has(tile) ? 1 : 0;
+      tiles[at] = tile !== undefined ? (tileIndexById[tile] ?? 0) : 0;
     }
   });
-  return grid;
+  return { solid, tiles };
 }
 
 function compileMatch(
@@ -214,6 +246,11 @@ function compileBehavior(
   }
 }
 
+// Art slot ids are checked by the validator, so an entity's or the player's slot always resolves.
+function artSlotIndex(recipe: ValidRecipe, id: string): number {
+  return recipe.artSlots.findIndex((slot) => slot.id === id);
+}
+
 function compileEntityDefs(recipe: ValidRecipe): CompiledEntityDef[] {
   const defIds = recipe.entityDefs.map((def) => def.id);
   return recipe.entityDefs.map((def) =>
@@ -222,6 +259,7 @@ function compileEntityDefs(recipe: ValidRecipe): CompiledEntityDef[] {
       kind: def.kind,
       role: def.role,
       size: def.size,
+      artSlot: artSlotIndex(recipe, def.artSlot),
       gravity: def.gravity,
       health: def.health,
       damage: def.damage,
@@ -237,10 +275,14 @@ function compileEntityDefs(recipe: ValidRecipe): CompiledEntityDef[] {
   );
 }
 
-function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
+function compileLevels(
+  recipe: ValidRecipe,
+  tileIndexById: Record<string, number>,
+): CompiledLevel[] {
   const defIds = recipe.entityDefs.map((def) => def.id);
-  return recipe.levels.map((level) =>
-    Object.freeze({
+  return recipe.levels.map((level) => {
+    const grids = tileGridOf(level, tileIndexById);
+    return Object.freeze({
       startX: level.start.x * PIXELS_PER_TILE * UNITS_PER_PIXEL,
       startY: level.start.y * PIXELS_PER_TILE * UNITS_PER_PIXEL,
       areas: Object.freeze(
@@ -263,9 +305,10 @@ function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
       ),
       width: level.width,
       height: level.height,
-      solid: solidGridOf(level),
-    }),
-  );
+      solid: grids.solid,
+      tiles: grids.tiles,
+    });
+  });
 }
 
 function compilePlayer(recipe: ValidRecipe): CompiledPlayer {
@@ -284,7 +327,41 @@ function compilePlayer(recipe: ValidRecipe): CompiledPlayer {
     dashFrames: p.dashFrames,
     projectileSpeed: p.projectileSpeed,
     projectileDef,
+    artSlot: artSlotIndex(recipe, p.artSlot),
   });
+}
+
+function compileArtSlots(recipe: ValidRecipe, tileIndexById: Record<string, number>) {
+  return Object.freeze(
+    recipe.artSlots.map((slot) =>
+      Object.freeze({
+        id: slot.id,
+        frames: Object.freeze(
+          slot.frames.map((frame) => Object.freeze(frame.map((tile) => tileIndexById[tile] ?? 0))),
+        ),
+      }),
+    ),
+  );
+}
+
+// A slot names either a recipe sound asset or a built-in preset. Sound assets are looked up first,
+// then music, then presets. A slot whose asset is missing from the bank gets no command.
+function compileAudioSlots(recipe: ValidRecipe, assets: ConvertedAssets) {
+  return Object.freeze(
+    recipe.audioSlots.map((slot) => {
+      let command: AudioCommand | null = null;
+      if (slot.asset !== null) {
+        const sfx = assets.sfxIndexById[slot.asset];
+        const music = assets.musicIndexById[slot.asset];
+        if (sfx !== undefined) command = { type: "play_sfx", sfx };
+        else if (music !== undefined) command = { type: "play_music", music };
+      } else if (slot.preset !== null) {
+        const sfx = assets.presetIndexById[slot.preset];
+        if (sfx !== undefined) command = { type: "play_sfx", sfx };
+      }
+      return Object.freeze({ id: slot.id, command: command && Object.freeze(command) });
+    }),
+  );
 }
 
 export function compileRecipe(recipe: ValidRecipe): CompiledGame {
@@ -295,8 +372,11 @@ export function compileRecipe(recipe: ValidRecipe): CompiledGame {
     flagNames: Object.freeze(flagNamesOf(recipe)),
     tileBank: assets.tileBank,
     soundBank: assets.soundBank,
+    artSlots: compileArtSlots(recipe, assets.tileIndexById),
+    audioSlots: compileAudioSlots(recipe, assets),
     playerSize: recipe.player.size,
     counterIds: Object.freeze(recipe.counters.map((counter) => counter.id)),
+    counterLabels: Object.freeze(recipe.counters.map((counter) => counter.label)),
     counterMax: Object.freeze(recipe.counters.map((counter) => counter.max)),
     entityDefIds: Object.freeze(recipe.entityDefs.map((def) => def.id)),
     entityKinds: Object.freeze(recipe.entityDefs.map((def) => def.kind)),
@@ -310,6 +390,6 @@ export function compileRecipe(recipe: ValidRecipe): CompiledGame {
     winGoals: Object.freeze(structuredClone(recipe.winGoals)),
     loseGoals: Object.freeze(structuredClone(recipe.loseGoals)),
     levelIds: Object.freeze(recipe.levels.map((level) => level.id)),
-    levels: Object.freeze(compileLevels(recipe)),
+    levels: Object.freeze(compileLevels(recipe, assets.tileIndexById)),
   });
 }

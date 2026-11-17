@@ -3,7 +3,7 @@
 // entity_destroyed triggers, the entity actions (spawn, destroy, set_velocity, teleport), and the
 // spawner tick (phase 4). Triggers and conditions read a snapshot of the state taken at the start
 // of the phase, so an action's effect is first seen in the next frame and rule order never changes
-// which rules fire. play_sound is added by task 5.5.
+// which rules fire. play_sound queues a console command, which stepGame plays (task 5.5).
 // Spec: game-schema-and-template-system, tasks 5.2 and 5.4. Requirements 8.2 to 8.12, 10.8, 10.9,
 // 11.1, 11.2, 11.6, 11.7.
 import { BUTTON, type ButtonName, fxFloor, rngInt } from "@retrogenie/console";
@@ -489,8 +489,13 @@ function applyAction(
     case "lose":
       if (state.outcome === OUTCOME_NONE) state.outcome = OUTCOME_LOSE;
       return;
+    case "play_sound": {
+      // A slot with no command (its asset is missing from the bank) plays nothing.
+      const slot = state.def.audioSlots.find((candidate) => candidate.id === action.slot);
+      if (slot?.command) state.audioQueue.push({ ...slot.command });
+      return;
+    }
     default:
-      // play_sound is task 5.5.
       return;
   }
 }
