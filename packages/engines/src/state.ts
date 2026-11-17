@@ -8,7 +8,7 @@ import {
   initialAudioState,
   textToGlyphs,
 } from "@retrogenie/console";
-import { ABILITIES, type ValidRecipe } from "@retrogenie/schema";
+import { ABILITIES, ENTITY_KINDS, type ValidRecipe } from "@retrogenie/schema";
 import { type CompiledGame, compileRecipe } from "./compile";
 
 // Bump when the hashed field list changes. Internal: the public API never exports it.
@@ -100,6 +100,19 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
   recipe.player.abilities.forEach((ability) => {
     abilityMask |= 1 << ABILITIES.indexOf(ability);
   });
+  const start = def.levels[0];
+  const inventory = def.startingItems
+    .map((id) => def.entityDefIds.indexOf(id))
+    .filter((index) => index >= 0);
+  // Sized to the recipe up front, so a frame with no rule firing leaves the memory unchanged.
+  // Armed rules and health edges start at 1, as the rule interpreter expects.
+  const memory: TriggerMemory = {
+    armed: recipe.rules.map(() => 1),
+    touchPrev: recipe.rules.map(() => 0),
+    areaPrev: recipe.rules.map(() => 0),
+    hpPositive: recipe.rules.map(() => 1),
+    seenKind: ENTITY_KINDS.map(() => 0),
+  };
   return {
     def,
     frame: 0,
@@ -114,8 +127,8 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
     abilityMask,
     gravity: recipe.world.gravity,
     player: {
-      x: 0,
-      y: 0,
+      x: start?.startX ?? 0,
+      y: start?.startY ?? 0,
       vx: 0,
       vy: 0,
       airJumpUsed: 0,
@@ -126,11 +139,11 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
     },
     entities: [],
     nextIndex: 0,
-    inventory: [],
+    inventory,
     flags: new Uint8Array(def.flagNames.length),
     outcome: 0,
     ruleFires: recipe.rules.map(() => 0),
-    memory: { armed: [], touchPrev: [], areaPrev: [], hpPositive: [], seenKind: [] },
+    memory,
     events: [],
     hudText: "",
     shake: 0,

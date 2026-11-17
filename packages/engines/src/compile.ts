@@ -1,9 +1,30 @@
-// Builds the immutable compiled game that every state shares by reference. Only the tables that
-// task 5.1 reads are here; later tasks add their id-resolved tables.
-// Spec: game-schema-and-template-system, task 5.1. Requirements 7.1, 7.12, 7.13.
+// Builds the immutable compiled game that every state shares by reference. Task 5.1 added the asset
+// tables; task 5.2 adds the id-resolved tables the rule interpreter reads (counters, entity ids,
+// rules, goals, levels). Later tasks add their own tables.
+// Spec: game-schema-and-template-system, tasks 5.1 and 5.2. Requirements 7.1, 7.12, 7.13, 8.2.
 import { hashBytes, type SoundBank } from "@retrogenie/console";
 import type { ValidRecipe } from "@retrogenie/schema";
 import { convertAssets } from "./assets";
+
+// Fixed-point positions: 8 pixels per tile, 256 units per pixel (design "Fixed point").
+const PIXELS_PER_TILE = 8;
+const UNITS_PER_PIXEL = 256;
+
+export interface CompiledArea {
+  readonly id: string;
+  // Tile coordinates, as in the recipe.
+  readonly x: number;
+  readonly y: number;
+  readonly w: number;
+  readonly h: number;
+}
+
+export interface CompiledLevel {
+  // Start position in fixed-point units.
+  readonly startX: number;
+  readonly startY: number;
+  readonly areas: readonly CompiledArea[];
+}
 
 export interface CompiledGame {
   readonly engineVersion: number;
@@ -13,6 +34,21 @@ export interface CompiledGame {
   readonly flagNames: readonly string[];
   readonly tileBank: Uint8Array;
   readonly soundBank: SoundBank;
+  // Player box size in pixels.
+  readonly playerSize: number;
+  // Counter ids and maxima in recipe order. The first counter is the score.
+  readonly counterIds: readonly string[];
+  readonly counterMax: readonly number[];
+  // Entity definition ids in recipe order. An entity's `def` and an inventory slot are these indices.
+  readonly entityDefIds: readonly string[];
+  readonly entityKinds: readonly string[];
+  readonly startingItems: readonly string[];
+  readonly rules: readonly ValidRecipe["rules"][number][];
+  readonly winGoals: readonly ValidRecipe["winGoals"][number][];
+  readonly loseGoals: readonly ValidRecipe["loseGoals"][number][];
+  // Level ids in recipe order. A level's index is its position here.
+  readonly levelIds: readonly string[];
+  readonly levels: readonly CompiledLevel[];
 }
 
 // Object keys are sorted at every level, so the text does not depend on key insertion order.
@@ -39,6 +75,20 @@ function flagNamesOf(recipe: ValidRecipe): string[] {
   return [...names].sort();
 }
 
+function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
+  return recipe.levels.map((level) =>
+    Object.freeze({
+      startX: level.start.x * PIXELS_PER_TILE * UNITS_PER_PIXEL,
+      startY: level.start.y * PIXELS_PER_TILE * UNITS_PER_PIXEL,
+      areas: Object.freeze(
+        level.areas.map((area) =>
+          Object.freeze({ id: area.id, x: area.x, y: area.y, w: area.w, h: area.h }),
+        ),
+      ),
+    }),
+  );
+}
+
 export function compileRecipe(recipe: ValidRecipe): CompiledGame {
   const assets = convertAssets(recipe);
   return Object.freeze({
@@ -47,5 +97,16 @@ export function compileRecipe(recipe: ValidRecipe): CompiledGame {
     flagNames: Object.freeze(flagNamesOf(recipe)),
     tileBank: assets.tileBank,
     soundBank: assets.soundBank,
+    playerSize: recipe.player.size,
+    counterIds: Object.freeze(recipe.counters.map((counter) => counter.id)),
+    counterMax: Object.freeze(recipe.counters.map((counter) => counter.max)),
+    entityDefIds: Object.freeze(recipe.entityDefs.map((def) => def.id)),
+    entityKinds: Object.freeze(recipe.entityDefs.map((def) => def.kind)),
+    startingItems: Object.freeze([...recipe.startingItems]),
+    rules: Object.freeze(structuredClone(recipe.rules)),
+    winGoals: Object.freeze(structuredClone(recipe.winGoals)),
+    loseGoals: Object.freeze(structuredClone(recipe.loseGoals)),
+    levelIds: Object.freeze(recipe.levels.map((level) => level.id)),
+    levels: Object.freeze(compileLevels(recipe)),
   });
 }
