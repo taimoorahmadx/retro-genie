@@ -110,7 +110,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - File `packages/schema/src/ops.prop.test.ts`. Test name starts `GS-P3`. Generators: `arbRecipe`, `arbEditOps`, `arbMalformedOps`, `arbHostile`. 100 runs. Include the empty-list and `compose`-of-valid-recipe cases.
   - Check: passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
   - _Requirements: 5.6, 5.11, 5.12, 5.13, 5.14, 5.16_
-- [ ] 4.7 Add the JSON Schema export
+- [x] 4.7 Add the JSON Schema export
   - Owns `packages/schema`. Add a build script that writes `src/generated/json-schema.json` (the recipe and the op list, from the Zod schemas with `io: "input"`, sorted keys, 2-space indent, LF, one trailing newline, `$schema` named). `src/json-schema.ts` exports the data read from that file and never calls Zod's export. Add the `build:json-schema` script. If the script needs a new dependency, stop and ask.
   - Unit tests: the in-memory output equals the file byte for byte, and a missing or different file fails with a message naming it; two generations are byte-identical; a Zod schema with a construct the export cannot represent makes the script fail naming its path and leaves the file unchanged (test with a throwaway schema); every object in both documents disallows extra properties.
   - Check: `pnpm --filter @retrogenie/schema test` passes and the generated file is committed.

@@ -195,6 +195,18 @@
         "chatSessionId": "sess_27e7a7d6-1437-47a7-a73c-d83fb3aa0002",
         "timestamp": 1794890714872
       }
+    ],
+    "4.7 Add the JSON Schema export": [
+      {
+        "executionId": "cf94b5cd-703d-4ef4-b4f0-2e24a8569004",
+        "chatSessionId": "sess_079ec9ab-0527-41b5-8d69-3daee4d07ab8",
+        "timestamp": 1794890921906
+      },
+      {
+        "executionId": "cf94b5cd-703d-4ef4-b4f0-2e24a8569004",
+        "chatSessionId": "sess_079ec9ab-0527-41b5-8d69-3daee4d07ab8",
+        "timestamp": 1794892129136
+      }
     ]
   }
 }
