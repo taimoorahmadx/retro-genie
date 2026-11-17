@@ -156,7 +156,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - _Requirements: 8.2, 8.3_
 
 ### 6. Seeds and wrap-up
-- [ ] 6.1 Author the four seed recipes and the health test
+- [x] 6.1 Author the four seed recipes and the health test
   - Owns `templates/` and `tests/`. Write `templates/haunted-forest-runner.json`, `crypt-crawler.json`, `falling-pumpkins.json`, and `cat-pizza-race.json` as in design "Seed recipes", each with a `templateId` equal to its file name, the default palette, and no more than 16 tile assets. Write `tests/seeds.test.ts`: for every `templates/*.json` check valid JSON, `validateRecipe` ok with the stand-in size functions, `templateId` equals the file name, `createGame` boots, 600 frames under three input logs (none, Right held, a fixed pseudo-random log) without a throw, equal hashes on every frame over two runs, and more than one shade in the first rendered frame; a failure names the file. Add one row per seed to `templates/PLAYTESTS.md` with the verdict `pending` and update `templates/README.md`.
   - Check: `pnpm --filter tests test` passes and `pnpm lint` passes. Human play tests stay open.
   - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6_

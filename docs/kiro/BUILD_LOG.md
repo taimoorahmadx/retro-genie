@@ -781,3 +781,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 
 - Spec game-schema-and-template-system task 5.7 (GS-P5): property test found spawns outside the level; human chose phase 7 removal with no entity_destroyed event; fix f3a736c, PASSED, 1 implementation attempt.
 - Spec game-schema-and-template-system task 5.8 (GS-P6): rule order never changes which rules fire; test passed against the existing engine with no source change, 1 implementation attempt, PASSED.
+- Spec game-schema-and-template-system task 6.1 (seed recipes and health test): test writer committed tests/seeds.test.ts (b2d0187) after a human decision to re-export SCHEMA_LIMITS from @retrogenie/schema (option 1). Implementer committed the re-export and four seed recipes (f82e36d), 1 attempt, PASSED. tests 34 of 34, lint exit 0. Human play tests remain open in templates/PLAYTESTS.md.
