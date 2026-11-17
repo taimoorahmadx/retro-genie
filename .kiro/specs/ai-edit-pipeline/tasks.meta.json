@@ -36,6 +36,28 @@
         "chatSessionId": "sess_2a580834-b8d4-449b-afc5-195b9d1d7378",
         "timestamp": 1794939912323
       }
+    ],
+    "1.4 Add the asset library, Compact_Compose, `expandCompose`, carry-over, and the reply JSON Schema": [
+      {
+        "executionId": "43bcad55-b656-41d7-ac5f-09f36fd2dc4d",
+        "chatSessionId": "sess_f142bb4d-d697-42ee-bfda-51546f2a13cf",
+        "timestamp": 1794940102154
+      },
+      {
+        "executionId": "43bcad55-b656-41d7-ac5f-09f36fd2dc4d",
+        "chatSessionId": "sess_f142bb4d-d697-42ee-bfda-51546f2a13cf",
+        "timestamp": 1794941051964
+      },
+      {
+        "executionId": "50875d54-fdcc-46ad-ac89-647f42201fec",
+        "chatSessionId": "sess_f142bb4d-d697-42ee-bfda-51546f2a13cf",
+        "timestamp": 1794946282179
+      },
+      {
+        "executionId": "50875d54-fdcc-46ad-ac89-647f42201fec",
+        "chatSessionId": "sess_f142bb4d-d697-42ee-bfda-51546f2a13cf",
+        "timestamp": 1794946287027
+      }
     ]
   }
 }

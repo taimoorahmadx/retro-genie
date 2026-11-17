@@ -40,7 +40,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.6_
 
-- [ ] 1.4 Add the asset library, Compact_Compose, `expandCompose`, carry-over, and the reply JSON Schema
+- [x] 1.4 Add the asset library, Compact_Compose, `expandCompose`, carry-over, and the reply JSON Schema
   - Goal: the model can name library ids for a whole game, and the pipeline expands them into one valid `compose` op.
   - Files: `packages/genie/src/asset-library.ts`, `compact-compose.ts`, `carry-over.ts`, `genie-response.ts` (adds `replyJsonSchema`), `scripts/build-generated.ts` (library half), committed `generated/asset-library.json`, test helper `src/test-helpers/to-compact.ts` (not exported from `index.ts`), the section "Composing a whole game" in `.kiro/steering/ai-edit-rules.md`, and tests `asset-library.test.ts`, `compact-compose.test.ts`, `carry-over.test.ts`.
   - Content: design C3 (`replyJsonSchema` with variants per level), C4 (`createAssetLibrary`, `libraryMenu`, `CompactRecipeShell`, `expandCompose`, `compactJsonSchema`), and C5 (`carryOver`, `CARRIED_OPS`). Example tests only, no property id.
