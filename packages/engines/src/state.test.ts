@@ -388,8 +388,16 @@ describe("stepGame: the input phase", () => {
   it("advances frame and levelFrame, shifts the masks, and leaves the rest equal", () => {
     const before = quietFresh(4);
     const { state } = stepGame(before, BUTTON.left | BUTTON.b);
-    expect(state).toEqual({
-      ...before,
+    expect(state.frame).toBe(1);
+    expect(state.levelFrame).toBe(1);
+    expect(state.prevButtons).toBe(0);
+    expect(state.buttons).toBe(BUTTON.left | BUTTON.b);
+    // The player body (x, y, vx, vy, facing, and the movement timers) moves since task 5.3.
+    // Every other field must still equal the state before the step.
+    const { player: _afterPlayer, ...afterRest } = state;
+    const { player: _beforePlayer, ...beforeRest } = before;
+    expect(afterRest).toEqual({
+      ...beforeRest,
       frame: 1,
       levelFrame: 1,
       prevButtons: 0,
