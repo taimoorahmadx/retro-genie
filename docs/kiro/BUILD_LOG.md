@@ -800,3 +800,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first proposal listed the cartridge phase last but the web shell needed it for the shelf and QR, and `spec-conventions.md` lists spec 4 as depending on spec 3. Both are resolved in the roadmap (hook-ups per phase, stand-in size functions until the cartridge ships). The proposal also said `#cartridge=` and a link without a database, while D-27 says `#c=` and D-45 says the QR encodes a short link. That is left as an open point with a measure-first recommendation, not decided silently. Credit caps per phase are estimates; each phase entry must record the actual spend.
 - **Evidence:** `docs/deferred.md` (section "Execution roadmap after specs 1 and 2"), `docs/decisions.md` (D-86), `.kiro/steering/model-routing.md` (section "Credit plan (2026-11-17, D-86)").
 - **Judge questions:** Q4 Q5
+
+### #074 · 2026-11-17 · Phase 1 web shell (vibe-coded)
+- **Surface:** Kiro IDE · vibe (chat, no workflow) · Sonnet 5.5
+- **Features:** [vibe]
+- **Goal:** Build the Phase 1 web shell in `apps/web`: seed games on a canvas, touch input, and Web Audio.
+- **What happened:** Items 0–4: added `apps/web` (`@retrogenie/web`, exact pins react/react-dom 19.3.1, vite 8.3.8, plugin-react 6.3.0, plus @types/react and @types/react-dom). Files: `seed-catalog.ts` (`import.meta.glob` of `templates/*.json` through `validateRecipe`), `game-host.ts` (60 Hz accumulator, max 5 steps per advance, `stepGame` and `renderGame`), `display.tsx` (160 × 144 canvas, `toRgba` with the skin palette), `controls.tsx` and `input-source.ts` (pointer-captured D-pad and A/B on the console input latch, plus keyboard). Then `audio-synth.ts`: Tap to Start overlay that unlocks the `AudioContext`, pulse 1 and 2 as duty-cycle `PeriodicWave` oscillators, a 32-step wave table, a noise buffer with a long and a short mode, and a Sound on/off toggle. `game-host.ts` now passes each frame's `AudioEvent`s to the synth. `typecheck`, `lint`, and the `apps/web` tests pass.
+- **Went wrong / surprised us:** One test failed on float drift (3 × 1000/60 ms yields 2 frames, not 3), so the test uses 3.01 frames. The audio nodes cannot run in Node, so only the pure helpers (pitch to Hz, pulse and wave-table coefficients) have tests. Audio is not yet heard on a real phone. While editing this log, a `sed` command blanked several older "Time (optional)" lines. It was caught in the diff and reverted with `git checkout` before the commit.
+- **Evidence:** `apps/web/src/`, `apps/web/src/game-host.test.ts`, `apps/web/src/audio-synth.test.ts`.
+- **Time (optional):** 5 credits spent on items 0–4 (the audio slice is not counted in that figure).
+- **Judge questions:** Q4
