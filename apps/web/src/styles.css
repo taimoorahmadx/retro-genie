@@ -3,6 +3,16 @@
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+:root {
+  --ink: #1c1028;
+  --plastic-hi: #3a2b52;
+  --plastic: #2b2040;
+  --plastic-lo: #1d1530;
+  --bezel: #4b3a68;
+  --accent: #a48ac6;
+  --paper: #e8def2;
 }
 html,
 body,
@@ -11,29 +21,118 @@ body,
   margin: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: #1c1028;
-  color: #e8def2;
+  background: #120b1c;
+  color: var(--paper);
   font-family: system-ui, sans-serif;
 }
+
+/* ----- the console body ----- */
 .handheld {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
-  max-width: 480px;
+  gap: clamp(8px, 1.6dvh, 16px);
+  width: min(100%, 420px);
   height: 100%;
   margin: 0 auto;
-  padding: 12px;
+  padding: 14px 14px 58px;
+  border-radius: 18px 18px 56px 56px;
+  background:
+    /* A faint woven grain, like moulded plastic. */
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.015) 0 2px, transparent 2px 4px),
+    linear-gradient(160deg, var(--plastic-hi), var(--plastic) 45%, var(--plastic-lo));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -6px 12px rgba(0, 0, 0, 0.45),
+    0 18px 40px rgba(0, 0, 0, 0.7);
+}
+
+/* ----- lens, power light, screen ----- */
+.lens {
+  width: 100%;
+  padding: 8px 14px 10px;
+  border-radius: 14px 14px 44px 14px;
+  background: linear-gradient(180deg, #54417a, var(--bezel));
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.14),
+    inset 0 -3px 6px rgba(0, 0, 0, 0.4),
+    0 3px 0 #120b1c;
+  text-align: center;
+}
+.lens-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 14px;
+  margin-bottom: 4px;
+}
+.led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff9a9a, #e0242b 60%, #8a0f14);
+  box-shadow:
+    0 0 6px 1px rgba(255, 60, 60, 0.75),
+    0 0 12px 3px rgba(255, 60, 60, 0.35);
+  animation: led-glow 3s ease-in-out infinite;
+}
+@keyframes led-glow {
+  50% {
+    box-shadow:
+      0 0 4px 1px rgba(255, 60, 60, 0.5),
+      0 0 8px 2px rgba(255, 60, 60, 0.2);
+  }
+}
+.led-label {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(232, 222, 242, 0.6);
 }
 .screen-frame {
   position: relative;
-  /* Never wider than the column, never taller than 45% of the viewport. */
-  width: min(100%, calc(45vh * 160 / 144));
+  /* Never wider than the lens, never taller than 40% of the viewport. */
+  width: min(100%, calc(40dvh * 160 / 144));
   aspect-ratio: 160 / 144;
+  margin: 0 auto;
   background: #000;
-  border: 6px solid #5a4078;
+  border: 6px solid #120b1c;
   border-radius: 8px;
   box-sizing: content-box;
+  box-shadow:
+    inset 0 0 12px rgba(0, 0, 0, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.screen-frame.shake {
+  animation: screen-shake 0.35s linear;
+}
+@keyframes screen-shake {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  15% {
+    transform: translate(-5px, 2px);
+  }
+  30% {
+    transform: translate(4px, -3px);
+  }
+  45% {
+    transform: translate(-3px, 3px);
+  }
+  60% {
+    transform: translate(3px, -1px);
+  }
+  80% {
+    transform: translate(-1px, 1px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-frame.shake,
+  .led {
+    animation: none;
+  }
 }
 .screen {
   display: block;
@@ -65,54 +164,303 @@ body,
       rgba(20, 32, 20, 0.14) calc(100% / 160)
     );
 }
+.cart-title {
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+/* ----- win, lose, and pause banners ----- */
+.banner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(20, 32, 20, 0.72);
+  font-family: ui-monospace, "Courier New", monospace;
+  text-transform: uppercase;
+}
+.banner-title {
+  margin: 0;
+  font-size: clamp(18px, 6.5vw, 28px);
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #d8e8b0;
+  /* Stacked hard shadows make the lettering look like blocky pixels. */
+  text-shadow:
+    2px 2px 0 #3e5c3e,
+    4px 4px 0 #142014;
+}
+.banner-win .banner-title {
+  animation: banner-bob 1s steps(2) infinite;
+}
+.banner-lose .banner-title {
+  color: #f6b4a8;
+  text-shadow:
+    2px 2px 0 #7c3a2a,
+    4px 4px 0 #201010;
+}
+@keyframes banner-bob {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+.banner-hint {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: #8caa6a;
+}
+.banner-button {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 3px solid #142014;
+  border-radius: 4px;
+  background: #d8e8b0;
+  color: #142014;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 0 #3e5c3e;
+}
+.banner-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #3e5c3e;
+}
+@media (prefers-reduced-motion: reduce) {
+  .banner-win .banner-title {
+    animation: none;
+  }
+}
+
+/* ----- controls ----- */
 .controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(6px, 1.4dvh, 14px);
+  width: 100%;
+  touch-action: none;
+}
+.pad-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  touch-action: none;
+  padding: 0 4px;
+}
+
+/* D-pad: a plus-shaped key with arrows and a thumb cup. */
+.dpad-shadow {
+  filter: drop-shadow(0 3px 0 #120b1c) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
 }
 .dpad {
+  position: relative;
+  width: clamp(104px, 17dvh, 132px);
+  aspect-ratio: 1;
   margin: 0;
   padding: 0;
   border: 0;
   min-width: 0;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: #5a4078;
   touch-action: none;
+  background: linear-gradient(145deg, #5a4780, #382a52 60%, #2e2244);
+  /* The plus shape. Touches outside the arms do not reach the pad. */
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
 }
-.actions {
+.arrow {
+  position: absolute;
+  font-size: 13px;
+  line-height: 1;
+  color: rgba(20, 12, 32, 0.7);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
+  pointer-events: none;
+}
+.arrow-up {
+  top: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.arrow-down {
+  bottom: 9%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.arrow-left {
+  left: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.arrow-right {
+  right: 9%;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.dpad[data-v="up"] .arrow-up,
+.dpad[data-v="down"] .arrow-down,
+.dpad[data-h="left"] .arrow-left,
+.dpad[data-h="right"] .arrow-right {
+  color: var(--accent);
+  text-shadow: 0 0 6px var(--accent);
+}
+.dpad-cup {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 32%;
+  height: 32%;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle at 60% 65%, #4a3a68, #231a35);
+  box-shadow:
+    inset 0 3px 5px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.1);
+  pointer-events: none;
+}
+
+/* A and B sit in a pill-shaped well tilted 25 degrees, as on the real handheld. */
+.ab-well {
   display: flex;
-  gap: 16px;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 999px;
+  transform: rotate(-25deg);
+  background: linear-gradient(180deg, #1a1226, #2a2040);
+  box-shadow:
+    inset 0 4px 8px rgba(0, 0, 0, 0.65),
+    0 1px 0 rgba(255, 255, 255, 0.09);
 }
 .action {
-  width: 72px;
-  height: 72px;
+  width: clamp(50px, 8.2dvh, 62px);
+  height: clamp(50px, 8.2dvh, 62px);
   border: 0;
   border-radius: 50%;
-  background: #a48ac6;
-  color: #1c1028;
-  font-size: 24px;
-  font-weight: bold;
+  background: radial-gradient(circle at 35% 28%, #8b6fb5, #5a437f 55%, #46335f);
+  color: rgba(20, 12, 32, 0.75);
+  font-size: 20px;
+  font-weight: 800;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
   touch-action: none;
+  box-shadow:
+    0 5px 0 #170f24,
+    0 8px 8px rgba(0, 0, 0, 0.55),
+    inset 0 2px 2px rgba(255, 255, 255, 0.3);
+  transition:
+    transform 50ms,
+    box-shadow 50ms;
 }
+.action:active {
+  transform: translateY(4px);
+  box-shadow:
+    0 1px 0 #170f24,
+    0 2px 3px rgba(0, 0, 0, 0.5),
+    inset 0 3px 5px rgba(0, 0, 0, 0.35);
+}
+
+/* Select and Start: slanted rubber pills with labels below. */
+.meta-row {
+  display: flex;
+  gap: 28px;
+}
+.pill-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+.pill {
+  width: 54px;
+  height: 17px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  transform: rotate(-25deg);
+  background: linear-gradient(180deg, #5a4780, #3b2c57);
+  touch-action: none;
+  box-shadow:
+    0 3px 0 #170f24,
+    0 4px 5px rgba(0, 0, 0, 0.5),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25);
+}
+.pill:active {
+  transform: rotate(-25deg) translateY(2px);
+  box-shadow:
+    0 1px 0 #170f24,
+    inset 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+.pill-label {
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(232, 222, 242, 0.55);
+}
+
+/* ----- speaker grille ----- */
+.grille {
+  position: absolute;
+  right: 26px;
+  bottom: 16px;
+  width: 58px;
+  height: 34px;
+  transform: rotate(-30deg);
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    90deg,
+    #120b1c 0 4px,
+    rgba(255, 255, 255, 0.08) 4px 5px,
+    transparent 5px 10px
+  );
+  border-radius: 6px;
+}
+
+/* ----- game picker ----- */
 .picker {
   display: flex;
-  gap: 8px;
+  gap: 6px;
+  width: 100%;
+  padding-right: 64px;
 }
 .picker select,
 .picker button {
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 16px;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: #1d1530;
+  color: var(--paper);
+  font-size: 14px;
 }
+.picker select {
+  flex: 1;
+  min-width: 0;
+}
+.picker button[aria-pressed="true"] {
+  color: rgba(232, 222, 242, 0.5);
+}
+
+/* ----- start and empty screens ----- */
 .empty {
   padding: 24px;
   text-align: center;
 }
-
 .start {
   display: flex;
   height: 100%;
@@ -120,8 +468,20 @@ body,
 .start-button {
   flex: 1;
   border: 0;
-  background: #1c1028;
-  color: #e8def2;
+  background: radial-gradient(circle at 50% 40%, #2b2040, #120b1c);
+  color: var(--paper);
   font-size: 28px;
   font-weight: bold;
+  letter-spacing: 0.05em;
+  animation: tap-pulse 1.6s ease-in-out infinite;
+}
+@keyframes tap-pulse {
+  50% {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .start-button {
+    animation: none;
+  }
 }

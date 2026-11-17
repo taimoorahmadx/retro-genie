@@ -15,6 +15,7 @@ export function App() {
   // Browsers, iOS above all, start audio only after a tap.
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [paused, setPaused] = useState(false);
   const [seedId, setSeedId] = useState(catalog.seeds[0]?.id ?? "");
   // Picking the same game again restarts it.
   const [round, setRound] = useState(0);
@@ -26,6 +27,9 @@ export function App() {
     [seed, round],
   );
 
+  // A new or restarted game starts running, whatever the last one was doing.
+  useEffect(() => setPaused(false), [host]);
+
   // A new or restarted game must not inherit the last game's sound.
   useEffect(() => synth.silence(), [synth, host]);
 
@@ -34,6 +38,11 @@ export function App() {
       const button = buttonForKeyCode(e.code);
       if (!button) return;
       e.preventDefault();
+      // Start belongs to the host: it pauses and never reaches the game.
+      if (button === "start") {
+        if (e.type === "keydown" && !e.repeat) setPaused((p) => !p);
+        return;
+      }
       if (e.type === "keydown") input.press(`key:${e.code}`, button);
       else input.release(`key:${e.code}`);
     };
@@ -76,8 +85,16 @@ export function App() {
 
   return (
     <main className="handheld">
-      <Display host={host} input={input} synth={synth} paletteId={seed.recipe.skin.palette} />
-      <Controls input={input} />
+      <Display
+        host={host}
+        input={input}
+        synth={synth}
+        paletteId={seed.recipe.skin.palette}
+        title={seed.title}
+        paused={paused}
+        onRestart={() => setRound((r) => r + 1)}
+      />
+      <Controls input={input} onStart={() => setPaused((p) => !p)} />
       <div className="picker">
         <select value={seedId} onChange={(e) => setSeedId(e.target.value)} aria-label="Game">
           {catalog.seeds.map((s) => (
@@ -93,6 +110,7 @@ export function App() {
           {muted ? "Sound off" : "Sound on"}
         </button>
       </div>
+      <div className="grille" aria-hidden="true" />
     </main>
   );
 }

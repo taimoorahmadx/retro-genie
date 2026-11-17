@@ -828,3 +828,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Index 0 is transparent in sprites, so the sky had to be shade 1 for the dark hero and the 0-shade moon to read. The tree canopy came out as a fairly flat dark blob and could use another pass. The overlay is not yet checked on a real phone, and the credits spent were not measured.
 - **Evidence:** `templates/haunted-forest-runner.json`, `apps/web/src/display.tsx`, `apps/web/src/styles.css`. Screenshot needed: the web shell with the overlay on a phone.
 - **Judge questions:** Q4
+
+### #077 · 2026-11-17 · Handheld chassis, end banners, and a 100-tile Haunted Forest
+- **Surface:** Kiro IDE · vibe (chat, no workflow) · Sonnet 5.5. The brief came from a Gemini-written prompt plus the reference image `ideation/ui stuff/01-mobile-studio-play.jpg`.
+- **Features:** [vibe]
+- **Goal:** Make the web shell look like a physical handheld, add win, lose, and pause banners, and lengthen the Haunted Forest level.
+- **What happened:** `styles.css` was rewritten: plastic body with a woven grain, purple lens with a red POWER light, a plus-shaped D-pad (clip-path, arrows that light up, thumb cup), A and B in a 25° tilted well with pressable 3D buttons, slanted Select and Start pills, a diagonal speaker grille, and a screen-shake animation (off under reduced motion). `display.tsx` shows "You escaped!" with Play Again, "Game over" with Try Again, and Paused; it shakes the screen when health drops. Start now pauses (it is host-reserved and never reaches the game); Select goes to the game. The level grew from 40 to 100 tiles: four pits, five goblins, 18 coins, more floating platforms, trees, and clouds. I looked at the result in headless Chromium at 390 × 780: the chassis and the Game Over banner render correctly. `pnpm --filter @retrogenie/web test`, `pnpm --filter tests test`, typecheck, lint, and `vite build` pass.
+- **Went wrong / surprised us:** At walking speed the level is only about 17 seconds of straight running (100 tiles at 1 px per frame). A real one-minute run depends on the pits, enemies, and coin detours. The win banner and the Start pause were not exercised in the browser, and nothing was tried on a real phone. Credits spent were not measured.
+- **Evidence:** `apps/web/src/{styles.css,controls.tsx,display.tsx,app.tsx}`, `templates/haunted-forest-runner.json`. Screenshot needed: the phone view with the Game Over banner.
+- **Judge questions:** Q4

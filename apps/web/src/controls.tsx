@@ -1,7 +1,7 @@
-// On-screen D-pad, A and B. Each pointer is captured on pointerdown, so a thumb that slides off
-// a button keeps it held until lifted, and several fingers work at once.
+// On-screen D-pad, A, B, Select and Start. Each pointer is captured on pointerdown, so a thumb
+// that slides off a button keeps it held until lifted, and several fingers work at once.
 import type { ButtonName } from "@retrogenie/console";
-import type { PointerEvent } from "react";
+import type { PointerEvent, ReactNode } from "react";
 import type { InputSource } from "./input-source";
 
 // Centre fraction of the D-pad where no direction registers.
@@ -20,6 +20,7 @@ function padDirections(
 
 function DPad({ input }: { input: InputSource }) {
   // One pointer drives two sources, so a diagonal holds a horizontal and a vertical button.
+  // The data attributes only light up the arrows. They never feed the game.
   const update = (e: PointerEvent<HTMLFieldSetElement>) => {
     const [h, v] = padDirections(e);
     const hKey = `${e.pointerId}:h`;
@@ -28,44 +29,61 @@ function DPad({ input }: { input: InputSource }) {
     else input.release(hKey);
     if (v) input.press(vKey, v);
     else input.release(vKey);
+    e.currentTarget.dataset.h = h ?? "";
+    e.currentTarget.dataset.v = v ?? "";
   };
   const end = (e: PointerEvent<HTMLFieldSetElement>) => {
     input.release(`${e.pointerId}:h`);
     input.release(`${e.pointerId}:v`);
+    e.currentTarget.dataset.h = "";
+    e.currentTarget.dataset.v = "";
   };
   return (
-    <fieldset
-      className="dpad"
-      aria-label="Directions"
-      onPointerDown={(e) => {
-        e.preventDefault();
-        e.currentTarget.setPointerCapture(e.pointerId);
-        update(e);
-      }}
-      onPointerMove={(e) => {
-        if (e.currentTarget.hasPointerCapture(e.pointerId)) update(e);
-      }}
-      onPointerUp={end}
-      onPointerCancel={end}
-      onLostPointerCapture={end}
-    />
+    // The wrapper carries the shadow, because a clip-path on the fieldset would cut it off.
+    <div className="dpad-shadow">
+      <fieldset
+        className="dpad"
+        aria-label="Directions"
+        onPointerDown={(e) => {
+          e.preventDefault();
+          e.currentTarget.setPointerCapture(e.pointerId);
+          update(e);
+        }}
+        onPointerMove={(e) => {
+          if (e.currentTarget.hasPointerCapture(e.pointerId)) update(e);
+        }}
+        onPointerUp={end}
+        onPointerCancel={end}
+        onLostPointerCapture={end}
+      >
+        <span className="arrow arrow-up">▲</span>
+        <span className="arrow arrow-down">▼</span>
+        <span className="arrow arrow-left">◄</span>
+        <span className="arrow arrow-right">►</span>
+        <span className="dpad-cup" />
+      </fieldset>
+    </div>
   );
 }
 
-function ActionButton({
+function HoldButton({
   input,
   button,
   label,
+  className,
+  children,
 }: {
   input: InputSource;
   button: ButtonName;
   label: string;
+  className: string;
+  children?: ReactNode;
 }) {
   const end = (e: PointerEvent<HTMLButtonElement>) => input.release(`${e.pointerId}`);
   return (
     <button
       type="button"
-      className="action"
+      className={className}
       aria-label={label}
       onPointerDown={(e) => {
         e.preventDefault();
@@ -76,18 +94,48 @@ function ActionButton({
       onPointerCancel={end}
       onLostPointerCapture={end}
     >
-      {label}
+      {children}
     </button>
   );
 }
 
-export function Controls({ input }: { input: InputSource }) {
+interface ControlsProps {
+  input: InputSource;
+  // Start is the host's: it pauses the game and never reaches the simulation.
+  onStart: () => void;
+}
+
+export function Controls({ input, onStart }: ControlsProps) {
   return (
     <div className="controls">
-      <DPad input={input} />
-      <div className="actions">
-        <ActionButton input={input} button="b" label="B" />
-        <ActionButton input={input} button="a" label="A" />
+      <div className="pad-row">
+        <DPad input={input} />
+        <div className="ab-well">
+          <HoldButton input={input} button="b" label="B" className="action">
+            B
+          </HoldButton>
+          <HoldButton input={input} button="a" label="A" className="action">
+            A
+          </HoldButton>
+        </div>
+      </div>
+      <div className="meta-row">
+        <div className="pill-wrap">
+          <HoldButton input={input} button="select" label="Select" className="pill" />
+          <span className="pill-label">Select</span>
+        </div>
+        <div className="pill-wrap">
+          <button
+            type="button"
+            className="pill"
+            aria-label="Start"
+            onPointerDown={(e) => {
+              e.preventDefault();
+              onStart();
+            }}
+          />
+          <span className="pill-label">Start</span>
+        </div>
       </div>
     </div>
   );
