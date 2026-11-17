@@ -2,6 +2,7 @@
 // on purpose. Later tasks add the JSON Schema export.
 export { type ApplyResult, applyOps } from "./apply";
 export { type EditError, ERROR_CODES, type ErrorCode } from "./errors";
+export { SCHEMA_LIMITS } from "./limits";
 export {
   type EditContext,
   type SizeFns,

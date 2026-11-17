@@ -10,3 +10,7 @@ Content review: original names, art, and sound (no Nintendo names, characters, o
 
 | Template id | Date (YYYY-MM-DD) | Tester | Verdict (ship, fix, cut) | Fun checklist notes | Content review (pass or fail) |
 |---|---|---|---|---|---|
+| haunted-forest-runner |  |  | pending |  |  |
+| crypt-crawler |  |  | pending |  |  |
+| falling-pumpkins |  |  | pending |  |  |
+| cat-pizza-race |  |  | pending |  |  |
