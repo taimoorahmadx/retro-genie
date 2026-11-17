@@ -42,5 +42,10 @@ export function Display({ host, input, synth, paletteId }: DisplayProps) {
     return () => cancelAnimationFrame(frame);
   }, [host, input, synth, paletteId]);
 
-  return <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />;
+  return (
+    <div className="screen-frame">
+      <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
+      <div className="lcd-grid" aria-hidden="true" />
+    </div>
+  );
 }

@@ -819,3 +819,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Spec 2 and its 431 engine tests were green with this gap, because no test required placements to appear in play. The first web-shell pass was also reported as "works" while the world was empty. Whether sound now plays is still unconfirmed on a device.
 - **Evidence:** `packages/engines/src/compile.ts`, `state.ts`, `rules.ts`, `state.test.ts` ("createGame: level placements").
 - **Judge questions:** Q4 Q7
+
+### #076 · 2026-11-17 · Haunted Forest art upgrade and LCD overlay
+- **Surface:** Kiro IDE · vibe (chat, no workflow) · Sonnet 5.5
+- **Features:** [vibe]
+- **Goal:** Replace the placeholder art in `templates/haunted-forest-runner.json` and add a Game Boy-style LCD overlay to the web screen.
+- **What happened:** The hero is now 16 × 16 (four tiles per frame, two run frames, `player.size` 16). Added a goblin with fangs, a two-frame spinning coin, a crescent moon, clouds, star tiles, gnarly tree canopies with trunks, a grass-fringed ground top, cobblestone, and a moss-fringed platform. The level layout was redone so a 16 px hero fits (start y 13, floating platforms on row 12, exit area on a raised platform). In `apps/web`, `display.tsx` wraps the canvas with a `.lcd-grid` overlay (two `repeating-linear-gradient` layers, one cell per console pixel) and a faint `drop-shadow`. `image-rendering: pixelated` stays on. A temporary headless render (removed before commit) was used to look at the frame. `pnpm --filter tests test` (34 tests, including the template health runs), `pnpm --filter @retrogenie/web test`, typecheck, lint, and `vite build` pass.
+- **Went wrong / surprised us:** Index 0 is transparent in sprites, so the sky had to be shade 1 for the dark hero and the 0-shade moon to read. The tree canopy came out as a fairly flat dark blob and could use another pass. The overlay is not yet checked on a real phone, and the credits spent were not measured.
+- **Evidence:** `templates/haunted-forest-runner.json`, `apps/web/src/display.tsx`, `apps/web/src/styles.css`. Screenshot needed: the web shell with the overlay on a phone.
+- **Judge questions:** Q4
