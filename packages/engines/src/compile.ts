@@ -78,12 +78,21 @@ export interface CompiledEntityDef {
   readonly behaviors: readonly CompiledBehavior[];
 }
 
+// An entity placed in a level, with its position in fixed-point units.
+export interface CompiledPlacement {
+  // Index into entityDefIds.
+  readonly def: number;
+  readonly x: number;
+  readonly y: number;
+}
 export interface CompiledLevel {
   // Start position in fixed-point units.
   readonly startX: number;
   readonly startY: number;
   readonly areas: readonly CompiledArea[];
   readonly spawners: readonly CompiledSpawner[];
+  // In recipe order, so spawn indices are the same on every device.
+  readonly placements: readonly CompiledPlacement[];
   // Size in tiles.
   readonly width: number;
   readonly height: number;
@@ -300,6 +309,15 @@ function compileLevels(
             y: spawner.y,
             spreadX: spawner.spreadX,
             maxAlive: spawner.maxAlive,
+          }),
+        ),
+      ),
+      placements: Object.freeze(
+        level.placements.map((placement) =>
+          Object.freeze({
+            def: defIds.indexOf(placement.def),
+            x: placement.x * PIXELS_PER_TILE * UNITS_PER_PIXEL,
+            y: placement.y * PIXELS_PER_TILE * UNITS_PER_PIXEL,
           }),
         ),
       ),

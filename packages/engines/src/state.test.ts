@@ -213,12 +213,16 @@ const asValid = (raw: Raw): ValidRecipe => raw as unknown as ValidRecipe;
 const isU32 = (n: number): boolean => Number.isInteger(n) && n >= 0 && n <= 4_294_967_295;
 const fresh = (seed = 1): GameState => createGame(asValid(makeRaw()), seed);
 
-// A copy whose rules never fire within the frames these tests step, so the input-only
-// contract of the frame loop can be checked without rule effects.
+// A copy whose rules never fire and whose levels place no entities within the frames these tests
+// step, so the input-only contract of the frame loop can be checked without rule or entity effects.
 const QUIET_TRIGGER = { type: "timer", frames: 1000, repeat: false } as const;
 const quietRaw = (): Raw => {
   const raw = makeRaw();
-  return { ...raw, rules: raw.rules.map((r) => ({ ...r, trigger: QUIET_TRIGGER })) } as Raw;
+  return {
+    ...raw,
+    rules: raw.rules.map((r) => ({ ...r, trigger: QUIET_TRIGGER })),
+    levels: raw.levels.map((level) => ({ ...level, placements: [] })),
+  } as Raw;
 };
 const quietFresh = (seed = 1): GameState => createGame(asValid(quietRaw()), seed);
 
@@ -255,6 +259,18 @@ describe("createGame: initial state", () => {
   });
 });
 
+describe("createGame: level placements", () => {
+  it("creates one entity per placement of the first level, at its tile position", () => {
+    const state = fresh();
+    expect(state.entities).toHaveLength(1);
+    const coin = state.entities[0];
+    expect(coin?.index).toBe(0);
+    expect(coin?.x).toBe(3 * 8 * 256);
+    expect(coin?.y).toBe(1 * 8 * 256);
+    expect(coin?.hp).toBe(state.def.entityDefs[coin?.def ?? 0]?.health);
+    expect(state.nextIndex).toBe(1);
+  });
+});
 describe("createGame: seed reduction", () => {
   it.each([
     [0, 0],
@@ -511,6 +527,7 @@ describe("any valid recipe", () => {
           const recipe = {
             ...generated,
             rules: generated.rules.map((r) => ({ ...r, trigger: QUIET_TRIGGER })),
+            levels: generated.levels.map((level) => ({ ...level, placements: [] })),
           } as unknown as ValidRecipe;
           const state = createGame(recipe, seed);
           expect(state.counters).toEqual(recipe.counters.map((c) => c.start));

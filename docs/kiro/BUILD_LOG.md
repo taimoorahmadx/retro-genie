@@ -810,3 +810,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `apps/web/src/`, `apps/web/src/game-host.test.ts`, `apps/web/src/audio-synth.test.ts`.
 - **Time (optional):** 5 credits spent on items 0–4 (the audio slice is not counted in that figure).
 - **Judge questions:** Q4
+
+### #075 · 2026-11-17 · Level placements were never spawned (found by playing the web shell)
+- **Surface:** Kiro IDE · vibe (chat, no workflow) · Sonnet 5.5
+- **Features:** [vibe] [bug-caught] [correction]
+- **Goal:** Fix a silent game in the web shell: the human traced it to `compileLevels` ignoring `level.placements`, so `createGame` started with `entities: []`.
+- **What happened:** `compile.ts` now compiles placements (tile position to fixed-point units, recipe order). New `placeEntities` in `state.ts` runs at the end of `createGame` and of `enterLevel`, so every level starts with its placed entities. Added one unit test; the `stepGame` input-only and "any valid recipe" tests in `state.test.ts` now strip placements from their quiet fixtures, because a placed coin touching the player changed the counters. Full suite: 77 files, 2422 tests pass; typecheck, lint, and the engines determinism guard pass.
+- **Went wrong / surprised us:** Spec 2 and its 431 engine tests were green with this gap, because no test required placements to appear in play. The first web-shell pass was also reported as "works" while the world was empty. Whether sound now plays is still unconfirmed on a device.
+- **Evidence:** `packages/engines/src/compile.ts`, `state.ts`, `rules.ts`, `state.test.ts` ("createGame: level placements").
+- **Judge questions:** Q4 Q7

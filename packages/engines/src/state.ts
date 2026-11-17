@@ -114,6 +114,30 @@ export interface GameState {
 }
 
 // Reduces the seed to u32 with `>>> 0`, so NaN and Infinity become 0 and -1 becomes 4294967295.
+// Creates the entities the current level places, in recipe order. A level holds at most 64
+// placements, which is also the live entity limit, so no cap is needed here.
+export function placeEntities(state: GameState): void {
+  const level = state.def.levels[state.levelIndex];
+  if (!level) return;
+  for (const placement of level.placements) {
+    const def = state.def.entityDefs[placement.def];
+    // A placement whose definition cannot be found is skipped. The validator rejects it first.
+    if (!def) continue;
+    state.entities.push({
+      index: state.nextIndex,
+      def: placement.def,
+      x: placement.x,
+      y: placement.y,
+      vx: 0,
+      vy: 0,
+      hp: def.health,
+      dir: 1,
+      age: 0,
+      owner: 0,
+    });
+    state.nextIndex += 1;
+  }
+}
 export function createGame(recipe: ValidRecipe, seed: number): GameState {
   const def = compileRecipe(recipe);
   let abilityMask = 0;
@@ -133,7 +157,7 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
     hpPositive: recipe.rules.map(() => 1),
     seenKind: ENTITY_KINDS.map(() => 0),
   };
-  return {
+  const state: GameState = {
     def,
     frame: 0,
     levelIndex: 0,
@@ -172,6 +196,8 @@ export function createGame(recipe: ValidRecipe, seed: number): GameState {
     audio: initialAudioState(),
     audioQueue: [],
   };
+  placeEntities(state);
+  return state;
 }
 
 // Copies every dynamic part of a state, so the copy can change without touching the original.

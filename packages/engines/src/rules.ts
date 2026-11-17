@@ -15,6 +15,7 @@ import {
   EVENT_REMOVED,
   type GameEvent,
   type GameState,
+  placeEntities,
   type SpawnRequest,
 } from "./state";
 
@@ -573,4 +574,5 @@ export function enterLevel(state: GameState, index: number): void {
   state.memory.seenKind.fill(0);
   state.memory.touchPrev = state.def.rules.map(() => []);
   state.memory.areaPrev.fill(0);
+  placeEntities(state);
 }
