@@ -24,6 +24,25 @@ export interface CompiledLevel {
   readonly startX: number;
   readonly startY: number;
   readonly areas: readonly CompiledArea[];
+  // Size in tiles.
+  readonly width: number;
+  readonly height: number;
+  // One byte per tile, row-major: 1 when the tile's asset id is in solidTiles.
+  readonly solid: Uint8Array;
+}
+
+// Player settings the movement phase reads. Speeds and strengths are fixed-point units per frame.
+export interface CompiledPlayer {
+  readonly control: ValidRecipe["player"]["control"];
+  readonly walkSpeed: number;
+  readonly runSpeed: number;
+  readonly jumpStrength: number;
+  readonly flapStrength: number;
+  readonly dashSpeed: number;
+  readonly dashFrames: number;
+  readonly projectileSpeed: number;
+  // Index into entityDefIds, or -1 when the recipe has no projectile.
+  readonly projectileDef: number;
 }
 
 export interface CompiledGame {
@@ -42,7 +61,13 @@ export interface CompiledGame {
   // Entity definition ids in recipe order. An entity's `def` and an inventory slot are these indices.
   readonly entityDefIds: readonly string[];
   readonly entityKinds: readonly string[];
+  // Role and size in pixels, per entity definition, in recipe order.
+  readonly entityRoles: readonly string[];
+  readonly entitySizes: readonly number[];
   readonly startingItems: readonly string[];
+  // World wrap: no level edge is solid and positions wrap.
+  readonly wrap: boolean;
+  readonly player: CompiledPlayer;
   readonly rules: readonly ValidRecipe["rules"][number][];
   readonly winGoals: readonly ValidRecipe["winGoals"][number][];
   readonly loseGoals: readonly ValidRecipe["loseGoals"][number][];
@@ -75,6 +100,19 @@ function flagNamesOf(recipe: ValidRecipe): string[] {
   return [...names].sort();
 }
 
+function solidGridOf(level: ValidRecipe["levels"][number]): Uint8Array {
+  const solidIds = new Set(level.solidTiles);
+  const tileOf = new Map(level.legend.map((entry) => [entry.ch, entry.tile]));
+  const grid = new Uint8Array(level.width * level.height);
+  level.rows.forEach((row, ty) => {
+    for (let tx = 0; tx < level.width; tx++) {
+      const tile = tileOf.get(row[tx] ?? "");
+      grid[ty * level.width + tx] = tile !== undefined && solidIds.has(tile) ? 1 : 0;
+    }
+  });
+  return grid;
+}
+
 function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
   return recipe.levels.map((level) =>
     Object.freeze({
@@ -85,8 +123,30 @@ function compileLevels(recipe: ValidRecipe): CompiledLevel[] {
           Object.freeze({ id: area.id, x: area.x, y: area.y, w: area.w, h: area.h }),
         ),
       ),
+      width: level.width,
+      height: level.height,
+      solid: solidGridOf(level),
     }),
   );
+}
+
+function compilePlayer(recipe: ValidRecipe): CompiledPlayer {
+  const p = recipe.player;
+  const projectileDef =
+    p.projectileDef === null
+      ? -1
+      : recipe.entityDefs.findIndex((def) => def.id === p.projectileDef);
+  return Object.freeze({
+    control: p.control,
+    walkSpeed: p.walkSpeed,
+    runSpeed: p.runSpeed,
+    jumpStrength: p.jumpStrength,
+    flapStrength: p.flapStrength,
+    dashSpeed: p.dashSpeed,
+    dashFrames: p.dashFrames,
+    projectileSpeed: p.projectileSpeed,
+    projectileDef,
+  });
 }
 
 export function compileRecipe(recipe: ValidRecipe): CompiledGame {
@@ -102,7 +162,11 @@ export function compileRecipe(recipe: ValidRecipe): CompiledGame {
     counterMax: Object.freeze(recipe.counters.map((counter) => counter.max)),
     entityDefIds: Object.freeze(recipe.entityDefs.map((def) => def.id)),
     entityKinds: Object.freeze(recipe.entityDefs.map((def) => def.kind)),
+    entityRoles: Object.freeze(recipe.entityDefs.map((def) => def.role)),
+    entitySizes: Object.freeze(recipe.entityDefs.map((def) => def.size)),
     startingItems: Object.freeze([...recipe.startingItems]),
+    wrap: recipe.world.wrap,
+    player: compilePlayer(recipe),
     rules: Object.freeze(structuredClone(recipe.rules)),
     winGoals: Object.freeze(structuredClone(recipe.winGoals)),
     loseGoals: Object.freeze(structuredClone(recipe.loseGoals)),
