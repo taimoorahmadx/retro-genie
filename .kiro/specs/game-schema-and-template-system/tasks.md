@@ -146,7 +146,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - File `packages/engines/src/determinism.prop.test.ts`. Test name starts `GS-P4`. Generators: `arbRecipe`, `fc.integer`, `arbButtonLog` (0 to 600 frames). 50 runs. Two runs hash equal on every frame; a run resumed from a `structuredClone` snapshot at a random frame continues with equal hashes.
   - Check: passes.
   - _Requirements: 7.3, 7.7, 7.9_
-- [ ] 5.7 Write property test GS-P5: the engine never breaks
+- [x] 5.7 Write property test GS-P5: the engine never breaks
   - File `packages/engines/src/bounds.prop.test.ts`. Test name starts `GS-P5`. Generators: `arbRecipe`, `arbButtonLog`. 50 runs. Every frame finishes without a throw and the state stays inside the bounds of R7.10; `checkSimulationContract` reports no violation.
   - Check: passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
   - _Requirements: 7.10, 7.11, 8.12, 11.4_
