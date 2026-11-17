@@ -232,6 +232,22 @@ importers:
         specifier: 4.10.2
         version: 4.10.2
 
+  packages/genie:
+    dependencies:
+      '@retrogenie/schema':
+        specifier: workspace:*
+        version: link:../schema
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      fast-check:
+        specifier: 4.10.2
+        version: 4.10.2
+
   packages/schema:
     dependencies:
       '@retrogenie/console':
