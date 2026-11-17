@@ -250,6 +250,25 @@
         "chatSessionId": "sess_483e422b-b804-4d82-90c1-e613cf7bece6",
         "timestamp": 1794900010751
       }
+    ],
+    "5.5 Build the scene, the HUD, and the audio output": [
+      {
+        "executionId": "e7c2296f-7852-4d5b-996a-a9f778e2473d",
+        "chatSessionId": "sess_3c006450-b470-4851-8566-3fdff6be9a3d",
+        "timestamp": 1794900444593
+      }
+    ],
+    "5.6 Write property test GS-P4: the same recipe, seed, and inputs always give the same game": [
+      {
+        "executionId": "39120901-f49b-43d9-baf3-ebe26034e82a",
+        "chatSessionId": "sess_dd5c3b84-1dec-4c40-9b89-0e0be6e2040b",
+        "timestamp": 1794901943990
+      },
+      {
+        "executionId": "39120901-f49b-43d9-baf3-ebe26034e82a",
+        "chatSessionId": "sess_dd5c3b84-1dec-4c40-9b89-0e0be6e2040b",
+        "timestamp": 1794902185495
+      }
     ]
   }
 }

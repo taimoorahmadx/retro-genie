@@ -762,3 +762,19 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The 5.1 tests were written against the placeholder `renderGame`. The spec said later tasks replace it, but no task listed the 5.1 tests to update. The clarifier fixed it in this run. `tasks.md` also briefly showed `[-]` for in progress before the tick to `[x]`.
 - **Evidence:** a24269b, 5ba6b5f, f7b20e1, log row in `docs/kiro/spec-task-runs.md`.
 - **Judge questions:** Q4 Q7
+
+### #071 · 2026-11-17 · Spec task 5.6: determinism property test GS-P4
+
+- **Surface:** Kiro IDE · session type (spec, button chat with custom agents) · model: Sonnet 5.5 (tests), Haiku 5.5 (implementation), model names configured but not shown in tool results
+
+- **Features:** [spec] [agent] [pbt]
+
+- **Goal:** Write GS-P4 (same recipe, seed, and inputs give the same game) through the test-first pipeline.
+
+- **What happened:** The test writer committed `determinism.prop.test.ts` (62accb1) with three tests at 50 runs: two runs hash equal every frame, a `structuredClone` resume at a random frame matches, and a seed and its `>>> 0` reduction give the same game. The implementer passed on attempt 1 without a source change. Engines suite: 421 of 421 tests, tsc exit 0, biome clean.
+
+- **Went wrong / surprised us:** Nothing. The engine already met GS-P4, so the property test was a confirmation, not a bug catch. The process-control tools were not in the catalogue, so the checks ran as background jobs with EXIT markers.
+
+- **Evidence:** 62accb1, `packages/engines/src/determinism.prop.test.ts`, row in `docs/kiro/spec-task-runs.md`.
+
+- **Judge questions:** Q4 Q7

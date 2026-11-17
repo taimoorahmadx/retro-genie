@@ -142,7 +142,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - Unit tests: the first frame of a hand-built recipe renders the expected shades at known pixels; the scroll follows the player and stays inside the level; a level that fits the screen does not scroll; the HUD shows the first counter and health on row 0 and the second counter on row 1; `show_text` fills the bottom rows and cuts at 20 characters; text with braces or a leading slash draws literally; `renderGame(state, target)` equals `renderGame(state)` and returns `target`; a `play_sound` for a slot not in the bank returns no audio event; two states that differ only in audio render equally and step to equal non-audio fields.
   - Check: `pnpm --filter @retrogenie/engines test` and `typecheck` pass.
   - _Requirements: 3.10, 7.1, 7.7, 12.1, 12.2, 12.3, 12.4, 12.5_
-- [ ] 5.6 Write property test GS-P4: the same recipe, seed, and inputs always give the same game
+- [x] 5.6 Write property test GS-P4: the same recipe, seed, and inputs always give the same game
   - File `packages/engines/src/determinism.prop.test.ts`. Test name starts `GS-P4`. Generators: `arbRecipe`, `fc.integer`, `arbButtonLog` (0 to 600 frames). 50 runs. Two runs hash equal on every frame; a run resumed from a `structuredClone` snapshot at a random frame continues with equal hashes.
   - Check: passes.
   - _Requirements: 7.3, 7.7, 7.9_
