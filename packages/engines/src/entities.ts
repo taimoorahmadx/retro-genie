@@ -261,6 +261,16 @@ function nearestTarget(
   return best;
 }
 
+// True when a box at fixed-point (x, y) with `size` pixels touches no pixel of the level. Same
+// edges as phase 3 uses to remove a leaving entity.
+function whollyOutside(x: number, y: number, size: number, level: CompiledLevel): boolean {
+  const fx = fxFloor(x);
+  const fy = fxFloor(y);
+  const W = level.width * TILE_PX;
+  const H = level.height * TILE_PX;
+  return fx >= W || fx + size <= 0 || fy >= H || fy + size <= 0;
+}
+
 // Phase 7: removes the entities queued for removal, then creates the queued spawns in order.
 // Spawns past the live limit are skipped. Spawn indices only grow.
 export function applySpawnsAndDestroys(state: GameState): void {
@@ -275,14 +285,30 @@ export function applySpawnsAndDestroys(state: GameState): void {
 
   const requests = state.spawnQueue;
   state.spawnQueue = [];
+  const level = state.def.levels[state.levelIndex];
   for (const request of requests) {
     const def = state.def.entityDefs[request.def];
     if (!def || state.entities.length >= LIVE_ENTITIES_MAX) continue;
+    // Spawns get the same level rule as phase 3, applied in this frame instead of the next one, so
+    // no frame ends with a spawn outside the level. A wrapping level wraps the position. Any other
+    // level drops a spawn that is wholly outside it, with no entity_destroyed event. The index is
+    // still used, as if the entity had been created, so later spawn indices do not change.
+    let x = request.x;
+    let y = request.y;
+    if (level) {
+      if (state.def.wrap) {
+        x = wrapUnits(x, level.width * TILE_PX);
+        y = wrapUnits(y, level.height * TILE_PX);
+      } else if (whollyOutside(x, y, def.size, level)) {
+        state.nextIndex += 1;
+        continue;
+      }
+    }
     state.entities.push({
       index: state.nextIndex,
       def: request.def,
-      x: request.x,
-      y: request.y,
+      x,
+      y,
       vx: request.vx,
       vy: request.vy,
       hp: def.health,
