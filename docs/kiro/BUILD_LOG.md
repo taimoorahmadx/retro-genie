@@ -837,3 +837,27 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** At walking speed the level is only about 17 seconds of straight running (100 tiles at 1 px per frame). A real one-minute run depends on the pits, enemies, and coin detours. The win banner and the Start pause were not exercised in the browser, and nothing was tried on a real phone. Credits spent were not measured.
 - **Evidence:** `apps/web/src/{styles.css,controls.tsx,display.tsx,app.tsx}`, `templates/haunted-forest-runner.json`. Screenshot needed: the phone view with the Game Over banner.
 - **Judge questions:** Q4
+### #078 · 2026-11-17 · Spec AI requirements (ai-edit-pipeline)
+- **Surface:** Kiro IDE · spec (requirements-first workflow) · Sonnet 5.5
+- **Features:** [spec] [steering]
+- **Goal:** Write the lean requirements for Phase 2, the AI genie (`packages/genie`, `/api/genie`, genie drawer), under the D-86 credit cap.
+- **What happened:** Created `.kiro/specs/ai-edit-pipeline/requirements.md` (7 requirements, EARS) and `.config.kiro`. Read `ai-edit-rules.md`, architecture section 10, and the real `parseOps`/`applyOps` contract in `packages/schema` first. R3 settles GS open points O-1 (compact compose plus a pure `expandCompose` over a seed-template asset library) and O-2 (keep title and label style, carry over nothing else). R5 flags AI-P1 (any model reply leaves the recipe unchanged and yields accepted ops or an empty-ops refusal) as the all-inputs property. The D-07 go/no-go test and the Workers AI token are listed as human assumptions. `validate_spec_format` reports no issues.
+- **Went wrong / surprised us:** Nothing yet. Design and tasks are not written. The reply schema for Compact_Compose versus the schema package's full `compose` op is left for the design to detail.
+- **Evidence:** `.kiro/specs/ai-edit-pipeline/requirements.md`.
+- **Judge questions:** Q4 Q5
+### #079 · 2026-11-17 · Spec AI design (ai-edit-pipeline)
+- **Surface:** Kiro IDE · spec (requirements-first workflow, design phase) · Sonnet 5.5
+- **Features:** [spec] [pbt] [correction]
+- **Goal:** Write the lean design for the AI genie: module map, contracts, Compact_Compose (O-1), carry-over (O-2), presets, `runGenie`, route, web drawer, and one live property (AI-P1).
+- **What happened:** Created `.kiro/specs/ai-edit-pipeline/design.md`. Read the real `ops.ts`, `apply.ts`, `recipe.ts`, the generated JSON Schema, the four seeds, and `apps/web` first. Checks against the code changed the design in four places. The op parser treats a behavior as a leaf, so "faster enemies" sets the whole `behaviors` array. `Recipe` and `EditOp` are not exported from `packages/schema`, so the design asks for a type-only export (CR-1). The recipe JSON Schema is 24 KB, so the compact form is built by editing the exported schema data and a level 3 reply schema is about 5,000 tokens. The global key handler in `app.tsx` would swallow typing in the drawer (W, A, S, D, X, K, Z, J, Enter are mapped), so the handler skips text inputs. One property only (AI-P1), with a traceability table and 11 open points.
+- **Went wrong / surprised us:** Three open points could break the plan and need the human's D-07 go/no-go test: a compose reply may not finish in the 8 s per-call timeout, Workers AI JSON mode may not accept `oneOf` or long enums, and Workers Free 10 ms CPU is unmeasured. R1.2 fails every release prompt build while the `DEV NOTES` comments stay in the two steering files. `validate_spec_format` first rejected the property heading ("Property N: Title" is required), so the ID sits in the title.
+- **Evidence:** `.kiro/specs/ai-edit-pipeline/design.md`.
+- **Judge questions:** Q4 Q5 Q7
+### #080 · 2026-11-17 · Spec AI tasks (ai-edit-pipeline)
+- **Surface:** Kiro IDE · spec (requirements-first workflow, tasks phase) · Sonnet 5.5
+- **Features:** [spec] [pbt]
+- **Goal:** Turn the final AI requirements and design into a lean `tasks.md` of 8 tasks for Phase 2 (D-86 cap, about 110 credits), with AI-P1 as the only live property.
+- **What happened:** Created `.kiro/specs/ai-edit-pipeline/tasks.md`: ids 1.1 to 1.8 in one group (genie scaffold and schemas, prompt compiler and steering text, `matchPreset`, asset library and `expandCompose`, `runGenie` with AI-P1, `/api/genie` route, `handleWish`, genie drawer last). AI-P1 is merged into the `runGenie` task so the test-first pipeline writes the property test before the code (a deliberate departure from "own task per property"). Task 1.1 names the two human approvals (type-only `Recipe` and `EditOp` exports, `zod` edge). Task 1.6 holds the D-07 go/no-go precondition for going live, not for writing or testing. `replyJsonSchema` moved from the scaffold task to task 1.4, because its level 3 variant needs the compact form. The docs edits (`ai-edit-rules.md`, architecture section 10) are split across 1.2 and 1.4.
+- **Went wrong / surprised us:** `validate_spec_format` read the manual phone checklist (checkbox bullets under task 1.8) as sub-tasks and reported 5 errors. The checklist became one numbered sentence, and validation then passed.
+- **Evidence:** `.kiro/specs/ai-edit-pipeline/tasks.md`.
+- **Judge questions:** Q4 Q7
