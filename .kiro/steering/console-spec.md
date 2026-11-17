@@ -115,9 +115,50 @@ Actions:
 ## Win and lose conditions (v1 draft)
 - Win: collect all of a kind, reach the exit, survive N seconds, or reach a counter value.
 - Lose: health reaches zero, a timer runs out, or a counter reaches a value.
+- Win goal ids: `collect_all`, `reach_exit`, `survive`, `reach_counter`.
+- Lose goal ids: `health_zero`, `timer_out`, `reach_counter`.
 - Rules can also trigger `win` and `lose` directly.
 
 ## Cartridges
 - A cartridge holds the recipe, its art and audio data, and a label, in a versioned, compressed format.
 - Maximum size: 64 KB compressed (D-12).
 - A remix keeps a link to the cartridge it came from.
+- Label style ids: `haunted_manor`, `pumpkin_patch`, `crypt_stone`, `moonlit_forest`, `candle_glow`, `plain_cart`.
+
+## Recipe limits
+Every recipe stays inside these limits. The schema enforces them, and the genie must never exceed them.
+
+| Name | Value | Meaning |
+|---|---|---|
+| `levelsMax` | 8 | levels in one cartridge |
+| `levelWidthMax` | 128 | tiles wide per level |
+| `levelHeightMax` | 64 | tiles high per level |
+| `levelCellsTotalMax` | 16,384 | tiles over all levels together |
+| `entityDefsMax` | 32 | entity definitions per cartridge |
+| `placementsPerLevelMax` | 64 | entities placed in one level |
+| `areasPerLevelMax` | 16 | areas per level |
+| `rulesMax` | 64 | rules per cartridge |
+| `actionsPerRuleMax` | 8 | actions in one rule |
+| `artSlotsMax` | 48 | art slots per cartridge |
+| `artFramesMax` | 4 | animation frames per art slot |
+| `audioSlotsMax` | 40 | audio slots per cartridge |
+| `flagsMax` | 32 | named flags per cartridge |
+| `inventorySlots` | 8 | items the player can hold |
+| `liveEntitiesMax` | 64 | entities alive at once |
+| `opsPerEditMax` | 64 | edit operations in one genie reply |
+| `titleLengthMax` | 20 | characters in a cartridge title |
+| `textLengthMax` | 60 | characters in one text message |
+| `idLengthMax` | 24 | characters in an id |
+| `scoreMax` | 999,999 | largest score amount |
+| `healthMax` | 99 | largest health value |
+| `timerFramesMax` | 36,000 | frames in a timer (10 minutes at 60 Hz) |
+| `goalsMax` | 4 | goals in one win list or lose list |
+| `screenShakeFramesMax` | 30 | frames of one screen shake |
+| `cartridgeDecompressedMax` | 524,288 | bytes of the recipe JSON, uncompressed |
+| `cartridgeCompressedMax` | 65,536 | bytes of the cartridge, compressed (64 KB) |
+| `countersMax` | 4 | named counters (the first is the score) |
+| `counterLabelMax` | 6 | characters in a counter label |
+| `behaviorsPerEntityMax` | 3 | behaviors on one entity |
+| `spawnersPerLevelMax` | 4 | spawners in one level |
+| `wanderFramesMax` | 120 | frames between wander steps |
+| `dashFramesMax` | 30 | frames one dash lasts |

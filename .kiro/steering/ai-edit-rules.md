@@ -45,6 +45,49 @@ Allowed operations (draft):
 - `switch_template`: start from a seed recipe (level 2 only, first op).
 - `compose`: replace the whole game with a new recipe (level 3 only, first op).
 
+## Goal ids, label styles, and limits
+- Win goal ids: `collect_all`, `reach_exit`, `survive`, `reach_counter`.
+- Lose goal ids: `health_zero`, `timer_out`, `reach_counter`.
+- Label style ids: `haunted_manor`, `pumpkin_patch`, `crypt_stone`, `moonlit_forest`, `candle_glow`, `plain_cart`.
+
+## Recipe limits
+Every recipe stays inside these limits. Never write a value above a limit.
+
+| Name | Value | Meaning |
+|---|---|---|
+| `levelsMax` | 8 | levels in one cartridge |
+| `levelWidthMax` | 128 | tiles wide per level |
+| `levelHeightMax` | 64 | tiles high per level |
+| `levelCellsTotalMax` | 16,384 | tiles over all levels together |
+| `entityDefsMax` | 32 | entity definitions per cartridge |
+| `placementsPerLevelMax` | 64 | entities placed in one level |
+| `areasPerLevelMax` | 16 | areas per level |
+| `rulesMax` | 64 | rules per cartridge |
+| `actionsPerRuleMax` | 8 | actions in one rule |
+| `artSlotsMax` | 48 | art slots per cartridge |
+| `artFramesMax` | 4 | animation frames per art slot |
+| `audioSlotsMax` | 40 | audio slots per cartridge |
+| `flagsMax` | 32 | named flags per cartridge |
+| `inventorySlots` | 8 | items the player can hold |
+| `liveEntitiesMax` | 64 | entities alive at once |
+| `opsPerEditMax` | 64 | edit operations in one genie reply |
+| `titleLengthMax` | 20 | characters in a cartridge title |
+| `textLengthMax` | 60 | characters in one text message |
+| `idLengthMax` | 24 | characters in an id |
+| `scoreMax` | 999,999 | largest score amount |
+| `healthMax` | 99 | largest health value |
+| `timerFramesMax` | 36,000 | frames in a timer (10 minutes at 60 Hz) |
+| `goalsMax` | 4 | goals in one win list or lose list |
+| `screenShakeFramesMax` | 30 | frames of one screen shake |
+| `cartridgeDecompressedMax` | 524,288 | bytes of the recipe JSON, uncompressed |
+| `cartridgeCompressedMax` | 65,536 | bytes of the cartridge, compressed (64 KB) |
+| `countersMax` | 4 | named counters (the first is the score) |
+| `counterLabelMax` | 6 | characters in a counter label |
+| `behaviorsPerEntityMax` | 3 | behaviors on one entity |
+| `spawnersPerLevelMax` | 4 | spawners in one level |
+| `wanderFramesMax` | 120 | frames between wander steps |
+| `dashFramesMax` | 30 | frames one dash lasts |
+
 ## Rules
 - Use only the engine, controls, abilities, entity kinds, roles, behaviors, triggers, conditions, actions, and limits from the console spec. Never invent a new block, even if the wish asks for one.
 - Stay inside every limit. If a wish would break one (for example, 100 enemies on screen), do the nearest thing that fits and say what you did.
