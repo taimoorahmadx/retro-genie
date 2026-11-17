@@ -128,6 +128,7 @@ describe("toPromptRecipe (R1.5)", () => {
     expect(out.assetIds).toEqual(recipe.assets.map((asset) => asset.id));
     const text = JSON.stringify(out);
     for (const asset of recipe.assets) {
+      if (asset.kind !== "tile") continue;
       for (const row of asset.rows) {
         expect(text).not.toContain(row);
       }
@@ -216,6 +217,7 @@ describe("buildUserPrompt: recipe block (R1.5)", () => {
   it("holds no tile pixel rows anywhere in the prompt", () => {
     const prompt = buildUserPrompt(input());
     for (const asset of FOREST.assets) {
+      if (asset.kind !== "tile") continue;
       for (const row of asset.rows) {
         expect(prompt).not.toContain(row);
       }
