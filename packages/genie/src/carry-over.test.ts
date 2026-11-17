@@ -17,9 +17,11 @@ import { expandCompose } from "./compact-compose";
 import { toCompact } from "./test-helpers/to-compact";
 
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.8, 3.9 (design C5).
-// carryOver inserts two `set` ops right after a start op (switch_template or compose): the title,
-// then skin.labelStyle, both from the current recipe. A field the composed recipe sets itself is
-// skipped. Later ops of the reply run after the inserted ones, so they win by order.
+// After switch_template, carryOver inserts two `set` ops right after the start op: the title, then
+// skin.labelStyle, both from the current recipe. After compose it inserts nothing. It writes the
+// current title and skin.labelStyle into the compose op's recipe, because a `set` needs its path to
+// exist and a compose recipe without them would fail with op_bad_path. A field the composed recipe
+// sets itself is kept. Later ops of the reply run after the carried values, so they win by order.
 
 const CTX_BASE = { limits: SCHEMA_LIMITS, sizeFns: standInSizeFns } as const;
 const fromHere = (relative: string): URL => new URL(relative, import.meta.url);
@@ -57,6 +59,20 @@ const composeOp = (recipe: Record<string, unknown>) =>
 
 const carriedTitle = setTitle(FOREST.title);
 const carriedLabel = setLabel(FOREST.skin.labelStyle);
+
+// The compose op as carryOver must return it: the same recipe, plus the fields it was missing.
+const withCarried = (
+  recipe: Record<string, unknown> & { skin: Record<string, unknown> },
+  fields: { title?: boolean; labelStyle?: boolean },
+): EditOp =>
+  composeOp({
+    ...recipe,
+    ...(fields.title ? { title: FOREST.title } : {}),
+    skin: {
+      ...recipe.skin,
+      ...(fields.labelStyle ? { labelStyle: FOREST.skin.labelStyle } : {}),
+    },
+  });
 
 describe("CARRIED_OPS", () => {
   it("is 2", () => {
@@ -114,27 +130,43 @@ describe("carryOver after switch_template", () => {
 });
 
 describe("carryOver after compose", () => {
-  it("inserts both ops when the composed recipe sets neither", () => {
+  it("writes the title and label style into the recipe when the composed recipe sets neither", () => {
     const composed = composeOp({ world: {}, skin: { palette: "bone_white" } });
-    expect(carryOver(FOREST, [composed], composed)).toEqual([composed, carriedTitle, carriedLabel]);
+    const out = carryOver(FOREST, [composed], composed);
+    expect(out).toEqual([
+      withCarried(
+        { world: {}, skin: { palette: "bone_white" } },
+        { title: true, labelStyle: true },
+      ),
+    ]);
+    expect(out).toHaveLength(1);
   });
 
-  it("inserts both ops when no composed op is passed", () => {
-    const op = composeOp({ world: {} });
-    expect(carryOver(FOREST, [op], null)).toEqual([op, carriedTitle, carriedLabel]);
+  it("uses the first op when no composed op is passed", () => {
+    const op = composeOp({ world: {}, skin: { palette: "bone_white" } });
+    expect(carryOver(FOREST, [op], null)).toEqual([
+      withCarried(
+        { world: {}, skin: { palette: "bone_white" } },
+        { title: true, labelStyle: true },
+      ),
+    ]);
   });
 
-  it("skips the title when the composed recipe sets one", () => {
+  it("keeps the composed title and fills only the label style", () => {
     const composed = composeOp({ title: "Cat Race", skin: { palette: "bone_white" } });
-    expect(carryOver(FOREST, [composed], composed)).toEqual([composed, carriedLabel]);
+    expect(carryOver(FOREST, [composed], composed)).toEqual([
+      withCarried({ title: "Cat Race", skin: { palette: "bone_white" } }, { labelStyle: true }),
+    ]);
   });
 
-  it("skips the label style when the composed skin sets one", () => {
+  it("keeps the composed label style and fills only the title", () => {
     const composed = composeOp({ skin: { palette: "bone_white", labelStyle: "plain_cart" } });
-    expect(carryOver(FOREST, [composed], composed)).toEqual([composed, carriedTitle]);
+    expect(carryOver(FOREST, [composed], composed)).toEqual([
+      withCarried({ skin: { palette: "bone_white", labelStyle: "plain_cart" } }, { title: true }),
+    ]);
   });
 
-  it("inserts nothing when the composed recipe sets both", () => {
+  it("changes nothing when the composed recipe sets both", () => {
     const composed = composeOp({
       title: "Cat Race",
       skin: { palette: "bone_white", labelStyle: "plain_cart" },
@@ -143,14 +175,21 @@ describe("carryOver after compose", () => {
     expect(carryOver(FOREST, [composed, later], composed)).toEqual([composed, later]);
   });
 
-  it("keeps later ops after the inserted ones", () => {
+  it("never inserts a set op: the list keeps its length", () => {
     const composed = composeOp({ skin: { palette: "bone_white" } });
     const later = setLabel("candle_glow");
-    expect(carryOver(FOREST, [composed, later], composed)).toEqual([
-      composed,
-      carriedTitle,
-      carriedLabel,
-      later,
+    const out = carryOver(FOREST, [composed, later], composed);
+    expect(out).toHaveLength(2);
+    expect(out[1]).toEqual(later);
+    expect(out.filter((op) => op.type === "set")).toEqual([later]);
+  });
+
+  it("keeps later ops after the compose op, unchanged and in order", () => {
+    const composed = composeOp({ skin: { palette: "bone_white" } });
+    const later: EditOp[] = [setLabel("candle_glow"), setTitle("Later")];
+    expect(carryOver(FOREST, [composed, ...later], composed)).toEqual([
+      withCarried({ skin: { palette: "bone_white" } }, { title: true, labelStyle: true }),
+      ...later,
     ]);
   });
 });
@@ -184,12 +223,14 @@ describe("carryOver with applyOps", () => {
     return result.value;
   };
 
-  it("keeps the current title and label style when the composed recipe has none", () => {
+  it("carries the current title and label style into a composed recipe that has none", () => {
     const composed = composeFrom(compactWithout("title", "labelStyle"));
     const ops = carryOver(FOREST, [composed], composed);
+    expect(ops).toHaveLength(1);
     const applied = applyOps(FOREST, ops, CTX);
     expect(applied.ok).toBe(true);
     if (!applied.ok) return;
+    expect(validateRecipe(applied.value, { catalog: [], ...CTX_BASE }).ok).toBe(true);
     expect(applied.value.title).toBe(FOREST.title);
     expect(applied.value.skin.labelStyle).toBe(FOREST.skin.labelStyle);
     expect(applied.value.templateId).toBe("composed");
@@ -202,6 +243,7 @@ describe("carryOver with applyOps", () => {
     const applied = applyOps(FOREST, ops, CTX);
     expect(applied.ok).toBe(true);
     if (!applied.ok) return;
+    expect(validateRecipe(applied.value, { catalog: [], ...CTX_BASE }).ok).toBe(true);
     expect(applied.value.title).toBe(CATS.title);
     expect(applied.value.skin.labelStyle).toBe(CATS.skin.labelStyle);
   });

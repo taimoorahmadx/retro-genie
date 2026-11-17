@@ -1,10 +1,12 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { SFX_PRESET_IDS } from "@retrogenie/schema";
 import { describe, expect, it } from "vitest";
 import { type BuildMode, compileSystemPrompt, type PromptSources } from "./prompt-compiler";
 import { BLOCK_LABELS } from "./user-prompt";
 
 // Spec: ai-edit-pipeline, task 1.2. Requirements 1.1, 1.2, 1.3, 1.7, 1.8, 3.2, 5.2, 5.3 (design C1).
+// Task 1.4 adds the sound preset list check (design C4: a compact sound names an SFX_PRESET_IDS id).
 
 const MODES: readonly BuildMode[] = ["dev", "release"];
 
@@ -318,5 +320,29 @@ describe("compiled steering prompt (R1.1, R1.6, R3.2, R5.2, R5.3)", () => {
     }
     expect(real.value.prompt).toContain("Data blocks and levels");
     expect(real.value.prompt).not.toContain("Allowed operations (draft)");
+  });
+
+  // The model may only name console presets in `sounds[].preset`, so the prompt must list them.
+  // The list is read from SFX_PRESET_IDS (console order), never typed in the test twice.
+  it("lists exactly the console sound preset ids, in console order (task 1.4)", () => {
+    if (!real.ok) {
+      throw new Error("release compile failed");
+    }
+    expect([...SFX_PRESET_IDS]).toEqual([
+      "pickup_coin",
+      "jump",
+      "laser",
+      "explosion",
+      "hit",
+      "power_up",
+      "blip",
+    ]);
+    const { prompt } = real.value;
+    let from = 0;
+    for (const id of SFX_PRESET_IDS) {
+      const at = prompt.slice(from).search(new RegExp(`(?<![a-z_])${id}(?![a-z_])`));
+      expect(at, `preset id "${id}" is missing or out of console order`).toBeGreaterThanOrEqual(0);
+      from += at + id.length;
+    }
   });
 });
