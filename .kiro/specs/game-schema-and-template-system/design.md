@@ -530,7 +530,7 @@ Recipes are plain JSON, defined once in Zod in `packages/schema`. Engine state i
 ## Correctness Properties
 *A property is a characteristic or behavior that should hold true across all valid executions of a system. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
 
-Six properties are live (credit plan, 2026-11-16). All are `*.prop.test.ts` files with fast-check and Vitest, run once headless in Node. Test names start with the property ID. Recipe and op properties run 100 times; engine properties that step up to 600 frames run 50 times. All are Opus-tier. Generators come from `@retrogenie/schema/testing` and `@retrogenie/console/testing`. The IDs GS-P1 to GS-P6 are new; the 42 properties of revision 1 are archived and their deferred status is in `docs/deferred.md`.
+Six properties are live (credit plan, 2026-11-16). All are `*.prop.test.ts` files with fast-check and Vitest, run once headless in Node. Test names start with the property ID. Recipe and op properties run 100 times; engine properties that step up to 600 frames run 50 times. All are Sonnet-tier. Generators come from `@retrogenie/schema/testing` and `@retrogenie/console/testing`. The IDs GS-P1 to GS-P6 are new; the 42 properties of revision 1 are archived and their deferred status is in `docs/deferred.md`.
 
 ### Property 1: The validator is total and faithful
 **Validates: Requirements 3.8, 4.1, 4.2, 4.3, 4.13, 4.15**

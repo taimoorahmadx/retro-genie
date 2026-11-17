@@ -11,7 +11,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
 - **Human work:** the play tests of the seeds are never automated (`templates/PLAYTESTS.md`).
 - **Last task:** task 6.2 changes `console-spec.md` and `ai-edit-rules.md` together with the schema (R1.10, spec-conventions change control), so it runs last.
 - **Property test files:** GS-P1 `packages/schema/src/validate.prop.test.ts`; GS-P2 `packages/schema/src/validate-mutations.prop.test.ts`; GS-P3 `packages/schema/src/ops.prop.test.ts`; GS-P4 `packages/engines/src/determinism.prop.test.ts`; GS-P5 `packages/engines/src/bounds.prop.test.ts`; GS-P6 `packages/engines/src/rules.prop.test.ts`.
-- **Model routing:** tasks that name a `GS-P<n>` property use the Opus test writer. All others use the Sonnet test writer. Haiku implements. Two failed attempts escalate.
+- **Model routing:** tasks that name a `GS-P<n>` property use the Sonnet test writer. All others use the Sonnet test writer. Haiku implements. Two failed attempts escalate.
 ## Tasks
 ### 1. Scaffolds and guards
 

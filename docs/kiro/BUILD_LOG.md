@@ -708,3 +708,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q2, Q4 (test writer and implementer split across custom agents, spec task ran test-first)
 - 2026-11-17 | clarifier | spec game-schema-and-template-system task 4.3 | model: claude-sonnet-5.5 | question: public shapes of arbRecipe, arbEditOps, arbMalformedOps, arbHostile | answer: arbRecipe and arbHostile are bare Arbitrary values; arbEditOps(recipe) and arbMalformedOps(recipe) are functions; malformed samples are { ops, rule } with rule a free label (not an ErrorCode); tests check parseOps only | source: requirements.md R14.1, R5.7, R5.8; tasks.md 4.3 | spec gap: tasks.md 4.3 should state the four shapes and the rule label
 - **Spec game-schema-and-template-system task 4.3 (shared generators):** test commit c353aa7 adds packages/schema/src/testing/generators.test.ts (22 tests). Implementation commit dbf93dd adds recipe-arb.ts, ops-arb.ts, hostile-arb.ts and the testing index. Passed on attempt 1: vitest 975 of 975 in packages/schema, tsc exit 0, biome clean. The clarifier fixed the generator shapes first (bare arbitraries for arbRecipe and arbHostile, functions of a recipe for the op generators, free rule labels for malformed ops).
+
+### #067 · 2026-11-17 · Purge stale Opus text and automate single-file testing
+- **Surface:** Kiro IDE · session type: spec · model: claude-haiku-5.5
+- **Features:** [steering] [correction] [agent]
+- **Goal:** Remove stale Opus references from GS tasks and design, and make the implementer run only the task's test file until it passes.
+- **What happened:** tasks.md line 14 now routes GS-P tasks to the Sonnet test writer. design.md marks the GS-P properties Sonnet-tier. spec-implementer.md step 5 adds the single-file rule: run vitest on the task's test file first, then the full package suite once that file passes.
+- **Went wrong / surprised us:** the first str_replace on spec-implementer.md missed because step 5 has no indent. Retried with the exact line text.
+- **Evidence:** commit with message "chore(kiro): purge stale Opus text and automate single-file test targeting"; .kiro/agents/spec-implementer.md step 5.
+- **Judge questions:** Q2, Q5
