@@ -718,3 +718,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit with message "chore(kiro): purge stale Opus text and automate single-file test targeting"; .kiro/agents/spec-implementer.md step 5.
 - **Judge questions:** Q2, Q5
 - 2026-11-17 | spec game-schema-and-template-system task 4.4 | tests: sonnet-5.5 (spec-test-writer, configured) | implementation: haiku-5.5 (configured, no source change) | fix attempts: 0 | escalation: no | result: PASSED
+
+### #068 · 2026-11-17 · Spec task 4.4: GS-P1, the validator is total and faithful
+- **Surface:** Kiro IDE · spec task run from the task button chat (Path B, no workflow tool) · test writer `spec-test-writer` (Sonnet 5.5, configured, not confirmed at runtime) · implementer `spec-implementer` (Haiku 5.5, configured, not confirmed at runtime)
+- **Features:** [spec] [pbt] [agent] [hook]
+- **Goal:** Write the GS-P1 property test (validator is total and faithful) with `arbRecipe` and `arbHostile`, then make it pass.
+- **What happened:** The test writer committed `packages/schema/src/validate.prop.test.ts` (commit c7e88ae): five tests named `GS-P1 ...`, 100 runs each, checking that `validateRecipe` never throws and never mutates its input, that every error entry has a known code and a schema-shaped path, that repeated calls return the same entries in the same order, and that valid recipes come back deep-equal, also after a JSON round trip. The implementer made no source change because the test already passed. Checks: `npx vitest run` in packages/schema gave 980 of 980 across 13 files, `tsc -p tsconfig.json` exit 0, `biome check packages/schema/src` clean on 28 files.
+- **Went wrong / surprised us:** The process-control tools were not available in this session, so every check ran as a background job with an `EXIT=` marker and was polled with `sleep` and `cat`. The test writer's file rests on an assumption: that `arbHostile` never produces a valid recipe. The test relies on it, and it holds only as long as the generator stays that way. No bug was caught, so `pbt-catches.md` is unchanged.
+- **Evidence:** commits c7e88ae (test) and a6ffbe5 (log and checkbox); `packages/schema/src/validate.prop.test.ts`; `docs/kiro/spec-task-runs.md` row for 4.4. Screenshot needed: none.
+- **Judge questions:** Q4 (a property task run through the test-first split), Q7 (GS-P1 property test over hostile input, 100 runs)
