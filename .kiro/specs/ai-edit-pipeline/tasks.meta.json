@@ -12,6 +12,13 @@
         "chatSessionId": "sess_9c7d2a4a-d959-467b-8241-ebaee077fddd",
         "timestamp": 1794937753578
       }
+    ],
+    "1.2 Add the prompt compiler, the user prompt builder, and the steering text": [
+      {
+        "executionId": "1d4b1324-b2fc-4afb-b40c-3a88bedc318c",
+        "chatSessionId": "sess_06c446eb-babb-4d99-9c29-4977defc680f",
+        "timestamp": 1794937877044
+      }
     ]
   }
 }

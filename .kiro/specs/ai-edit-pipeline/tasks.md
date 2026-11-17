@@ -23,7 +23,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 4.1, 4.2, 4.3, 5.1, 6.4_
 
-- [ ] 1.2 Add the prompt compiler, the user prompt builder, and the steering text
+- [-] 1.2 Add the prompt compiler, the user prompt builder, and the steering text
   - Goal: the system prompt is built from the two steering files, and the user prompt wraps the recipe, templates, and wish as data.
   - Files: `packages/genie/src/prompt-compiler.ts`, `user-prompt.ts`, `scripts/build-generated.ts` (prompt half only; the asset library half is task 1.4), `generated/` entries in `.gitignore` for `system-prompt.ts`, `.kiro/steering/ai-edit-rules.md`, `docs/architecture.md` section 10 and its README diagram copy, plus tests `prompt-compiler.test.ts` and `user-prompt.test.ts`.
   - Code: `compileSystemPrompt`, `BLOCK_LABELS`, `delimit`, `toPromptRecipe`, `buildUserPrompt` as in design C1, with every compiler test case listed there (closed comments and front matter stripped silently, `(proposed)` and unterminated `<!--` fail release and warn in dev, missing source, determinism, same line numbers as the original file).
