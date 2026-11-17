@@ -23,13 +23,14 @@
       "default": "./src/stand-in.ts"
     },
     "./json-schema": {
-      "types": "./src/generated/index.ts",
-      "default": "./src/generated/index.ts"
+      "types": "./src/json-schema.ts",
+      "default": "./src/json-schema.ts"
     }
   },
   "scripts": {
     "test": "vitest run",
-    "typecheck": "tsc -p tsconfig.json"
+    "typecheck": "tsc -p tsconfig.json",
+    "build:json-schema": "node --experimental-strip-types scripts/build-json-schema.ts"
   },
   "dependencies": {
     "@retrogenie/console": "workspace:*",

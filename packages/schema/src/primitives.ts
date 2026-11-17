@@ -49,23 +49,20 @@ export function text(max: number, limitName?: LimitName) {
   });
 }
 
-// The base check is `typeof`, so strings and booleans fail as bad_number rather than
-// Zod's own invalid_type. Infinity and NaN fail the integer test.
+// The base check is a number type check, so strings and booleans fail as bad_number rather than
+// Zod's own invalid_type. Infinity and NaN fail as bad_number too. A plain z.number has a JSON
+// Schema form, which z.custom does not, so the JSON Schema export (R6) can cover integers.
 export function intIn(min: number, max: number, limitName?: LimitName) {
-  return z
-    .custom<number>((value): value is number => typeof value === "number", {
-      message: "bad_number",
-    })
-    .superRefine((value, ctx) => {
-      const outside = limitName === undefined ? "out_of_range" : LIMIT_CODES[limitName];
-      const code =
-        !Number.isInteger(value) || Object.is(value, -0)
-          ? "bad_number"
-          : value < min || value > max
-            ? outside
-            : undefined;
-      if (code !== undefined) {
-        ctx.addIssue({ code: "custom", message: code, input: value });
-      }
-    });
+  return z.number({ error: "bad_number" }).superRefine((value, ctx) => {
+    const outside = limitName === undefined ? "out_of_range" : LIMIT_CODES[limitName];
+    const code =
+      !Number.isInteger(value) || Object.is(value, -0)
+        ? "bad_number"
+        : value < min || value > max
+          ? outside
+          : undefined;
+    if (code !== undefined) {
+      ctx.addIssue({ code: "custom", message: code, input: value });
+    }
+  });
 }

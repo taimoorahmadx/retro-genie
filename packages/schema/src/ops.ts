@@ -304,3 +304,47 @@ export function parseOps(value: unknown): Result<readonly EditOp[], readonly Edi
     return err([editError("not_json", [])]);
   }
 }
+
+// ----- the op list schema, for the JSON Schema export only (R6.1) -----
+
+// This Zod schema feeds only the JSON Schema export. It never parses: parseOps checks each op by
+// hand, with the start-op rules and the path tables, and its error codes depend on that.
+const PathSegmentSchema = z.union([z.string().min(1), z.number().int().nonnegative()]);
+
+const SetOpSchema = z.strictObject({
+  type: z.literal("set"),
+  path: z.array(PathSegmentSchema),
+  value: z.unknown(),
+});
+
+const AddOpSchema = z.strictObject({
+  type: z.literal("add"),
+  path: z.array(PathSegmentSchema),
+  entry: z.unknown(),
+});
+
+const RemoveOpSchema = z.strictObject({
+  type: z.literal("remove"),
+  path: z.array(PathSegmentSchema),
+  id: id(),
+});
+
+const SwitchTemplateOpSchema = z.strictObject({
+  type: z.literal("switch_template"),
+  templateId: templateId(),
+});
+
+const ComposeOpSchema = z.strictObject({
+  type: z.literal("compose"),
+  recipe: RecipeSchema,
+});
+
+const EditOpSchema = z.discriminatedUnion("type", [
+  SetOpSchema,
+  AddOpSchema,
+  RemoveOpSchema,
+  SwitchTemplateOpSchema,
+  ComposeOpSchema,
+]);
+
+export const OpListSchema = z.array(EditOpSchema).max(SCHEMA_LIMITS.opsPerEditMax);
