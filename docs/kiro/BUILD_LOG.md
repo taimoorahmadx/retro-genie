@@ -861,3 +861,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** `validate_spec_format` read the manual phone checklist (checkbox bullets under task 1.8) as sub-tasks and reported 5 errors. The checklist became one numbered sentence, and validation then passed.
 - **Evidence:** `.kiro/specs/ai-edit-pipeline/tasks.md`.
 - **Judge questions:** Q4 Q7
+
+### #081 · 2026-11-17 · Spec ai-edit-pipeline task 1.1: genie package scaffold (button path)
+- **Surface:** Kiro IDE · task button chat (orchestrator) · test writer and implementer as custom agents, models configured (Sonnet 5.5 tests, Haiku 5.5 implementation), unverified
+- **Features:** [spec] [agent] [correction]
+- **Goal:** Scaffold `@retrogenie/genie` with the reply schema, shared types, and error codes, test first.
+- **What happened:** Two human approvals asked first: CR-1 (type-only `Recipe` and `EditOp` exports in `packages/schema`) and the `zod` 4.6.7 edge. Test writer committed `genie-response.test.ts` and `types.test.ts` (74401c5). Implementer added the package and the schema export lines (02c6670), 44 of 44 tests passing on the first attempt. Verification run by the orchestrator: vitest, biome, and package typecheck all exit 0.
+- **Went wrong / surprised us:** The implementer added `@types/node` as a devDependency without asking. Kept after the human confirmed. Also, `GenieDeps` omits `library` because `AssetLibrary` belongs to task 1.4, so 1.4 must add it. My first tsc check used a wrong binary path, so I reran through the package typecheck script.
+- **Evidence:** commits 74401c5, 02c6670; `docs/kiro/spec-task-runs.md` row ai-edit-pipeline/1.1.
+- **Judge questions:** Q4 (test-first split between two agents, with the human approval gate before any package work), Q2 (custom agents with pinned models)

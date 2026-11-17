@@ -14,7 +14,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
 ## Tasks
 ### 1. Genie pipeline, route, and drawer
 
-- [ ] 1.1 Scaffold `@retrogenie/genie` with the reply schema, shared types, and error codes
+- [x] 1.1 Scaffold `@retrogenie/genie` with the reply schema, shared types, and error codes
   - Goal: a typed, empty-of-logic package that every later task imports.
   - Files: `packages/genie/package.json` (name `@retrogenie/genie`, `"sideEffects": false`, exports `.`; dependencies `@retrogenie/schema` as `workspace:*` and `zod` at the exact version `packages/schema` pins; dev and optional peer dependency `fast-check` as in `packages/schema`), `tsconfig.json` (as the siblings), `src/index.ts`, `src/genie-response.ts`, `src/types.ts`, `src/genie-lines.ts` (only the exported line constants are added in 1.5), `README.md`.
   - Content: `GenieResponse` (Zod strict envelope), `GenieRequest`, `GenieHttpResponse`, `GenieLevel`, `GenieReply`, `Result`, `LlmPrompt`, `JsonSchema`, `LlmAdapter`, `GenieLimits` and `DEFAULT_LIMITS`, `GenieInput`, `GenieDeps`, `RunMeta`, `GenieResult`, `GenieError`, `GenieErrorCode` (design C3, C4, C7). `replyJsonSchema` is built in task 1.4, because its level 3 variant needs the compact form.
