@@ -8,13 +8,16 @@ import { rngInt } from "@retrogenie/console";
 import { describe, expect, it } from "vitest";
 import {
   at,
+  build as buildRecipe,
   byIndex,
   column,
   def,
   fresh,
   HEIGHT_PX,
+  hold,
   idle,
   lastOf,
+  mask,
   mustHave,
   ofDef,
   PX,
@@ -25,7 +28,7 @@ import {
   trace,
   WIDTH_PX,
 } from "./entity-test-kit";
-import { hashGameState } from "./state";
+import { createGame, EVENT_REMOVED, hashGameState } from "./state";
 import { stepGame } from "./step";
 
 const drift = (vx: number, vy: number) => ({ type: "drift", vx, vy });
@@ -782,5 +785,67 @@ describe("entity phases keep the engine pure", () => {
     const a = trace(build(), idle(50));
     const b = trace(build(), idle(50));
     for (let n = 0; n <= 50; n++) expect(hashGameState(at(a, n))).toBe(hashGameState(at(b, n)));
+  });
+});
+
+// ===================================================================================
+// Regression for a bug the GS-P5 property test (task 5.7) found. A spawn that lands wholly outside
+// the level used to survive until the next frame's movement phase, so a frame ended with an entity
+// outside the level and a later entity_destroyed event for something that never appeared.
+describe("spawns wholly outside the level (GS-P5 regression)", () => {
+  // Shrunk counterexample: a 3 by 2 tile level (6144 by 4096 units), the player at (0, 0) facing
+  // left, and a shoot press. The projectile starts one tile ahead, at x = -2048, so its 8 pixel box
+  // ends at x = 0 and touches no pixel of the level. The original run pressed shoot near frame 547.
+  const LEVEL_W_UNITS = 3 * 8 * PX;
+  const LEVEL_H_UNITS = 2 * 8 * PX;
+
+  const counterexample = () => {
+    const recipe = buildRecipe({ defs: [def("shot", "projectile", "neutral")] }) as unknown as {
+      player: Record<string, unknown>;
+      levels: Record<string, unknown>[];
+    };
+    recipe.player.abilities = ["shoot"];
+    recipe.player.projectileDef = "shot";
+    const level = recipe.levels[0] as Record<string, unknown>;
+    level.width = 3;
+    level.height = 2;
+    level.rows = ["...", "..."];
+    level.start = { x: 0, y: 0 };
+    return createGame(recipe as unknown as Parameters<typeof createGame>[0], 1);
+  };
+
+  it("GS-P5: a projectile spawned wholly outside the level is removed at once, with no event", () => {
+    const start = counterexample();
+    // Left turns the player to face left. B goes down on the next frame, which shoots.
+    const states = trace(start, [mask("left"), mask("left", "b"), ...hold(mask("left"), 6)]);
+    const shot = start.def.entityDefIds.indexOf("shot");
+
+    const spawnFrame = at(states, 2);
+    expect(spawnFrame.player.x).toBe(0);
+    expect(spawnFrame.player.y).toBe(0);
+    expect(spawnFrame.player.facing).toBe(-1);
+    // The level is the 6144 by 4096 unit box of the counterexample.
+    expect(spawnFrame.def.levels[0]?.width).toBe(3);
+    expect(spawnFrame.def.levels[0]?.height).toBe(2);
+    expect(LEVEL_W_UNITS).toBe(6144);
+    expect(LEVEL_H_UNITS).toBe(4096);
+
+    for (let n = 2; n < states.length; n++) {
+      const state = at(states, n);
+      for (const entity of state.entities) {
+        const size = (state.def.entitySizes[entity.def] ?? 0) * PX;
+        const wholly =
+          entity.x >= LEVEL_W_UNITS ||
+          entity.x + size <= 0 ||
+          entity.y >= LEVEL_H_UNITS ||
+          entity.y + size <= 0;
+        expect(wholly, `frame ${n}: entity ${entity.index} at (${entity.x}, ${entity.y})`).toBe(
+          false,
+        );
+      }
+      // The removed spawn is not a destroyed entity, so no frame carries a removal event.
+      expect(state.events.filter((event) => event.kind === EVENT_REMOVED)).toEqual([]);
+      expect(state.entities.filter((entity) => entity.def === shot)).toEqual([]);
+    }
   });
 });
