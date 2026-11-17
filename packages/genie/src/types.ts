@@ -1,5 +1,6 @@
 import type { EditContext, EditOp, ErrorCode, ValidRecipe } from "@retrogenie/schema";
 import type { z } from "zod";
+import type { AssetLibrary } from "./asset-library";
 import type { GenieResponse } from "./genie-response";
 
 export type GenieLevel = 1 | 2 | 3;
@@ -47,6 +48,7 @@ export interface GenieDeps {
   readonly now: () => number;
   readonly systemPrompt: string;
   readonly ctx: EditContext;
+  readonly library: AssetLibrary;
   readonly limits?: GenieLimits;
 }
 

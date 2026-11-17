@@ -1,10 +1,18 @@
 // Public entry point of @retrogenie/genie. Named re-exports only, so every export is listed here on purpose.
+export { type CheckedReply, checkReply } from "./check-reply";
+export {
+  GENIE_DONE_LINE,
+  PIPELINE_REFUSAL_OFFER,
+  PIPELINE_REFUSAL_REASON,
+  SEED_FALLBACK_LINE,
+} from "./genie-lines";
 export {
   GENIE_HTTP_ERROR_CODES,
   GenieHttpResponse,
   GenieRequest,
   GenieResponse,
 } from "./genie-response";
+export { runGenie } from "./run-genie";
 export {
   DEFAULT_LIMITS,
   type GenieDeps,
