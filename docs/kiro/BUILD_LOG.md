@@ -717,3 +717,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** the first str_replace on spec-implementer.md missed because step 5 has no indent. Retried with the exact line text.
 - **Evidence:** commit with message "chore(kiro): purge stale Opus text and automate single-file test targeting"; .kiro/agents/spec-implementer.md step 5.
 - **Judge questions:** Q2, Q5
+- 2026-11-17 | spec game-schema-and-template-system task 4.4 | tests: sonnet-5.5 (spec-test-writer, configured) | implementation: haiku-5.5 (configured, no source change) | fix attempts: 0 | escalation: no | result: PASSED

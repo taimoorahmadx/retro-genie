@@ -98,7 +98,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - Iterate with `npx vitest run src/testing/generators.test.ts --bail 1` in `packages/schema` (one file, stop at first failure). Run the full suite once at the end only.
   - Check: `pnpm --filter @retrogenie/schema test`, `typecheck`, and `biome check packages/schema/src` pass.
   - _Requirements: 14.1, 14.2, 14.3_
-- [ ] 4.4 Write property test GS-P1: the validator is total and faithful
+- [x] 4.4 Write property test GS-P1: the validator is total and faithful
   - File `packages/schema/src/validate.prop.test.ts`. Test name starts `GS-P1`. Generators: `arbRecipe`, `arbHostile`. 100 runs. Add the comment `Feature: game-schema-and-template-system, Property 1: ...`.
   - Check: passes.
   - _Requirements: 3.8, 4.1, 4.2, 4.3, 4.13, 4.15_
