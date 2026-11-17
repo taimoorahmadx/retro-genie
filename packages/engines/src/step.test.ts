@@ -451,7 +451,13 @@ describe("the frozen state after an outcome", () => {
 
 describe("change_level", () => {
   it("starts the named level at the end of the frame, with the level frame reset", () => {
-    const rules = [rule("go", gameStart, [changeLevel("level_three")])];
+    const rules = [
+      rule("go", gameStart, [changeLevel("level_three"), setFlag("left", true)], {
+        type: "flag_is",
+        flag: "left",
+        value: false,
+      }),
+    ];
     const states = run(fresh({ rules }), idle(2));
     expect(at(states, 1).levelIndex).toBe(2);
     expect(at(states, 1).levelFrame).toBe(0);
@@ -530,7 +536,11 @@ describe("change_level", () => {
 
   it("keeps the other levels' rules in play: rules are global to the recipe", () => {
     const rules = [
-      rule("go", timer(1, false), [changeLevel("level_two")]),
+      rule("go", timer(1, false), [changeLevel("level_two"), setFlag("left", true)], {
+        type: "flag_is",
+        flag: "left",
+        value: false,
+      }),
       rule("later", timer(2, false), [addCounter("score", 4)]),
     ];
     const states = run(fresh({ rules }), idle(3));

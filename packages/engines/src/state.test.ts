@@ -213,6 +213,15 @@ const asValid = (raw: Raw): ValidRecipe => raw as unknown as ValidRecipe;
 const isU32 = (n: number): boolean => Number.isInteger(n) && n >= 0 && n <= 4_294_967_295;
 const fresh = (seed = 1): GameState => createGame(asValid(makeRaw()), seed);
 
+// A copy whose rules never fire within the frames these tests step, so the input-only
+// contract of the frame loop can be checked without rule effects.
+const QUIET_TRIGGER = { type: "timer", frames: 1000, repeat: false } as const;
+const quietRaw = (): Raw => {
+  const raw = makeRaw();
+  return { ...raw, rules: raw.rules.map((r) => ({ ...r, trigger: QUIET_TRIGGER })) } as Raw;
+};
+const quietFresh = (seed = 1): GameState => createGame(asValid(quietRaw()), seed);
+
 describe("createGame: initial state", () => {
   it("starts every frame field and both button masks at 0", () => {
     const state = fresh();
@@ -377,7 +386,7 @@ describe("stepGame: the input phase", () => {
   });
 
   it("advances frame and levelFrame, shifts the masks, and leaves the rest equal", () => {
-    const before = fresh(4);
+    const before = quietFresh(4);
     const { state } = stepGame(before, BUTTON.left | BUTTON.b);
     expect(state).toEqual({
       ...before,
@@ -410,11 +419,11 @@ describe("stepGame: the input phase", () => {
   );
 
   it("does not change the counters, health, gravity, flags, or rng in this task", () => {
-    let state = fresh(8);
+    let state = quietFresh(8);
     for (let i = 0; i < 10; i++) {
       state = stepGame(state, BUTTON.right | BUTTON.a).state;
     }
-    const start = fresh(8);
+    const start = quietFresh(8);
     expect(state.counters).toEqual(start.counters);
     expect(state.playerHealth).toBe(start.playerHealth);
     expect(state.gravity).toBe(start.gravity);
@@ -491,7 +500,11 @@ describe("any valid recipe", () => {
       fc.property(
         arbRecipe,
         fc.integer({ min: -2_147_483_648, max: 4_294_967_296 }),
-        (recipe, seed) => {
+        (generated, seed) => {
+          const recipe = {
+            ...generated,
+            rules: generated.rules.map((r) => ({ ...r, trigger: QUIET_TRIGGER })),
+          } as unknown as ValidRecipe;
           const state = createGame(recipe, seed);
           expect(state.counters).toEqual(recipe.counters.map((c) => c.start));
           expect(state.playerHealth).toBe(recipe.player.health);
