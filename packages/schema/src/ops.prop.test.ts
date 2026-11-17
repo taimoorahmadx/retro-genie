@@ -88,7 +88,9 @@ function expectWellFormedErrors(
 function checkCall(recipe: ValidRecipe, ops: unknown, ctx: EditContext): void {
   const recipeBefore = structuredClone(recipe);
   const opsBefore = tryClone(ops);
-  const ctxBefore = structuredClone(ctx);
+  const catalogBefore = structuredClone(ctx.catalog);
+  const limitsBefore = structuredClone(ctx.limits);
+  const sizeFnsBefore = ctx.sizeFns;
   deepFreeze(recipe);
   deepFreeze(ops);
   deepFreeze(ctx);
@@ -101,7 +103,9 @@ function checkCall(recipe: ValidRecipe, ops: unknown, ctx: EditContext): void {
 
   // Pure: nothing the caller passed in changed.
   expect(recipe).toEqual(recipeBefore);
-  expect(ctx).toEqual(ctxBefore);
+  expect(ctx.catalog).toEqual(catalogBefore);
+  expect(ctx.limits).toEqual(limitsBefore);
+  expect(ctx.sizeFns).toBe(sizeFnsBefore);
   if (opsBefore.cloned) {
     expect(ops).toEqual(opsBefore.copy);
   }
