@@ -117,7 +117,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5_
 
 ### 5. The Arcade engine
-- [ ] 5.1 Build the engine foundation: asset converter, `compileRecipe`, game state, `createGame`, and the hash
+- [x] 5.1 Build the engine foundation: asset converter, `compileRecipe`, game state, `createGame`, and the hash
   - Owns `packages/engines`. Add `src/assets.ts` (`convertAssets`), `src/compile.ts` (`compileRecipe` into an immutable `CompiledGame`), `src/state.ts` (`GameState`, `createGame`, `hashGameState`), and in `src/index.ts` the named exports, `simulation`, and the `rngNext` re-export. `stepGame` is the input phase only (reduce the mask, advance counters and frames) and `renderGame` returns a blank framebuffer; later tasks complete them.
   - Unit tests: tile conversion equals `packTile` and `unpackTile` gives back the shades; sounds deep-equal the recipe's; seed reduction (`createGame(r, -1)` hashes equal `createGame(r, 4294967295)`, NaN and Infinity equal 0); state survives `structuredClone` with equal hash; no function modifies its arguments; the flag table is sorted by name; hash ignores `audio` and `audioQueue`; `rngNext` is strictly equal to the console's; the typecheck rejects a plain object passed to `createGame` (use `// @ts-expect-error`).
   - Check: `pnpm --filter @retrogenie/engines test` and `typecheck` pass, and `pnpm lint:guard-selftest:engines` passes.
