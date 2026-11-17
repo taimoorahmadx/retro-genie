@@ -150,7 +150,7 @@ Six correctness properties are live: GS-P1 to GS-P6. Each has its own task named
   - File `packages/engines/src/bounds.prop.test.ts`. Test name starts `GS-P5`. Generators: `arbRecipe`, `arbButtonLog`. 50 runs. Every frame finishes without a throw and the state stays inside the bounds of R7.10; `checkSimulationContract` reports no violation.
   - Check: passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
   - _Requirements: 7.10, 7.11, 8.12, 11.4_
-- [ ] 5.8 Write property test GS-P6: rule order never changes which rules fire
+- [x] 5.8 Write property test GS-P6: rule order never changes which rules fire
   - File `packages/engines/src/rules.prop.test.ts`. Test name starts `GS-P6`. Generators: `arbRecipe` restricted to commuting actions (`add_counter` with non-negative amounts, `set_flag` with value true, `play_sound`), `fc.shuffledSubarray` of the rules, `arbButtonLog`. 50 runs. The set of rule ids that fire is equal every frame, and counters and flags are equal after every frame.
   - Check: passes.
   - _Requirements: 8.2, 8.3_

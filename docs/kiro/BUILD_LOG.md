@@ -780,3 +780,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q4 Q7
 
 - Spec game-schema-and-template-system task 5.7 (GS-P5): property test found spawns outside the level; human chose phase 7 removal with no entity_destroyed event; fix f3a736c, PASSED, 1 implementation attempt.
+- Spec game-schema-and-template-system task 5.8 (GS-P6): rule order never changes which rules fire; test passed against the existing engine with no source change, 1 implementation attempt, PASSED.
