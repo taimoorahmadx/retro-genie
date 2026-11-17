@@ -209,7 +209,7 @@ describe("patrol (R10.1, R10.5)", () => {
       defs: [def("walker", "enemy", "neutral", { behaviors: [patrol("x", 256)] })],
     });
     put(start, "walker", 40, 60);
-    const states = trace(start, idle(30));
+    const states = trace(start, idle(36));
     const xs = states.slice(1).map((state) => mustHave(state, 0).x);
     for (let n = 1; n <= 16; n++) expect(xs[n - 1]).toBe((40 + n) * PX);
     expect(Math.max(...xs)).toBe(56 * PX);
