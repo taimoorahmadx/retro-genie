@@ -89,6 +89,18 @@
         "chatSessionId": "sess_8b4fe206-b665-435d-884c-ec322d2ed1db",
         "timestamp": 1795017902862
       }
+    ],
+    "1.8 Hook the genie drawer into the studio": [
+      {
+        "executionId": "8958d336-9040-487f-b464-fa6927f61da8",
+        "chatSessionId": "sess_204be55a-8d37-4123-a424-d15d5cd899bd",
+        "timestamp": 1795018009836
+      },
+      {
+        "executionId": "7c994df0-fc9c-4720-99a2-23a9a1b2b13e",
+        "chatSessionId": "sess_204be55a-8d37-4123-a424-d15d5cd899bd",
+        "timestamp": 1795018737236
+      }
     ]
   }
 }

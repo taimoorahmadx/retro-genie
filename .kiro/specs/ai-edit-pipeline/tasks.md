@@ -75,7 +75,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 4.11, 7.1, 7.3, 7.4, 7.5, 7.6, 7.7_
 
-- [ ] 1.8 Hook the genie drawer into the studio
+- [x] 1.8 Hook the genie drawer into the studio
   - Goal: the player opens a slide-up drawer, types or taps a wish, and the game reboots once with the new recipe.
   - Files: `apps/web/src/genie-drawer.tsx`, `apps/web/src/app.tsx`, `apps/web/src/styles.css`, `apps/web/index.html` (viewport `interactive-widget=resizes-content`).
   - Content: design C9 "Drawer" and "Integration in `app.tsx`": text box (`maxLength` 280, 16 px font), send button, six preset chips, genie line area with the pending line; `working` recipe state and one host reboot per applied wish; the key handler returns early for `input` and `textarea` targets; opening the drawer calls `releaseAll()` and pauses the game, closing resumes it; a "Genie" button in the picker row; touch targets of at least 44 × 44 CSS pixels; no page scroll (drawer height `min(44dvh, 320px)`, `window.scrollTo(0, 0)` on focus, reduced motion respected); picking another seed clears `working`. The drawer uses `createWishRunner` and `canSend` from task 1.7, and adds no new test dependency.
