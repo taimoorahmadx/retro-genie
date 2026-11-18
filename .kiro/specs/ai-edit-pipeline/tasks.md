@@ -58,7 +58,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer` (names `AI-P1`).
   - _Requirements: 3.1, 3.3, 3.4, 3.11, 3.12, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 5.1, 5.4, 5.5, 5.6, 5.8, 5.9_
 
-- [ ] 1.6 Add the `/api/genie` route in `apps/api`
+- [x] 1.6 Add the `/api/genie` route in `apps/api`
   - Goal: one guarded route that checks the request cheaply, calls the model through the adapter, and returns validated ops.
   - Precondition for going live (not for writing or testing this task): the human runs the D-07 go/no-go test (valid-op rate on 20 recorded wishes, plus 5 compose wishes for latency and reply size) and provides the Cloudflare account and token. Do not publish the genie URL until this task and the D-07 test pass. If the test fails, a hosted model goes behind the same `LlmAdapter`.
   - Files: `apps/api/package.json` and `tsconfig.json` (dependencies `@retrogenie/genie` and `@retrogenie/schema` as `workspace:*` only; do not install `wrangler` or any new package, and stop and ask if one is needed), `src/bindings.ts`, `workers-ai-adapter.ts`, `rate-limit.ts`, `log.ts`, `seeds.ts`, `genie-route.ts`, `worker.ts`, `wrangler.toml` (text only: `AI` binding and `[[ratelimits]]`, 6 requests per 60 s as a placeholder, no account id), `.env.example` at the repo root (names only: `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, no values), and tests `genie-route.test.ts` and `workers-ai-adapter.test.ts`.
