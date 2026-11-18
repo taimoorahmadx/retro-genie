@@ -485,3 +485,95 @@ body,
     animation: none;
   }
 }
+
+/* ----- genie drawer ----- */
+.picker .genie-open {
+  min-width: 44px;
+  min-height: 44px;
+}
+.genie-drawer {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: min(44dvh, 320px);
+  padding: 12px 14px 18px;
+  overflow: hidden;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, #3a2b52, #1d1530);
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.6);
+  transform: translateY(100%);
+  transition: transform 180ms ease-out;
+}
+.genie-drawer.open {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .genie-drawer {
+    transition: none;
+  }
+}
+.genie-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.genie-title {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+}
+.genie-close,
+.genie-send,
+.genie-chip {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #2b2040;
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+}
+.genie-form {
+  display: flex;
+  gap: 6px;
+}
+.genie-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: #120b1c;
+  color: var(--paper);
+  /* 16px stops iOS Safari from zooming in on focus. */
+  font-size: 16px;
+  /* Overrides the global user-select: none so the box can be edited. */
+  -webkit-user-select: text;
+  user-select: text;
+}
+.genie-send:disabled {
+  opacity: 0.45;
+}
+.genie-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.genie-reply {
+  min-height: 3.2em;
+}
+.genie-line,
+.genie-offer {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.genie-offer {
+  color: var(--accent);
+}

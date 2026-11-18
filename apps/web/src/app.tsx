@@ -1,13 +1,36 @@
 import { buttonForKeyCode } from "@retrogenie/console";
+import { SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
+import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { useEffect, useMemo, useState } from "react";
 import { createAudioSynth } from "./audio-synth";
 import { Controls } from "./controls";
 import { Display } from "./display";
 import { createGameHost } from "./game-host";
+import { createWishRunner } from "./genie-client";
+import { GenieDrawer } from "./genie-drawer";
 import { createInputSource } from "./input-source";
 import { loadSeedCatalog } from "./seed-catalog";
 
 const catalog = loadSeedCatalog();
+
+// One runner for the page, so its pending flag covers every tap. The genie route is the only
+// network call the drawer makes.
+const wishRunner = createWishRunner({
+  ctx: {
+    catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
+    limits: SCHEMA_LIMITS,
+    sizeFns: standInSizeFns,
+  },
+  online: () => navigator.onLine,
+  post: (body, signal) =>
+    fetch("/api/genie", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+      signal,
+    }),
+  timeoutMs: 15_000,
+});
 
 export function App() {
   const input = useMemo(createInputSource, []);
@@ -19,12 +42,17 @@ export function App() {
   const [seedId, setSeedId] = useState(catalog.seeds[0]?.id ?? "");
   // Picking the same game again restarts it.
   const [round, setRound] = useState(0);
+  // The recipe after genie wishes. Null means the picked seed as it ships.
+  const [working, setWorking] = useState<ValidRecipe | null>(null);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const seed = catalog.seeds.find((s) => s.id === seedId);
+  const activeRecipe = working ?? seed?.recipe ?? null;
 
   const host = useMemo(
     // The round counter is the restart trigger, not a value used inside the factory.
-    () => (seed ? createGameHost(seed.recipe, Date.now()) : null),
-    [seed, round],
+    // Each applied wish changes activeRecipe, which reboots the host once.
+    () => (activeRecipe ? createGameHost(activeRecipe, Date.now()) : null),
+    [activeRecipe, round],
   );
 
   // A new or restarted game starts running, whatever the last one was doing.
@@ -35,6 +63,9 @@ export function App() {
 
   useEffect(() => {
     const keyboard = (e: KeyboardEvent) => {
+      // Typing in the wish box belongs to the box. The drawer also pauses the game, so no game key counts.
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (drawerOpen) return;
       const button = buttonForKeyCode(e.code);
       if (!button) return;
       e.preventDefault();
@@ -55,11 +86,22 @@ export function App() {
       window.removeEventListener("keyup", keyboard);
       window.removeEventListener("blur", letGo);
     };
-  }, [input]);
+  }, [input, drawerOpen]);
 
   const toggleMute = () => {
     synth.setMuted(!muted);
     setMuted(!muted);
+  };
+
+  // Opening the drawer drops any held button and pauses the game. Closing resumes it.
+  const openDrawer = () => {
+    input.releaseAll();
+    setPaused(true);
+    setDrawerOpen(true);
+  };
+  const closeDrawer = () => {
+    setDrawerOpen(false);
+    setPaused(false);
   };
 
   if (!started) {
@@ -79,7 +121,7 @@ export function App() {
     );
   }
 
-  if (!seed || !host) {
+  if (!activeRecipe || !host) {
     return <p className="empty">The cartridges are asleep. Try again soon.</p>;
   }
 
@@ -89,14 +131,21 @@ export function App() {
         host={host}
         input={input}
         synth={synth}
-        paletteId={seed.recipe.skin.palette}
-        title={seed.title}
-        paused={paused}
+        paletteId={activeRecipe.skin.palette}
+        title={activeRecipe.title}
+        paused={paused || drawerOpen}
         onRestart={() => setRound((r) => r + 1)}
       />
       <Controls input={input} onStart={() => setPaused((p) => !p)} />
       <div className="picker">
-        <select value={seedId} onChange={(e) => setSeedId(e.target.value)} aria-label="Game">
+        <select
+          value={seedId}
+          onChange={(e) => {
+            setSeedId(e.target.value);
+            setWorking(null);
+          }}
+          aria-label="Game"
+        >
           {catalog.seeds.map((s) => (
             <option key={s.id} value={s.id}>
               {s.title}
@@ -109,8 +158,24 @@ export function App() {
         <button type="button" aria-pressed={muted} onClick={toggleMute}>
           {muted ? "Sound off" : "Sound on"}
         </button>
+        <button
+          type="button"
+          className="genie-open"
+          aria-expanded={drawerOpen}
+          aria-controls="genie-drawer"
+          onClick={openDrawer}
+        >
+          Genie
+        </button>
       </div>
       <div className="grille" aria-hidden="true" />
+      <GenieDrawer
+        open={drawerOpen}
+        recipe={activeRecipe}
+        runner={wishRunner}
+        onApply={(next) => setWorking(next)}
+        onClose={closeDrawer}
+      />
     </main>
   );
 }
