@@ -9,7 +9,12 @@
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
-    }
+    },
+    "./system-prompt": {
+      "types": "./generated/system-prompt.ts",
+      "default": "./generated/system-prompt.ts"
+    },
+    "./asset-library.json": "./generated/asset-library.json"
   },
   "scripts": {
     "test": "vitest run",

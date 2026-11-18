@@ -1,4 +1,5 @@
 // Public entry point of @retrogenie/genie. Named re-exports only, so every export is listed here on purpose.
+export { type AssetLibrary, createAssetLibrary, libraryMenu } from "./asset-library";
 export { type CheckedReply, checkReply } from "./check-reply";
 export {
   GENIE_DONE_LINE,
