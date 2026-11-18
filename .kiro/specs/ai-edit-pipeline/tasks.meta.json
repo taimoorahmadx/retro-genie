@@ -70,6 +70,13 @@
         "chatSessionId": "sess_016903fc-5854-4b27-a429-cd53875befb5",
         "timestamp": 1794947378678
       }
+    ],
+    "1.6 Add the `/api/genie` route in `apps/api`": [
+      {
+        "executionId": "b9a94357-9404-4604-a919-70cd5f553c65",
+        "chatSessionId": "sess_9f21d7d8-753b-4ef9-b17e-a366292356d4",
+        "timestamp": 1794947815729
+      }
     ]
   }
 }
