@@ -11,13 +11,15 @@ import { loadSeedCatalog } from "./seed-catalog";
 const TEXT_LENGTH_MAX = 60;
 
 // Chip label (as the drawer shows it) and the fixed line from the design C9 table.
+// appliesOnSeed is false for "Double jump": design C2 makes that preset return null on all four seeds
+// (two are four_way, one has no gravity, one already has both abilities).
 const CHIPS = [
-  { label: "Haunted forest", line: "Boo! The forest feels haunted now." },
-  { label: "Double jump", line: "Done! Your hero can double jump now." },
-  { label: "Low gravity", line: "Whoosh! Everything floats a little more." },
-  { label: "Faster enemies", line: "Eek! The baddies zoom faster now." },
-  { label: "More coins", line: "Ooh, shiny! More coins are on the way." },
-  { label: "Spooky palette", line: "The colors went spooky. Lovely!" },
+  { label: "Haunted forest", line: "Boo! The forest feels haunted now.", appliesOnSeed: true },
+  { label: "Double jump", line: "Done! Your hero can double jump now.", appliesOnSeed: false },
+  { label: "Low gravity", line: "Whoosh! Everything floats a little more.", appliesOnSeed: true },
+  { label: "Faster enemies", line: "Eek! The baddies zoom faster now.", appliesOnSeed: true },
+  { label: "More coins", line: "Ooh, shiny! More coins are on the way.", appliesOnSeed: true },
+  { label: "Spooky palette", line: "The colors went spooky. Lovely!", appliesOnSeed: true },
 ] as const;
 
 const { seeds } = loadSeedCatalog();
@@ -39,7 +41,7 @@ describe("drawer preset chips", () => {
     expect(new Set(CHIPS.map((chip) => chip.label)).size).toBe(6);
   });
 
-  for (const chip of CHIPS) {
+  for (const chip of CHIPS.filter((c) => c.appliesOnSeed)) {
     it(`"${chip.label}" is applied offline as a preset on at least one seed, with its fixed line`, async () => {
       const post = vi.fn<WishDeps["post"]>();
       const outcomes = [];
@@ -56,6 +58,22 @@ describe("drawer preset chips", () => {
       expect(post).not.toHaveBeenCalled();
     });
   }
+
+  it('"Double jump" is handled offline: the preset changes no seed (design C2), with no network call', async () => {
+    const chip = CHIPS[1];
+    expect(chip.label).toBe("Double jump");
+    expect(chip.line.length).toBeLessThanOrEqual(TEXT_LENGTH_MAX);
+    const post = vi.fn<WishDeps["post"]>();
+    for (const seed of seeds) {
+      const outcome = await handleWish(chip.label, seed.recipe, offlineDeps(post));
+      // The preset matches but yields null on every seed, so the recipe stays as it was.
+      expect(outcome.changed).toBe(false);
+      expect(outcome.recipe).toBe(seed.recipe);
+      expect(outcome.say.length).toBeGreaterThan(0);
+      expect(outcome.say.length).toBeLessThanOrEqual(TEXT_LENGTH_MAX);
+    }
+    expect(post).not.toHaveBeenCalled();
+  });
 
   it("a chip label is a non-blank wish, so send would be enabled for it", () => {
     for (const chip of CHIPS) {
