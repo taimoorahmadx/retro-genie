@@ -1,0 +1,18 @@
+{
+  "name": "@retrogenie/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RetroGenie serverless routes: the genie route on Cloudflare Workers.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/genie": "workspace:*",
+    "@retrogenie/schema": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6"
+  }
+}

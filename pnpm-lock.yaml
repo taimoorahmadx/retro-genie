@@ -176,6 +176,19 @@ importers:
         specifier: 5.1.0
         version: 5.1.0(@types/node@26.6.6)(vite@8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15))
 
+  apps/api:
+    dependencies:
+      '@retrogenie/genie':
+        specifier: workspace:*
+        version: link:../../packages/genie
+      '@retrogenie/schema':
+        specifier: workspace:*
+        version: link:../../packages/schema
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+
   apps/web:
     dependencies:
       '@retrogenie/console':
