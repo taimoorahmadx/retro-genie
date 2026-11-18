@@ -14,6 +14,7 @@
   "dependencies": {
     "@retrogenie/console": "workspace:*",
     "@retrogenie/engines": "workspace:*",
+    "@retrogenie/genie": "workspace:*",
     "@retrogenie/schema": "workspace:*",
     "react": "19.3.1",
     "react-dom": "19.3.1"

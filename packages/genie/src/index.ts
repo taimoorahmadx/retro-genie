@@ -13,6 +13,7 @@ export {
   GenieRequest,
   GenieResponse,
 } from "./genie-response";
+export { matchPreset } from "./preset-matcher";
 export { runGenie } from "./run-genie";
 export {
   DEFAULT_LIMITS,

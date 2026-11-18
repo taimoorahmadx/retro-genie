@@ -197,6 +197,9 @@ importers:
       '@retrogenie/engines':
         specifier: workspace:*
         version: link:../../packages/engines
+      '@retrogenie/genie':
+        specifier: workspace:*
+        version: link:../../packages/genie
       '@retrogenie/schema':
         specifier: workspace:*
         version: link:../../packages/schema
