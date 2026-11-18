@@ -67,7 +67,7 @@ One correctness property is live: **AI-P1** (a model reply can never break the g
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 4.1, 4.5, 4.7, 4.8, 4.9, 4.10, 5.4, 5.5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9_
 
-- [ ] 1.7 Add the pure wish handler `genie-client.ts` in `apps/web`
+- [x] 1.7 Add the pure wish handler `genie-client.ts` in `apps/web`
   - Goal: a Node-testable function that turns a wish into a new recipe or an unchanged recipe with a genie line.
   - Files: `apps/web/package.json` (add `@retrogenie/genie` as `workspace:*`), `apps/web/src/genie-client.ts`, `apps/web/src/genie-client.test.ts`.
   - Content: `handleWish`, `createWishRunner` (the pending guard as pure state, cleared in `finally`), `WishDeps`, `WishOutcome`, and `canSend(text, pending)` (false for empty or whitespace-only text or while pending), as in design C9. No DOM access. Order: empty wish, `matchPreset`, offline check, `post` with a 15 s `AbortController`, `GenieHttpResponse` parse, refusal, device `applyOps`. The genie lines come from `@retrogenie/genie`.
