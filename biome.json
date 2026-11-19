@@ -55,6 +55,7 @@
         "packages/console/src/**",
         "packages/engines/src/**",
         "packages/link/src/**",
+        "packages/camera/src/**",
         "packages/console/lint-fixtures/**",
         "packages/engines/lint-fixtures/**"
       ],

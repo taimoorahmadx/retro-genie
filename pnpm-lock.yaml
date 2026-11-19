@@ -223,6 +223,22 @@ importers:
         specifier: 8.3.8
         version: 8.3.8(@types/node@26.6.6)(esbuild@0.28.2)(tsx@4.23.15)
 
+  packages/camera:
+    dependencies:
+      '@retrogenie/console':
+        specifier: workspace:*
+        version: link:../console
+    devDependencies:
+      '@retrogenie/schema':
+        specifier: workspace:*
+        version: link:../schema
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      fast-check:
+        specifier: 4.10.2
+        version: 4.10.2
+
   packages/console:
     devDependencies:
       '@types/node':
