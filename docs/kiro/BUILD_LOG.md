@@ -952,3 +952,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first `validate_spec_format` call ran before the file was visible and reported a missing path. The re-run passed.
 - **Evidence:** `.kiro/specs/camera-to-sprite/tasks.md`. Screenshot needed: none.
 - **Judge questions:** Q4 (spec-driven half of the experiment), Q7 (one live property over a shared generator)
+### #091 · 2026-11-18 · Spec camera-to-sprite task 1.1 run
+- **Surface:** Kiro IDE · spec (task button path, test-first) · Sonnet 5.5 (test writer), Haiku 5.5 (implementer), configured, unverified
+- **Features:** [spec] [pbt]
+- **Goal:** Scaffold packages/camera with the shared types, error codes, and the determinism lint, with a smoke test.
+- **What happened:** Test writer committed c2fe122 with the scaffolding and src/types.test.ts. Implementer passed on attempt 1 with no change. Orchestrator re-ran vitest (4 of 4), tsc (exit 0), and biome on packages/camera (exit 0). The commit touches only biome.json (one override line), pnpm-lock.yaml (workspace links), and packages/camera files.
+- **Went wrong / surprised us:** The test writer wrote scaffolding and ran tests, which its instructions forbid. The task text assigned the scaffolding, so the result stands, but the role boundary blurred. The vitest and process-control tools were unavailable, so checks ran as background jobs with EXIT markers. tasks.md already had uncommitted edits before this run, so the checkbox tick was not committed.
+- **Evidence:** c2fe122; docs/kiro/spec-task-runs.md row camera-to-sprite/1.1. Screenshot needed: none.
+- **Judge questions:** Q4, Q7
