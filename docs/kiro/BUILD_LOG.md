@@ -1005,3 +1005,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The prompt suggested a `dither` option on `photoToSprite`; we chose a separate function because it keeps `PhotoOptions` and the 350 existing tests unchanged and keeps the two experiment halves apart. Refactoring `photo-to-sprite.ts` touched spec-built code; existing tests stayed green. Bugs caught by the shared helpers: 0. Final experiment numbers (human-measured) are in `experiments/spec-vs-vibe.md`: Vibe 3 min, 1 prompt, 0 rework. Spec 45 min, 8 prompts, 2 rework rounds (both in test-helper proxy and prototype edge cases, none in pipeline code). Both halves: 0 bugs found after done, 0 caught by the shared property test. The Vibe run reused the Spec run's foundation, so the ratio overstates what vibe coding saves on its own.
 - **Evidence:** `packages/camera/src/bayer.ts`, `bayer.test.ts`, `photo-to-sprite.ts`
 - **Judge questions:** Q4, Q7
+
+### #096 · 2026-11-18 · Selfie camera modal in apps/web (vibe)
+- **Surface:** Kiro IDE · vibe (chat, no spec) · Sonnet 5.5
+- **Features:** `[vibe]` `[steering]`
+- **Goal:** Add a selfie camera to the web app that turns a photo into the hero's sprite, using `@retrogenie/camera`.
+- **What happened:** Pure pipeline in `apps/web/src/camera-ops.ts` (17 headless tests), browser helpers in `camera-capture.ts`, modal in `camera-modal.tsx`, Camera button and shared `editCtx` in `app.tsx`, styles in `styles.css`. Decisions from the human: Atkinson default with a Bayer toggle, `visibleShadesOnly: true`, file capture plus optional live video, size read from `recipe.player.size`, photos shrunk to 512 px before any pixel read. Web tests 68 pass, tsc clean, Biome clean for `apps/web`, `vite build` ok. A headless Chromium run (upload, toggle, fake live camera, drop, reopen, Escape) had no console errors.
+- **Went wrong / surprised us:** Nothing failed in the pipeline. Biome flagged `role="group"` (replaced with a `fieldset`). Repo-wide Biome still reports errors in `packages/schema` and `packages/genie` that predate this work. The toggle is labeled Soft and Dotty, per the haunted-voice steering, not Atkinson and Bayer.
+- **Evidence:** `apps/web/src/camera-*.ts*`; screenshots in `docs/kiro/screenshots/2026-11-18-camera-*.png` (modal open, Soft and Dotty previews, live snapshot with Chromium's fake camera, selfie hero in Cat Pizza Race)
+- **Judge questions:** Q4, Q5
