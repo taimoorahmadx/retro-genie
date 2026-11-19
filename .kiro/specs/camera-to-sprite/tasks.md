@@ -40,7 +40,7 @@ One correctness property is live: **CS-P1** (a photo can never break the pipelin
   - Test writer: `spec-test-writer-simple` (this task names no correctness property; the property test is task 1.3).
   - _Requirements: 1.1, 1.2, 1.3, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 2.10, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 3.9_
 
-- [ ] 1.3 Add the shared test helpers and write property test CS-P1
+- [x] 1.3 Add the shared test helpers and write property test CS-P1
   - Goal: for any photo, `photoToSprite` returns a well-formed sprite, and for any hostile value it returns an error value and never throws.
   - Ownership: the test writer owns everything under `src/testing/` and the property test file. The implementer does not edit any of these files. The implementer changes non-test source only if CS-P1 finds a real bug in the pipeline, and then the shrunk counterexample is kept as a regression unit test and logged in `docs/kiro/pbt-catches.md` (tech-conventions). The run log of the task workflow does that logging.
   - Files in `packages/camera`: `src/testing/index.ts` (replaces the placeholder of task 1.1), `src/testing/pixel-buffer-arb.ts`, `src/testing/photo-contract.ts`, and `src/photo-to-sprite.prop.test.ts`.

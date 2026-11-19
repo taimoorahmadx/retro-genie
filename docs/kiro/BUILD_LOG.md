@@ -970,3 +970,17 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The implementer made RawCrop fields optional in dither.ts so tsc accepts crops with missing keys. Its commit body says 4 test files; there are 3. The commit message was not amended.
 - **Evidence:** a091cd9, 91f58fd; docs/kiro/spec-task-runs.md row camera-to-sprite/1.2. Screenshot needed: none.
 - **Judge questions:** Q4, Q7
+- 2026-11-18 | spec camera-to-sprite task 1.3 | tests: claude-sonnet-5.5 (configured, unverified) | implementation: claude-haiku-5.5 (configured, unverified) | fix attempts: 2 failed implementer runs, both caused by test-helper bugs | escalation: yes (test writer to Sonnet 5.5) | result: PASSED
+
+### #093 · 2026-11-18 · Spec task 1.3: shared hostile-input helpers and property test CS-P1
+- **Surface:** Kiro IDE · spec task run from the chat, button path (spec-test-writer, spec-implementer) · models configured (Sonnet 5.5 for tests, Haiku 5.5 for implementation), not confirmed at runtime
+- **Features:** [spec] [pbt] [agent] [correction]
+- **Goal:** Write the shared checks (`checkPhotoContract`, `checkNeverThrows`) and the generators for camera-to-sprite CS-P1, so `photoToSprite` is checked on well-formed and hostile input.
+- **What happened:**
+  - Test writer committed the helpers and `photo-to-sprite.prop.test.ts` at `92ac4f6`. Implementer attempt 1 failed on 3 tests: a null-prototype options object was lost in `structuredClone`, and revoked and throwing Proxies were generated as values.
+  - Test-writer fix `550a2a3` replaced `structuredClone` with a prototype-keeping snapshot and made `fromThunks` lazy. Implementer attempt 2 still failed: fast-check reads the symbol `fast-check/cloneMethod` on each generated value, so the throwing `get` trap still fired.
+  - The user's proposed fix (return `undefined` for symbol keys) was partly right. It does not help a revoked Proxy, which throws on every trap. The escalated test writer (`63883a9`) made the throwing Proxy return neutral values for symbol keys and still throw for string keys, and moved the revoked Proxy into plain objects built by a factory.
+  - Final run: vitest 267 of 267 in `packages/camera`, `tsc` exit 0, `biome check packages/camera/src` exit 0. Implementer result file says PASSED at attempt 3.
+- **Went wrong / surprised us:** Three test-helper bugs took three fix passes, and none of them was a bug in `photoToSprite`. The test writer's own check was lint and typecheck only, so it shipped tests that had never run. The process-control tools were unavailable, so checks ran as background jobs with EXIT markers. A network failure interrupted the first fix attempt; it was retried and not counted.
+- **Evidence:** commits `92ac4f6`, `550a2a3`, `63883a9`; files under `packages/camera/src/testing/` and `packages/camera/src/photo-to-sprite.prop.test.ts`; run row in `docs/kiro/spec-task-runs.md` (camera-to-sprite/1.3). No pipeline bug, so `docs/kiro/pbt-catches.md` is unchanged. Screenshot needed: none.
+- **Judge questions:** Q4 (spec task test-first, with the escalation path used in practice), Q7 (CS-P1 property test, shrunk counterexamples at each failure)
