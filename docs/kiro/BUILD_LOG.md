@@ -984,3 +984,15 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Three test-helper bugs took three fix passes, and none of them was a bug in `photoToSprite`. The test writer's own check was lint and typecheck only, so it shipped tests that had never run. The process-control tools were unavailable, so checks ran as background jobs with EXIT markers. A network failure interrupted the first fix attempt; it was retried and not counted.
 - **Evidence:** commits `92ac4f6`, `550a2a3`, `63883a9`; files under `packages/camera/src/testing/` and `packages/camera/src/photo-to-sprite.prop.test.ts`; run row in `docs/kiro/spec-task-runs.md` (camera-to-sprite/1.3). No pipeline bug, so `docs/kiro/pbt-catches.md` is unchanged. Screenshot needed: none.
 - **Judge questions:** Q4 (spec task test-first, with the escalation path used in practice), Q7 (CS-P1 property test, shrunk counterexamples at each failure)
+
+### #094 · 2026-11-18 · Spec task 1.4: spriteToEditOps and the camera doc updates (button path)
+- **Surface:** Kiro IDE · task button chat (spec, agents `spec-test-writer-simple`, `spec-implementer`, orchestrator chat) · models configured (Sonnet 5.5 for tests, Haiku 5.5 for implementation), not confirmed at runtime
+- **Features:** [spec] [agent] [correction]
+- **Goal:** Add `spriteToEditOps` (design C5) to packages/camera, then update `docs/architecture.md` and the spec-vs-vibe experiment sheet.
+- **What happened:**
+  - Test writer committed `aadc0b9` (`sprite-ops.test.ts`, `sprite-ops-seeds.test.ts`, `source-rules.test.ts`). The implementer committed `2adb623` and passed on attempt 1: vitest 350 of 350 in packages/camera, tsc exit 0, biome clean.
+  - A docs step (commit `43e0925`) updated the camera row and section 12 OD-1 in `docs/architecture.md`, and filled only the Spec column of `docs/kiro/experiments/spec-vs-vibe.md`.
+  - Schema suite still passes: 1130 of 1130.
+- **Went wrong / surprised us:** The task text asks for a 2-tile `ok` case, but valid sprites hold only 1 or 4 tiles (R4.6), so the test writer used 1-tile and 256-boundary cases instead. The process-control tools were unavailable, so checks ran as background jobs with EXIT markers. The draft experiment numbers (about 45 minutes, 4 prompts, about 850 lines) were not used: the task reserves time, prompts, rework, and feel for the human, and the measured line count is 3,994 insertions and 7 deletions.
+- **Evidence:** commits `aadc0b9`, `2adb623`, `43e0925`; run row in `docs/kiro/spec-task-runs.md` (camera-to-sprite/1.4). No property test caught a pipeline bug, so `docs/kiro/pbt-catches.md` is unchanged. Screenshot needed: none.
+- **Judge questions:** Q4 (the spec's two-tile example was caught against the design before implementation), Q2 (test writer, implementer, and doc step run as separate agents)

@@ -51,7 +51,7 @@ One correctness property is live: **CS-P1** (a photo can never break the pipelin
   - Test writer: `spec-test-writer` (names `CS-P1`).
   - _Requirements: 1.1, 1.2, 1.4, 1.5, 1.7, 1.8, 1.14, 2.10, 3.6, 3.7_
 
-- [ ] 1.4 Add `spriteToEditOps`, then update the architecture doc and the experiment sheet
+- [x] 1.4 Add `spriteToEditOps`, then update the architecture doc and the experiment sheet
   - Goal: the tiles of a sprite become the `add` and `set` operations that `applyOps` accepts, and the docs match what was built.
   - Files in `packages/camera`: `src/sprite-ops.ts`, `src/index.ts` (adds `spriteToEditOps` and the types `SpriteRecipeView`, `SpriteEditOp`, `SpriteOpOptions`), and the tests `src/sprite-ops.test.ts`, `src/sprite-ops-seeds.test.ts`, and `src/source-rules.test.ts`.
   - Code: design C5. The error checks run in the order `bad_tiles`, `unknown_slot`, `size_mismatch`, `tile_bank_full`. New ids are `cam_<n>` with the lowest unused `n`. One `add` per tile in Metasprite_Order, then one `set` on `["artSlots", <target id>, "frames"]` with a single frame. The function never throws and never writes to its inputs. `@retrogenie/schema` is imported only in test files.

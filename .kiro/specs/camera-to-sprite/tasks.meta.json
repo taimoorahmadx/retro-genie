@@ -51,6 +51,18 @@
         "chatSessionId": "sess_90e4f6e4-27e0-4c33-9b09-6f3a84417183",
         "timestamp": 1795105476063
       }
+    ],
+    "1.4 Add `spriteToEditOps`, then update the architecture doc and the experiment sheet": [
+      {
+        "executionId": "46d202c3-db7b-4a7b-979c-870ce52ddc90",
+        "chatSessionId": "sess_4161147c-8b65-4034-a462-6b5338473f4e",
+        "timestamp": 1795105630656
+      },
+      {
+        "executionId": "255276f9-3285-40a2-ae68-94eea7abe793",
+        "chatSessionId": "sess_4161147c-8b65-4034-a462-6b5338473f4e",
+        "timestamp": 1795106733095
+      }
     ]
   }
 }
