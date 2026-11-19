@@ -16,7 +16,7 @@ One correctness property is live: **CS-P1** (a photo can never break the pipelin
 ## Tasks
 ### 1. Camera-to-sprite package
 
-- [ ] 1.1 Scaffold `@retrogenie/camera` with the shared types, error codes, and determinism lint
+- [x] 1.1 Scaffold `@retrogenie/camera` with the shared types, error codes, and determinism lint
   - Goal: a typed package that compiles, lints under the determinism rules, and that every later task fills in.
   - Files in `packages/camera`: `package.json` exactly as design "Package setup" (name `@retrogenie/camera`, `"sideEffects": false`, exports `.` and `./testing`, dependency `@retrogenie/console` as `workspace:*`, optional peer dependency `fast-check`, dev dependencies `@retrogenie/schema` as `workspace:*`, `@types/node`, and `fast-check` at the versions in the design), `tsconfig.json` (same as `packages/engines`: extends `../../tsconfig.base.json`, `rootDir "."`, `types ["node"]`, `include ["src/**/*.ts"]`), `src/types.ts`, `src/index.ts`, `src/testing/index.ts` (a minimal placeholder with `export {};`, so the `./testing` export resolves; task 1.3 fills it in), `src/types.test.ts`, and `README.md`.
   - `src/types.ts`: `PixelBuffer`, `PhotoCrop`, `PhotoOptions`, `SpriteSize`, `SpriteTile`, `SpriteTiles`, `CAMERA_ERROR_CODES` (the ten codes), `CameraErrorCode`, `CameraError`, and the `ok` and `err` helpers, as in design C1. `Result` comes from `@retrogenie/console`.
