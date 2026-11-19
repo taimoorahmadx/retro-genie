@@ -157,12 +157,17 @@ const withThrowingGetter = (base: object, key: string): object =>
     configurable: true,
   });
 
+// A revoked Proxy throws on every trap, symbol reads included. fast-check reads
+// `Symbol.for("fast-check/cloneMethod")` on every value it holds (`in` operator), so a revoked
+// Proxy must never be a generated value. It only appears inside a plain object that a factory
+// builds, and fast-check holds that object instead.
 const revokedProxy = (): object => {
   const { proxy, revoke } = Proxy.revocable({}, {});
   revoke();
   return proxy;
 };
-
+// Every trap throws for string keys, which is what photoToSprite reads ("width", "data", ...).
+// Symbol keys pass through quietly, because fast-check probes them on each value it holds.
 const throwingProxy = (): object => {
   const fail = (): never => {
     throw new Error("hostile proxy trap");
@@ -170,15 +175,14 @@ const throwingProxy = (): object => {
   return new Proxy(
     {},
     {
-      get: fail,
-      has: fail,
+      get: (_target, prop) => (typeof prop === "symbol" ? undefined : fail()),
+      has: (_target, prop) => (typeof prop === "symbol" ? false : fail()),
+      getOwnPropertyDescriptor: (_target, prop) => (typeof prop === "symbol" ? undefined : fail()),
       ownKeys: fail,
-      getOwnPropertyDescriptor: fail,
-      getPrototypeOf: fail,
+      getPrototypeOf: () => null,
     },
   );
 };
-
 // Real typed array, but an own `length` property that lies about the size.
 class ByteSubclass extends Uint8Array {}
 const lyingBytes = (realLength: number, claimedLength: number): Uint8Array =>
@@ -213,7 +217,6 @@ const hostileScalars: Thunk[] = [
   () => Object(8),
   () => new Uint8Array(4),
   () => new ArrayBuffer(16),
-  revokedProxy,
   throwingProxy,
 ];
 
@@ -305,12 +308,14 @@ const arbOversizedPixels: fc.Arbitrary<unknown> = fc
   );
 
 const arbProxyPixels: fc.Arbitrary<unknown> = fromThunks(
-  revokedProxy,
   throwingProxy,
   () => new Proxy(smallPixels(2, 2), {}),
   () => new Proxy(smallPixels(2, 2), { get: () => undefined }),
   () => ({ width: 2, height: 2, data: new Proxy(new Uint8Array(16), {}) }),
   () => ({ width: 2, height: 2, data: revokedProxy() }),
+  () => ({ width: revokedProxy(), height: 2, data: new Uint8Array(16) }),
+  () => ({ width: 2, height: revokedProxy(), data: new Uint8Array(16) }),
+  () => ({ width: 2, height: 2, data: throwingProxy() }),
 );
 
 // Anything at all in the `pixels` slot, including values that throw when read.
@@ -401,10 +406,11 @@ const arbThrowingOptions: fc.Arbitrary<unknown> = fc
   );
 
 const arbProxyOptions: fc.Arbitrary<unknown> = fromThunks(
-  revokedProxy,
   throwingProxy,
   () => new Proxy({ size: 8 }, {}),
   () => ({ size: 8, crop: revokedProxy() }),
+  () => ({ size: revokedProxy() }),
+  () => ({ visibleShadesOnly: revokedProxy() }),
   () => ({ crop: throwingProxy() }),
 );
 
