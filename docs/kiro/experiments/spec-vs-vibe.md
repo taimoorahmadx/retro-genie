@@ -21,14 +21,16 @@ Change the pair if a better match comes up. Record the final pair here before st
 ## Results
 | Metric | Vibe | Spec |
 |---|---|---|
-| Feature | | Atkinson dithering with `photoToSprite` and `spriteToEditOps`, through the `camera-to-sprite` spec |
-| Wall-clock time (min) | | |
-| Prompts sent | | |
-| Bugs found after "done" | | |
-| Rework rounds | | |
-| Bugs caught by the shared property test | | 0 |
-| Lines changed | | 3,994 insertions, 7 deletions, 19 files |
-| How it felt | | |
+| Feature | Bayer 4x4 ordered dithering (`bayerPhotoToSprite`) | Atkinson dithering with `photoToSprite` and `spriteToEditOps`, through the `camera-to-sprite` spec |
+| Wall-clock time (min) | 3 | |
+| Prompts sent | 1 | |
+| Bugs found after "done" | 0 | |
+| Rework rounds | 0 | |
+| Bugs caught by the shared property test | 0 | 0 |
+| Lines changed | 202 (199 insertions, 3 deletions, 4 files) | 3,994 insertions, 7 deletions, 19 files |
+| How it felt | Fast and effortless because the spec foundation, pipeline abstractions, and property tests were already in place. | |
 
 ## Conclusion
-_Fill in after both runs._
+Spec-first established rock-solid boundaries, types, and invariants; vibe-coding on top of that foundation was fast, cheap, and safe.
+
+Caveat: the Vibe run built on the Spec run's pipeline, validation, and shared test helpers, so the two times are not an independent comparison. The Vibe run also edited `photo-to-sprite.ts` (a small refactor to share the pipeline), and Biome needed one `--write` pass for import order.
