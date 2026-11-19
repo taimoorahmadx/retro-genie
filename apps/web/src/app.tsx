@@ -1,8 +1,9 @@
 import { buttonForKeyCode } from "@retrogenie/console";
-import { SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
+import { type EditContext, SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { useEffect, useMemo, useState } from "react";
 import { createAudioSynth } from "./audio-synth";
+import { CameraModal } from "./camera-modal";
 import { Controls } from "./controls";
 import { Display } from "./display";
 import { createGameHost } from "./game-host";
@@ -13,14 +14,16 @@ import { loadSeedCatalog } from "./seed-catalog";
 
 const catalog = loadSeedCatalog();
 
+// Shared by the genie and the camera, so both apply edits under the same limits.
+const editCtx: EditContext = {
+  catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
+  limits: SCHEMA_LIMITS,
+  sizeFns: standInSizeFns,
+};
 // One runner for the page, so its pending flag covers every tap. The genie route is the only
 // network call the drawer makes.
 const wishRunner = createWishRunner({
-  ctx: {
-    catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
-    limits: SCHEMA_LIMITS,
-    sizeFns: standInSizeFns,
-  },
+  ctx: editCtx,
   online: () => navigator.onLine,
   post: (body, signal) =>
     fetch("/api/genie", {
@@ -45,6 +48,9 @@ export function App() {
   // The recipe after genie wishes. Null means the picked seed as it ships.
   const [working, setWorking] = useState<ValidRecipe | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [cameraOpen, setCameraOpen] = useState(false);
+  // Either sheet pauses the game and takes the keyboard.
+  const sheetOpen = drawerOpen || cameraOpen;
   const seed = catalog.seeds.find((s) => s.id === seedId);
   const activeRecipe = working ?? seed?.recipe ?? null;
 
@@ -65,7 +71,7 @@ export function App() {
     const keyboard = (e: KeyboardEvent) => {
       // Typing in the wish box belongs to the box. The drawer also pauses the game, so no game key counts.
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (drawerOpen) return;
+      if (sheetOpen) return;
       const button = buttonForKeyCode(e.code);
       if (!button) return;
       e.preventDefault();
@@ -86,7 +92,7 @@ export function App() {
       window.removeEventListener("keyup", keyboard);
       window.removeEventListener("blur", letGo);
     };
-  }, [input, drawerOpen]);
+  }, [input, sheetOpen]);
 
   const toggleMute = () => {
     synth.setMuted(!muted);
@@ -101,6 +107,16 @@ export function App() {
   };
   const closeDrawer = () => {
     setDrawerOpen(false);
+    setPaused(false);
+  };
+
+  const openCamera = () => {
+    input.releaseAll();
+    setPaused(true);
+    setCameraOpen(true);
+  };
+  const closeCamera = () => {
+    setCameraOpen(false);
     setPaused(false);
   };
 
@@ -133,7 +149,7 @@ export function App() {
         synth={synth}
         paletteId={activeRecipe.skin.palette}
         title={activeRecipe.title}
-        paused={paused || drawerOpen}
+        paused={paused || sheetOpen}
         onRestart={() => setRound((r) => r + 1)}
       />
       <Controls input={input} onStart={() => setPaused((p) => !p)} />
@@ -167,6 +183,15 @@ export function App() {
         >
           Genie
         </button>
+        <button
+          type="button"
+          className="camera-open"
+          aria-expanded={cameraOpen}
+          aria-controls="camera-modal"
+          onClick={openCamera}
+        >
+          Camera
+        </button>
       </div>
       <div className="grille" aria-hidden="true" />
       <GenieDrawer
@@ -175,6 +200,13 @@ export function App() {
         runner={wishRunner}
         onApply={(next) => setWorking(next)}
         onClose={closeDrawer}
+      />
+      <CameraModal
+        open={cameraOpen}
+        recipe={activeRecipe}
+        ctx={editCtx}
+        onApply={(next) => setWorking(next)}
+        onClose={closeCamera}
       />
     </main>
   );
