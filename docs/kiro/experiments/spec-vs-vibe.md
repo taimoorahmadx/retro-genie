@@ -22,13 +22,13 @@ Change the pair if a better match comes up. Record the final pair here before st
 | Metric | Vibe | Spec |
 |---|---|---|
 | Feature | Bayer 4x4 ordered dithering (`bayerPhotoToSprite`) | Atkinson dithering with `photoToSprite` and `spriteToEditOps`, through the `camera-to-sprite` spec |
-| Wall-clock time (min) | 3 | |
-| Prompts sent | 1 | |
-| Bugs found after "done" | 0 | |
-| Rework rounds | 0 | |
+| Wall-clock time (min) | 3 | 45 |
+| Prompts sent | 1 | 8 |
+| Bugs found after "done" | 0 | 0 |
+| Rework rounds | 0 | 2 (both in test-helper proxy and prototype edge cases, 0 in pipeline code) |
 | Bugs caught by the shared property test | 0 | 0 |
 | Lines changed | 202 (199 insertions, 3 deletions, 4 files) | 3,994 insertions, 7 deletions, 19 files |
-| How it felt | Fast and effortless because the spec foundation, pipeline abstractions, and property tests were already in place. | |
+| How it felt | Fast and effortless because the spec foundation, pipeline abstractions, and property tests were already in place. | Methodical and high-confidence. The invariant harness caught tricky proxy generation edge cases before any code merged. |
 
 ## Conclusion
 Spec-first established rock-solid boundaries, types, and invariants; vibe-coding on top of that foundation was fast, cheap, and safe.
