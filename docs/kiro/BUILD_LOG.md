@@ -960,3 +960,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The test writer wrote scaffolding and ran tests, which its instructions forbid. The task text assigned the scaffolding, so the result stands, but the role boundary blurred. The vitest and process-control tools were unavailable, so checks ran as background jobs with EXIT markers. tasks.md already had uncommitted edits before this run, so the checkbox tick was not committed.
 - **Evidence:** c2fe122; docs/kiro/spec-task-runs.md row camera-to-sprite/1.1. Screenshot needed: none.
 - **Judge questions:** Q4, Q7
+- spec camera-to-sprite task 1.2: test writer a091cd9, implementer 91f58fd (Haiku, 1 attempt, no escalation). Orchestrator re-ran vitest 249 of 249, tsc exit 0, biome clean. Escalation: no.
+
+### #092 · 2026-11-18 · camera-to-sprite task 1.2 pipeline built test-first
+- **Surface:** Kiro IDE · task button chat · agents: spec-test-writer-simple, spec-implementer · models configured (Sonnet 5.5 tests, Haiku 5.5 implementation), unverified
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Build safe-read.ts, dither.ts, and photo-to-sprite.ts in packages/camera, with fixed-vector and example tests (no property test; CS-P1 is task 1.3).
+- **What happened:** Test writer committed a091cd9 (src/dither.test.ts, src/photo-to-sprite.test.ts). Implementer committed 91f58fd on attempt 1. Orchestrator re-ran vitest (249 of 249 in 3 files), tsc (exit 0), and biome check on packages/camera/src (clean).
+- **Went wrong / surprised us:** The implementer made RawCrop fields optional in dither.ts so tsc accepts crops with missing keys. Its commit body says 4 test files; there are 3. The commit message was not amended.
+- **Evidence:** a091cd9, 91f58fd; docs/kiro/spec-task-runs.md row camera-to-sprite/1.2. Screenshot needed: none.
+- **Judge questions:** Q4, Q7

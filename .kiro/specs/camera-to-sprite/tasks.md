@@ -29,7 +29,7 @@ One correctness property is live: **CS-P1** (a photo can never break the pipelin
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.6, 4.2_
 
-- [ ] 1.2 Build the pipeline: `safe-read.ts`, `dither.ts`, and `photo-to-sprite.ts`
+- [x] 1.2 Build the pipeline: `safe-read.ts`, `dither.ts`, and `photo-to-sprite.ts`
   - Goal: `photoToSprite` turns a Pixel_Buffer into Sprite_Tiles, or into an error value, and never throws.
   - Why one task: the orchestrator (input checks, `splitTiles`, `liftShadeZero`) and `safe-read.ts` must exist before the property test of task 1.3 can call anything, so they belong with the steps in `dither.ts`.
   - Files in `packages/camera`: `src/safe-read.ts`, `src/dither.ts`, `src/photo-to-sprite.ts`, `src/index.ts` (adds `photoToSprite` and `PHOTO_PIXELS_MAX`), and the tests `src/dither.test.ts` and `src/photo-to-sprite.test.ts`.
