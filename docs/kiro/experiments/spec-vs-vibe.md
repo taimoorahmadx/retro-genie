@@ -21,13 +21,13 @@ Change the pair if a better match comes up. Record the final pair here before st
 ## Results
 | Metric | Vibe | Spec |
 |---|---|---|
-| Feature | | |
+| Feature | | Atkinson dithering with `photoToSprite` and `spriteToEditOps`, through the `camera-to-sprite` spec |
 | Wall-clock time (min) | | |
 | Prompts sent | | |
 | Bugs found after "done" | | |
 | Rework rounds | | |
-| Bugs caught by the shared property test | | |
-| Lines changed | | |
+| Bugs caught by the shared property test | | 0 |
+| Lines changed | | 3,994 insertions, 7 deletions, 19 files |
 | How it felt | | |
 
 ## Conclusion
