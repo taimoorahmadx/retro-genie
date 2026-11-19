@@ -13,6 +13,21 @@ const show = (value: unknown): string => inspect(value, { depth: 2, breakLength:
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null;
 
+// A deep copy that keeps each object's prototype. structuredClone turns a null-prototype object
+// (which fast-check records can be) into a plain one, and deepStrictEqual then reports a false
+// mismatch. Options only hold primitives and one crop object, so copying own keys is enough.
+function snapshot<T>(value: T): T {
+  if (typeof value !== "object" || value === null) return value;
+  const copy = Object.create(Object.getPrototypeOf(value));
+  for (const key of Reflect.ownKeys(value)) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (descriptor === undefined) continue;
+    if ("value" in descriptor) descriptor.value = snapshot(descriptor.value);
+    Object.defineProperty(copy, key, descriptor);
+  }
+  return copy;
+}
+
 // Checks one ok result and returns its tiles as plain number arrays.
 // `size` is the size the call asked for, and `visibleOnly` tells whether shade 0 is forbidden.
 function expectOkSprite(result: unknown, size: number, visibleOnly: boolean): number[][] {
@@ -53,7 +68,7 @@ export function checkPhotoContract(
   const widthBefore = pixels.width;
   const heightBefore = pixels.height;
   const keysBefore = Object.keys(pixels);
-  const optionsBefore = structuredClone(options);
+  const optionsBefore = snapshot(options);
 
   const size = options?.size ?? 16;
   const visibleOnly = options?.visibleShadesOnly === true;

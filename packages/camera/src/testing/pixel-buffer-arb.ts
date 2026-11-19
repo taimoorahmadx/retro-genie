@@ -120,8 +120,32 @@ export const arbPixelInput: fc.Arbitrary<PixelInput> = arbDims.chain(([width, he
 // ---------------------------------------------------------------------------------------------
 
 type Thunk = () => unknown;
-const fromThunks = (...thunks: Thunk[]): fc.Arbitrary<unknown> =>
-  fc.constantFrom(...thunks).map((thunk) => thunk());
+
+// Picks one factory and builds its value only when the property reads it. fast-check inspects
+// every value it stores (`"clone" in value`, and `.map` does the same), and that throws on a
+// revoked or throwing Proxy. Here it stores a placeholder, so it never touches the hostile value.
+// A new value is built on each read, which also keeps typed arrays from being shared between runs.
+class FactoryArbitrary extends fc.Arbitrary<unknown> {
+  constructor(private readonly factories: readonly Thunk[]) {
+    super();
+  }
+
+  generate(mrng: Parameters<fc.Arbitrary<unknown>["generate"]>[0]): fc.Value<unknown> {
+    const index = mrng.nextInt(0, this.factories.length - 1);
+    const factory = this.factories[index] as Thunk;
+    return new fc.Value<unknown>(undefined, index, () => factory());
+  }
+
+  canShrinkWithoutContext(_value: unknown): _value is unknown {
+    return false;
+  }
+
+  shrink(): fc.Stream<fc.Value<unknown>> {
+    return fc.Stream.nil();
+  }
+}
+
+const fromThunks = (...thunks: Thunk[]): fc.Arbitrary<unknown> => new FactoryArbitrary(thunks);
 
 // A getter that throws. Not enumerable, so fast-check can still print a failing case.
 const withThrowingGetter = (base: object, key: string): object =>
