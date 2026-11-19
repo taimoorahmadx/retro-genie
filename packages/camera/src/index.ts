@@ -1,3 +1,4 @@
+export { bayerPhotoToSprite } from "./bayer";
 export { PHOTO_PIXELS_MAX, photoToSprite } from "./photo-to-sprite";
 export type { SpriteEditOp, SpriteOpOptions, SpriteRecipeView } from "./sprite-ops";
 export { spriteToEditOps } from "./sprite-ops";

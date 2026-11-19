@@ -110,9 +110,11 @@ function splitTiles(shades: Uint8Array, size: SpriteSize): SpriteTile[] {
   return tiles;
 }
 
-export function photoToSprite(
+// Shared by photoToSprite and bayerPhotoToSprite: only the dither step differs.
+export function photoToSpriteWith(
   pixels: PixelBuffer,
-  options?: PhotoOptions,
+  options: PhotoOptions | undefined,
+  dither: (gray: Uint8Array, size: number) => Uint8Array,
 ): Result<SpriteTiles, CameraError> {
   try {
     const checked = checkInput(pixels, options);
@@ -123,11 +125,17 @@ export function photoToSprite(
       region.side * region.side,
     );
     const gray = downscaleArea(data, width, region, stretchTable(low, high), size);
-    const shades = atkinsonDither(gray, size);
+    const shades = dither(gray, size);
     if (visibleShadesOnly) liftShadeZero(shades);
     return ok({ size, tiles: splitTiles(shades, size) });
   } catch {
     // Reached only by a defect or a container that defeats every check above.
     return err("bad_data");
   }
+}
+export function photoToSprite(
+  pixels: PixelBuffer,
+  options?: PhotoOptions,
+): Result<SpriteTiles, CameraError> {
+  return photoToSpriteWith(pixels, options, atkinsonDither);
 }
