@@ -2,6 +2,7 @@ import {
   type AssetLibrary,
   createAssetLibrary,
   type GenieLevel,
+  type GenieLimits,
   GenieRequest,
   type GenieResult,
   type LlmAdapter,
@@ -29,6 +30,10 @@ export interface RouteDeps {
   readonly systemPrompt: string;
   readonly library: AssetLibrary;
   readonly ctx: () => EditContext;
+  // Optional overrides for local dev, where Workers AI over REST is slower than the binding.
+  // Production never sets them, so the spec values apply (R6, 15 s deadline, 8 s per call).
+  readonly limits?: GenieLimits;
+  readonly deadlineMs?: number;
 }
 
 interface GenieRequestBody {
@@ -38,7 +43,7 @@ interface GenieRequestBody {
 }
 
 const BODY_LIMIT_BYTES = 98_304;
-const DEADLINE_MS = 15_000;
+const DEFAULT_DEADLINE_MS = 15_000;
 const TEXT_DECODER = new TextDecoder("utf-8", { fatal: true });
 
 interface Outcome {
@@ -168,9 +173,16 @@ async function runGuards(request: Request, deps: RouteDeps, startedAt: number): 
       wish: body.wish,
       recipe: recipe.value,
       maxLevel: body.maxLevel,
-      deadlineAt: startedAt + DEADLINE_MS,
+      deadlineAt: startedAt + (deps.deadlineMs ?? DEFAULT_DEADLINE_MS),
     },
-    { llm: deps.llm, now: deps.now, systemPrompt: deps.systemPrompt, ctx, library: deps.library },
+    {
+      llm: deps.llm,
+      now: deps.now,
+      systemPrompt: deps.systemPrompt,
+      ctx,
+      library: deps.library,
+      ...(deps.limits === undefined ? {} : { limits: deps.limits }),
+    },
   );
   return resultOutcome(result);
 }
@@ -214,6 +226,7 @@ export function handleGenieRequest(
     systemPrompt: SYSTEM_PROMPT,
     library: LIBRARY,
     ctx: seedEditContext,
+    ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);
 }

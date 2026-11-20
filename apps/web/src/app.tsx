@@ -68,7 +68,7 @@ const wishRunner = createWishRunner({
       body,
       signal,
     }),
-  timeoutMs: 15_000,
+  timeoutMs: 65_000,
 });
 
 export function App() {

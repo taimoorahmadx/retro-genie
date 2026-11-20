@@ -12,6 +12,15 @@ export interface RateLimitBinding {
 export interface GenieEnv {
   readonly AI: AiBinding;
   readonly GENIE_LIMITER: RateLimitBinding;
+  // Set only by the local dev proxy. Not declared in wrangler.toml, so it is absent in production.
+  readonly GENIE_TUNING?: {
+    readonly limits: {
+      readonly maxCalls: number;
+      readonly callTimeoutMs: number;
+      readonly minRetryMs: number;
+    };
+    readonly deadlineMs: number;
+  };
 }
 // The avatar route has its own limiter: a vision call costs more than a text call, and the two
 // routes should not use up each other's allowance.

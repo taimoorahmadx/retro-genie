@@ -4,13 +4,13 @@ import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { apiProxy } from "./vite-api-proxy.ts";
 
-// The shared .env lives at the repo root, two levels up. Only CLOUDFLARE_ names are read, and
+// The shared .env lives at the repo root, two levels up. Only CLOUDFLARE_ and GEMINI_ names are read, and
 // they are used by the dev proxy only (see vite-api-proxy.ts).
 const REPO_ROOT = fileURLToPath(new URL("../..", import.meta.url));
 
 // PWA manifest and service worker arrive in Phase 5 (docs/deferred.md).
 export default defineConfig(({ mode }) => {
-  const env = loadEnv(mode, REPO_ROOT, "CLOUDFLARE_");
+  const env = loadEnv(mode, REPO_ROOT, ["CLOUDFLARE_", "GEMINI_"]);
   return {
     plugins: [
       react(),
@@ -18,6 +18,7 @@ export default defineConfig(({ mode }) => {
         repoRoot: REPO_ROOT,
         accountId: env.CLOUDFLARE_ACCOUNT_ID,
         apiToken: env.CLOUDFLARE_API_TOKEN,
+        geminiApiKey: env.GEMINI_API_KEY,
       }),
     ],
     test: {
