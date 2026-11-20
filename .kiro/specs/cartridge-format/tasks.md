@@ -86,7 +86,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 2.8, 3.9, 3.10, 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.12, 4.13, 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.9, 5.10_
 
-- [ ] 1.8 Build the share, shelf, and preview screens, wire `app.tsx`, and update the docs
+- [x] 1.8 Build the share, shelf, and preview screens, wire `app.tsx`, and update the docs
   - Goal: the player can share a game by link and QR, keep games on a shelf, and open a friend's link with a preview, on a phone.
   - Implemented by Sonnet 5.5, not Haiku (`model-routing.md`: web shell UI code). The task runner escalates it directly and does not spend Haiku attempts.
   - Files (source), all in `apps/web`: `src/share-modal.tsx`, `src/shelf-panel.tsx`, `src/link-sheet.tsx` (the preview and the failure line), `src/qr-canvas.tsx`, `src/styles.css` (`.sheet`, `.sheet button` with a 44 px minimum, `.link-note`, `.qr`), `src/app.tsx` (module-level `openLink` beside the catalog, `hashchange` listener, `incoming` state, `playCartridge`, a second button row with Share and Shelf, `sheetOpen` including the share, shelf, and preview sheets).

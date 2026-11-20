@@ -59,6 +59,7 @@ The caps add up to about 400. They are estimates, not measurements. After each p
 | Web device extras | Vibration, wake lock, install hint, persistent storage request, shelf export | Not needed to show the loop; all are feature-detected | Architecture.md section 14, "Android Chrome and iPhone Safari" |
 | Property tests beyond the showcase | More than one live property per new spec | Unit tests cover the behavior; one showcase property each | Same resume as the GS retired properties row below |
 | Link Cable, extra engines, golden hashes, migrations | Everything in the pivot table below | Unchanged by this roadmap | Unchanged |
+| `apps/api` still uses `standInSizeFns` | The genie route in `apps/api` validates edits with the schema stand-in size functions, not `cartridgeSizeFns`. `apps/web` already uses the real ones (spec CF, task 1.8) | The stand-in only affects the size checks of a genie edit on the server, and the web app checks again with the real sizes | Swap in `cartridgeSizeFns` from `@retrogenie/cartridge` when the cartridge routes ship, and remove the `@retrogenie/schema/stand-in` import in `apps/api` |
 
 ### Cut order if a phase runs over its cap
 1. Phase 5 extras (second `PLAYTESTS.md` pass, WRITEUP polish beyond the coverage table).
