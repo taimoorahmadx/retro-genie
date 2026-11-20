@@ -13,3 +13,10 @@ export interface GenieEnv {
   readonly AI: AiBinding;
   readonly GENIE_LIMITER: RateLimitBinding;
 }
+// The avatar route has its own limiter: a vision call costs more than a text call, and the two
+// routes should not use up each other's allowance.
+export interface AvatarEnv {
+  readonly AI: AiBinding;
+  readonly AVATAR_LIMITER: RateLimitBinding;
+}
+export type WorkerEnv = GenieEnv & AvatarEnv;

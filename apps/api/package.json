@@ -9,6 +9,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@retrogenie/camera": "workspace:*",
     "@retrogenie/genie": "workspace:*",
     "@retrogenie/schema": "workspace:*"
   },

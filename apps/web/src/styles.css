@@ -736,3 +736,27 @@ body,
   clip-path: inset(50%);
   white-space: nowrap;
 }
+.cam-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cam-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 12px;
+}
+.cam-field select {
+  min-height: 44px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #120b1c;
+  color: var(--paper);
+  /* 16px stops iOS Safari from zooming in on focus. */
+  font-size: 16px;
+}
+.cam-preview[hidden] {
+  display: none;
+}

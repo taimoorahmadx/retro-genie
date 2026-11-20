@@ -178,6 +178,9 @@ importers:
 
   apps/api:
     dependencies:
+      '@retrogenie/camera':
+        specifier: workspace:*
+        version: link:../../packages/camera
       '@retrogenie/genie':
         specifier: workspace:*
         version: link:../../packages/genie

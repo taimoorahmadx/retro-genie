@@ -35,6 +35,9 @@ export type SpriteEditOp =
       readonly value: readonly (readonly string[])[];
     };
 
+// The schema's artFramesMax. This package never imports the schema, so the value is copied, and
+// sprite-ops-seeds.test.ts proves applyOps accepts the result.
+const ART_FRAMES_MAX = 4;
 const TILE_CELLS = 64;
 const TILE_SIDE = 8;
 
@@ -138,21 +141,28 @@ function rowsOf(tile: readonly number[]): string[] {
   return rows;
 }
 
-export function spriteToEditOps(
-  tiles: SpriteTiles,
+// One or more frames of the same size go into one art slot, as an animation. The frames become
+// the slot's whole frame list, in order. spriteToEditOps is the one-frame case.
+export function framesToEditOps(
+  frames: readonly SpriteTiles[],
   recipe: SpriteRecipeView,
   options?: SpriteOpOptions | null,
 ): Result<readonly SpriteEditOp[], CameraError> {
   try {
-    const shades = readShades(tiles);
-    if (shades === null) return err("bad_tiles");
-
+    if (!Array.isArray(frames) || frames.length < 1 || frames.length > ART_FRAMES_MAX) {
+      return err("bad_tiles");
+    }
+    const frameShades: number[][][] = [];
+    for (let n = 0; n < frames.length; n++) {
+      const shades = readShades(frames[n]);
+      if (shades === null) return err("bad_tiles");
+      frameShades.push(shades);
+    }
     const read = readRecipe(recipe, options);
     if (read === null) return err("unknown_slot");
-
-    if (shades.length !== read.required) return err("size_mismatch");
-    if (read.tileAssets + shades.length > LIMITS.tileBankMax) return err("tile_bank_full");
-
+    if (frameShades.some((shades) => shades.length !== read.required)) return err("size_mismatch");
+    const total = frameShades.length * read.required;
+    if (read.tileAssets + total > LIMITS.tileBankMax) return err("tile_bank_full");
     // Ids are the first cam_<n> not used by any asset, so they are fresh and deterministic.
     let next = 0;
     const freshId = (): string => {
@@ -161,25 +171,35 @@ export function spriteToEditOps(
       next++;
       return id;
     };
-
     const ops: SpriteEditOp[] = [];
-    const newIds: string[] = [];
-    for (const tile of shades) {
-      const id = freshId();
-      newIds.push(id);
-      ops.push({
-        type: "add",
-        path: ["assets"],
-        entry: { id, kind: "tile", rows: rowsOf(tile) },
-      });
+    const frameIds: string[][] = [];
+    for (const shades of frameShades) {
+      const ids: string[] = [];
+      for (const tile of shades) {
+        const id = freshId();
+        ids.push(id);
+        ops.push({
+          type: "add",
+          path: ["assets"],
+          entry: { id, kind: "tile", rows: rowsOf(tile) },
+        });
+      }
+      frameIds.push(ids);
     }
     ops.push({
       type: "set",
       path: ["artSlots", read.targetId, "frames"],
-      value: [newIds],
+      value: frameIds,
     });
     return ok(ops);
   } catch {
     return err("unknown_slot");
   }
+}
+export function spriteToEditOps(
+  tiles: SpriteTiles,
+  recipe: SpriteRecipeView,
+  options?: SpriteOpOptions | null,
+): Result<readonly SpriteEditOp[], CameraError> {
+  return framesToEditOps([tiles], recipe, options);
 }

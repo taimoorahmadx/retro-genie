@@ -12,3 +12,8 @@ binding = "AI"
 name = "GENIE_LIMITER"
 namespace_id = "1001"
 simple = { limit = 6, period = 60 }
+# The avatar route calls a vision model, which costs more per request than the genie, so its limit is lower.
+[[ratelimits]]
+name = "AVATAR_LIMITER"
+namespace_id = "1002"
+simple = { limit = 4, period = 60 }

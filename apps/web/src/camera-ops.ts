@@ -1,56 +1,28 @@
-// Pure selfie pipeline: pixels in, edit ops and a new recipe out. No DOM access, so Node tests
-// can drive every branch. The modal (camera-modal.tsx) and the canvas helpers
-// (camera-capture.ts) are the only parts that touch the browser.
-// Spec: camera-to-sprite (the package half). The web hook is vibe-coded, see docs/deferred.md row 7.
+// Pure avatar pipeline for the web app: frames in, a new recipe out. No DOM access, so Node tests
+// can drive every branch. The modal (camera-modal.tsx) and the canvas helpers (camera-capture.ts)
+// are the only parts that touch the browser.
 import {
-  bayerPhotoToSprite,
   type CameraError,
-  type PixelBuffer,
-  photoToSprite,
+  framesToEditOps,
   type SpriteSize,
   type SpriteTiles,
-  spriteToEditOps,
 } from "@retrogenie/camera";
 import { applyOps, type EditContext, type ValidRecipe } from "@retrogenie/schema";
 
-export type DitherMode = "atkinson" | "bayer";
-
-// Phone photos run to 12 megapixels or more. Everything is shrunk to this long side before any
-// pixel is read, so a 48 MB buffer never exists. The sprite is 8 or 16 pixels, so detail is not lost.
-export const CAPTURE_MAX_SIDE = 512;
+// The photo is shrunk to this long side and sent as a JPEG, so the upload stays near 50 KB and
+// the vision model sees a small picture. The sprite is 8 or 16 pixels, so detail is not lost.
+export const CAPTURE_MAX_SIDE = 384;
 
 export type SelfieResult<T> =
   | { readonly ok: true; readonly value: T }
   | { readonly ok: false; readonly say: string };
 
-const NO_PHOTO_LINE = "I couldn't read that photo. Try another one?";
-const NO_FIT_LINE = "This hero can't wear a selfie. Try another game?";
+const NO_FIT_LINE = "This hero can't wear a new look. Try another game?";
 const NO_ROOM_LINE = "This cartridge has no room for more faces. Pick a fresh game!";
 const FIZZLED_LINE = "My magic fizzled. Try again?";
 
-// Only the codes that can come from the photo or the recipe are listed. Anything else is a defect,
-// and gets the same soft line as a photo problem.
 function sayFor(error: CameraError): string {
-  switch (error.code) {
-    case "size_mismatch":
-    case "unknown_slot":
-    case "bad_tiles":
-      return NO_FIT_LINE;
-    case "tile_bank_full":
-      return NO_ROOM_LINE;
-    default:
-      return NO_PHOTO_LINE;
-  }
-}
-
-// The slice of a recipe this module reads. A ValidRecipe is assignable to it.
-interface PlayerView {
-  readonly player: { readonly artSlot: string; readonly size: SpriteSize };
-  readonly assets: readonly { readonly id: string; readonly kind: string }[];
-  readonly artSlots: readonly {
-    readonly id: string;
-    readonly frames: readonly (readonly string[])[];
-  }[];
+  return error.code === "tile_bank_full" ? NO_ROOM_LINE : NO_FIT_LINE;
 }
 
 // Shrinks to fit inside max x max and keeps the aspect ratio. Never enlarges, never returns 0.
@@ -73,27 +45,15 @@ export function fitWithin(
   };
 }
 
-// The size comes from the recipe, so an 8 x 8 hero gets an 8 x 8 selfie. Shade 0 is transparent
-// on the console, so visibleShadesOnly keeps the face solid (decided with the human).
-export function makeSelfieSprite(
-  pixels: PixelBuffer,
-  dither: DitherMode,
-  recipe: Pick<PlayerView, "player">,
-): SelfieResult<SpriteTiles> {
-  const options = { size: recipe.player.size, visibleShadesOnly: true } as const;
-  const result =
-    dither === "bayer" ? bayerPhotoToSprite(pixels, options) : photoToSprite(pixels, options);
-  return result.ok ? { ok: true, value: result.value } : { ok: false, say: sayFor(result.error) };
-}
-
-// Builds the add and set ops for the hero's art slot, then applies them atomically. The input
+// Builds the add and set ops for the hero's art slot, then applies them atomically. The frames
+// replace the slot's whole animation, so a two frame walk stays a two frame walk. The input
 // recipe is never changed. On any rejection the caller keeps the recipe it already has.
-export function applySelfie(
+export function applyAvatar(
   recipe: ValidRecipe,
-  sprite: SpriteTiles,
+  frames: readonly SpriteTiles[],
   ctx: EditContext,
 ): SelfieResult<ValidRecipe> {
-  const ops = spriteToEditOps(sprite, recipe);
+  const ops = framesToEditOps(frames, recipe);
   if (!ops.ok) return { ok: false, say: sayFor(ops.error) };
   const applied = applyOps(recipe, ops.value, ctx);
   return applied.ok ? { ok: true, value: applied.value } : { ok: false, say: FIZZLED_LINE };
@@ -127,6 +87,7 @@ export function spriteToRgba(
   return out;
 }
 
+// The photo does leave the device now: it goes to the server once, to be described, and is not kept.
 export function privacyLine(size: SpriteSize): string {
-  return `Your photo never leaves this device. Only ${size}×${size} pixels enter the cartridge.`;
+  return `Your photo is only used to describe your look, then forgotten. Only ${size}×${size} pixels enter the cartridge.`;
 }

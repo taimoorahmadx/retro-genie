@@ -1,15 +1,15 @@
-import type { GenieEnv } from "./bindings";
+import { handleAvatarRequest } from "./avatar-route";
+import type { WorkerEnv } from "./bindings";
 import { handleGenieRequest } from "./genie-route";
 
-// Spec: ai-edit-pipeline, task 1.6. The Worker serves one path. Everything else is 404.
+// Spec: ai-edit-pipeline, task 1.6. The Worker serves two paths. Everything else is 404.
 const GENIE_PATH = "/api/genie";
-
+const AVATAR_PATH = "/api/avatar";
 export default {
-  fetch(request: Request, env: GenieEnv): Promise<Response> {
-    const url = new URL(request.url);
-    if (url.pathname !== GENIE_PATH) {
-      return Promise.resolve(new Response(null, { status: 404 }));
-    }
-    return handleGenieRequest(request, env);
+  fetch(request: Request, env: WorkerEnv): Promise<Response> {
+    const { pathname } = new URL(request.url);
+    if (pathname === GENIE_PATH) return handleGenieRequest(request, env);
+    if (pathname === AVATAR_PATH) return handleAvatarRequest(request, env);
+    return Promise.resolve(new Response(null, { status: 404 }));
   },
 };

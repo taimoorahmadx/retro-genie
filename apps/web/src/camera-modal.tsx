@@ -1,19 +1,22 @@
-// The selfie modal: pick or snap a photo, see it as a 4-shade sprite in the game's palette,
-// then drop it into the hero's art slot. It owns capture state only. The app owns the recipe and
-// the host, and hands over the recipe, the edit context, and callbacks.
-// Vibe-coded (docs/deferred.md row 7). The pure steps are tested in camera-ops.test.ts.
-import type { PixelBuffer } from "@retrogenie/camera";
+// The hero maker: snap or pick a photo and the genie reads off your look (a person, a cat, a dog,
+// or a ghost, with hair, colors, and so on). A pixel hero with a two frame walk appears in the
+// game's palette. Every trait stays editable, so a wrong guess, an offline phone, or no photo at
+// all still ends in a good hero. The app owns the recipe and the host. This owns capture state.
+// Vibe-coded (docs/deferred.md row 7). The pure steps are tested in camera-ops.test.ts,
+// avatar-client.test.ts, and avatar-fields.test.ts.
+import { type AvatarTraits, avatarFrames, cleanTraits, DEFAULT_TRAITS } from "@retrogenie/camera";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@retrogenie/console";
 import type { EditContext, ValidRecipe } from "@retrogenie/schema";
 import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
-import { liveCameraAvailable, pixelsFromFile, pixelsFromVideo, stopStream } from "./camera-capture";
+import { type AvatarDeps, describePhoto } from "./avatar-client";
+import { fieldsFor } from "./avatar-fields";
 import {
-  applySelfie,
-  type DitherMode,
-  makeSelfieSprite,
-  privacyLine,
-  spriteToRgba,
-} from "./camera-ops";
+  dataUrlFromFile,
+  dataUrlFromVideo,
+  liveCameraAvailable,
+  stopStream,
+} from "./camera-capture";
+import { applyAvatar, privacyLine, spriteToRgba } from "./camera-ops";
 
 interface CameraModalProps {
   readonly open: boolean;
@@ -23,23 +26,44 @@ interface CameraModalProps {
   readonly onClose: () => void;
 }
 
-const INTRO_LINE = "Show me your face! I'll turn it into your hero.";
+const INTRO_LINE = "Snap a photo and I'll draw your hero. Or build one below!";
 const SHY_LINE = "The camera is shy. Pick a photo instead?";
 const SNAP_FAILED_LINE = "The camera isn't ready yet. Try again in a moment.";
-const DECODING_LINE = "Summoning…";
+const READING_LINE = "Summoning…";
+const READ_LINE = "Here you are! Fix anything that's off.";
+const COULD_NOT_READ_LINE = "I couldn't read that photo. Try another one?";
+// The same pace the engine uses for art frames: one frame every 8 game frames at 60 Hz.
+const PREVIEW_FRAME_MS = 133;
+
+const avatarDeps: AvatarDeps = {
+  online: () => navigator.onLine,
+  post: (body, signal) =>
+    fetch("/api/avatar", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body,
+      signal,
+    }),
+  timeoutMs: 15_000,
+};
+
+const prefersReducedMotion = (): boolean =>
+  typeof window.matchMedia === "function" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModalProps) {
-  const [pixels, setPixels] = useState<PixelBuffer | null>(null);
-  const [dither, setDither] = useState<DitherMode>("atkinson");
+  const [traits, setTraits] = useState<AvatarTraits>(DEFAULT_TRAITS);
   const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
+  const [frame, setFrame] = useState<0 | 1>(0);
   const videoRef = useRef<HTMLVideoElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const streamRef = useRef<MediaStream | null>(null);
-  // Bumped on every stop, so a getUserMedia that resolves after a close or a retake is discarded.
+  // Bumped on every stop and every new photo, so a camera or a model reply that arrives late is dropped.
   const liveToken = useRef(0);
+  const readToken = useRef(0);
   const liveAvailable = useMemo(liveCameraAvailable, []);
 
   const stopLive = () => {
@@ -49,17 +73,18 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     setLive(false);
   };
 
-  // Closing wipes the photo from memory and releases the camera. Nothing carries over to the next open.
+  // Closing releases the camera, drops any pending reply, and forgets the look. Nothing carries over.
   useEffect(() => {
     if (open) {
       headingRef.current?.focus();
       return;
     }
     liveToken.current += 1;
+    readToken.current += 1;
     stopStream(streamRef.current);
     streamRef.current = null;
     setLive(false);
-    setPixels(null);
+    setTraits(DEFAULT_TRAITS);
     setNote("");
     setBusy(false);
   }, [open]);
@@ -80,10 +105,18 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     }
   }, [live]);
 
-  const sprite = useMemo(
-    () => (pixels ? makeSelfieSprite(pixels, dither, recipe) : null),
-    [pixels, dither, recipe],
-  );
+  // The walk preview. Players who ask for less motion see the first frame only.
+  useEffect(() => {
+    if (!open || prefersReducedMotion()) {
+      setFrame(0);
+      return;
+    }
+    const timer = setInterval(() => setFrame((f) => (f === 0 ? 1 : 0)), PREVIEW_FRAME_MS);
+    return () => clearInterval(timer);
+  }, [open]);
+
+  const size = recipe.player.size;
+  const frames = useMemo(() => avatarFrames(traits, size), [traits, size]);
 
   const colors = useMemo(
     () =>
@@ -98,35 +131,46 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
   useEffect(() => {
     const canvas = canvasRef.current;
     const ctx2d = canvas?.getContext("2d");
-    if (!canvas || !ctx2d || !sprite?.ok) return;
-    const { size } = sprite.value;
+    if (!canvas || !ctx2d) return;
     canvas.width = size;
     canvas.height = size;
-    ctx2d.putImageData(new ImageData(spriteToRgba(sprite.value, colors), size, size), 0, 0);
-  }, [sprite, colors]);
+    ctx2d.putImageData(new ImageData(spriteToRgba(frames[frame], colors), size, size), 0, 0);
+  }, [frames, frame, colors, size]);
 
-  const onFile = async (event: ChangeEvent<HTMLInputElement>) => {
+  // One path for a picked file and a live snapshot: shrink, send, then fill in the look.
+  const read = async (makeDataUrl: () => Promise<string> | string) => {
+    const token = ++readToken.current;
+    setNote("");
+    setBusy(true);
+    try {
+      const dataUrl = await makeDataUrl();
+      const outcome = await describePhoto(dataUrl, avatarDeps);
+      if (token !== readToken.current) return;
+      if (outcome.ok) {
+        setTraits(outcome.traits);
+        setNote(READ_LINE);
+      } else {
+        setNote(outcome.say);
+      }
+    } catch {
+      if (token === readToken.current) setNote(COULD_NOT_READ_LINE);
+    } finally {
+      if (token === readToken.current) setBusy(false);
+    }
+  };
+
+  const onFile = (event: ChangeEvent<HTMLInputElement>) => {
     const input = event.target;
     const file = input.files?.[0];
     // Cleared so picking the same photo twice still fires a change.
     input.value = "";
     if (!file) return;
     stopLive();
-    setNote("");
-    setBusy(true);
-    try {
-      setPixels(await pixelsFromFile(file));
-    } catch {
-      setPixels(null);
-      setNote("I couldn't read that photo. Try another one?");
-    } finally {
-      setBusy(false);
-    }
+    void read(() => dataUrlFromFile(file));
   };
 
   const startLive = async () => {
     setNote("");
-    setPixels(null);
     const token = ++liveToken.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -150,24 +194,20 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
       setNote(SNAP_FAILED_LINE);
       return;
     }
-    try {
-      setPixels(pixelsFromVideo(video));
-      setNote("");
-    } catch {
-      setNote(SNAP_FAILED_LINE);
-    }
+    const dataUrl = (() => {
+      try {
+        return dataUrlFromVideo(video);
+      } catch {
+        return null;
+      }
+    })();
     stopLive();
-  };
-
-  const retake = () => {
-    stopLive();
-    setPixels(null);
-    setNote("");
+    if (dataUrl === null) setNote(SNAP_FAILED_LINE);
+    else void read(() => dataUrl);
   };
 
   const drop = () => {
-    if (!sprite?.ok) return;
-    const applied = applySelfie(recipe, sprite.value, ctx);
+    const applied = applyAvatar(recipe, frames, ctx);
     if (!applied.ok) {
       setNote(applied.say);
       return;
@@ -176,13 +216,14 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     onClose();
   };
 
+  const change = (key: keyof AvatarTraits, value: string | boolean) =>
+    setTraits((current) => cleanTraits({ ...current, [key]: value }));
+
   const onKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === "Escape") onClose();
   };
 
-  const size = recipe.player.size;
-  const line = busy ? DECODING_LINE : sprite && !sprite.ok ? sprite.say : note;
-  const canDrop = sprite?.ok === true && !busy;
+  const line = busy ? READING_LINE : note || INTRO_LINE;
 
   return (
     <section
@@ -190,14 +231,14 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
       className={open ? "camera-modal open" : "camera-modal"}
       role="dialog"
       aria-modal="true"
-      aria-label="Selfie camera"
+      aria-label="Hero maker"
       aria-hidden={!open}
       inert={!open}
       onKeyDown={onKeyDown}
     >
       <div className="cam-head">
         <h2 className="cam-title" ref={headingRef} tabIndex={-1}>
-          Camera
+          Make your hero
         </h2>
         <button type="button" className="cam-btn" onClick={onClose}>
           Close
@@ -214,15 +255,13 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
           autoPlay
           aria-label="Live camera"
         />
-        {sprite?.ok ? (
-          <canvas
-            ref={canvasRef}
-            className="cam-preview"
-            role="img"
-            aria-label="Your sprite, as the game will show it"
-          />
-        ) : null}
-        {!live && !sprite?.ok ? <p className="cam-intro">{INTRO_LINE}</p> : null}
+        <canvas
+          ref={canvasRef}
+          className="cam-preview"
+          hidden={live}
+          role="img"
+          aria-label="Your hero, walking"
+        />
       </div>
 
       <div className="cam-row">
@@ -233,60 +272,68 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
             type="file"
             accept="image/*"
             capture="user"
-            onChange={(event) => void onFile(event)}
+            disabled={busy}
+            onChange={onFile}
           />
         </label>
         {liveAvailable && !live ? (
-          <button type="button" className="cam-btn" onClick={() => void startLive()}>
+          <button
+            type="button"
+            className="cam-btn"
+            disabled={busy}
+            onClick={() => void startLive()}
+          >
             Live camera
           </button>
         ) : null}
         {live ? (
-          <button type="button" className="cam-btn cam-primary" onClick={snap}>
-            Snap
-          </button>
+          <>
+            <button type="button" className="cam-btn cam-primary" onClick={snap}>
+              Snap
+            </button>
+            <button type="button" className="cam-btn" onClick={stopLive}>
+              Cancel
+            </button>
+          </>
         ) : null}
-        <button
-          type="button"
-          className="cam-btn"
-          onClick={retake}
-          disabled={!pixels && !live && !note}
-        >
-          Retake
-        </button>
       </div>
 
-      <fieldset className="cam-row cam-fieldset">
-        <legend className="cam-sr">Sprite look</legend>
-        <button
-          type="button"
-          className="cam-btn cam-toggle"
-          aria-pressed={dither === "atkinson"}
-          onClick={() => setDither("atkinson")}
-        >
-          Soft
-        </button>
-        <button
-          type="button"
-          className="cam-btn cam-toggle"
-          aria-pressed={dither === "bayer"}
-          onClick={() => setDither("bayer")}
-        >
-          Dotty
-        </button>
-      </fieldset>
+      <div className="cam-fields">
+        {fieldsFor(traits.subject).map((field) =>
+          field.kind === "toggle" ? (
+            <button
+              key={field.key}
+              type="button"
+              className="cam-btn cam-toggle"
+              aria-pressed={traits[field.key]}
+              onClick={() => change(field.key, !traits[field.key])}
+            >
+              {field.label}
+            </button>
+          ) : (
+            <label key={field.key} className="cam-field">
+              <span>{field.label}</span>
+              <select
+                value={String(traits[field.key])}
+                onChange={(event) => change(field.key, event.target.value)}
+              >
+                {field.options.map((option) => (
+                  <option key={String(option.value)} value={String(option.value)}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          ),
+        )}
+      </div>
 
       <p className="cam-line" role="status" aria-live="polite">
         {line}
       </p>
       <p className="cam-privacy">{privacyLine(size)}</p>
 
-      <button
-        type="button"
-        className="cam-btn cam-primary cam-drop"
-        onClick={drop}
-        disabled={!canDrop}
-      >
+      <button type="button" className="cam-btn cam-primary cam-drop" onClick={drop} disabled={busy}>
         Drop into Game
       </button>
     </section>

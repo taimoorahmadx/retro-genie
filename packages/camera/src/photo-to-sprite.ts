@@ -93,7 +93,7 @@ function liftShadeZero(shades: Uint8Array): void {
 }
 
 // Cuts the size x size grid into 8 x 8 tiles in Metasprite_Order (rows of tiles, left to right).
-function splitTiles(shades: Uint8Array, size: SpriteSize): SpriteTile[] {
+export function splitTiles(shades: Uint8Array, size: SpriteSize): SpriteTile[] {
   const tilesPerRow = size / 8;
   const tiles: SpriteTile[] = [];
   for (let tr = 0; tr < tilesPerRow; tr++) {
