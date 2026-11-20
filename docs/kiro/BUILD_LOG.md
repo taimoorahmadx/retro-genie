@@ -1094,3 +1094,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit 6d98897, packages/cartridge/src/cartridge.prop.test.ts, docs/kiro/spec-task-runs.md row for cartridge-format/1.5
 - **Time (optional):** not measured
 - **Judge questions:** Q4, Q7
+- Spec cartridge-format task 1.6 (CF-P2 decode is total and trustworthy): test writer committed 4de8b82 (decode.prop.test.ts, 400 runs), implementer passed on attempt 1 with no source change, 329 of 329 tests in packages/cartridge, tsc and biome clean. Model use: configured, unverified. No clarifier call, no bug found, so no pbt-catches row.

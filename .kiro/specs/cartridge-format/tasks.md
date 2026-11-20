@@ -61,7 +61,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.7, 2.2, 2.10, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.8, 5.1, 5.2, 5.5, 5.6_
 
-- [-] 1.5 Write property test CF-P1 (round trip, determinism, ids)
+- [x] 1.5 Write property test CF-P1 (round trip, determinism, ids)
   - Goal: show for any valid cartridge that encode then decode returns it, and that the bytes and the id do not depend on key order.
   - Content: test-only, no source change expected. Property **CF-P1** (design "Correctness Properties"): for any valid cartridge `c`, any key permutation `c'`, and any byte array `b`: `encodeCartridge(c)` is ok and `encodeCartridge(c')` gives the same bytes and id; `decodeCartridge` of the bytes and of `toShareText(bytes)` gives a cartridge deep-equal to `c` with the same id; `cartridgeSizeFns` equals the real lengths for `{ recipe }`; `fromShareText(toShareText(b))` equals `b` and matches `/^[A-Za-z0-9_-]*$/`; a changed title character or a raised `generation` changes the id. If it finds a bug, fix the source, keep the shrunk counterexample as a regression unit test, and add a row to `docs/kiro/pbt-catches.md`.
   - Files (test): `packages/cartridge/src/cartridge.prop.test.ts` and the helper `src/test-helpers/arb-cartridge.ts` (`arbLineage`, `arbCartridge`, `reorderKeys`, built on `arbRecipe` from `@retrogenie/schema/testing`, not exported from `index.ts`). The test name starts with `CF-P1` and the file holds the comment `Feature: cartridge-format, Property CF-P1`. At least 100 runs.
@@ -69,7 +69,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer` (names `CF-P1`).
   - _Requirements: 1.5, 2.6, 2.7, 2.10, 2.12_
 
-- [ ] 1.6 Write property test CF-P2 (decode is total and trustworthy)
+- [x] 1.6 Write property test CF-P2 (decode is total and trustworthy)
   - Goal: show that no input, however hostile, makes `decodeCartridge` throw, change its input, or return a recipe the schema rejects.
   - Content: test-only, no source change expected. Property **CF-P2**: for any input from the nine families of design "Property 2" (arbitrary strings, base64url strings with and without a bad character, arbitrary bytes, magic and version prefix with random bytes, a real envelope with one flipped byte, a truncated envelope, an envelope with trailing bytes, a crafted deflate bomb of 1 to 4,000,000 bytes, and over-long input), `decodeCartridge` returns without throwing and without changing the input; an ok result has a recipe that passes `validateRecipe` with `DECODE_CTX` and a 22-character id; an error has one code of the closed set and `errors` exactly when the code is `invalid`; a bomb above `SCHEMA_LIMITS.cartridgeDecompressedMax` gives `too_large`, and the over-long families give `too_large`. If it finds a bug, fix the source, keep the shrunk counterexample as a unit test, and log it in `docs/kiro/pbt-catches.md`.
   - Files (test): `packages/cartridge/src/decode.prop.test.ts` (reuses `arbDecodeInput` built in the file and the pool of real envelopes from the four `templates/*.json` and `fc.sample(arbCartridge, 6)`). The test name starts with `CF-P2` and the file holds the comment `Feature: cartridge-format, Property CF-P2`. At least 300 runs.

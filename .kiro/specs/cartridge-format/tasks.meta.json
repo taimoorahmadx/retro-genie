@@ -48,6 +48,25 @@
         "chatSessionId": "sess_45591ac6-b490-4d43-91dc-51b0665fc80c",
         "timestamp": 1795161267616
       }
+    ],
+    "1.5 Write property test CF-P1 (round trip, determinism, ids)": [
+      {
+        "executionId": "3d69c9c2-a271-470a-81c3-705f36350fdb",
+        "chatSessionId": "sess_22627904-8600-4062-ba60-35fd1f57e03f",
+        "timestamp": 1795165415264
+      },
+      {
+        "executionId": "3d69c9c2-a271-470a-81c3-705f36350fdb",
+        "chatSessionId": "sess_22627904-8600-4062-ba60-35fd1f57e03f",
+        "timestamp": 1795165796609
+      }
+    ],
+    "1.6 Write property test CF-P2 (decode is total and trustworthy)": [
+      {
+        "executionId": "1543a77d-e708-4479-847b-d19ff6664036",
+        "chatSessionId": "sess_6fac1cdf-20e0-42e6-a549-d85b919dec2a",
+        "timestamp": 1795165966724
+      }
     ]
   }
 }
