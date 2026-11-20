@@ -1,0 +1,26 @@
+{
+  "name": "@retrogenie/cartridge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RetroGenie cartridge format: encode and decode, versioning, compression, size limits, and remix lineage.",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/schema": "workspace:*",
+    "fflate": "0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "fast-check": "4.10.2"
+  }
+}
