@@ -36,6 +36,18 @@
         "chatSessionId": "sess_78419a11-fd61-4dfe-98e0-fec1f7fc7a50",
         "timestamp": 1795160425651
       }
+    ],
+    "1.4 Add `decodeCartridge`, `inflateCapped`, and the share-link helpers": [
+      {
+        "executionId": "481c1811-9a4f-417d-ba01-2e9004593756",
+        "chatSessionId": "sess_45591ac6-b490-4d43-91dc-51b0665fc80c",
+        "timestamp": 1795160504665
+      },
+      {
+        "executionId": "481c1811-9a4f-417d-ba01-2e9004593756",
+        "chatSessionId": "sess_45591ac6-b490-4d43-91dc-51b0665fc80c",
+        "timestamp": 1795161267616
+      }
     ]
   }
 }

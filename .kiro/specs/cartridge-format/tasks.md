@@ -52,7 +52,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.7, 2.9, 2.12_
 
-- [ ] 1.4 Add `decodeCartridge`, `inflateCapped`, and the share-link helpers
+- [x] 1.4 Add `decodeCartridge`, `inflateCapped`, and the share-link helpers
   - Goal: untrusted bytes or text become a validated cartridge, or one error code from a closed set, and the link rules live in one pure module.
   - Files (source): `packages/cartridge/src/inflate-capped.ts`, `decode.ts`, `share-link.ts`, `index.ts` exports (`decodeCartridge`, `buildFragmentLink`, `parseFragmentHash`, `shareDecision`, `FRAGMENT_LINK_MAX_CHARS`, `QR_MAX_LINK_CHARS`, `SHARE_TEXT_MAX_CHARS`, and the types).
   - Files (test): `inflate-capped.test.ts`, `decode.test.ts`, `share-link.test.ts`, `seed-round-trip.test.ts`, `no-nondeterminism.test.ts`.
