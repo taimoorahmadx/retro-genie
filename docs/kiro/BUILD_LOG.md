@@ -1103,3 +1103,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Process-control tools were not in the catalogue, so checks ran as background jobs with EXIT markers. The test writer added one assertion the design did not list (a base64url string with a bad character must give bad_encoding). It follows from decode guard 2. No property bug was found, so pbt-catches.md is unchanged.
 - **Evidence:** commit 4de8b82, packages/cartridge/src/decode.prop.test.ts, docs/kiro/spec-task-runs.md row for cartridge-format/1.6
 - **Judge questions:** Q4, Q7
+
+- **Spec:** cartridge-format, task 1.7 (pure web modules and real size functions). Surface: button chat. Test writer commit eab20b6, typecheck fix 52ae109, implementation commit ef5aa39. Result: PASSED (vitest 179 of 179, tsc exit 0, biome clean). One typecheck failure in a test file was fixed by the test writer, not by a clarifier. Model names are configured, not observed.

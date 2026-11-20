@@ -77,7 +77,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer` (names `CF-P2`).
   - _Requirements: 3.1, 3.3, 3.7_
 
-- [ ] 1.7 Add the pure web modules and swap in the real size functions
+- [x] 1.7 Add the pure web modules and swap in the real size functions
   - Goal: the shelf, the open-link controller, the share view model, the copy helpers, the QR plan, and every player-facing line work in Node, and the app stops using the stand-in sizes.
   - Files (source), all in `apps/web`: `package.json` (adds `@retrogenie/cartridge` as `workspace:*` and `qrcode-generator` at exactly `2.0.4`), `src/cartridge-lines.ts`, `src/shelf.ts`, `src/local-storage-shelf.ts`, `src/open-link.ts`, `src/share-view.ts`, `src/link-actions.ts`, `src/qr-plan.ts`, and the stand-in swap in `src/seed-catalog.ts` and in the `editCtx` of `src/app.tsx` (only the `sizeFns` value changes, no other edit to `app.tsx`).
   - Files (test): `shelf.test.ts`, `open-link.test.ts`, `share-view.test.ts`, `link-actions.test.ts`, `qr-plan.test.ts`, `cartridge-lines.test.ts`.
