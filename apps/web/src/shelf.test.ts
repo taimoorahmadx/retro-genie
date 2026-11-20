@@ -15,12 +15,14 @@ import {
 const INDEX_KEY = "rg.shelf.index";
 const entryKey = (id: string) => `rg.shelf.${id}`;
 
-const base = loadSeedCatalog().seeds.find((seed) => seed.id === "crypt-crawler");
-if (!base) throw new Error("seed crypt-crawler is missing");
+const found = loadSeedCatalog().seeds.find((seed) => seed.id === "crypt-crawler");
+if (!found) throw new Error("seed crypt-crawler is missing");
+// Re-bound so the narrowing reaches the function below.
+const baseRecipe = found.recipe;
 
 // Distinct valid cartridges: only the title differs, so every id is different.
 function cart(n: number): Cartridge {
-  return { recipe: { ...base.recipe, title: `Cart ${n}` } };
+  return { recipe: { ...baseRecipe, title: `Cart ${n}` } };
 }
 
 function idOf(cartridge: Cartridge): string {
