@@ -852,7 +852,8 @@ KV is eventually consistent. A location can serve a cached value for up to the c
 ### Share, link, QR, Web Share
 - **Short link:** `https://<host>/c/<id>`. The QR code always encodes this short link, never the cartridge. The phone draws it with `qrcode-generator` (D-45).
 - **Web Share:** `navigator.share({ title, url })` where supported, otherwise "Copy link".
-- **Fragment link (decided, D-27):** `https://<host>/c#c=<base64url envelope>`. The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
+- **Demo build (spec CF, 2026-11-20):** the fragment link is `https://<host>/<path>#c=<base64url envelope>` (no router, so no `/c` path), and the QR encodes that link when it is at most `QR_MAX_LINK_CHARS` characters (D-90). The short link below stays deferred. The shelf uses `localStorage` behind an injected interface (D-52 is still proposed).
+- **Fragment link (decided, D-27):** `https://<host>/c#c=<base64url envelope>` (superseded in the demo build by the line above). The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
 - **Publish rules (decided, D-29):** the Worker decodes and validates every cartridge before storing it, applies per-IP publish limits, and stores nothing that fails.
 - **Lifetime and deletion (D-30, decided):** publish returns a random delete token, which the device keeps with the shelf entry. The server stores only its SHA-256. `DELETE /api/cartridges/:id` with the token removes the key. This matters when a child shares a cartridge with a selfie sprite. Deletion has limits, and the share sheet says so: KV may still serve the cartridge for about 60 s in some locations, and copies already opened on other phones stay on those phones. The lifetime is decided: a published cartridge expires after 365 days without an open.
 
@@ -1085,7 +1086,7 @@ This section decides the screens, routes, state ownership, caching, and per-plat
 | `/camera` | Camera studio | Capture, dither and palette, 16 × 16 editor, assign to a slot. |
 | `/shelf` | Cartridge shelf | Saved cartridges; Play, Edit, Share; share sheet with link, QR, lineage. |
 | `/link` and `/link/<code>` | Link Cable | Create or join a room; battle and trade screens. |
-| `/c/<id>` and `/c#c=...` | Opened cartridge | Preview with label, then Play or Remix. |
+| `/c/<id>` and `/#c=...` | Opened cartridge | Preview with label, then Play or Remix. The demo build handles only `/#c=...`, as an overlay on Play (spec CF). |
 
 The bottom tab bar shows Play, Templates, Camera, Shelf, and Link, as in the mockups. The first launch shows "Tap to start", which unlocks audio. The screen wake lock is requested when play starts and released on pause, when the page is hidden, and when the player leaves the Play screen.
 

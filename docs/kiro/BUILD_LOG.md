@@ -1043,3 +1043,37 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `apps/web/src/app.tsx`, `docs/deferred.md`, D-89
 - **Judge questions:** Q4, Q5
 
+
+### #100 · 2026-11-20 · Spec CF requirements: cartridge format and share (spec)
+- **Surface:** Kiro IDE · spec (requirements-first sub-agent) · Sonnet 5.5
+- **Features:** `[spec]` `[steering]` `[pbt]`
+- **Goal:** Write the lean requirements for `packages/cartridge` plus the shelf, open-a-link, and share modal in `apps/web` (Phase 4, credit cap about 40).
+- **What happened:** Wrote `.kiro/specs/cartridge-format/requirements.md` (5 requirements) and its `.config.kiro`. R1 canonical JSON, id, and lineage; R2 encode, size functions, golden bytes; R3 the decode guard order as an untrusted-input boundary; R4 shelf and `#c=` open flow; R5 share modal and QR under `QR_MAX_LINK_CHARS` (D-90). Two properties flagged for the design: CF-P1 round trip and key-order-independent id, CF-P2 decode totality. Six open points are left to the design (sync SHA-256, link shape, `apps/api` size functions, lineage size, localStorage versus IndexedDB, iPhone storage). `validate_spec_format` reported no issues.
+- **Went wrong / surprised us:** D-27 measures the offer limit on the share text while D-90 measures the QR cap on the whole link. The spec follows each decision as written, so the two caps count different things. The design should confirm this.
+- **Evidence:** `.kiro/specs/cartridge-format/requirements.md`, D-90
+- **Judge questions:** Q4, Q5, Q7
+### #101 · 2026-11-20 · Spec CF design: cartridge codec, shelf, share modal (spec)
+- **Surface:** Kiro IDE · spec (requirements-first sub-agent, design phase) · Sonnet 5.5
+- **Features:** `[spec]` `[steering]` `[pbt]` `[mcp]`
+- **Goal:** Write `.kiro/specs/cartridge-format/design.md` concrete enough for Haiku to implement `packages/cartridge` and the shelf, preview, and share modal in `apps/web`.
+- **What happened:** Design has 15 decisions, exact signatures and error tables, two live properties (CF-P1 round trip and determinism, CF-P2 decode totality with nine input families), and a test table keyed to R1 to R5. Checked `fflate` 0.8.3 by running it: truncated and corrupt streams throw, trailing bytes are ignored, a bomb expands to 66,048-byte chunks at 64-byte input slices. Read the `qrcode-generator` 2.0.4 source and types (context7 had no entry for it). Measured the four seeds: Share_Text 1,284 to 2,703 characters. Edited `docs/architecture.md` (fragment link shape, screen row), added five rows to `docs/deferred.md`.
+- **Went wrong / surprised us:** The version check needs the schema's version constants, which `packages/schema` does not export. The design asks `validateRecipe` about a two-field probe instead of copying them. The measured sizes put `crypt-crawler` at about 1,509 link characters, just over `QR_MAX_LINK_CHARS` (1,500, D-90), so the QR may be hidden for some seeds. R3.3 ("never hold more than the cap") cannot be met to the byte by a streaming inflater, and R4.6 (exactly two buttons) leaves no way to dismiss the preview. Both are noted in the design for the requirements owner. The first `validate_spec_format` also wanted `Property N:` headings, so the CF-P ids sit after that prefix.
+- **Evidence:** `.kiro/specs/cartridge-format/design.md`, `docs/architecture.md` section 11, `docs/deferred.md`
+- **Judge questions:** Q4, Q5, Q7
+### #102 · 2026-11-20 · Spec CF: human decisions folded into requirements and design (spec)
+- **Surface:** Kiro IDE · spec (requirements, design) · Sonnet 5.5
+- **Features:** `[spec]` `[steering]` `[correction]`
+- **Goal:** Record the human's answers to the design's open points and make the three spec documents agree with them.
+- **What happened:** Added D-91 (link shape `/#c=`), D-92 (`localStorage` shelf, 24 entries, Remove) and D-93 (`fflate` 0.8.3 and `qrcode-generator` 2.0.4 pinned) to `docs/decisions.md`, and amended D-90: `QR_MAX_LINK_CHARS` went from 1,500 to 1,800 so `crypt-crawler` gets a QR. `requirements.md` gained a Close button on the preview and failure line (R4.6, R4.8), the shelf cap and Remove (R4.13), and tighter wording for R2.8, R3.3 and R4.12. `design.md` was updated to match; its QR density table was measured with `qrcode-generator` itself (1,800 characters is QR version 31, 141 modules), which showed a ratio-1 screen gets only 1 device pixel per cell at 280 px, so the design widened the QR box to 300 px.
+- **Went wrong / surprised us:** The first requirements text ("exactly two buttons") left the preview with no way to dismiss it; the design pass caught it. My brief's QR estimate (version 33 to 34) was too high; the measured version is 31. The requirements phase had already been detailed once, so I did not rerun the detailer on the small edits.
+- **Evidence:** `docs/decisions.md` D-90 to D-93, `.kiro/specs/cartridge-format/requirements.md`, `design.md`
+- **Judge questions:** Q4, Q5
+
+### #103 · 2026-11-20 · Spec CF tasks: 8 test-first tasks with two live properties (spec)
+- **Surface:** Kiro IDE · spec (requirements-first sub-agent, tasks phase) · Sonnet 5.5
+- **Features:** `[spec]` `[steering]` `[pbt]` `[workflow]`
+- **Goal:** Write `.kiro/specs/cartridge-format/tasks.md` so the test-first pipeline (Sonnet test writer, Haiku implementer) can run each task.
+- **What happened:** 8 tasks in one group: scaffold, codec primitives, encode and size functions, decode and share-link, CF-P1 and CF-P2 as separate test-only tasks (`spec-test-writer`), pure web modules, and the React screens (Sonnet-implemented). Two `pnpm install` stops (tasks 1.1 and 1.7) because agents cannot install. Every criterion R1.1 to R5.10 is mapped.
+- **Went wrong / surprised us:** The package needs its workspace link and `fflate` before any test can run, so the scaffold task carries a human install stop instead of the usual "human work before" line.
+- **Evidence:** `.kiro/specs/cartridge-format/tasks.md`
+- **Judge questions:** Q2, Q4, Q7
