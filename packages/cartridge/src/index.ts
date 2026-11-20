@@ -1,9 +1,18 @@
 // Public entry point of @retrogenie/cartridge. Named re-exports only.
-// Later tasks add the decode and share-link exports. sha256 and the envelope stay internal.
+// sha256, the envelope, and inflateCapped stay internal.
 export { fromShareText, toShareText } from "./base64url";
 export { canonicalize } from "./canonicalize";
 export { cartridgeId, makeLineage } from "./cartridge-id";
+export { decodeCartridge } from "./decode";
 export { encodeCartridge } from "./encode";
+export {
+  buildFragmentLink,
+  FRAGMENT_LINK_MAX_CHARS,
+  parseFragmentHash,
+  QR_MAX_LINK_CHARS,
+  type ShareDecision,
+  shareDecision,
+} from "./share-link";
 export { cartridgeSizeFns } from "./size-fns";
 export {
   CANONICAL_MAX_DEPTH,
