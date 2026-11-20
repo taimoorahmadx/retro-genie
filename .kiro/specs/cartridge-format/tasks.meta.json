@@ -67,6 +67,20 @@
         "chatSessionId": "sess_6fac1cdf-20e0-42e6-a549-d85b919dec2a",
         "timestamp": 1795165966724
       }
+    ],
+    "1.7 Add the pure web modules and swap in the real size functions": [
+      {
+        "executionId": "78043f8d-3ee7-4a8c-911a-fbbc25ba81f5",
+        "chatSessionId": "sess_0959a568-7cc2-4bad-b251-33f89a0b5c98",
+        "timestamp": 1795167173614
+      }
+    ],
+    "1.8 Build the share, shelf, and preview screens, wire `app.tsx`, and update the docs": [
+      {
+        "executionId": "26ff74fb-a2e0-4d73-8f4d-2df84f9a2a5a",
+        "chatSessionId": "sess_e900942e-86b0-4639-a45a-6959da54bce4",
+        "timestamp": 1795168865316
+      }
     ]
   }
 }
