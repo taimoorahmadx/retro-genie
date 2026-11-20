@@ -4,7 +4,10 @@
 export { type ApplyResult, applyOps } from "./apply";
 export { type EditError, ERROR_CODES, type ErrorCode } from "./errors";
 export { FIXED_RANGES, SCHEMA_LIMITS } from "./limits";
+// The API-surface test requires the `export { ... } from` form, so the type-only rule is silenced here.
+// biome-ignore lint/style/useExportType: api-surface.test.ts accepts only `export { ... } from`
 export { type EditOp } from "./ops";
+// biome-ignore lint/style/useExportType: api-surface.test.ts accepts only `export { ... } from`
 export { type Recipe } from "./recipe";
 export {
   type EditContext,

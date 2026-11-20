@@ -589,120 +589,51 @@
   "sprites": {
     "cat-pizza-race.cat_art": {
       "size": 8,
-      "frames": [
-        [
-          "cat-pizza-race.cat_a"
-        ],
-        [
-          "cat-pizza-race.cat_b"
-        ]
-      ]
+      "frames": [["cat-pizza-race.cat_a"], ["cat-pizza-race.cat_b"]]
     },
     "cat-pizza-race.pizza_art": {
       "size": 8,
-      "frames": [
-        [
-          "cat-pizza-race.pizza_a"
-        ]
-      ]
+      "frames": [["cat-pizza-race.pizza_a"]]
     },
     "cat-pizza-race.rival_art": {
       "size": 8,
-      "frames": [
-        [
-          "cat-pizza-race.rival_a"
-        ],
-        [
-          "cat-pizza-race.rival_b"
-        ]
-      ]
+      "frames": [["cat-pizza-race.rival_a"], ["cat-pizza-race.rival_b"]]
     },
     "crypt-crawler.crawler_art": {
       "size": 8,
-      "frames": [
-        [
-          "crypt-crawler.crawler_a"
-        ],
-        [
-          "crypt-crawler.crawler_b"
-        ]
-      ]
+      "frames": [["crypt-crawler.crawler_a"], ["crypt-crawler.crawler_b"]]
     },
     "crypt-crawler.door_art": {
       "size": 8,
-      "frames": [
-        [
-          "crypt-crawler.door_art"
-        ]
-      ]
+      "frames": [["crypt-crawler.door_art"]]
     },
     "crypt-crawler.ghost_art": {
       "size": 8,
-      "frames": [
-        [
-          "crypt-crawler.ghost_a"
-        ],
-        [
-          "crypt-crawler.ghost_b"
-        ]
-      ]
+      "frames": [["crypt-crawler.ghost_a"], ["crypt-crawler.ghost_b"]]
     },
     "crypt-crawler.key_art": {
       "size": 8,
-      "frames": [
-        [
-          "crypt-crawler.key_art"
-        ]
-      ]
+      "frames": [["crypt-crawler.key_art"]]
     },
     "falling-pumpkins.bad_art": {
       "size": 8,
-      "frames": [
-        [
-          "falling-pumpkins.bad_a"
-        ]
-      ]
+      "frames": [["falling-pumpkins.bad_a"]]
     },
     "falling-pumpkins.good_art": {
       "size": 8,
-      "frames": [
-        [
-          "falling-pumpkins.good_a"
-        ]
-      ]
+      "frames": [["falling-pumpkins.good_a"]]
     },
     "falling-pumpkins.kid_art": {
       "size": 8,
-      "frames": [
-        [
-          "falling-pumpkins.kid_a"
-        ],
-        [
-          "falling-pumpkins.kid_b"
-        ]
-      ]
+      "frames": [["falling-pumpkins.kid_a"], ["falling-pumpkins.kid_b"]]
     },
     "haunted-forest-runner.coin_art": {
       "size": 8,
-      "frames": [
-        [
-          "haunted-forest-runner.coin_a"
-        ],
-        [
-          "haunted-forest-runner.coin_b"
-        ]
-      ]
+      "frames": [["haunted-forest-runner.coin_a"], ["haunted-forest-runner.coin_b"]]
     },
     "haunted-forest-runner.goblin_art": {
       "size": 8,
-      "frames": [
-        [
-          "haunted-forest-runner.goblin_a"
-        ],
-        [
-          "haunted-forest-runner.goblin_b"
-        ]
-      ]
+      "frames": [["haunted-forest-runner.goblin_a"], ["haunted-forest-runner.goblin_b"]]
     },
     "haunted-forest-runner.hero_art": {
       "size": 16,
