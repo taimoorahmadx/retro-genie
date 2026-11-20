@@ -1085,3 +1085,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - 2026-11-20 | spec cartridge-format task 1.3 | tests: spec-test-writer-simple (Sonnet 5.5, configured) | implementation: spec-implementer (Haiku 5.5, configured) | fix attempts: 0 | escalation: no | result: PASSED | test commit a0c63df | impl commit 03ba8a8 | human approved fixtures/golden.json (envelope Share_Text and id DBKTp8Y6_Rv54yr882l3mg)
 - Spec cartridge-format task 1.4 (decodeCartridge, inflateCapped, share-link helpers): test writer committed 887ab92, implementer committed b04488d on attempt 1, 326 of 326 tests in packages/cartridge, tsc and biome clean. Model use: configured, unverified. No clarifier call.
 - Spec cartridge-format task 1.5 (CF-P1 round trip, determinism, ids): test writer committed 6d98897, implementer passed on attempt 1 with no source change, 327 of 327 tests in packages/cartridge, tsc and biome clean. Model use: configured, unverified. No clarifier call.
+### #104 · 2026-11-20 · Spec cartridge-format task 1.5, CF-P1 property test
+- **Surface:** Kiro IDE · session type (spec, task button chat via test writer and implementer agents) · model configured, unverified
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write and pass the CF-P1 property test (round trip, key-order determinism, ids) for packages/cartridge.
+- **What happened:** Test writer committed 6d98897 with cartridge.prop.test.ts and test-helpers/arb-cartridge.ts (100 runs). Implementer passed on attempt 1 with no source change. Vitest 327 of 327, tsc and biome clean. Run logged in spec-task-runs.md, commit 5f4bdf5.
+- **Went wrong / surprised us:** The process-control tools were not available, so checks ran as background jobs polled with EXIT markers. The tasks.md checkbox was written as `[-]` by the task tool before completion.
+- **Evidence:** commit 6d98897, packages/cartridge/src/cartridge.prop.test.ts, docs/kiro/spec-task-runs.md row for cartridge-format/1.5
+- **Time (optional):** not measured
+- **Judge questions:** Q4, Q7
