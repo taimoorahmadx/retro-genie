@@ -14,6 +14,9 @@ import { loadSeedCatalog } from "./seed-catalog";
 
 const catalog = loadSeedCatalog();
 
+// The hero maker is deferred (D-89, docs/deferred.md). The code is kept, built, and tested. Setting
+// this to true brings the Camera button and the modal back. Nothing else needs to change.
+const CAMERA_ENABLED = false;
 // Shared by the genie and the camera, so both apply edits under the same limits.
 const editCtx: EditContext = {
   catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
@@ -183,15 +186,17 @@ export function App() {
         >
           Genie
         </button>
-        <button
-          type="button"
-          className="camera-open"
-          aria-expanded={cameraOpen}
-          aria-controls="camera-modal"
-          onClick={openCamera}
-        >
-          Camera
-        </button>
+        {CAMERA_ENABLED ? (
+          <button
+            type="button"
+            className="camera-open"
+            aria-expanded={cameraOpen}
+            aria-controls="camera-modal"
+            onClick={openCamera}
+          >
+            Camera
+          </button>
+        ) : null}
       </div>
       <div className="grille" aria-hidden="true" />
       <GenieDrawer
@@ -201,13 +206,15 @@ export function App() {
         onApply={(next) => setWorking(next)}
         onClose={closeDrawer}
       />
-      <CameraModal
-        open={cameraOpen}
-        recipe={activeRecipe}
-        ctx={editCtx}
-        onApply={(next) => setWorking(next)}
-        onClose={closeCamera}
-      />
+      {CAMERA_ENABLED ? (
+        <CameraModal
+          open={cameraOpen}
+          recipe={activeRecipe}
+          ctx={editCtx}
+          onApply={(next) => setWorking(next)}
+          onClose={closeCamera}
+        />
+      ) : null}
     </main>
   );
 }

@@ -434,7 +434,6 @@ body,
 /* ----- game picker ----- */
 .picker {
   display: flex;
-  flex-wrap: wrap;
   gap: 6px;
   width: 100%;
   padding-right: 64px;
@@ -450,8 +449,7 @@ body,
   font-size: 14px;
 }
 .picker select {
-  /* The 120px basis lets the extra buttons wrap to a second row on a narrow phone. */
-  flex: 1 1 120px;
+  flex: 1;
   min-width: 0;
 }
 .picker button[aria-pressed="true"] {
