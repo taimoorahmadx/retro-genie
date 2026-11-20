@@ -111,7 +111,7 @@ describe("canonicalize, numbers", () => {
 
   it("writes an unsafe integer the way ECMAScript does", () => {
     expect(canon(Number.MAX_SAFE_INTEGER + 1)).toBe("9007199254740992");
-    expect(canon(Number.MAX_SAFE_INTEGER + 2)).toBe("9007199254740994");
+    expect(canon(Number.MAX_SAFE_INTEGER + 3)).toBe("9007199254740994");
   });
 });
 
