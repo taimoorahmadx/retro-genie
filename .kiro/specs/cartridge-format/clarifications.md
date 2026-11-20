@@ -1,0 +1,1 @@
+- Task 1.2: canonicalize writes numbers with JSON.stringify, so Number.MAX_SAFE_INTEGER + 2 prints 9007199254740992 (2^53+1 rounds to 2^53); a test wanting 9007199254740994 must use Number.MAX_SAFE_INTEGER + 3.

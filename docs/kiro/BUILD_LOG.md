@@ -1080,3 +1080,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 
 ### Spec cartridge-format task 1.1 run
 - Spec cartridge-format task 1.1 (scaffold and types): test writer committed 8fe10b0, implementer committed 7b46975 on the first attempt, 7 of 7 tests, tsc and biome clean. Model use: configured, unverified.
+- 2026-11-20 | clarifier | spec cartridge-format task 1.2 | model: claude-sonnet-5.5 | question: test "writes an unsafe integer the way ECMAScript does" expects MAX_SAFE_INTEGER + 2 to print 9007199254740994 | answer: test is wrong; 2^53+1 rounds to 2^53, so JSON.stringify gives 9007199254740992; change the input to MAX_SAFE_INTEGER + 3 and keep the expected 9007199254740994 | source: design.md C3 number row (JSON.stringify(n)) | spec gap: none
