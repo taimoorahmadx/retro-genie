@@ -61,7 +61,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.7, 2.2, 2.10, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.8, 5.1, 5.2, 5.5, 5.6_
 
-- [ ] 1.5 Write property test CF-P1 (round trip, determinism, ids)
+- [-] 1.5 Write property test CF-P1 (round trip, determinism, ids)
   - Goal: show for any valid cartridge that encode then decode returns it, and that the bytes and the id do not depend on key order.
   - Content: test-only, no source change expected. Property **CF-P1** (design "Correctness Properties"): for any valid cartridge `c`, any key permutation `c'`, and any byte array `b`: `encodeCartridge(c)` is ok and `encodeCartridge(c')` gives the same bytes and id; `decodeCartridge` of the bytes and of `toShareText(bytes)` gives a cartridge deep-equal to `c` with the same id; `cartridgeSizeFns` equals the real lengths for `{ recipe }`; `fromShareText(toShareText(b))` equals `b` and matches `/^[A-Za-z0-9_-]*$/`; a changed title character or a raised `generation` changes the id. If it finds a bug, fix the source, keep the shrunk counterexample as a regression unit test, and add a row to `docs/kiro/pbt-catches.md`.
   - Files (test): `packages/cartridge/src/cartridge.prop.test.ts` and the helper `src/test-helpers/arb-cartridge.ts` (`arbLineage`, `arbCartridge`, `reorderKeys`, built on `arbRecipe` from `@retrogenie/schema/testing`, not exported from `index.ts`). The test name starts with `CF-P1` and the file holds the comment `Feature: cartridge-format, Property CF-P1`. At least 100 runs.
