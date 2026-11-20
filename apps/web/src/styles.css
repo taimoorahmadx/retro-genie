@@ -758,3 +758,143 @@ body,
 .cam-preview[hidden] {
   display: none;
 }
+
+/* ----- share, shelf, and preview sheets ----- */
+.picker-actions button {
+  flex: 1;
+  min-width: 44px;
+  min-height: 44px;
+}
+.sheet {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  height: min(92dvh, 560px);
+  padding: 12px 14px 18px;
+  /* The sheet scrolls inside itself. The page never scrolls. */
+  overflow-y: auto;
+  border-radius: 18px 18px 0 0;
+  background: linear-gradient(180deg, #3a2b52, #1d1530);
+  box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.6);
+  transform: translateY(100%);
+  transition: transform 180ms ease-out;
+}
+.sheet.open {
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    transition: none;
+  }
+}
+.sheet-head,
+.sheet-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.sheet-head {
+  justify-content: space-between;
+}
+.sheet-title {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
+}
+.sheet button,
+.link-note button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  background: #2b2040;
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+}
+.sheet-line,
+.sheet-name,
+.link-line {
+  margin: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.sheet-name {
+  font-weight: 700;
+}
+.sheet-confirm {
+  min-height: 1.4em;
+  color: var(--accent);
+}
+.sheet-keep {
+  margin-top: auto;
+  font-size: 12px;
+  opacity: 0.8;
+}
+.share-link {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: #120b1c;
+  color: var(--paper);
+  /* 16px stops iOS Safari from zooming in on focus. */
+  font-size: 16px;
+  resize: none;
+  overflow-wrap: anywhere;
+  /* Overrides the global user-select: none so the link can be selected by hand. */
+  -webkit-user-select: text;
+  user-select: text;
+}
+.qr-box {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.qr {
+  background: #fff;
+  image-rendering: pixelated;
+}
+.shelf-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+.shelf-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+}
+.shelf-name {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+/* The one-line note for a link that would not open. It does not pause the game. */
+.link-note {
+  position: absolute;
+  inset: 8px 8px auto 8px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #3a2b52;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+.link-line {
+  flex: 1;
+}

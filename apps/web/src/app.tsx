@@ -1,7 +1,7 @@
-import { cartridgeSizeFns } from "@retrogenie/cartridge";
+import { type Cartridge, cartridgeSizeFns, decodeCartridge } from "@retrogenie/cartridge";
 import { buttonForKeyCode } from "@retrogenie/console";
 import { type EditContext, SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createAudioSynth } from "./audio-synth";
 import { CameraModal } from "./camera-modal";
 import { Controls } from "./controls";
@@ -10,9 +10,26 @@ import { createGameHost } from "./game-host";
 import { createWishRunner } from "./genie-client";
 import { GenieDrawer } from "./genie-drawer";
 import { createInputSource } from "./input-source";
+import { LinkSheet } from "./link-sheet";
+import { createLocalStorageShelf } from "./local-storage-shelf";
+import { type OpenLinkDeps, openLink } from "./open-link";
 import { loadSeedCatalog } from "./seed-catalog";
+import { ShareModal } from "./share-modal";
+import { ShelfPanel } from "./shelf-panel";
 
 const catalog = loadSeedCatalog();
+
+// The shelf reads localStorage only when a call runs, so a blocked store fails inside the shelf's try/catch.
+const shelfStorage = createLocalStorageShelf();
+
+const windowLinkDeps = (): OpenLinkDeps => ({
+  hash: window.location.hash,
+  pathAndSearch: window.location.pathname + window.location.search,
+  decode: decodeCartridge,
+  replaceUrl: (url) => window.history.replaceState(window.history.state, "", url),
+});
+// Runs once at import, so React Strict Mode cannot read the fragment twice.
+const initialLink = openLink(windowLinkDeps());
 
 // The hero maker is deferred (D-89, docs/deferred.md). The code is kept, built, and tested. Setting
 // this to true brings the Camera button and the modal back. Nothing else needs to change.
@@ -52,8 +69,14 @@ export function App() {
   const [working, setWorking] = useState<ValidRecipe | null>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
-  // Either sheet pauses the game and takes the keyboard.
-  const sheetOpen = drawerOpen || cameraOpen;
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shelfOpen, setShelfOpen] = useState(false);
+  // The opened link: a preview, a failure line, or nothing. linkRef holds the controller that owns it.
+  const linkRef = useRef(initialLink);
+  const [incoming, setIncoming] = useState(initialLink.state);
+  // Any sheet pauses the game and takes the keyboard. The failure line is only a note.
+  const sheetOpen =
+    drawerOpen || cameraOpen || shareOpen || shelfOpen || incoming.kind === "preview";
   const seed = catalog.seeds.find((s) => s.id === seedId);
   const activeRecipe = working ?? seed?.recipe ?? null;
 
@@ -66,6 +89,22 @@ export function App() {
 
   // A new or restarted game starts running, whatever the last one was doing.
   useEffect(() => setPaused(false), [host]);
+
+  // A link opened into a tab that is already running replaces the held one.
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = openLink(windowLinkDeps());
+      if (next.state.kind === "idle") return;
+      linkRef.current = next;
+      input.releaseAll();
+      setShareOpen(false);
+      setShelfOpen(false);
+      setDrawerOpen(false);
+      setIncoming(next.state);
+    };
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, [input]);
 
   // A new or restarted game must not inherit the last game's sound.
   useEffect(() => synth.silence(), [synth, host]);
@@ -106,6 +145,8 @@ export function App() {
   const openDrawer = () => {
     input.releaseAll();
     setPaused(true);
+    setShareOpen(false);
+    setShelfOpen(false);
     setDrawerOpen(true);
   };
   const closeDrawer = () => {
@@ -121,6 +162,40 @@ export function App() {
   const closeCamera = () => {
     setCameraOpen(false);
     setPaused(false);
+  };
+
+  const openShare = () => {
+    input.releaseAll();
+    setShelfOpen(false);
+    setDrawerOpen(false);
+    setShareOpen(true);
+  };
+  const openShelf = () => {
+    input.releaseAll();
+    setShareOpen(false);
+    setDrawerOpen(false);
+    setShelfOpen(true);
+  };
+
+  // One way to boot a cartridge from a link or the shelf: its recipe becomes the working recipe.
+  const playCartridge = (cartridge: Cartridge<ValidRecipe>) => {
+    input.releaseAll();
+    setWorking(cartridge.recipe);
+    setShareOpen(false);
+    setShelfOpen(false);
+    setPaused(false);
+  };
+  // play() hands the cartridge over once, so a double tap boots once and a closed preview never boots.
+  const playIncoming = () => {
+    const cartridge = linkRef.current.play();
+    if (cartridge === null) return;
+    playCartridge(cartridge);
+    linkRef.current.dismiss();
+    setIncoming(linkRef.current.state);
+  };
+  const closeIncoming = () => {
+    linkRef.current.dismiss();
+    setIncoming(linkRef.current.state);
   };
 
   if (!started) {
@@ -198,6 +273,24 @@ export function App() {
           </button>
         ) : null}
       </div>
+      <div className="picker picker-actions">
+        <button
+          type="button"
+          aria-expanded={shareOpen}
+          aria-controls="share-modal"
+          onClick={openShare}
+        >
+          Share
+        </button>
+        <button
+          type="button"
+          aria-expanded={shelfOpen}
+          aria-controls="shelf-panel"
+          onClick={openShelf}
+        >
+          Shelf
+        </button>
+      </div>
       <div className="grille" aria-hidden="true" />
       <GenieDrawer
         open={drawerOpen}
@@ -205,6 +298,20 @@ export function App() {
         runner={wishRunner}
         onApply={(next) => setWorking(next)}
         onClose={closeDrawer}
+      />
+      <ShareModal open={shareOpen} recipe={activeRecipe} onClose={() => setShareOpen(false)} />
+      <ShelfPanel
+        open={shelfOpen}
+        storage={shelfStorage}
+        recipe={activeRecipe}
+        onPlay={playCartridge}
+        onClose={() => setShelfOpen(false)}
+      />
+      <LinkSheet
+        state={incoming}
+        storage={shelfStorage}
+        onPlay={playIncoming}
+        onClose={closeIncoming}
       />
       {CAMERA_ENABLED ? (
         <CameraModal

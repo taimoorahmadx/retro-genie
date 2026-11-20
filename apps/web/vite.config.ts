@@ -1,3 +1,4 @@
+/// <reference types="vitest/config" />
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
@@ -19,6 +20,11 @@ export default defineConfig(({ mode }) => {
         apiToken: env.CLOUDFLARE_API_TOKEN,
       }),
     ],
+    test: {
+      // size-fns-wiring.test.ts reads styles.css with ?raw. Vitest returns an empty string for CSS
+      // unless the file is listed here.
+      css: { include: [/styles\.css/] },
+    },
     server: {
       // Lets templates/ at the repo root load through import.meta.glob in dev.
       fs: { allow: ["../.."] },
