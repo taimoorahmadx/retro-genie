@@ -1095,3 +1095,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Time (optional):** not measured
 - **Judge questions:** Q4, Q7
 - Spec cartridge-format task 1.6 (CF-P2 decode is total and trustworthy): test writer committed 4de8b82 (decode.prop.test.ts, 400 runs), implementer passed on attempt 1 with no source change, 329 of 329 tests in packages/cartridge, tsc and biome clean. Model use: configured, unverified. No clarifier call, no bug found, so no pbt-catches row.
+### #105 · 2026-11-20 · Spec cartridge-format task 1.6, CF-P2 decode property test
+- **Surface:** Kiro IDE · session type (spec, task button chat via test writer and implementer agents) · model configured, unverified
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Write and pass the CF-P2 property test (decode never throws, never changes its input, returns a trustworthy result) for packages/cartridge.
+- **What happened:** Test writer committed 4de8b82 with decode.prop.test.ts (400 runs, nine input families, pool of real envelopes from templates and arbCartridge). Implementer passed on attempt 1 with no source change. Vitest 329 of 329, tsc and biome clean. Run logged in spec-task-runs.md.
+- **Went wrong / surprised us:** Process-control tools were not in the catalogue, so checks ran as background jobs with EXIT markers. The test writer added one assertion the design did not list (a base64url string with a bad character must give bad_encoding). It follows from decode guard 2. No property bug was found, so pbt-catches.md is unchanged.
+- **Evidence:** commit 4de8b82, packages/cartridge/src/decode.prop.test.ts, docs/kiro/spec-task-runs.md row for cartridge-format/1.6
+- **Judge questions:** Q4, Q7
