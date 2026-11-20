@@ -12,11 +12,13 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@retrogenie/cartridge": "workspace:*",
     "@retrogenie/camera": "workspace:*",
     "@retrogenie/console": "workspace:*",
     "@retrogenie/engines": "workspace:*",
     "@retrogenie/genie": "workspace:*",
     "@retrogenie/schema": "workspace:*",
+    "qrcode-generator": "2.0.4",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

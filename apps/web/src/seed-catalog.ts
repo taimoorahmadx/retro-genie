@@ -1,8 +1,8 @@
 // The four seed games, loaded from templates/*.json at build time. Each file goes through
 // validateRecipe, so a broken seed is reported instead of crashing the console.
+import { cartridgeSizeFns } from "@retrogenie/cartridge";
 import type { ValidRecipe } from "@retrogenie/schema";
 import { SCHEMA_LIMITS, validateRecipe } from "@retrogenie/schema";
-import { standInSizeFns } from "@retrogenie/schema/stand-in";
 
 export interface Seed {
   id: string;
@@ -29,7 +29,7 @@ export function loadSeedCatalog(modules: Record<string, unknown> = files): SeedC
     const result = validateRecipe(modules[path], {
       catalog: [],
       limits: SCHEMA_LIMITS,
-      sizeFns: standInSizeFns,
+      sizeFns: cartridgeSizeFns,
     });
     if (result.ok) {
       seeds.push({ id: result.value.templateId, title: result.value.title, recipe: result.value });

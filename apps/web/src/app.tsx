@@ -1,6 +1,6 @@
+import { cartridgeSizeFns } from "@retrogenie/cartridge";
 import { buttonForKeyCode } from "@retrogenie/console";
 import { type EditContext, SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
-import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { useEffect, useMemo, useState } from "react";
 import { createAudioSynth } from "./audio-synth";
 import { CameraModal } from "./camera-modal";
@@ -21,7 +21,7 @@ const CAMERA_ENABLED = false;
 const editCtx: EditContext = {
   catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
   limits: SCHEMA_LIMITS,
-  sizeFns: standInSizeFns,
+  sizeFns: cartridgeSizeFns,
 };
 // One runner for the page, so its pending flag covers every tap. The genie route is the only
 // network call the drawer makes.
