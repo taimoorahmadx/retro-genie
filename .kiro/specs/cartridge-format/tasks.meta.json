@@ -12,6 +12,18 @@
         "chatSessionId": "sess_9023e374-f377-442b-9074-b339cda5473c",
         "timestamp": 1795158457394
       }
+    ],
+    "1.2 Add base64url, SHA-256, canonical JSON, cartridge id, and lineage": [
+      {
+        "executionId": "d8d51e63-e81f-485d-a6a6-832f0e4c7ebb",
+        "chatSessionId": "sess_5d1298b2-4dec-4924-b3d9-512e46ec1700",
+        "timestamp": 1795158776249
+      },
+      {
+        "executionId": "d8d51e63-e81f-485d-a6a6-832f0e4c7ebb",
+        "chatSessionId": "sess_5d1298b2-4dec-4924-b3d9-512e46ec1700",
+        "timestamp": 1795159366534
+      }
     ]
   }
 }

@@ -34,7 +34,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 2.1, 3.1_
 
-- [ ] 1.2 Add base64url, SHA-256, canonical JSON, cartridge id, and lineage
+- [x] 1.2 Add base64url, SHA-256, canonical JSON, cartridge id, and lineage
   - Goal: the pure pieces that give a cartridge a stable id, with no `fflate` involved.
   - Files (source): `packages/cartridge/src/base64url.ts`, `sha256.ts`, `canonicalize.ts`, `cartridge-id.ts`, and `index.ts` exports (`toShareText`, `fromShareText`, `canonicalize`, `cartridgeId`, `makeLineage`; `sha256` stays internal).
   - Files (test): `base64url.test.ts`, `sha256.test.ts`, `canonicalize.test.ts`, `cartridge-id.test.ts`.
