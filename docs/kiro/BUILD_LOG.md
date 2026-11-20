@@ -1105,3 +1105,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q4, Q7
 
 - **Spec:** cartridge-format, task 1.7 (pure web modules and real size functions). Surface: button chat. Test writer commit eab20b6, typecheck fix 52ae109, implementation commit ef5aa39. Result: PASSED (vitest 179 of 179, tsc exit 0, biome clean). One typecheck failure in a test file was fixed by the test writer, not by a clarifier. Model names are configured, not observed.
+
+### #106 · 2026-11-20 · cartridge-format 1.7: pure web modules and real size functions
+- **Surface:** Kiro IDE · spec (button chat, spec-test-writer-simple then spec-implementer) · Sonnet 5.5 writes tests, Haiku 5.5 implements (configured, not observed)
+- **Features:** [spec] [agent] [bug-caught] [correction]
+- **Goal:** Make the six committed web test files pass with the shelf, open-link, share-view, link-actions, qr-plan, and cartridge-lines modules, and swap in cartridgeSizeFns.
+- **What happened:** Test commit eab20b6. Source commit ef5aa39 adds apps/web/src/{cartridge-lines,shelf,local-storage-shelf,open-link,share-view,link-actions,qr-plan}.ts, swaps sizeFns in seed-catalog.ts and app.tsx, and adds the two dependencies to apps/web/package.json. Checks: vitest 179 of 179 in apps/web, tsc exit 0, biome clean on 36 files. No correctness property ID (simple task).
+- **Went wrong / surprised us:** The first implementer run failed the typecheck on a test line (shelf.test.ts line 23, TS18048: a module-level const lost its narrowing inside a function). Vitest passed, so only tsc caught it. The test writer fixed its own file in 52ae109 without a clarifier call, and the second implementer run passed. The orchestrator could not rerun checks with the process-control tools, so it used background jobs with EXIT markers. A first Biome run used the wrong working directory and was rerun from the repo root.
+- **Evidence:** commits eab20b6, 52ae109, ef5aa39, 676d320; docs/kiro/spec-task-runs.md row cartridge-format/1.7
+- **Judge questions:** Q4 (spec-driven workflow with a typecheck gate caught what the test runner missed), Q2 (custom agents with separate test writer and implementer roles)
