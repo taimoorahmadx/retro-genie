@@ -1077,3 +1077,6 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The package needs its workspace link and `fflate` before any test can run, so the scaffold task carries a human install stop instead of the usual "human work before" line.
 - **Evidence:** `.kiro/specs/cartridge-format/tasks.md`
 - **Judge questions:** Q2, Q4, Q7
+
+### Spec cartridge-format task 1.1 run
+- Spec cartridge-format task 1.1 (scaffold and types): test writer committed 8fe10b0, implementer committed 7b46975 on the first attempt, 7 of 7 tests, tsc and biome clean. Model use: configured, unverified.

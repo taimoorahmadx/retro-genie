@@ -24,7 +24,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
 ## Tasks
 ### 1. Cartridge codec, share screens, and shelf
 
-- [ ] 1.1 Scaffold `@retrogenie/cartridge` with types and constants
+- [x] 1.1 Scaffold `@retrogenie/cartridge` with types and constants
   - Goal: a typed package skeleton that every later task imports, plus the one human install step.
   - Files (source): `packages/cartridge/package.json` (name `@retrogenie/cartridge`, `private`, `type: module`, `"sideEffects": false`, one export `.` pointing at `src/index.ts`, scripts `test` and `typecheck`, dependencies `@retrogenie/schema` as `workspace:*` and `fflate` at exactly `0.8.3`, devDependencies `@types/node` `26.6.6` and `fast-check` `4.10.2`, the same pins as `packages/schema`), `tsconfig.json` and `vitest.config.ts` (copies of `packages/schema`, `types: ["node"]`, `lib` ES2022 only), `src/types.ts`, `src/index.ts` (exports `types.ts` only for now), `README.md` (status: scaffold, depends on `schema` and `fflate`).
   - Files (test): `src/types.test.ts`.
