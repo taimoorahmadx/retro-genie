@@ -16,10 +16,20 @@ interface DisplayProps {
   paletteId: string;
   title: string;
   paused: boolean;
+  onResume: () => void;
   onRestart: () => void;
 }
 
-export function Display({ host, input, synth, paletteId, title, paused, onRestart }: DisplayProps) {
+export function Display({
+  host,
+  input,
+  synth,
+  paletteId,
+  title,
+  paused,
+  onResume,
+  onRestart,
+}: DisplayProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   // 0 playing, 1 win, 2 lose. Changes at most twice per game, so React state is cheap here.
@@ -69,10 +79,6 @@ export function Display({ host, input, synth, paletteId, title, paused, onRestar
 
   return (
     <section className="lens">
-      <div className="lens-top">
-        <span className="led" aria-hidden="true" />
-        <span className="led-label">Power</span>
-      </div>
       <div className="screen-frame" ref={frameRef}>
         <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
         <div className="lcd-grid" aria-hidden="true" />
@@ -95,7 +101,12 @@ export function Display({ host, input, synth, paletteId, title, paused, onRestar
         {outcome === 0 && paused && (
           <div className="banner" role="status">
             <p className="banner-title">Paused</p>
-            <p className="banner-hint">Press Start</p>
+            <button type="button" className="banner-button" onClick={onResume}>
+              Resume
+            </button>
+            <button type="button" className="banner-button banner-button-alt" onClick={onRestart}>
+              Restart
+            </button>
           </div>
         )}
       </div>

@@ -1,0 +1,358 @@
+// Small pixel-art icons drawn as SVG squares, so they stay sharp at any size and need no image files.
+// Each grid is rows of "#" (filled) and "." (empty). The fill follows the CSS color.
+const GRIDS = {
+  home: [
+    "...##...",
+    "..####..",
+    ".######.",
+    "########",
+    ".##..##.",
+    ".##..##.",
+    ".##..##.",
+    ".##..##.",
+  ],
+  soundOn: [
+    "...#.....",
+    "..##..#..",
+    "####...#.",
+    "####.#.#.",
+    "####...#.",
+    "..##..#..",
+    "...#.....",
+  ],
+  soundOff: [
+    "...#.....",
+    "..##.#..#",
+    "####..##.",
+    "####..##.",
+    "####.#..#",
+    "..##.....",
+    "...#.....",
+  ],
+  lamp: [
+    "....##....",
+    "....##....",
+    "..######.#",
+    "##########",
+    ".########.",
+    "..######..",
+    "...####...",
+  ],
+  share: [
+    "....#....",
+    "...###...",
+    "..#####..",
+    "....#....",
+    "....#....",
+    "#.......#",
+    "#.......#",
+    "#########",
+  ],
+  // A paint drop with a shine: one glance says "colours".
+  palette: [
+    "....#....",
+    "...###...",
+    "..#####..",
+    ".#######.",
+    "###.#####",
+    "###.#####",
+    ".#######.",
+    "..#####..",
+  ],
+  play: ["##.....", "####...", "######.", "#######", "######.", "####...", "##....."],
+  plus: [
+    "...##...",
+    "...##...",
+    "...##...",
+    "########",
+    "########",
+    "...##...",
+    "...##...",
+    "...##...",
+  ],
+  cart: [
+    "..#####..",
+    ".#######.",
+    ".#.....#.",
+    ".#.....#.",
+    ".#.###.#.",
+    ".#######.",
+    ".#######.",
+    ".#.#.#.#.",
+  ],
+} as const;
+export type PixelIconName = keyof typeof GRIDS;
+export function PixelIcon({ name, size = 24 }: { name: PixelIconName; size?: number }) {
+  const rows: readonly string[] = GRIDS[name];
+  const width = Math.max(...rows.map((r) => r.length));
+  const cells: { x: number; y: number }[] = [];
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      if (ch === "#") cells.push({ x, y });
+    });
+  });
+  return (
+    <svg
+      width={size}
+      height={(size * rows.length) / width}
+      viewBox={`0 0 ${width} ${rows.length}`}
+      shapeRendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {cells.map((c) => (
+        <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width="1" height="1" />
+      ))}
+    </svg>
+  );
+}
+
+// The genie mascot: a jolly blue genie with a topknot, a big dark beard and a grin, gold cuffs,
+// a red sash, and a smoky tail. One hand points at you.
+// Letters map to colours in MASCOT_COLORS. A dot is empty.
+const MASCOT_COLORS: Readonly<Record<string, string>> = {
+  O: "#14216b",
+  b: "#6cc0f5",
+  B: "#3d8ede",
+  w: "#eaf8ff",
+  g: "#f6c02a",
+  G: "#b87a10",
+  R: "#d9323f",
+  r: "#8f1f30",
+  N: "#1c2250",
+  n: "#3b4a9a",
+  K: "#1a1426",
+  k: "#4a3d66",
+  W: "#ffffff",
+};
+const MASCOT = [
+  ".....................OOO...............",
+  "...................OONNNOO.............",
+  "..................ONNNnNnNOO...........",
+  ".................ONNNNNNNNNNO..........",
+  "................ONNNnNONNNnNO..........",
+  "................ONnNOO.OONNNO..........",
+  "...............ONNNNO...ONNNO..........",
+  "...............ONNNO.....ONNO..........",
+  "...............ONnNO....ONNNO..........",
+  "...............ONNNO....ONNO...........",
+  "...............ONNNO...ONNO............",
+  "..............OgNNNO....OO.............",
+  ".............OOggNgbOO.................",
+  "............ObbgGGGGbbO................",
+  "...........ObbbbbbbbbbbO...............",
+  "..........ObbwwbbbbbbbbbO..............",
+  "..........ObwwbbbbbbbbbbO..............",
+  ".........ObKKKKKbbbbKKKKKO.............",
+  "........OOKbbbbbbbbbbbbbbKOO...........",
+  ".......ObObbKKKbbbbbbKKKbOOBO..........",
+  "......ObbBbKbbbKbbbbKbbbKOBBBO......O..",
+  ".......ObBbbbbbbbBBbbbbbbOBBO......ObO.",
+  "........ObbbbbbbbBBbbbbbbOBO......ObbbO",
+  ".........ObbbbbbBBBBbbbbbOO.OO..OOObbO.",
+  ".........ObbKKKKKKKKKKKbbO.ObbOObbbbbO.",
+  "..........ObKKKKKKKKKKKbO..ObbbbbbbbO..",
+  "..........ObKKKWWWWWWKKBO...ObbbbbbbO..",
+  "...........OKKKKWWWWKKKO.....OObbbbbO..",
+  "...........OKKKKKKKKKKKO......ObbbbbO..",
+  "...........OKKKKKKKKKKKO......ObbbbbO..",
+  "........OO.OKKKKKKKKKkKOOOO...ObbbbO...",
+  ".......ObbObKkKKKKKKKKKbbbbO.OggggggO..",
+  "......ObbbbbbKKKKKKKKKbbbbbbOObgggggO..",
+  ".....ObbbbbbbbKKKKKKKbbbbbbbbbbgggggO..",
+  "....ObbbbbbbwwKKKkKKKbbbbbbbbbbGGGGGO..",
+  "....ObbbbbbbwwbKKKKKbbbbbBbbbbbbbbOO...",
+  "...ObbbbbbbbwbbbKKKbbbbbbBbbbbbbbbO....",
+  "..ObbbbbbbbbbbbbbKbbbbbbbBbbbbbbbO.....",
+  "..ObbbbbbbbbBBBbbbbbbBBBbBBbbbbbbO.....",
+  "..ObbbbbbbbbbBBBBBBBBBBbbBBbObbbO......",
+  ".ObbbbbbbbbbbbbbbbbbbbbbbBBbOOOO.......",
+  ".ObbbbbbbbbbbbbbbbbbbbbbbBBO...........",
+  "OggggggbbbbbbbbbbbbbbbbbbBBO...........",
+  ".OgggggOObbbbbbbbbbbbbbbbBBO...........",
+  ".OgggggOObbbbbbbbbbbbbbbbBBO...........",
+  ".OGGGGGO.ORRRRRRRRRRRRRRRBBO...........",
+  ".ObbbbO.ORRRRRRRRggRRRRRRBBO...........",
+  ".ObbbbbOORRRRRRRRggRRRRROOO............",
+  ".ObbbbbOORRRrrrrrrrrrrrrrO.............",
+  ".ObbbbbORRRRbbbbbbbbbbBBO..............",
+  "ObbbbbOORRRRbbbbbbbbbbBBO..............",
+  "ObObbbORRRRObbbbbbbbbbBBO..............",
+  ".O.OOOORRRRObbbbbbbbbbBBO..............",
+  ".......OrrOObbbbbbbbbbbBBO.............",
+  "........OO..ObbbbbbbbbbBBO.............",
+  "............ObbbbbbbbbbbBBO............",
+  ".............ObbbbbbbbbbBBO............",
+  "..............ObbbbbbbbbbBBO...........",
+  "...............OObbbbbbbbbBBO..........",
+  ".................ObbbbbbbbBBO..........",
+  "..................OObbbbbbbBBO.........",
+  "....................OObbbbbBBO.........",
+  "......................ObbbBBO..........",
+  ".......................ObbBBO..........",
+  ".....................OObbBBO...........",
+  "....................ObbbBBO............",
+  "....................ObBBOO.............",
+  ".....................OOO...............",
+];
+// Neighbouring pixels of one colour merge into one rectangle, so the SVG stays small.
+function mascotRects(): { x: number; y: number; w: number; color: string }[] {
+  const rects: { x: number; y: number; w: number; color: string }[] = [];
+  MASCOT.forEach((row, y) => {
+    let x = 0;
+    while (x < row.length) {
+      const ch = row.charAt(x);
+      const color = MASCOT_COLORS[ch];
+      if (!color) {
+        x += 1;
+        continue;
+      }
+      let end = x + 1;
+      while (end < row.length && row.charAt(end) === ch) end += 1;
+      rects.push({ x, y, w: end - x, color });
+      x = end;
+    }
+  });
+  return rects;
+}
+const MASCOT_RECTS = mascotRects();
+export function GenieMascot({ size = 88 }: { size?: number }) {
+  const width = Math.max(...MASCOT.map((r) => r.length));
+  return (
+    <svg
+      className="genie-mascot"
+      width={(size * width) / MASCOT.length}
+      height={size}
+      viewBox={`0 0 ${width} ${MASCOT.length}`}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {MASCOT_RECTS.map((r) => (
+        <rect key={`${r.x}:${r.y}`} x={r.x} y={r.y} width={r.w} height="1" fill={r.color} />
+      ))}
+    </svg>
+  );
+}
+
+// A chunky 5 x 7 pixel font, just the letters the wordmark needs.
+const GLYPHS: Readonly<Record<string, readonly string[]>> = {
+  R: ["####.", "#...#", "#...#", "####.", "#.#..", "#..#.", "#...#"],
+  E: ["#####", "#....", "#....", "####.", "#....", "#....", "#####"],
+  T: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "..#.."],
+  O: [".###.", "#...#", "#...#", "#...#", "#...#", "#...#", ".###."],
+  G: [".###.", "#...#", "#....", "#.###", "#...#", "#...#", ".###."],
+  N: ["#...#", "##..#", "#.#.#", "#..##", "#...#", "#...#", "#...#"],
+  I: ["#####", "..#..", "..#..", "..#..", "..#..", "..#..", "#####"],
+};
+const GLYPH_ROWS = 7;
+// The title in pixel letters: pale top half, pink bottom half, and a hard dark drop shadow.
+export function PixelWordmark({ text, pixel = 3 }: { text: string; pixel?: number }) {
+  const cells: { x: number; y: number; color: string }[] = [];
+  let cursor = 0;
+  for (const ch of text) {
+    const glyph = GLYPHS[ch];
+    if (!glyph) continue;
+    glyph.forEach((row, y) => {
+      [...row].forEach((c, x) => {
+        if (c === "#")
+          cells.push({
+            x: cursor + x,
+            y,
+            color: y < 4 ? "#fff4fc" : "color-mix(in srgb, var(--wish-btn-bg), white 30%)",
+          });
+      });
+    });
+    cursor += (glyph[0]?.length ?? 0) + 1;
+  }
+  const width = cursor;
+  return (
+    <svg
+      width={(width + 1) * pixel}
+      height={(GLYPH_ROWS + 1) * pixel}
+      viewBox={`0 0 ${width + 1} ${GLYPH_ROWS + 1}`}
+      shapeRendering="crispEdges"
+      role="img"
+      aria-label={text}
+    >
+      {cells.map((c) => (
+        <rect
+          key={`s${c.x}:${c.y}`}
+          x={c.x + 1}
+          y={c.y + 1}
+          width="1"
+          height="1"
+          style={{ fill: "var(--bg)" }}
+        />
+      ))}
+      {cells.map((c) => (
+        <rect
+          key={`f${c.x}:${c.y}`}
+          x={c.x}
+          y={c.y}
+          width="1"
+          height="1"
+          style={{ fill: c.color }}
+        />
+      ))}
+    </svg>
+  );
+}
+
+// Three four-point stars: one large with long rays, one medium top-right, one small bottom-right.
+const SPARKLES_GRID = [
+  "...........#..",
+  "..........###.",
+  "....#......#..",
+  "....#.........",
+  "...###........",
+  ".#######......",
+  "...###........",
+  "....#.........",
+  "....#.....#...",
+  ".........###..",
+  "..........#...",
+];
+export function SparklesIcon({ size = 18 }: { size?: number }) {
+  const height = SPARKLES_GRID.length;
+  const width = Math.max(...SPARKLES_GRID.map((r) => r.length));
+  const cells: { x: number; y: number }[] = [];
+  SPARKLES_GRID.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      if (ch === "#") cells.push({ x, y });
+    });
+  });
+  // One extra unit on the right and bottom leaves room for the drop shadow.
+  return (
+    <svg
+      width={(size * (width + 1)) / width}
+      height={(size * (height + 1)) / width}
+      viewBox={`0 0 ${width + 1} ${height + 1}`}
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {cells.map((c) => (
+        <rect
+          key={`s${c.x}:${c.y}`}
+          x={c.x + 0.6}
+          y={c.y + 0.6}
+          width="1"
+          height="1"
+          style={{ fill: "color-mix(in srgb, var(--wish-btn-bg), black 45%)" }}
+        />
+      ))}
+      {cells.map((c) => (
+        <rect
+          key={`f${c.x}:${c.y}`}
+          x={c.x}
+          y={c.y}
+          width="1"
+          height="1"
+          style={{ fill: "var(--wish-btn-ink)" }}
+        />
+      ))}
+    </svg>
+  );
+}

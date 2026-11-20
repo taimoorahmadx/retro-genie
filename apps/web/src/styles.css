@@ -5,14 +5,77 @@
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
 }
+/* Console skins. The theme sets a handful of colours. Everything else is mixed from them, so a
+   new skin is one block. Navy is the default until the app sets data-theme. */
 :root {
   --ink: #1c1028;
-  --plastic-hi: #3a2b52;
+  --paper: #e8def2;
+  /* Dark panels (sheets, drawer, inputs) are tinted from the skin but stay dark in every skin. */
+  --panel-hi: color-mix(in srgb, var(--bg), var(--bezel) 60%);
+  --panel-lo: color-mix(in srgb, var(--bg), var(--bezel) 20%);
+  --panel-in: color-mix(in srgb, var(--bg), var(--bezel) 35%);
+}
+:root,
+[data-theme="navy"] {
+  --bg: #0b111e;
+  --plastic: #1a2538;
+  --plastic-hi: #2b3a55;
+  --plastic-lo: #101826;
+  --bezel: #2f4366;
+  --accent: #4d70a5;
+  --cartridge-bg: #273752;
+  --cartridge-edge: #4b6694;
+  --wish-btn-bg: #f5a623;
+  --wish-btn-ink: #0b111e;
+  --wish-btn-glow: rgba(245, 166, 35, 0.45);
+  /* Text on plastic and cartridge shells, and the A and B button colour. */
+  --plastic-ink: #cfdcf2;
+  --btn-ab: #c8473f;
+}
+[data-theme="dmg"] {
+  --bg: #14171d;
+  --plastic: #8e939d;
+  --plastic-hi: #a7acb6;
+  --plastic-lo: #6f747e;
+  --bezel: #545963;
+  --accent: #2e3036;
+  --cartridge-bg: #8e939d;
+  --cartridge-edge: #b5bac4;
+  --wish-btn-bg: #a82046;
+  --wish-btn-ink: #ffffff;
+  --wish-btn-glow: rgba(168, 32, 70, 0.45);
+  --plastic-ink: #25282f;
+  --btn-ab: #a82046;
+}
+[data-theme="purple"] {
+  --bg: #120b1c;
   --plastic: #2b2040;
+  --plastic-hi: #3a2b52;
   --plastic-lo: #1d1530;
   --bezel: #4b3a68;
   --accent: #a48ac6;
-  --paper: #e8def2;
+  --cartridge-bg: #6b5380;
+  --cartridge-edge: #b9a2d8;
+  --wish-btn-bg: #f4a8c8;
+  --wish-btn-ink: #3a1550;
+  --wish-btn-glow: rgba(244, 168, 200, 0.5);
+  --plastic-ink: #e8def2;
+  --btn-ab: #5a437f;
+}
+[data-theme="stealth"] {
+  --bg: #0e1014;
+  --plastic: #1e2128;
+  --plastic-hi: #2d313b;
+  --plastic-lo: #14161a;
+  --bezel: #383c48;
+  --accent: #00e5a3;
+  --cartridge-bg: #22252c;
+  --cartridge-edge: #404552;
+  --wish-btn-bg: #00e5a3;
+  --wish-btn-ink: #0e1014;
+  --wish-btn-glow: rgba(0, 229, 163, 0.45);
+  --plastic-ink: #d6dbe6;
+  --btn-ab: #0fbf8a;
 }
 html,
 body,
@@ -21,7 +84,7 @@ body,
   margin: 0;
   overflow: hidden;
   overscroll-behavior: none;
-  background: #120b1c;
+  background: var(--bg);
   color: var(--paper);
   font-family: system-ui, sans-serif;
 }
@@ -36,7 +99,7 @@ body,
   width: min(100%, 420px);
   height: 100%;
   margin: 0 auto;
-  padding: 14px 14px 58px;
+  padding: 14px 14px 22px;
   border-radius: 18px 18px 56px 56px;
   background:
     /* A faint woven grain, like moulded plastic. */
@@ -48,56 +111,26 @@ body,
     0 18px 40px rgba(0, 0, 0, 0.7);
 }
 
-/* ----- lens, power light, screen ----- */
+/* ----- lens and screen ----- */
 .lens {
   width: 100%;
-  padding: 8px 14px 10px;
+  padding: 10px 10px 12px;
   border-radius: 14px 14px 44px 14px;
-  background: linear-gradient(180deg, #54417a, var(--bezel));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bezel), white 14%), var(--bezel));
   box-shadow:
     inset 0 2px 0 rgba(255, 255, 255, 0.14),
     inset 0 -3px 6px rgba(0, 0, 0, 0.4),
-    0 3px 0 #120b1c;
+    0 3px 0 var(--bg);
   text-align: center;
-}
-.lens-top {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  height: 14px;
-  margin-bottom: 4px;
-}
-.led {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #ff9a9a, #e0242b 60%, #8a0f14);
-  box-shadow:
-    0 0 6px 1px rgba(255, 60, 60, 0.75),
-    0 0 12px 3px rgba(255, 60, 60, 0.35);
-  animation: led-glow 3s ease-in-out infinite;
-}
-@keyframes led-glow {
-  50% {
-    box-shadow:
-      0 0 4px 1px rgba(255, 60, 60, 0.5),
-      0 0 8px 2px rgba(255, 60, 60, 0.2);
-  }
-}
-.led-label {
-  font-size: 9px;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: rgba(232, 222, 242, 0.6);
 }
 .screen-frame {
   position: relative;
-  /* Never wider than the lens, never taller than 40% of the viewport. */
-  width: min(100%, calc(40dvh * 160 / 144));
+  /* Fill the lens (minus the 12px border), but never taller than 46% of the viewport. */
+  width: min(calc(100% - 12px), calc(46dvh * 160 / 144));
   aspect-ratio: 160 / 144;
   margin: 0 auto;
   background: #000;
-  border: 6px solid #120b1c;
+  border: 6px solid var(--bg);
   border-radius: 8px;
   box-sizing: content-box;
   box-shadow:
@@ -129,8 +162,7 @@ body,
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .screen-frame.shake,
-  .led {
+  .screen-frame.shake {
     animation: none;
   }
 }
@@ -258,7 +290,7 @@ body,
 
 /* D-pad: a plus-shaped key with arrows and a thumb cup. */
 .dpad-shadow {
-  filter: drop-shadow(0 3px 0 #120b1c) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 3px 0 var(--bg)) drop-shadow(0 6px 5px rgba(0, 0, 0, 0.55));
 }
 .dpad {
   position: relative;
@@ -269,7 +301,12 @@ body,
   border: 0;
   min-width: 0;
   touch-action: none;
-  background: linear-gradient(145deg, #5a4780, #382a52 60%, #2e2244);
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bezel), white 16%),
+    var(--bezel) 60%,
+    color-mix(in srgb, var(--bezel), black 22%)
+  );
   /* The plus shape. Touches outside the arms do not reach the pad. */
   clip-path: polygon(
     33% 0,
@@ -290,7 +327,7 @@ body,
   position: absolute;
   font-size: 13px;
   line-height: 1;
-  color: rgba(20, 12, 32, 0.7);
+  color: color-mix(in srgb, var(--bezel), black 60%);
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.15);
   pointer-events: none;
 }
@@ -329,7 +366,11 @@ body,
   height: 32%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 60% 65%, #4a3a68, #231a35);
+  background: radial-gradient(
+    circle at 60% 65%,
+    color-mix(in srgb, var(--bezel), black 20%),
+    color-mix(in srgb, var(--bezel), black 65%)
+  );
   box-shadow:
     inset 0 3px 5px rgba(0, 0, 0, 0.6),
     0 1px 0 rgba(255, 255, 255, 0.1);
@@ -343,7 +384,11 @@ body,
   padding: 12px 16px;
   border-radius: 999px;
   transform: rotate(-25deg);
-  background: linear-gradient(180deg, #1a1226, #2a2040);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--plastic), black 62%),
+    color-mix(in srgb, var(--plastic), black 42%)
+  );
   box-shadow:
     inset 0 4px 8px rgba(0, 0, 0, 0.65),
     0 1px 0 rgba(255, 255, 255, 0.09);
@@ -353,14 +398,19 @@ body,
   height: clamp(50px, 8.2dvh, 62px);
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%, #8b6fb5, #5a437f 55%, #46335f);
+  background: radial-gradient(
+    circle at 35% 28%,
+    color-mix(in srgb, var(--btn-ab), white 28%),
+    var(--btn-ab) 55%,
+    color-mix(in srgb, var(--btn-ab), black 22%)
+  );
   color: rgba(20, 12, 32, 0.75);
   font-size: 20px;
   font-weight: 800;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
   touch-action: none;
   box-shadow:
-    0 5px 0 #170f24,
+    0 5px 0 var(--bg),
     0 8px 8px rgba(0, 0, 0, 0.55),
     inset 0 2px 2px rgba(255, 255, 255, 0.3);
   transition:
@@ -370,7 +420,7 @@ body,
 .action:active {
   transform: translateY(4px);
   box-shadow:
-    0 1px 0 #170f24,
+    0 1px 0 var(--bg),
     0 2px 3px rgba(0, 0, 0, 0.5),
     inset 0 3px 5px rgba(0, 0, 0, 0.35);
 }
@@ -384,7 +434,7 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 .pill {
   width: 54px;
@@ -393,67 +443,27 @@ body,
   border: 0;
   border-radius: 999px;
   transform: rotate(-25deg);
-  background: linear-gradient(180deg, #5a4780, #3b2c57);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bezel), white 16%), var(--bezel));
   touch-action: none;
   box-shadow:
-    0 3px 0 #170f24,
+    0 3px 0 var(--bg),
     0 4px 5px rgba(0, 0, 0, 0.5),
     inset 0 1px 1px rgba(255, 255, 255, 0.25);
 }
 .pill:active {
   transform: rotate(-25deg) translateY(2px);
   box-shadow:
-    0 1px 0 #170f24,
+    0 1px 0 var(--bg),
     inset 0 2px 3px rgba(0, 0, 0, 0.4);
 }
 .pill-label {
   font-size: 10px;
+  font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: rgba(232, 222, 242, 0.55);
-}
-
-/* ----- speaker grille ----- */
-.grille {
-  position: absolute;
-  right: 26px;
-  bottom: 16px;
-  width: 58px;
-  height: 34px;
-  transform: rotate(-30deg);
-  pointer-events: none;
-  background: repeating-linear-gradient(
-    90deg,
-    #120b1c 0 4px,
-    rgba(255, 255, 255, 0.08) 4px 5px,
-    transparent 5px 10px
-  );
-  border-radius: 6px;
-}
-
-/* ----- game picker ----- */
-.picker {
-  display: flex;
-  gap: 6px;
-  width: 100%;
-  padding-right: 64px;
-}
-.picker select,
-.picker button {
-  min-height: 40px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 10px;
-  background: #1d1530;
-  color: var(--paper);
-  font-size: 14px;
-}
-.picker select {
-  flex: 1;
-  min-width: 0;
-}
-.picker button[aria-pressed="true"] {
-  color: rgba(232, 222, 242, 0.5);
+  /* Tilted with the pills above, as on the real handheld. */
+  transform: rotate(-25deg);
+  color: color-mix(in srgb, var(--plastic-ink) 60%, transparent);
 }
 
 /* ----- start and empty screens ----- */
@@ -468,7 +478,7 @@ body,
 .start-button {
   flex: 1;
   border: 0;
-  background: radial-gradient(circle at 50% 40%, #2b2040, #120b1c);
+  background: radial-gradient(circle at 50% 40%, var(--panel-in), var(--bg));
   color: var(--paper);
   font-size: 28px;
   font-weight: bold;
@@ -487,11 +497,6 @@ body,
 }
 
 /* ----- genie drawer ----- */
-.picker .genie-open,
-.picker .camera-open {
-  min-width: 44px;
-  min-height: 44px;
-}
 .genie-drawer {
   position: absolute;
   inset: auto 0 0 0;
@@ -503,7 +508,7 @@ body,
   padding: 12px 14px 18px;
   overflow: hidden;
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(180deg, #3a2b52, #1d1530);
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
   box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.6);
   transform: translateY(100%);
   transition: transform 180ms ease-out;
@@ -534,7 +539,7 @@ body,
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  background: #2b2040;
+  background: var(--panel-in);
   color: var(--paper);
   font: inherit;
   font-size: 14px;
@@ -550,7 +555,7 @@ body,
   padding: 0 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
-  background: #120b1c;
+  background: var(--bg);
   color: var(--paper);
   /* 16px stops iOS Safari from zooming in on focus. */
   font-size: 16px;
@@ -590,7 +595,7 @@ body,
   padding: 12px 14px 18px;
   overflow-y: auto;
   border-radius: 18px;
-  background: linear-gradient(180deg, #3a2b52, #1d1530);
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
   box-shadow: 0 0 0 100vmax rgba(8, 4, 14, 0.7);
   visibility: hidden;
   opacity: 0;
@@ -631,7 +636,7 @@ body,
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  background: #2b2040;
+  background: var(--panel-in);
   color: var(--paper);
   font: inherit;
   font-size: 14px;
@@ -677,7 +682,7 @@ body,
   justify-content: center;
   min-height: 160px;
   border-radius: 12px;
-  background: #120b1c;
+  background: var(--bg);
 }
 .cam-video {
   width: 100%;
@@ -750,7 +755,7 @@ body,
   padding: 0 8px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  background: #120b1c;
+  background: var(--bg);
   color: var(--paper);
   /* 16px stops iOS Safari from zooming in on focus. */
   font-size: 16px;
@@ -760,11 +765,6 @@ body,
 }
 
 /* ----- share, shelf, and preview sheets ----- */
-.picker-actions button {
-  flex: 1;
-  min-width: 44px;
-  min-height: 44px;
-}
 .sheet {
   position: absolute;
   inset: auto 0 0 0;
@@ -777,7 +777,7 @@ body,
   /* The sheet scrolls inside itself. The page never scrolls. */
   overflow-y: auto;
   border-radius: 18px 18px 0 0;
-  background: linear-gradient(180deg, #3a2b52, #1d1530);
+  background: linear-gradient(180deg, var(--panel-hi), var(--panel-lo));
   box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.6);
   transform: translateY(100%);
   transition: transform 180ms ease-out;
@@ -813,7 +813,7 @@ body,
   padding: 0 12px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
-  background: #2b2040;
+  background: var(--panel-in);
   color: var(--paper);
   font: inherit;
   font-size: 14px;
@@ -842,7 +842,7 @@ body,
   padding: 8px 10px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 10px;
-  background: #120b1c;
+  background: var(--bg);
   color: var(--paper);
   /* 16px stops iOS Safari from zooming in on focus. */
   font-size: 16px;
@@ -892,9 +892,396 @@ body,
   gap: 8px;
   padding: 8px 10px;
   border-radius: 12px;
-  background: #3a2b52;
+  background: var(--panel-hi);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
 }
 .link-line {
   flex: 1;
+}
+
+/* ----- pixel icon buttons ----- */
+.dock {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  padding: 0;
+  border: 0;
+  /* Square corners and a light top-left, dark bottom-right edge give the pixel bevel. */
+  border-radius: 0;
+  background: var(--bezel);
+  color: var(--paper);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--bezel), white 28%),
+    inset -3px -3px 0 color-mix(in srgb, var(--bezel), black 45%),
+    3px 3px 0 var(--bg);
+}
+.icon-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--bezel), black 45%),
+    inset -3px -3px 0 color-mix(in srgb, var(--bezel), white 28%),
+    1px 1px 0 var(--bg);
+}
+.icon-btn[aria-pressed="true"] {
+  color: rgba(232, 222, 242, 0.5);
+}
+.icon-btn-genie {
+  background: var(--wish-btn-bg);
+  color: var(--wish-btn-ink);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--wish-btn-bg), white 45%),
+    inset -3px -3px 0 color-mix(in srgb, var(--wish-btn-bg), black 30%),
+    3px 3px 0 var(--bg),
+    0 0 14px var(--wish-btn-glow);
+}
+.icon-btn-genie:active {
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--wish-btn-bg), black 30%),
+    inset -3px -3px 0 color-mix(in srgb, var(--wish-btn-bg), white 45%),
+    1px 1px 0 var(--bg);
+}
+.banner-button-alt {
+  background: transparent;
+  color: #d8e8b0;
+  border-color: #d8e8b0;
+  box-shadow: none;
+}
+/* ----- home: the cartridge rack ----- */
+.home {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(100%, 420px);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 0 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 8px 8px,
+    linear-gradient(180deg, var(--panel-in), var(--bg));
+}
+.home-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Scrolls by touch without a visible scrollbar. The header scrolls away with the games. */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.home-scroll::-webkit-scrollbar {
+  display: none;
+}
+.home-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px 6px;
+}
+.home-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.wish-cta {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 12px 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--wish-btn-bg);
+  color: var(--wish-btn-ink);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--wish-btn-bg), white 45%),
+    inset -3px -3px 0 color-mix(in srgb, var(--wish-btn-bg), black 30%),
+    3px 3px 0 var(--bg),
+    0 0 14px var(--wish-btn-glow);
+}
+.wish-cta:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--wish-btn-bg), black 30%),
+    inset -3px -3px 0 color-mix(in srgb, var(--wish-btn-bg), white 45%),
+    1px 1px 0 var(--bg);
+}
+.home-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+}
+/* The small skin button beside the wish button: same bevel as the dock keys. */
+.skin-toggle {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--bezel);
+  color: var(--paper);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--bezel), white 28%),
+    inset -3px -3px 0 color-mix(in srgb, var(--bezel), black 45%),
+    3px 3px 0 var(--bg);
+}
+.skin-toggle:active {
+  transform: translate(2px, 2px);
+  box-shadow:
+    inset 3px 3px 0 color-mix(in srgb, var(--bezel), black 45%),
+    inset -3px -3px 0 color-mix(in srgb, var(--bezel), white 28%),
+    1px 1px 0 var(--bg);
+}
+.home-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  line-height: 0;
+}
+.home-section {
+  padding-top: 10px;
+}
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 0;
+  padding: 0 16px 8px;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--paper) 80%, transparent);
+}
+.section-count {
+  color: rgba(232, 222, 242, 0.6);
+  letter-spacing: 0.04em;
+}
+.wishes-empty {
+  margin: 0 14px;
+  padding: 22px 16px;
+  border: 2px dashed color-mix(in srgb, var(--wish-btn-bg) 55%, transparent);
+  color: rgba(232, 222, 242, 0.7);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  text-align: center;
+}
+/* One swipeable row: two cards and about a third of the next one show, so it invites a swipe. */
+.shelf-row {
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 2px 0 10px 14px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: 14px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+.shelf-row::-webkit-scrollbar {
+  display: none;
+}
+.shelf-row::after {
+  content: "";
+  flex: 0 0 2px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px 12px;
+  margin: 0;
+  padding: 2px 14px 12px;
+  list-style: none;
+}
+.tile-wrap {
+  position: relative;
+  /* Tiles far off screen skip layout and paint. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 170px;
+}
+.shelf-row > .tile-wrap {
+  flex: 0 0 calc((100% - 24px) / 2.3);
+  scroll-snap-align: start;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  padding: 8px 10px 16px;
+  border: 3px solid var(--bg);
+  border-radius: 4px;
+  background: var(--cartridge-bg);
+  color: var(--plastic-ink);
+  font: inherit;
+  text-align: left;
+  /* A light inner edge, then a darker lip, like a moulded plastic shell. */
+  box-shadow:
+    inset 0 0 0 2px var(--cartridge-edge),
+    inset 0 0 0 4px color-mix(in srgb, var(--cartridge-bg), black 30%),
+    3px 3px 0 var(--bg);
+}
+.tile:active {
+  transform: translate(2px, 2px);
+  box-shadow: inset 0 0 0 2px rgba(0, 0, 0, 0.25);
+}
+.tile-wrap:nth-child(4n + 3) .tile {
+  background: color-mix(in srgb, var(--cartridge-bg), #4f9a6a 30%);
+}
+.tile-wrap:nth-child(4n + 4) .tile {
+  background: color-mix(in srgb, var(--cartridge-bg), #b0784a 30%);
+}
+.tile-wrap:nth-child(4n + 5) .tile {
+  background: color-mix(in srgb, var(--cartridge-bg), #4a7ab0 30%);
+}
+.tile-screen {
+  display: block;
+  padding: 6px;
+  border: 2px solid var(--cartridge-edge);
+  background: color-mix(in srgb, var(--bg), black 45%);
+  box-shadow:
+    inset 0 0 0 2px var(--bg),
+    0 0 0 2px var(--bg);
+}
+.cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 160 / 144;
+  image-rendering: pixelated;
+}
+.tile-name {
+  flex: 1;
+  padding-bottom: 2px;
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 13px;
+  font-weight: bold;
+  line-height: 1.2;
+  color: var(--plastic-ink);
+  /* Titles wrap instead of being cut off. */
+  overflow-wrap: anywhere;
+}
+.tile-badge {
+  padding: 1px 5px;
+  background: var(--wish-btn-bg);
+  color: var(--wish-btn-ink);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 8px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.tile-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 2px;
+  min-height: 16px;
+}
+.tile-no {
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 11px;
+  font-weight: bold;
+  color: color-mix(in srgb, var(--plastic-ink) 60%, transparent);
+}
+/* Three little dashes, like the printed label strip on a real cartridge. */
+.tile-dashes {
+  margin-left: auto;
+  width: 30px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--plastic-ink) 50%, transparent) 0 8px,
+    transparent 8px 11px
+  );
+}
+.tile-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 32px;
+}
+.tile-go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  background: color-mix(in srgb, var(--cartridge-bg), black 45%);
+  color: var(--paper);
+  box-shadow:
+    inset 0 0 0 2px var(--cartridge-edge),
+    1px 1px 0 var(--bg);
+}
+/* The grip ridges along the bottom edge. */
+.tile::after {
+  content: "";
+  position: absolute;
+  right: 30%;
+  bottom: 4px;
+  left: 30%;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--bg) 0 2px, rgba(255, 255, 255, 0.15) 2px 4px);
+}
+.tile-remove {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 1;
+  min-width: 32px;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 0;
+  background: var(--bg);
+  color: var(--paper);
+  font: inherit;
+  font-size: 14px;
+}
+.tile-remove.armed {
+  background: #b8334a;
+  font-size: 11px;
+}
+
+.genie-mascot {
+  flex: none;
+  animation: genie-float 2.5s ease-in-out infinite;
+}
+@keyframes genie-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .genie-mascot {
+    animation: none;
+  }
 }

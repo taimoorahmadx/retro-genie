@@ -1,9 +1,10 @@
 import { type Cartridge, cartridgeSizeFns, decodeCartridge } from "@retrogenie/cartridge";
 import { buttonForKeyCode } from "@retrogenie/console";
 import { type EditContext, SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createAudioSynth } from "./audio-synth";
 import { CameraModal } from "./camera-modal";
+import { CartridgeRack } from "./cartridge-rack";
 import { Controls } from "./controls";
 import { Display } from "./display";
 import { createGameHost } from "./game-host";
@@ -13,10 +14,25 @@ import { createInputSource } from "./input-source";
 import { LinkSheet } from "./link-sheet";
 import { createLocalStorageShelf } from "./local-storage-shelf";
 import { type OpenLinkDeps, openLink } from "./open-link";
-import { loadSeedCatalog } from "./seed-catalog";
+import { PixelIcon } from "./pixel-icon";
+import { loadSeedCatalog, type Seed } from "./seed-catalog";
 import { ShareModal } from "./share-modal";
-import { ShelfPanel } from "./shelf-panel";
+import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
 
+// Console skins, in the order the palette button cycles through them. Each one is a block of CSS
+// variables in styles.css, keyed by data-theme on the page.
+const THEMES = ["navy", "dmg", "stealth", "purple"] as const;
+type Theme = (typeof THEMES)[number];
+const THEME_KEY = "retrogenie_skin";
+// Blocked or private storage must never stop the console from starting.
+function readTheme(): Theme {
+  try {
+    const saved = window.localStorage.getItem(THEME_KEY);
+    return THEMES.find((t) => t === saved) ?? "navy";
+  } catch {
+    return "navy";
+  }
+}
 const catalog = loadSeedCatalog();
 
 // The shelf reads localStorage only when a call runs, so a blocked store fails inside the shelf's try/catch.
@@ -61,7 +77,11 @@ export function App() {
   // Browsers, iOS above all, start audio only after a tap.
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [theme, setTheme] = useState<Theme>(readTheme);
   const [paused, setPaused] = useState(false);
+  // Home is the cartridge rack. Play is the handheld.
+  const [view, setView] = useState<"home" | "play">("home");
+  const [composing, setComposing] = useState(false);
   const [seedId, setSeedId] = useState(catalog.seeds[0]?.id ?? "");
   // Picking the same game again restarts it.
   const [round, setRound] = useState(0);
@@ -70,13 +90,14 @@ export function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
-  const [shelfOpen, setShelfOpen] = useState(false);
+  // Saved cartridges shown on the home grid. Read again each time the player goes home.
+  const [saved, setSaved] = useState(() => listShelf(shelfStorage).entries);
   // The opened link: a preview, a failure line, or nothing. linkRef holds the controller that owns it.
   const linkRef = useRef(initialLink);
   const [incoming, setIncoming] = useState(initialLink.state);
   // Any sheet pauses the game and takes the keyboard. The failure line is only a note.
   const sheetOpen =
-    drawerOpen || cameraOpen || shareOpen || shelfOpen || incoming.kind === "preview";
+    view !== "play" || drawerOpen || cameraOpen || shareOpen || incoming.kind === "preview";
   const seed = catalog.seeds.find((s) => s.id === seedId);
   const activeRecipe = working ?? seed?.recipe ?? null;
 
@@ -98,7 +119,6 @@ export function App() {
       linkRef.current = next;
       input.releaseAll();
       setShareOpen(false);
-      setShelfOpen(false);
       setDrawerOpen(false);
       setIncoming(next.state);
     };
@@ -136,6 +156,17 @@ export function App() {
     };
   }, [input, sheetOpen]);
 
+  // Before paint, so a saved skin never flashes the default one.
+  useLayoutEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    try {
+      window.localStorage.setItem(THEME_KEY, theme);
+    } catch {
+      // The skin still applies for this visit.
+    }
+  }, [theme]);
+  const cycleTheme = () =>
+    setTheme((current) => THEMES[(THEMES.indexOf(current) + 1) % THEMES.length] ?? "navy");
   const toggleMute = () => {
     synth.setMuted(!muted);
     setMuted(!muted);
@@ -143,10 +174,10 @@ export function App() {
 
   // Opening the drawer drops any held button and pauses the game. Closing resumes it.
   const openDrawer = () => {
+    setComposing(false);
     input.releaseAll();
     setPaused(true);
     setShareOpen(false);
-    setShelfOpen(false);
     setDrawerOpen(true);
   };
   const closeDrawer = () => {
@@ -154,6 +185,41 @@ export function App() {
     setPaused(false);
   };
 
+  // Home's "Create with Genie": the same drawer, set to compose a whole game.
+  const openCompose = () => {
+    input.releaseAll();
+    setComposing(true);
+    setShareOpen(false);
+    setDrawerOpen(true);
+  };
+  const playSeed = (picked: Seed) => {
+    input.releaseAll();
+    setSeedId(picked.id);
+    setWorking(null);
+    setRound((r) => r + 1);
+    setPaused(false);
+    setView("play");
+  };
+  const goHome = () => {
+    // A game changed by the genie goes onto the shelf when the player leaves it. The same game
+    // saves to the same id, so this never makes duplicates. A full shelf just skips it.
+    if (working) saveToShelf(shelfStorage, { recipe: working });
+    setSaved(listShelf(shelfStorage).entries);
+    input.releaseAll();
+    synth.silence();
+    setShareOpen(false);
+    setDrawerOpen(false);
+    setView("home");
+  };
+  const applyWish = (next: ValidRecipe) => {
+    setWorking(next);
+    // A composed game is a new game: close the drawer and go play it.
+    if (composing) {
+      setDrawerOpen(false);
+      setPaused(false);
+      setView("play");
+    }
+  };
   const openCamera = () => {
     input.releaseAll();
     setPaused(true);
@@ -166,24 +232,16 @@ export function App() {
 
   const openShare = () => {
     input.releaseAll();
-    setShelfOpen(false);
     setDrawerOpen(false);
     setShareOpen(true);
   };
-  const openShelf = () => {
-    input.releaseAll();
-    setShareOpen(false);
-    setDrawerOpen(false);
-    setShelfOpen(true);
-  };
-
   // One way to boot a cartridge from a link or the shelf: its recipe becomes the working recipe.
   const playCartridge = (cartridge: Cartridge<ValidRecipe>) => {
     input.releaseAll();
     setWorking(cartridge.recipe);
     setShareOpen(false);
-    setShelfOpen(false);
     setPaused(false);
+    setView("play");
   };
   // play() hands the cartridge over once, so a double tap boots once and a closed preview never boots.
   const playIncoming = () => {
@@ -219,94 +277,107 @@ export function App() {
     return <p className="empty">The cartridges are asleep. Try again soon.</p>;
   }
 
+  const iconButtons = (
+    <div className="dock">
+      <button type="button" className="icon-btn" aria-label="Home" title="Home" onClick={goHome}>
+        <PixelIcon name="home" />
+      </button>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label={muted ? "Sound off" : "Sound on"}
+        aria-pressed={muted}
+        title={muted ? "Sound off" : "Sound on"}
+        onClick={toggleMute}
+      >
+        <PixelIcon name={muted ? "soundOff" : "soundOn"} />
+      </button>
+      <button
+        type="button"
+        className="icon-btn icon-btn-genie"
+        aria-label="Genie"
+        title="Genie"
+        aria-expanded={drawerOpen}
+        aria-controls="genie-drawer"
+        onClick={openDrawer}
+      >
+        <PixelIcon name="lamp" size={30} />
+      </button>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label="Share"
+        title="Share"
+        aria-expanded={shareOpen}
+        aria-controls="share-modal"
+        onClick={openShare}
+      >
+        <PixelIcon name="share" />
+      </button>
+      <button
+        type="button"
+        className="icon-btn"
+        aria-label="Change console skin"
+        title="Change console skin"
+        onClick={cycleTheme}
+      >
+        <PixelIcon name="palette" />
+      </button>
+      {CAMERA_ENABLED ? (
+        <button
+          type="button"
+          className="icon-btn"
+          aria-label="Camera"
+          title="Camera"
+          aria-expanded={cameraOpen}
+          aria-controls="camera-modal"
+          onClick={openCamera}
+        >
+          <PixelIcon name="cart" />
+        </button>
+      ) : null}
+    </div>
+  );
   return (
-    <main className="handheld">
-      <Display
-        host={host}
-        input={input}
-        synth={synth}
-        paletteId={activeRecipe.skin.palette}
-        title={activeRecipe.title}
-        paused={paused || sheetOpen}
-        onRestart={() => setRound((r) => r + 1)}
-      />
-      <Controls input={input} onStart={() => setPaused((p) => !p)} />
-      <div className="picker">
-        <select
-          value={seedId}
-          onChange={(e) => {
-            setSeedId(e.target.value);
-            setWorking(null);
+    <main className={view === "home" ? "home" : "handheld"}>
+      {view === "home" ? (
+        <CartridgeRack
+          seeds={catalog.seeds}
+          saved={saved}
+          onPlaySeed={playSeed}
+          onPlaySaved={playCartridge}
+          onRemoveSaved={(id) => {
+            removeFromShelf(shelfStorage, id);
+            setSaved(listShelf(shelfStorage).entries);
           }}
-          aria-label="Game"
-        >
-          {catalog.seeds.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.title}
-            </option>
-          ))}
-        </select>
-        <button type="button" onClick={() => setRound((r) => r + 1)}>
-          Restart
-        </button>
-        <button type="button" aria-pressed={muted} onClick={toggleMute}>
-          {muted ? "Sound off" : "Sound on"}
-        </button>
-        <button
-          type="button"
-          className="genie-open"
-          aria-expanded={drawerOpen}
-          aria-controls="genie-drawer"
-          onClick={openDrawer}
-        >
-          Genie
-        </button>
-        {CAMERA_ENABLED ? (
-          <button
-            type="button"
-            className="camera-open"
-            aria-expanded={cameraOpen}
-            aria-controls="camera-modal"
-            onClick={openCamera}
-          >
-            Camera
-          </button>
-        ) : null}
-      </div>
-      <div className="picker picker-actions">
-        <button
-          type="button"
-          aria-expanded={shareOpen}
-          aria-controls="share-modal"
-          onClick={openShare}
-        >
-          Share
-        </button>
-        <button
-          type="button"
-          aria-expanded={shelfOpen}
-          aria-controls="shelf-panel"
-          onClick={openShelf}
-        >
-          Shelf
-        </button>
-      </div>
-      <div className="grille" aria-hidden="true" />
+          onCreate={openCompose}
+          onCycleSkin={cycleTheme}
+        />
+      ) : (
+        <>
+          <Display
+            host={host}
+            input={input}
+            synth={synth}
+            paletteId={activeRecipe.skin.palette}
+            title={activeRecipe.title}
+            paused={paused || sheetOpen}
+            onResume={() => setPaused(false)}
+            onRestart={() => setRound((r) => r + 1)}
+          />
+          <Controls input={input} onStart={() => setPaused((p) => !p)} />
+          {iconButtons}
+        </>
+      )}
       <GenieDrawer
         open={drawerOpen}
         recipe={activeRecipe}
+        mode={composing ? "compose" : "edit"}
         runner={wishRunner}
-        onApply={(next) => setWorking(next)}
+        onApply={applyWish}
         onClose={closeDrawer}
       />
       <ShareModal open={shareOpen} recipe={activeRecipe} onClose={() => setShareOpen(false)} />
-      <ShelfPanel
-        open={shelfOpen}
-        storage={shelfStorage}
-        recipe={activeRecipe}
-        onPlay={playCartridge}
-        onClose={() => setShelfOpen(false)}
-      />
       <LinkSheet
         state={incoming}
         storage={shelfStorage}

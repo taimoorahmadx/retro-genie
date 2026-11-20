@@ -15,12 +15,23 @@ export const PRESET_CHIPS = [
   "Spooky palette",
 ] as const;
 
+// Compose mode starts a whole new game. The prefix tells the genie to compose, and it never
+// matches an offline preset.
+export const COMPOSE_PREFIX = "Make a brand new game: ";
+export const COMPOSE_CHIPS = [
+  "A ghost maze",
+  "Catch falling candy",
+  "Jump over lava",
+  "Race a cat",
+] as const;
 const WISH_LENGTH_MAX = 280;
+const COMPOSE_LENGTH_MAX = WISH_LENGTH_MAX - COMPOSE_PREFIX.length;
 const SUMMONING_LINE = "Summoning…";
 
 interface GenieDrawerProps {
   readonly open: boolean;
   readonly recipe: ValidRecipe;
+  readonly mode?: "edit" | "compose";
   readonly runner: WishRunner;
   readonly onApply: (recipe: ValidRecipe) => void;
   readonly onClose: () => void;
@@ -31,12 +42,22 @@ interface Reply {
   readonly offer?: string | undefined;
 }
 
-export function GenieDrawer({ open, recipe, runner, onApply, onClose }: GenieDrawerProps) {
+export function GenieDrawer({
+  open,
+  recipe,
+  mode = "edit",
+  runner,
+  onApply,
+  onClose,
+}: GenieDrawerProps) {
+  const compose = mode === "compose";
+  const chips: readonly string[] = compose ? COMPOSE_CHIPS : PRESET_CHIPS;
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const [reply, setReply] = useState<Reply | null>(null);
 
-  const send = async (wish: string) => {
+  const send = async (typed: string) => {
+    const wish = compose && typed.trim() !== "" ? COMPOSE_PREFIX + typed.trim() : typed;
     // The runner's own flag is set synchronously, so a second tap in the same tick is refused here too.
     if (!canSend(wish, runner.isPending())) return;
     setPending(true);
@@ -68,7 +89,7 @@ export function GenieDrawer({ open, recipe, runner, onApply, onClose }: GenieDra
       inert={!open}
     >
       <div className="genie-head">
-        <h2 className="genie-title">Genie</h2>
+        <h2 className="genie-title">{compose ? "New game" : "Genie"}</h2>
         <button type="button" className="genie-close" onClick={onClose}>
           Close
         </button>
@@ -78,8 +99,8 @@ export function GenieDrawer({ open, recipe, runner, onApply, onClose }: GenieDra
           className="genie-input"
           type="text"
           value={text}
-          maxLength={WISH_LENGTH_MAX}
-          placeholder="Make a wish"
+          maxLength={compose ? COMPOSE_LENGTH_MAX : WISH_LENGTH_MAX}
+          placeholder={compose ? "Describe your game" : "Make a wish"}
           aria-label="Your wish"
           autoComplete="off"
           autoCapitalize="sentences"
@@ -92,7 +113,7 @@ export function GenieDrawer({ open, recipe, runner, onApply, onClose }: GenieDra
         </button>
       </form>
       <div className="genie-chips">
-        {PRESET_CHIPS.map((label) => (
+        {chips.map((label) => (
           <button key={label} type="button" className="genie-chip" onClick={() => void send(label)}>
             {label}
           </button>
