@@ -34,3 +34,55 @@ export function makeLineage(parent: Cartridge): Result<Lineage, CanonicalError> 
     },
   };
 }
+
+// Only plain objects count as cartridge parts. Class instances and arrays are rejected, and a
+// throwing proxy surfaces in the caller's try/catch.
+export function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (typeof value !== "object" || value === null) {
+    return false;
+  }
+  const proto = Object.getPrototypeOf(value);
+  return proto === Object.prototype || proto === null;
+}
+
+const ID_PATTERN = /^[A-Za-z0-9_-]{22}$/;
+const LINEAGE_KEYS = new Set(["parentId", "rootId", "generation"]);
+
+function ownDataValue(source: Record<string, unknown>, key: string): unknown {
+  const descriptor = Object.getOwnPropertyDescriptor(source, key);
+  if (descriptor === undefined || !descriptor.enumerable || !("value" in descriptor)) {
+    return undefined;
+  }
+  return descriptor.value;
+}
+
+// Returns a fresh Lineage built from checked fields, or null. Shared by encode and decode.
+export function readLineage(value: unknown): Lineage | null {
+  if (!isPlainObject(value)) {
+    return null;
+  }
+  const keys = Reflect.ownKeys(value);
+  if (keys.length !== LINEAGE_KEYS.size) {
+    return null;
+  }
+  for (const key of keys) {
+    if (typeof key !== "string" || !LINEAGE_KEYS.has(key)) {
+      return null;
+    }
+  }
+  const parentId = ownDataValue(value, "parentId");
+  const rootId = ownDataValue(value, "rootId");
+  const generation = ownDataValue(value, "generation");
+  if (
+    typeof parentId !== "string" ||
+    typeof rootId !== "string" ||
+    typeof generation !== "number" ||
+    !ID_PATTERN.test(parentId) ||
+    !ID_PATTERN.test(rootId) ||
+    !Number.isSafeInteger(generation) ||
+    generation < 1
+  ) {
+    return null;
+  }
+  return { parentId, rootId, generation };
+}
