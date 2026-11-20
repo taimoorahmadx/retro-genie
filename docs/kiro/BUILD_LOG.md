@@ -1024,3 +1024,22 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `packages/camera/src/avatar-*.ts`, `apps/api/src/avatar-route.ts`, `apps/web/src/camera-modal.tsx`, D-88; screenshots in `docs/kiro/screenshots/2026-11-18-avatar-*.png` (modal open, photo read, cat edit, hero in Haunted Forest, offline fallback). The live vision model was not called, so the screenshots use a stubbed `/api/avatar`.
 - **Judge questions:** Q4, Q7
 
+
+### #098 · 2026-11-18 · Live avatar and genie in `vite dev`, first real model calls (vibe)
+- **Surface:** Kiro IDE · vibe (chat, no spec) · Sonnet 5.5 (this session's model at the time of work)
+- **Features:** `[vibe]`
+- **Goal:** Let `vite dev` serve `/api/genie` and `/api/avatar` with the real Cloudflare credentials, and test a photo against the live vision model.
+- **What happened:** `apps/web/vite-api-proxy.ts` is a dev-only Vite middleware. It loads `apps/api/src/worker.ts` through `ssrLoadModule` and replaces only the Workers AI binding with a call to the REST API. Rate limits match `wrangler.toml`. Credentials come from the repo-root `.env` through `loadEnv` with the `CLOUDFLARE_` prefix. No wrangler dependency was added. Live results: the `image_url` message with a JPEG data URL returned valid traits on `ai/run` (HTTP 200, about 8 neurons). A browser run through the dev server filled in the camera controls with no console errors. A text wish to `/api/genie` returned valid ops.
+- **Went wrong / surprised us:** The vision docs did not show the image message format, so it was tested live instead. The dev proxy's first version failed type checks on `Buffer` and `forEach`. A grep for the credentials found only the gitignored `.env`.
+- **Evidence:** `apps/web/vite-api-proxy.ts`, `apps/web/vite.config.ts`, `apps/api/README.md`
+- **Judge questions:** Q1, Q6
+
+### #099 · 2026-11-18 · Defer the camera hero maker (D-89)
+- **Surface:** Kiro IDE · vibe (chat) · Sonnet 5.5
+- **Features:** `[steering]` `[correction]`
+- **Goal:** Hide the Camera button, keep the working code, and record the deferral, because the human judged the feature not good enough to ship.
+- **What happened:** `CAMERA_ENABLED = false` in `apps/web/src/app.tsx` hides the button and does not mount the modal. In a browser run the button and modal were absent, the Genie drawer and a preset wish still worked, and there were no console errors. D-89 added to `decisions.md`, a resume row with five steps in `docs/deferred.md`, and `product-overview.md` no longer lists camera-to-sprite as a must-work item. Web tests (72), tsc, and Biome stay green.
+- **Went wrong / surprised us:** The camera work took four rounds (dither, then a vision-model pivot) and ended deferred. Lesson for the log: the first version was judged on a synthetic gradient, not a real face, and the second on stubbed model output. Both times the plan looked good before it met real input. My `flex-wrap` change for the five-button picker bar made the layout worse once the button was hidden, so I reverted it.
+- **Evidence:** `apps/web/src/app.tsx`, `docs/deferred.md`, D-89
+- **Judge questions:** Q4, Q5
+

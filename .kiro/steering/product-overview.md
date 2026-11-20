@@ -31,15 +31,15 @@ Say or type a wish to the genie (or start from a seed game) → play instantly �
 | Virtual console | the handheld | limits in `console-spec.md`; on-screen D-pad, A, B, Start, Select |
 | Genie | (new: the AI brain) | one composable Arcade engine, 4 seed recipes, 3 levels of genie power with composing a whole game as the main one |
 | Cartridges | the cartridge | versioned compressed format, share link, QR code of the link, remix lineage |
-| Camera-to-sprite | the Game Boy Camera | photo → dithered 4-shade sprite → into the game |
+| Camera-to-sprite | the Game Boy Camera | **UI deferred (D-89)**: photo → hero with a walk animation. The packages and routes are built and tested, only the app button is hidden |
 | Link Cable | the Link Cable | **deferred (D-73)**: turn-based battle and item trade between two phones |
 
 The whole app wears a haunted retro skin: cursed templates, eerie cartridge labels. Spooky-cute, never gory.
 
 ## Priority tiers
-- **Must work flawlessly:** installable mobile PWA with touch controls, console runtime, the Arcade engine with 4 seed recipes, the genie composing a game from a voice or text wish, camera-to-sprite, share link with QR code, and remix.
+- **Must work flawlessly:** installable mobile PWA with touch controls, console runtime, the Arcade engine with 4 seed recipes, the genie composing a game from a voice or text wish, share link with QR code, and remix.
 - **Simple but solid:** gallery, haunted skin.
-- **Deferred, not dropped:** Link Cable (battle and trade), separate genre engines, golden hashes, migrations (`docs/deferred.md`).
+- **Deferred, not dropped:** the camera hero maker UI (D-89), Link Cable (battle and trade), separate genre engines, golden hashes, migrations (`docs/deferred.md`).
 - **Stretch:** genie level 3 (compose from blocks), Game Boy Printer export, QR polish, Kiro Crew app, community gallery.
 
 Polish beats breadth. When time is short, cut from the stretch tier first.
