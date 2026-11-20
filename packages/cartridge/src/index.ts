@@ -1,5 +1,8 @@
 // Public entry point of @retrogenie/cartridge. Named re-exports only.
-// Later tasks add the codec exports. For now only the types and constants are public.
+// Later tasks add the encode and decode exports. sha256 stays internal to the package.
+export { fromShareText, toShareText } from "./base64url";
+export { canonicalize } from "./canonicalize";
+export { cartridgeId, makeLineage } from "./cartridge-id";
 export {
   CANONICAL_MAX_DEPTH,
   CANONICAL_MAX_NODES,
