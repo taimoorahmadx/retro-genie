@@ -1014,3 +1014,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Nothing failed in the pipeline. Biome flagged `role="group"` (replaced with a `fieldset`). Repo-wide Biome still reports errors in `packages/schema` and `packages/genie` that predate this work. The toggle is labeled Soft and Dotty, per the haunted-voice steering, not Atkinson and Bayer.
 - **Evidence:** `apps/web/src/camera-*.ts*`; screenshots in `docs/kiro/screenshots/2026-11-18-camera-*.png` (modal open, Soft and Dotty previews, live snapshot with Chromium's fake camera, selfie hero in Cat Pizza Race)
 - **Judge questions:** Q4, Q5
+
+### #097 · 2026-11-18 · Camera pivot: vision model reads traits, code draws an animated hero (vibe)
+- **Surface:** Kiro IDE · vibe (chat, no spec) · Sonnet 5.5
+- **Features:** `[vibe]` `[pbt]` `[correction]`
+- **Goal:** Replace the dithered selfie (judged ugly by the human) with a hero that has a walk animation, for people, cats, dogs, and anything else.
+- **What happened:** `packages/camera`: `avatar-traits.ts` (closed trait lists, forgiving parser), `avatar-sprite.ts` (hand-drawn 8 and 16 pixel people, cats, dogs, ghosts, two frames each), `framesToEditOps` (animation into an art slot; `spriteToEditOps` is now its one-frame case). `apps/api`: `POST /api/avatar` with a vision adapter, its own rate limiter, and a log that never holds the photo. `apps/web`: avatar client, trait form table, capture helper (JPEG at 384 px), and a rebuilt modal. Art was judged from rendered PNG sheets in two rounds (dark faces and 8 pixel pets were unreadable at first). Tests: camera 384+, api 102, web 72, all green. Property tests AV-P1 (every trait set gives two valid, different, repeatable frames) and a never-throws property on the parser.
+- **Went wrong / surprised us:** The vision model has no JSON mode on Workers AI, so the parser is lenient on shape and strict on content. Three of the four seeds have an 8 x 8 hero, so a second set of art was needed. `cleanTraits` returned `null` for junk input behind a type cast; two tests caught it before anything else did. The live model call is not tested: no credentials here, and the image message shape is unverified (see `apps/api/README.md`).
+- **Evidence:** `packages/camera/src/avatar-*.ts`, `apps/api/src/avatar-route.ts`, `apps/web/src/camera-modal.tsx`, D-88; screenshots in `docs/kiro/screenshots/2026-11-18-avatar-*.png` (modal open, photo read, cat edit, hero in Haunted Forest, offline fallback). The live vision model was not called, so the screenshots use a stubbed `/api/avatar`.
+- **Judge questions:** Q4, Q7
+
