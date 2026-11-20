@@ -43,7 +43,7 @@ Every acceptance criterion R1.1 to R5.10 (including R4.13) appears in at least o
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.6, 1.7, 1.8, 2.6, 2.11_
 
-- [ ] 1.3 Add the envelope, `encodeCartridge`, size functions, and the golden bytes
+- [x] 1.3 Add the envelope, `encodeCartridge`, size functions, and the golden bytes
   - Goal: a valid cartridge becomes one fixed byte string, and its size is known on the device without waiting.
   - Files (source): `packages/cartridge/src/envelope.ts`, `size-fns.ts`, `encode.ts`, `scripts/write-golden.ts`, `fixtures/golden.json` (data, written once by the script), `index.ts` exports (`encodeCartridge`, `cartridgeSizeFns`). `readLineage` lives in `types.ts` or `cartridge-id.ts` so decode can share it.
   - Files (test): `encode.test.ts`, `size-fns.test.ts`, `golden.test.ts`, and the input fixture `fixtures/golden-cartridge.json` (a seed recipe plus a lineage, written by the test writer).
