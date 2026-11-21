@@ -911,6 +911,53 @@
           "slot": "hurt_snd"
         }
       ]
+    },
+    {
+      "id": "dash_sound",
+      "trigger": {
+        "type": "button_pressed",
+        "button": "b"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "dash_snd"
+        }
+      ]
+    },
+    {
+      "id": "lose_sound",
+      "trigger": {
+        "type": "health_zero",
+        "who": {
+          "match": "player"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "lose_snd"
+        }
+      ]
+    },
+    {
+      "id": "win_crypt",
+      "trigger": {
+        "type": "area_entered",
+        "area": "exit_6"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "win_snd"
+        },
+        {
+          "type": "win"
+        }
+      ]
     }
   ],
   "winGoals": [
@@ -2464,6 +2511,118 @@
           "frames": 6
         }
       ]
+    },
+    {
+      "id": "dash_sfx",
+      "kind": "sfx",
+      "channel": 3,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": -1,
+          "period": 1
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1500,
+          "frames": 4
+        },
+        {
+          "pitch": 900,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "win_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 5
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 1400,
+          "frames": 6
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        },
+        {
+          "pitch": 1900,
+          "frames": 20
+        }
+      ]
+    },
+    {
+      "id": "lose_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 4
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 8
+        },
+        {
+          "pitch": 1000,
+          "frames": 8
+        },
+        {
+          "pitch": 800,
+          "frames": 8
+        },
+        {
+          "pitch": 600,
+          "frames": 20
+        }
+      ]
     }
   ],
   "artSlots": [
@@ -2532,6 +2691,21 @@
     {
       "id": "hurt_snd",
       "asset": "hurt_sfx",
+      "preset": null
+    },
+    {
+      "id": "dash_snd",
+      "asset": "dash_sfx",
+      "preset": null
+    },
+    {
+      "id": "win_snd",
+      "asset": "win_sfx",
+      "preset": null
+    },
+    {
+      "id": "lose_snd",
+      "asset": "lose_sfx",
       "preset": null
     }
   ],

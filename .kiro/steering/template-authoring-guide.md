@@ -28,6 +28,12 @@ Every shelf game starts from the Asset Library, not from blobs. Pick a hero (16 
 - Original names, art, and music only. Haunted theme, spooky-cute (see `art-style.md` and the haunted voice guide).
 - Games with hazard enemies should include a player-enemy touch rule to play `hurt_snd`. Match the hazard's entity kind (`enemy`, `ghost`, and so on).
 
+## Sound & Polish Checklist
+Every shelf game passes this before it ships. Wire each sound as an audio slot (from `assets/library/sounds/sfx.json`) plus a rule that plays it.
+- **Hurt sound:** a game with hazards plays `hurt_snd` when the player touches one. Match the hazard's entity kind (`enemy`, `ghost`, and so on).
+- **Ability sounds:** a platformer plays a jump sound on `a`. A dasher plays a dash sound on `b`. A flapper plays a flap sound on `a`.
+- **Outcomes:** reaching the win condition plays `win_snd`. A `health_zero` rule for the player plays `lose_snd`.
+- **Despawning:** a spawner or a falling item must despawn when it misses the floor, or carry a `lifetime` behavior, so the game never goes over the 40-entity limit.
 ## Fun checklist
 A template that boots can still be boring. Check each one:
 - A new player understands the goal within 5 seconds, without reading.

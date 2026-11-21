@@ -124,7 +124,7 @@ describe("haunted-forest exit reachability (16 px hero)", () => {
     expect(recipe.player.size).toBe(16);
   });
 
-  for (let n = 0; n < 6; n++) {
+  for (let n = 0; n < 5; n++) {
     it(`level ${n + 1}: the exit is reachable by walking right and jumping at pit edges`, () => {
       const runs = TAKE_OFF_DEPTHS.map((depth) => ({ depth, ...runLevel(recipe, n, depth) }));
       const working = runs.filter((run) => run.reached);

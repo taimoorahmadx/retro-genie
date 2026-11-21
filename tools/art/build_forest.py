@@ -3,7 +3,7 @@
     python3 tools/art/build_forest.py            # rewrite the recipe (then run biome format)
     python3 tools/art/build_forest.py --print    # print the six level maps only
 Reads tiles.json (the art kit) and the current recipe, keeps rules, audio, counters and the story
-flags, and replaces the tile assets, art slots, player size, feather size and the six levels.
+flags, and replaces the tile assets, art slots, player size, feather size and the five levels.
 Level layout is data below: pits, trees, pines, hills, vines, logs, coins and hazards per level.
 """
 import json
@@ -215,21 +215,6 @@ LEVELS = [
         logs=[(6, 12, 3), (26, 12, 4), (28, 9, 3), (46, 12, 4), (66, 12, 4), (86, 12, 3)],
         coins=[(13, 14), (42, 14), (63, 14), (84, 14)],
         hazards=[("wisp", 12), ("gloom", 25), ("wisp", 31), ("gloom", 44), ("wisp", 52), ("wisp", 65), ("gloom", 71), ("gloom", 89)],
-    ),
-    dict(  # 6: the moonlit end, a roof of leaves and the longest jumps
-        id="forest_6", seed=66,
-        pits=[(16, 4), (36, 4), (58, 5), (78, 5)],
-        trees=[
-            (3, 9, 2, 4, 9, [(2, 2), (6, 1)]),
-            (31, 11, 2, 4, 10, [(1, 1), (4, 2), (8, 1)]),
-            (54, 11, 2, 4, 9, [(2, 2), (7, 1)]),
-            (74, 9, 2, 4, 10, [(1, 2), (5, 1)]),
-            (90, 8, 3, 4, None, [(2, 2), (5, 1)]),
-        ],
-        pines=[(8, 6), (10, 8), (22, 7), (24, 5), (44, 6), (46, 8), (62, 7), (65, 5), (68, 7), (82, 6), (84, 8)],
-        logs=[(6, 12, 3), (25, 12, 4), (26, 9, 3), (46, 12, 4), (48, 9, 3), (67, 12, 4)],
-        coins=[(13, 14), (43, 14), (64, 14), (85, 14)],
-        hazards=[("wisp", 12), ("gloom", 25), ("wisp", 31), ("gloom", 46), ("wisp", 53), ("wisp", 67), ("gloom", 73), ("gloom", 87), ("wisp", 91)],
     ),
 ]
 

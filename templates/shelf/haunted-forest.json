@@ -198,23 +198,6 @@
       ]
     },
     {
-      "id": "story_6",
-      "trigger": {
-        "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_forest_6",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "The moon awaits!"
-        }
-      ]
-    },
-    {
       "id": "go_level_2",
       "trigger": {
         "type": "area_entered",
@@ -342,39 +325,6 @@
       ]
     },
     {
-      "id": "go_level_6",
-      "trigger": {
-        "type": "area_entered",
-        "area": "exit_5"
-      },
-      "condition": null,
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_forest_6",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_forest_5",
-          "value": false
-        },
-        {
-          "type": "play_sound",
-          "slot": "door_snd"
-        },
-        {
-          "type": "change_level",
-          "level": "forest_6"
-        }
-      ]
-    },
-    {
       "id": "feather_lift",
       "trigger": {
         "type": "touch",
@@ -448,12 +398,59 @@
           "slot": "hurt_snd"
         }
       ]
+    },
+    {
+      "id": "jump_sound",
+      "trigger": {
+        "type": "button_pressed",
+        "button": "a"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "jump_snd"
+        }
+      ]
+    },
+    {
+      "id": "lose_sound",
+      "trigger": {
+        "type": "health_zero",
+        "who": {
+          "match": "player"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "lose_snd"
+        }
+      ]
+    },
+    {
+      "id": "win_forest",
+      "trigger": {
+        "type": "area_entered",
+        "area": "exit_5"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "win_snd"
+        },
+        {
+          "type": "win"
+        }
+      ]
     }
   ],
   "winGoals": [
     {
       "type": "reach_exit",
-      "area": "exit_6"
+      "area": "exit_5"
     }
   ],
   "loseGoals": [
@@ -1697,282 +1694,6 @@
         }
       ],
       "spawners": []
-    },
-    {
-      "id": "forest_6",
-      "width": 96,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "G",
-          "tile": "grs"
-        },
-        {
-          "ch": "#",
-          "tile": "dirt"
-        },
-        {
-          "ch": "=",
-          "tile": "log"
-        },
-        {
-          "ch": "D",
-          "tile": "door"
-        },
-        {
-          "ch": "a",
-          "tile": "pnt"
-        },
-        {
-          "ch": "b",
-          "tile": "pnb"
-        },
-        {
-          "ch": "h",
-          "tile": "hl"
-        },
-        {
-          "ch": "m",
-          "tile": "dc"
-        },
-        {
-          "ch": "F",
-          "tile": "cf"
-        },
-        {
-          "ch": "T",
-          "tile": "ct"
-        },
-        {
-          "ch": "U",
-          "tile": "cb"
-        },
-        {
-          "ch": "l",
-          "tile": "cl"
-        },
-        {
-          "ch": "r",
-          "tile": "cr"
-        },
-        {
-          "ch": "A",
-          "tile": "cjl"
-        },
-        {
-          "ch": "B",
-          "tile": "cjr"
-        },
-        {
-          "ch": "x",
-          "tile": "tkl"
-        },
-        {
-          "ch": "y",
-          "tile": "tkr"
-        },
-        {
-          "ch": "p",
-          "tile": "rtl"
-        },
-        {
-          "ch": "q",
-          "tile": "rtr"
-        },
-        {
-          "ch": "n",
-          "tile": "ln"
-        },
-        {
-          "ch": "v",
-          "tile": "vn"
-        }
-      ],
-      "rows": [
-        "................................................................................................",
-        "................................................................................................",
-        ".TTTTTTT....................TTTTTTTTT..............TTTTTTTTT............TTTTTTT.................",
-        "lFFFFFFFr..................lFFFFFFFFFr............lFFFFFFFFFr..........lFFFFFFFr........TTTTTT..",
-        "lFFFFFFFr..................lFFFFFFFFFr............lFFFFFFFFFr..........lFFFFFFFr.......lFFFFFFr.",
-        ".UUABUUU....................UUUABUUUU..............UUUABUUUU............UUABUUU........lFFFFFFr.",
-        "..vxy.v.....................v..vy..v................v.xy.v..............v.xyv...........UUABUU..",
-        "..vxy..........................vy...................v.xy................v.xy.............vxyv...",
-        "...xy..........................xy.....................xy..................xy.............vxy....",
-        "..nxy...a.............a...===..xy...........a...===..nxy.........a........xy........a.....xy....",
-        "...xy...b.............b.......nxy...........b.........xy.........b.......nxy........b.....xy....",
-        "...xy...b.............b........xy...........b.........xy.........b........xy........b.....xy....",
-        "...xy.===.............b..====..xy...........b.====....xy.........b.====...xy........b.....xy....",
-        "...xy...b.............b........xy...........b.........xy.........b........xy........b.....xy....",
-        "...xy...b.............b........xy...........b.........xy.........b........xy........b.....xy....",
-        "hhhpqhm.h.hhhhhhhhh.m.hhhhhmhhhpqh.m...hhmhhhhh....mhhpqhhhhhhh.mhhhhhmhhhpqm....hhhhhhh.mpq.Dhh",
-        "GGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGG....GGGGGGGGGGGGGGGGGG.....GGGGGGGGGGGGGGG.....GGGGGGGGGGGGG",
-        "################....################....##################.....###############.....#############"
-      ],
-      "solidTiles": ["grs", "dirt", "log"],
-      "start": {
-        "x": 2,
-        "y": 14
-      },
-      "areas": [
-        {
-          "id": "exit_6",
-          "x": 92,
-          "y": 14,
-          "w": 4,
-          "h": 3
-        }
-      ],
-      "placements": [
-        {
-          "id": "w1",
-          "def": "wisp",
-          "x": 12,
-          "y": 15
-        },
-        {
-          "id": "g1",
-          "def": "gloom",
-          "x": 25,
-          "y": 15
-        },
-        {
-          "id": "w2",
-          "def": "wisp",
-          "x": 31,
-          "y": 15
-        },
-        {
-          "id": "g2",
-          "def": "gloom",
-          "x": 46,
-          "y": 15
-        },
-        {
-          "id": "w3",
-          "def": "wisp",
-          "x": 53,
-          "y": 15
-        },
-        {
-          "id": "w4",
-          "def": "wisp",
-          "x": 67,
-          "y": 15
-        },
-        {
-          "id": "g3",
-          "def": "gloom",
-          "x": 73,
-          "y": 15
-        },
-        {
-          "id": "g4",
-          "def": "gloom",
-          "x": 87,
-          "y": 15
-        },
-        {
-          "id": "w5",
-          "def": "wisp",
-          "x": 91,
-          "y": 15
-        },
-        {
-          "id": "c1",
-          "def": "coin",
-          "x": 17,
-          "y": 11
-        },
-        {
-          "id": "c2",
-          "def": "coin",
-          "x": 18,
-          "y": 11
-        },
-        {
-          "id": "c3",
-          "def": "coin",
-          "x": 37,
-          "y": 11
-        },
-        {
-          "id": "c4",
-          "def": "coin",
-          "x": 38,
-          "y": 11
-        },
-        {
-          "id": "c5",
-          "def": "coin",
-          "x": 59,
-          "y": 11
-        },
-        {
-          "id": "c6",
-          "def": "coin",
-          "x": 61,
-          "y": 11
-        },
-        {
-          "id": "c7",
-          "def": "coin",
-          "x": 79,
-          "y": 11
-        },
-        {
-          "id": "c8",
-          "def": "coin",
-          "x": 81,
-          "y": 11
-        },
-        {
-          "id": "c9",
-          "def": "coin",
-          "x": 26,
-          "y": 10
-        },
-        {
-          "id": "c10",
-          "def": "coin",
-          "x": 47,
-          "y": 10
-        },
-        {
-          "id": "c11",
-          "def": "coin",
-          "x": 68,
-          "y": 10
-        },
-        {
-          "id": "c12",
-          "def": "coin",
-          "x": 13,
-          "y": 14
-        },
-        {
-          "id": "c13",
-          "def": "coin",
-          "x": 43,
-          "y": 14
-        },
-        {
-          "id": "c14",
-          "def": "coin",
-          "x": 64,
-          "y": 14
-        },
-        {
-          "id": "c15",
-          "def": "coin",
-          "x": 85,
-          "y": 14
-        }
-      ],
-      "spawners": []
     }
   ],
   "assets": [
@@ -2737,6 +2458,114 @@
           "frames": 10
         }
       ]
+    },
+    {
+      "id": "jump_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 24,
+          "period": 1
+        }
+      },
+      "steps": [
+        {
+          "pitch": 960,
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "id": "win_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 5
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 1400,
+          "frames": 6
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        },
+        {
+          "pitch": 1900,
+          "frames": 20
+        }
+      ]
+    },
+    {
+      "id": "lose_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 4
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 8
+        },
+        {
+          "pitch": 1000,
+          "frames": 8
+        },
+        {
+          "pitch": 800,
+          "frames": 8
+        },
+        {
+          "pitch": 600,
+          "frames": 20
+        }
+      ]
     }
   ],
   "artSlots": [
@@ -2788,6 +2617,21 @@
     {
       "id": "door_snd",
       "asset": "door_sfx",
+      "preset": null
+    },
+    {
+      "id": "jump_snd",
+      "asset": "jump_sfx",
+      "preset": null
+    },
+    {
+      "id": "win_snd",
+      "asset": "win_sfx",
+      "preset": null
+    },
+    {
+      "id": "lose_snd",
+      "asset": "lose_sfx",
       "preset": null
     }
   ],

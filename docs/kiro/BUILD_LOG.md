@@ -1264,3 +1264,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** the shelf-health tests had not caught the missing hurt sound, and the crypt-crawler hazards have kind `ghost`, so the requested `kind: enemy` match would never have fired there. Used `ghost` in that game.
 - **Evidence:** `templates/shelf/haunted-forest.json`, `templates/shelf/crypt-crawler.json`
 - **Judge questions:** Q5
+
+### #117 · 2026-11-22 · Trim haunted-forest to 5 levels, add sound polish, add Sound & Polish Checklist
+- **Surface:** Kiro IDE · vibe (no workflow) · Sonnet 5.5
+- **Features:** `[steering]` `[vibe]`
+- **Goal:** Free byte headroom in haunted-forest, add ability and win/lose sounds to both shelf games, and write the polish rules into `template-authoring-guide.md`.
+- **What happened:** Removed `forest_6`, its story rule and its level rule from `haunted-forest.json` (also from `tools/art/build_forest.py`). The `exit_5` area now plays `win_snd` and runs `win`, and the win goal points at `exit_5`. Added jump, win and lose sounds to haunted-forest and dash, win and lose sounds to crypt-crawler. Added the "Sound & Polish Checklist" section to the guide. Canonical bytes: haunted-forest 30,233, crypt-crawler 25,981 (limit 32,768).
+- **Went wrong / surprised us:** The request named a `win_game` action and `button: "A"`. The schema uses `win` and lowercase button names, so those were used. Two other tests (`haunted-forest-reach`, `shelf-art`) hard-coded 6 levels and needed updating too.
+- **Evidence:** `templates/shelf/haunted-forest.json`, `templates/shelf/crypt-crawler.json`, `.kiro/steering/template-authoring-guide.md`; `tests/` all pass, `packages/genie` 566 pass, `tsc` and `biome check .` clean.
+- **Judge questions:** Q5

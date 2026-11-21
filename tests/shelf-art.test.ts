@@ -53,7 +53,7 @@ describe("shelf art", () => {
     const forest = shelf.find((entry) => entry.id === "haunted-forest");
     expect(forest, "haunted-forest is on the shelf").toBeDefined();
     if (forest === undefined) return;
-    expect(forest.recipe.levels).toHaveLength(6);
+    expect(forest.recipe.levels).toHaveLength(5);
     for (const level of forest.recipe.levels) {
       let scenery = 0;
       for (const row of level.rows.slice(0, SCENERY_ROWS)) {

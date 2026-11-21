@@ -41,7 +41,7 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
   // R3.2: a feather item whose touch rule turns double_jump on; the player starts with jump only.
   "haunted-forest": {
     control: "platform",
-    levels: 6,
+    levels: 5,
     probe: (recipe) => {
       expect(recipe.player.abilities).toContain("jump");
       expect(recipe.player.abilities).not.toContain("double_jump");
