@@ -50,7 +50,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
 
 ### 2. Genie data layer (`packages/genie`)
 
-- [ ] 2.1 Add the Tag_Vocabulary, the library entry format, `buildAssetLibrary`, and Tags in `libraryMenu`
+- [x] 2.1 Add the Tag_Vocabulary, the library entry format, `buildAssetLibrary`, and Tags in `libraryMenu`
   - Goal: one closed tag list, a pure builder that turns library sources into the generated file or a list of named errors, and menu lines that carry Tags.
   - Precondition: no row from D-94 to D-107 in `docs/decisions.md` still has status `proposed`. If one does, stop with a question for the human (decision rows always go to the human, `task-workflow-trigger.md`).
   - Package: `packages/genie`.

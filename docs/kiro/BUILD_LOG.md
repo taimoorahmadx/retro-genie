@@ -1165,3 +1165,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit (see git log, "docs(spec): record arcade-shelf decisions and three layers"); `tests/arcade-shelf-records.test.ts`; `docs/decisions.md` rows D-94 to D-107
 - **Judge questions:** Q4 (spec-driven: the records test names the rows, so the docs cannot drift from the decisions), Q5 (steering edits are the product's memory for the genie prompt)
 - spec arcade-shelf task 1.1: records, decisions D-94 to D-107 as proposed, spec map row, deferrals, and steering docs. Model: Sonnet 5.5 test writer, Haiku 5.5 implementer, 1 attempt, no escalation. Result PASSED (tests/ 72 of 72, genie suite exit 0).
+
+### #113 · 2026-11-21 · Spec arcade-shelf task 2.1: tag vocabulary, library builder, and Tags in libraryMenu
+- **Surface:** Kiro IDE · spec (Path B button chat) · Claude Sonnet 5.5 test writer (spec-test-writer-simple), Haiku 5.5 implementer · 1 attempt, no clarifier call, no escalation
+- **Features:** [spec] [pbt]
+- **Goal:** Add the closed Tag_Vocabulary, a pure `buildAssetLibrary` that returns every named error or byte-stable JSON, and Tags on `libraryMenu` lines.
+- **What happened:** Precondition checked first: D-94 to D-107 all `decided`. Test commit 50e3b44 (`tags.test.ts`, `library-build.test.ts`, rewritten `asset-library.test.ts`). Implementation a835e18 (`tags.ts`, `library-build.ts`, `asset-library.ts`, `index.ts`). Orchestrator checks: vitest 435 of 435 in packages/genie, tsc exit 0, biome clean on packages/genie/src. The script and `generated/asset-library.json` are untouched (task 5.1).
+- **Went wrong / surprised us:** Zod v4 drops a `__proto__` key when it parses a record, and the hostile-key test caught it. The fix reads the `tiles` and `sprites` maps as entry lists before validation. The test writer also noted that the committed-file comparison in `asset-library.test.ts` ignores `tags` for now, and task 5.1 must revisit it. Our own first log line landed under #112 by mistake, and was removed.
+- **Evidence:** commits 50e3b44 and a835e18; `packages/genie/src/tags.test.ts`, `library-build.test.ts`, `asset-library.test.ts`; `docs/kiro/spec-task-runs.md` row arcade-shelf/2.1
+- **Judge questions:** Q4 (spec-driven: each error code and the byte-stability rule came from design C4 and became a test before code), Q7 (no PBT in this task; the byte-equal and shuffled-order checks are example tests)
