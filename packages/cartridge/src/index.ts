@@ -7,8 +7,11 @@ export { decodeCartridge } from "./decode";
 export { encodeCartridge } from "./encode";
 export {
   buildFragmentLink,
+  buildSeedLink,
   FRAGMENT_LINK_MAX_CHARS,
+  type LinkFragment,
   parseFragmentHash,
+  parseLinkFragment,
   QR_MAX_LINK_CHARS,
   type ShareDecision,
   shareDecision,

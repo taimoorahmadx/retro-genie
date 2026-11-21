@@ -35,6 +35,27 @@ function isPrintableAscii(text: string): boolean {
   return true;
 }
 
+// Seed links (D-104): #seed=<Shelf_Id> sits beside #c=. parseFragmentHash keeps ignoring #seed=.
+export type LinkFragment = { readonly prefix: "c" | "seed"; readonly text: string };
+
+const SEED_PREFIX = "#seed=";
+
+export function parseLinkFragment(hash: string): LinkFragment | null {
+  if (hash.startsWith(SEED_PREFIX)) {
+    return { prefix: "seed", text: hash.slice(SEED_PREFIX.length) };
+  }
+  if (hash.startsWith(FRAGMENT_PREFIX)) {
+    return { prefix: "c", text: hash.slice(FRAGMENT_PREFIX.length) };
+  }
+  return null;
+}
+
+export function buildSeedLink(base: string, shelfId: string): string {
+  const hash = base.indexOf("#");
+  const cut = hash === -1 ? base : base.slice(0, hash);
+  return `${cut}${SEED_PREFIX}${shelfId}`;
+}
+
 export function shareDecision(shareText: string, base: string): ShareDecision {
   if (shareText.length > FRAGMENT_LINK_MAX_CHARS) {
     return { link: null, qr: false, reason: "too_big" };
