@@ -1246,3 +1246,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `packages/genie/src/library-art.test.ts`, `tools/art/previews/`, `assets/library/joints.json`, `.kiro/steering/art-style.md`
 - **Model line:** task 5.2 art polish phase 2 | art, tests, docs: claude-sonnet-5.5 | fix attempts: about 8 loops on the outline test | escalations: no
 - **Judge questions:** Q4, Q5, Q7
+
+### Spec arcade-shelf task 5.3 run
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple, spec-implementer (task button chat)
+- **Features:** `[spec]` `[agent]`
+- **Goal:** author the `crypt-crawler` shelf game (6 floors, keys and doors, ghosts, phase potion with clock entity, D-107).
+- **What happened:** test commit 2ca8f4c, implementation commit a150819 on attempt 1. tests/ 267 of 267, tsc and biome clean. The hero is 8 × 8, not 16 × 16, because 16-pixel corridors need pixel-exact aiming; flagged for the play test.
+- **Went wrong / surprised us:** nothing.
+- **Evidence:** `templates/shelf/crypt-crawler.json`, `tests/shelf-health.test.ts`
+- **Judge questions:** Q2, Q4

@@ -191,7 +191,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.2, 3.8; design C1_
 
-- [ ] 5.3 Author the `crypt-crawler` shelf game
+- [x] 5.3 Author the `crypt-crawler` shelf game
   - Goal: a 6-floor crypt crawl with keys, doors, chasing ghosts, and a phase potion.
   - Content: `four_way` controls with `dash`; 6 floors of 20 × 18; keys and doors through `has_item`; ghosts with `wander` and `seek`; a phase potion that runs `toggle_ability phase on` and spawns a clock entity with `lifetime` 300, whose `entity_destroyed` rule turns `phase` off (D-107). Same id as the legacy file, but a new file under `templates/shelf/`; the legacy file stays unchanged.
   - Precondition: if the human rejected D-107, stop and ask before writing the potion.
