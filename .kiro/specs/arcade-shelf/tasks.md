@@ -116,7 +116,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
 
 ### 4. Hosts and links
 
-- [ ] 4.1 Switch `apps/api` to the Pattern_Catalog
+- [x] 4.1 Switch `apps/api` to the Pattern_Catalog
   - Goal: the genie route's catalog holds exactly the patterns, so `switch_template` accepts only pattern ids, and the route sends Tags and patterns.
   - Package: `apps/api`.
   - Files: `src/seeds.ts` (static JSON imports of `templates/patterns/_index.json` and the 11 pattern files; `seedEditContext()` keeps its name and cache and validates in index order with the stand-in size functions; throws on first use if a file fails or the ids differ from the index; new `seedPatternCatalog()` returns `createPatternCatalog(index)`), `src/genie-route.ts` (passes `deps.patterns`).
