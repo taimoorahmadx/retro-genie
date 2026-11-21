@@ -144,8 +144,8 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 4.1, 4.2, 4.4, 7.6, 8.4, 10.9; design C7 (`seed-catalog.ts`), C8_
 
-- [ ] 4.4 Add the `#seed=` open-link branch, the seed share view, and the new lines
-  - Goal: a seed link opens a preview of a shipped game or fails kindly, and an unmodified shipped game shares as a short seed link.
+- [x] 4.4 Add the `#seed=` open-link branch, the seed share view, and the new lines
+  - Goal: a seed link opens a preview of a shipped game or fails kindly, and an unmodified shipped game shares as a short seed link.  
   - Package: `apps/web` (pure modules only).
   - Files (source): `src/open-link.ts` (`openLink` uses `parseLinkFragment`; optional `OpenLinkDeps.findSeed`, absent means every seed link fails; the seed branch of the C9 state diagram: empty or longer than `idLengthMax` fails, a miss fails, a hit gives a preview of `{ recipe }` with no lineage and the id from `cartridgeId`; `replaceUrl` runs for both prefixes), `src/share-view.ts` (`createSeedMatcher` on canonical bytes from `canonicalize`; `buildShareView` with an optional `seedId` that gives `buildSeedLink` and a QR, still behind the same `QR_MAX_LINK_CHARS` and printable-ASCII check as D-90), `src/cartridge-lines.ts` (`ARCADE_ASLEEP`, `SEED_NOT_FOUND`, `NOT_PLAYTESTED`, worded as `haunted-voice.md` says).
   - Tests: `src/open-link.test.ts` extended (a shipped id gives a preview and `play()` hands it over once; `""`, `Haunted`, 25 letters, a pattern id, an unshipped id, `__proto__`, `constructor`, `%20`, and `<script>` each give `failed` with `SEED_NOT_FOUND`, and the line never contains the fragment text; a list of hostile strings, none throwing; `replaceUrl` runs for seed links; the current game and the CF Shelf are untouched on failure). `src/share-view.test.ts` extended (an unmodified shipped game gives a seed link with a QR; a one-field change, even the title, gives the `#c=` path with the D-90 rules; an unshipped game gives `#c=`). `src/cartridge-lines.test.ts` extended (the three lines are at most `textLengthMax` and hold no forbidden word).
