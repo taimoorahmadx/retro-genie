@@ -1,14 +1,16 @@
-// Writes two generated files. Run with `node scripts/build-generated.ts` from packages/genie.
+// Writes two generated files from packages/genie. Run it with a TypeScript runner that resolves
+// extensionless imports (for example tsx); plain `node` cannot load the workspace packages.
 // - generated/system-prompt.ts from the two steering files (gitignored). Exits 1 on a release-mode error.
-// - generated/asset-library.json from templates/*.json (committed; a test rebuilds it and compares).
+// - generated/asset-library.json from assets/library/**.json (committed; a test rebuilds it and compares).
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildAssetLibrary, type LibrarySource } from "../src/library-build.ts";
 import { type BuildMode, compileSystemPrompt, type PromptSources } from "../src/prompt-compiler.ts";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const steering = resolve(here, "../../../.kiro/steering");
-const templates = resolve(here, "../../../templates");
+const library = resolve(here, "../../../assets/library");
 const generated = resolve(here, "../generated");
 
 const readOrNull = (file: string): string | null => {
@@ -48,58 +50,37 @@ writeFileSync(
 process.stdout.write(`build-generated: wrote generated/system-prompt.ts (${mode})\n`);
 
 // ----- asset library (design C4) -----
-// Ids are `<templateId>.<assetOrSlotId>`. Keys are sorted so the file is byte-stable.
+// Reads only assets/library/<group>/*.json, in sorted order. The pure builder checks every entry
+// and returns the file text, so a bad entry stops the script before the output file is opened.
 
-interface SeedFile {
-  templateId: string;
-  assets: { id: string; kind: string; rows: string[] }[];
-  artSlots: { id: string; frames: string[][] }[];
-  levels: { legend: { ch: string; tile: string }[]; solidTiles: string[] }[];
-}
-
-const sortedKeys = <T>(map: Record<string, T>): Record<string, T> => {
-  const out: Record<string, T> = {};
-  for (const key of Object.keys(map).sort()) out[key] = map[key] as T;
-  return out;
-};
-
-function buildAssetLibrary(): unknown {
-  const files = readdirSync(templates)
-    .filter((name) => name.endsWith(".json"))
+const readLibrarySources = (): LibrarySource[] => {
+  const sources: LibrarySource[] = [];
+  const groups = readdirSync(library, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
     .sort();
-  const tiles: Record<string, string[]> = {};
-  const sprites: Record<string, { size: 8 | 16; frames: string[][] }> = {};
-  const levelSolid = new Map<string, boolean>();
-  for (const file of files) {
-    const seed = JSON.parse(readFileSync(resolve(templates, file), "utf8")) as SeedFile;
-    const templateId = seed.templateId;
-    for (const asset of seed.assets) {
-      if (asset.kind === "tile") tiles[`${templateId}.${asset.id}`] = asset.rows;
-    }
-    for (const slot of seed.artSlots) {
-      const frames = slot.frames.map((frame) => frame.map((tile) => `${templateId}.${tile}`));
-      const tilesPerFrame = slot.frames[0]?.length ?? 0;
-      sprites[`${templateId}.${slot.id}`] = { size: tilesPerFrame === 4 ? 16 : 8, frames };
-    }
-    for (const level of seed.levels) {
-      for (const entry of level.legend) {
-        const id = `${templateId}.${entry.tile}`;
-        const solid = level.solidTiles.includes(entry.tile);
-        levelSolid.set(id, (levelSolid.get(id) ?? false) || solid);
-      }
+  for (const group of groups) {
+    const files = readdirSync(resolve(library, group))
+      .filter((name) => name.endsWith(".json"))
+      .sort();
+    for (const file of files) {
+      sources.push({
+        path: `${group}/${file}`,
+        text: readFileSync(resolve(library, group, file), "utf8"),
+      });
     }
   }
-  const levelIds = [...levelSolid.keys()].sort();
-  return {
-    tiles: sortedKeys(tiles),
-    tileOrder: Object.keys(tiles).sort(),
-    sprites: sortedKeys(sprites),
-    levelTiles: levelIds.map((id) => ({ id, solid: levelSolid.get(id) ?? false })),
-  };
-}
+  return sources;
+};
 
-writeFileSync(
-  resolve(generated, "asset-library.json"),
-  `${JSON.stringify(buildAssetLibrary(), null, 2)}\n`,
-);
+const built = buildAssetLibrary(readLibrarySources());
+if (!built.ok) {
+  for (const error of built.error) {
+    process.stderr.write(
+      `build-generated: ${error.path}: ${error.entryId ?? "-"}: ${error.code}\n`,
+    );
+  }
+  process.exit(1);
+}
+writeFileSync(resolve(generated, "asset-library.json"), built.value);
 process.stdout.write("build-generated: wrote generated/asset-library.json\n");

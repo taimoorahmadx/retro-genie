@@ -1,0 +1,518 @@
+{
+  "entries": [
+    {
+      "id": "sfx.coin",
+      "kind": "sfx",
+      "tags": ["coin", "collect", "score"],
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 3
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1328,
+          "frames": 4
+        },
+        {
+          "pitch": 1408,
+          "frames": 12
+        }
+      ]
+    },
+    {
+      "id": "sfx.jump",
+      "kind": "sfx",
+      "tags": ["jump", "platform"],
+      "channel": 0,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 24,
+          "period": 1
+        }
+      },
+      "steps": [
+        {
+          "pitch": 960,
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "id": "sfx.hurt",
+      "kind": "sfx",
+      "tags": ["enemy", "dodge"],
+      "channel": 3,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 1
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 1,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 800,
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "id": "sfx.power_up",
+      "kind": "sfx",
+      "tags": ["power", "double"],
+      "channel": 1,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": 0,
+          "period": 0
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 800,
+          "frames": 3
+        },
+        {
+          "pitch": 1000,
+          "frames": 3
+        },
+        {
+          "pitch": 1200,
+          "frames": 3
+        },
+        {
+          "pitch": 1400,
+          "frames": 3
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "id": "sfx.key",
+      "kind": "sfx",
+      "tags": ["key", "collect"],
+      "channel": 0,
+      "instrument": {
+        "volume": 11,
+        "envelope": {
+          "dir": -1,
+          "period": 3
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1400,
+          "frames": 3
+        },
+        {
+          "pitch": 1700,
+          "frames": 3
+        },
+        {
+          "pitch": 2000,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "sfx.door",
+      "kind": "sfx",
+      "tags": ["door", "exit"],
+      "channel": 2,
+      "instrument": {
+        "volume": 15,
+        "envelope": {
+          "dir": 0,
+          "period": 0
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 900,
+          "frames": 5
+        },
+        {
+          "pitch": 1100,
+          "frames": 5
+        },
+        {
+          "pitch": 1300,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "sfx.flap",
+      "kind": "sfx",
+      "tags": ["flap", "flappy", "fly"],
+      "channel": 0,
+      "instrument": {
+        "volume": 9,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 16,
+          "period": 1
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1000,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "sfx.catch",
+      "kind": "sfx",
+      "tags": ["catch", "pumpkin"],
+      "channel": 1,
+      "instrument": {
+        "volume": 11,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 4
+        },
+        {
+          "pitch": 1500,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "sfx.rotten",
+      "kind": "sfx",
+      "tags": ["pumpkin", "dodge", "fall"],
+      "channel": 3,
+      "instrument": {
+        "volume": 11,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 1,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 600,
+          "frames": 8
+        },
+        {
+          "pitch": 400,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "sfx.golden",
+      "kind": "sfx",
+      "tags": ["golden", "pumpkin", "score"],
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 3
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1400,
+          "frames": 3
+        },
+        {
+          "pitch": 1600,
+          "frames": 3
+        },
+        {
+          "pitch": 1800,
+          "frames": 3
+        },
+        {
+          "pitch": 2000,
+          "frames": 3
+        },
+        {
+          "pitch": 1800,
+          "frames": 3
+        },
+        {
+          "pitch": 2000,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "sfx.eat_ghost",
+      "kind": "sfx",
+      "tags": ["eat", "ghost", "power"],
+      "channel": 1,
+      "instrument": {
+        "volume": 11,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1000,
+          "frames": 3
+        },
+        {
+          "pitch": 1300,
+          "frames": 3
+        },
+        {
+          "pitch": 1600,
+          "frames": 3
+        },
+        {
+          "pitch": 1900,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "sfx.dash",
+      "kind": "sfx",
+      "tags": ["dash", "phase"],
+      "channel": 3,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": -1,
+          "period": 1
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1500,
+          "frames": 4
+        },
+        {
+          "pitch": 900,
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "sfx.lose",
+      "kind": "sfx",
+      "tags": ["survive", "timer"],
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 4
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 8
+        },
+        {
+          "pitch": 1000,
+          "frames": 8
+        },
+        {
+          "pitch": 800,
+          "frames": 8
+        },
+        {
+          "pitch": 600,
+          "frames": 20
+        }
+      ]
+    },
+    {
+      "id": "sfx.win",
+      "kind": "sfx",
+      "tags": ["score", "exit"],
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 5
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 1400,
+          "frames": 6
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        },
+        {
+          "pitch": 1900,
+          "frames": 20
+        }
+      ]
+    }
+  ]
+}
