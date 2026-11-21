@@ -1,13 +1,20 @@
-// The four seed games, loaded from templates/*.json at build time. Each file goes through
-// validateRecipe, so a broken seed is reported instead of crashing the console.
+// The Arcade Shelf games (templates/shelf) and the hidden pattern recipes (templates/patterns),
+// loaded at build time. Each file goes through validateRecipe, so a broken file is reported or
+// left out instead of crashing the console.
+// Spec: arcade-shelf, task 4.3 (design C7, C8). Requirements 4.1, 4.2, 4.4, 7.6, 8.4.
 import { cartridgeSizeFns } from "@retrogenie/cartridge";
-import type { ValidRecipe } from "@retrogenie/schema";
+import type { EditContext, TemplateCatalog, ValidRecipe } from "@retrogenie/schema";
 import { SCHEMA_LIMITS, validateRecipe } from "@retrogenie/schema";
+import playtestsText from "../../../templates/PLAYTESTS.md?raw";
+import patternIndexFile from "../../../templates/patterns/_index.json";
+import { parsePlaytests, shippedIds } from "./playtests";
 
 export interface Seed {
   id: string;
   title: string;
   recipe: ValidRecipe;
+  // Development shows every game, and this flag gives the "Not play-tested" badge (D-102).
+  shipped: boolean;
 }
 
 export interface SeedCatalog {
@@ -16,26 +23,97 @@ export interface SeedCatalog {
   rejected: readonly string[];
 }
 
-const files = import.meta.glob<unknown>("../../../templates/*.json", {
+export interface ShelfOptions {
+  readonly playtests: string;
+  readonly dev: boolean;
+}
+
+const shelfFiles = import.meta.glob<unknown>("../../../templates/shelf/*.json", {
   eager: true,
   import: "default",
 });
 
-export function loadSeedCatalog(modules: Record<string, unknown> = files): SeedCatalog {
+const patternFiles = import.meta.glob<unknown>("../../../templates/patterns/*.json", {
+  eager: true,
+  import: "default",
+});
+
+const defaultOptions: ShelfOptions = {
+  playtests: playtestsText,
+  dev: import.meta.env.DEV || import.meta.env.VITE_PLAYTEST_BUILD === "1",
+};
+
+const VALIDATION_CONTEXT: EditContext = {
+  catalog: [],
+  limits: SCHEMA_LIMITS,
+  sizeFns: cartridgeSizeFns,
+};
+
+function fileId(path: string): string {
+  const name = path.slice(path.lastIndexOf("/") + 1);
+  return name.endsWith(".json") ? name.slice(0, -".json".length) : name;
+}
+
+function isIndexFile(path: string): boolean {
+  return fileId(path) === "_index";
+}
+
+// Sorted by path, so the order never depends on the bundler's key order.
+export function loadSeedCatalog(
+  modules: Record<string, unknown> = shelfFiles,
+  options: ShelfOptions = defaultOptions,
+): SeedCatalog {
+  const shipped = shippedIds(parsePlaytests(options.playtests));
   const seeds: Seed[] = [];
   const rejected: string[] = [];
-  // Sorted by path so the picker order never depends on bundler key order.
   for (const path of Object.keys(modules).sort()) {
-    const result = validateRecipe(modules[path], {
-      catalog: [],
-      limits: SCHEMA_LIMITS,
-      sizeFns: cartridgeSizeFns,
-    });
-    if (result.ok) {
-      seeds.push({ id: result.value.templateId, title: result.value.title, recipe: result.value });
-    } else {
+    const result = validateRecipe(modules[path], VALIDATION_CONTEXT);
+    if (!result.ok) {
       rejected.push(path);
+      continue;
     }
+    const id = result.value.templateId;
+    const isShipped = shipped.has(id);
+    if (!options.dev && !isShipped) continue;
+    seeds.push({ id, title: result.value.title, recipe: result.value, shipped: isShipped });
   }
   return { seeds, rejected };
+}
+
+interface IndexEntry {
+  readonly id: string;
+}
+
+function indexEntries(index: unknown): readonly IndexEntry[] {
+  if (typeof index !== "object" || index === null) return [];
+  const patterns = (index as { patterns?: unknown }).patterns;
+  if (!Array.isArray(patterns)) return [];
+  return patterns.filter(
+    (entry): entry is IndexEntry =>
+      typeof entry === "object" &&
+      entry !== null &&
+      typeof (entry as { id?: unknown }).id === "string",
+  );
+}
+
+// Pattern recipes in index order. The genie reads them; no picker shows them. A pattern whose
+// file is missing or invalid is left out, so the genie never sees a broken template.
+export function loadPatternCatalog(
+  modules: Record<string, unknown> = patternFiles,
+  index: unknown = patternIndexFile,
+): TemplateCatalog {
+  const byId = new Map<string, unknown>();
+  for (const path of Object.keys(modules)) {
+    if (isIndexFile(path)) continue;
+    byId.set(fileId(path), modules[path]);
+  }
+  const catalog: { id: string; recipe: ValidRecipe }[] = [];
+  for (const entry of indexEntries(index)) {
+    const file = byId.get(entry.id);
+    if (file === undefined) continue;
+    const result = validateRecipe(file, VALIDATION_CONTEXT);
+    if (!result.ok) continue;
+    catalog.push({ id: entry.id, recipe: result.value });
+  }
+  return catalog;
 }
