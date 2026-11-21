@@ -61,7 +61,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 10.1, 10.3, 10.4, 10.5, 10.6; design C3, C4_
 
-- [ ] 2.2 Add the Pattern_Catalog parser, `PATTERN_BYTES_MAX`, and the pattern index
+- [x] 2.2 Add the Pattern_Catalog parser, `PATTERN_BYTES_MAX`, and the pattern index
   - Goal: the ids, Tags, and default of the patterns live in one validated sidecar file.
   - Package: `packages/genie`, plus the data file `templates/patterns/_index.json`.
   - Files: `src/pattern-catalog.ts` (`PATTERN_BYTES_MAX = 3_000`, `PatternEntry`, `PatternCatalog`, `createPatternCatalog` as a Zod strict parse, design C5), `src/index.ts` exports, and `templates/patterns/_index.json` with `version: 1`, `defaultId: "platform-coins"`, and the 11 entries of the C2 table, in that order, with exactly the Tags listed there.
