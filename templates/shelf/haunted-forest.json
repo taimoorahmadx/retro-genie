@@ -428,6 +428,26 @@
           "slot": "coin_snd"
         }
       ]
+    },
+    {
+      "id": "player_hurt_sound",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "kind",
+          "kind": "enemy"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        }
+      ]
     }
   ],
   "winGoals": [

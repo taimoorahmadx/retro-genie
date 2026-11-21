@@ -1255,3 +1255,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** nothing.
 - **Evidence:** `templates/shelf/crypt-crawler.json`, `tests/shelf-health.test.ts`
 - **Judge questions:** Q2, Q4
+
+### Hurt sound fix for haunted-forest and crypt-crawler
+- **Surface:** Kiro IDE · vibe (chat) · Claude Sonnet 5.5
+- **Features:** `[steering]` `[correction]`
+- **Goal:** play `hurt_snd` when a hazard hurts the player in two shelf games.
+- **What happened:** added a `player_hurt_sound` touch rule to both games. crypt-crawler also got a `hurt_sfx` asset (from `sfx.hurt`) and a `hurt_snd` slot. One line added to `template-authoring-guide.md`. haunted-forest canonical JSON is 32,620 bytes (limit 32,768). tests/ 267 passed, genie vitest, tsc and biome clean.
+- **Went wrong / surprised us:** the shelf-health tests had not caught the missing hurt sound, and the crypt-crawler hazards have kind `ghost`, so the requested `kind: enemy` match would never have fired there. Used `ghost` in that game.
+- **Evidence:** `templates/shelf/haunted-forest.json`, `templates/shelf/crypt-crawler.json`
+- **Judge questions:** Q5

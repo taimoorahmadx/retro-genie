@@ -26,6 +26,7 @@ Every shelf game starts from the Asset Library, not from blobs. Pick a hero (16 
 - Must pass schema validation and boot headless for 600 frames (10 seconds) without errors. Once the MCP server exists, use `validate_cartridge`, then `boot_cartridge`, then `render_frame` to look at the result.
 - Playable with the 8 console buttons only. At least one way to win and one way to lose.
 - Original names, art, and music only. Haunted theme, spooky-cute (see `art-style.md` and the haunted voice guide).
+- Games with hazard enemies should include a player-enemy touch rule to play `hurt_snd`. Match the hazard's entity kind (`enemy`, `ghost`, and so on).
 
 ## Fun checklist
 A template that boots can still be boring. Check each one:
