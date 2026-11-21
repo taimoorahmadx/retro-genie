@@ -11,7 +11,7 @@ import {
   type WishDeps,
   type WishOutcome,
 } from "./genie-client";
-import { loadSeedCatalog } from "./seed-catalog";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 // The real matcher stays in place. The spy only records calls, and one test overrides one return.
 vi.mock("@retrogenie/genie", async (importOriginal) => {
@@ -29,7 +29,7 @@ const DONE_LINE = "Wish granted! Take a look.";
 const SPOOKY_PALETTE_LINE = "The colors went spooky. Lovely!";
 const TIMEOUT_MS = 15_000;
 
-const { seeds } = loadSeedCatalog();
+const { seeds } = loadLegacySeeds();
 const catalog = seeds.map((seed) => ({ id: seed.id, recipe: seed.recipe }));
 const seed = seeds.find((entry) => entry.id === "haunted-forest-runner");
 if (!seed) throw new Error("seed haunted-forest-runner is missing");

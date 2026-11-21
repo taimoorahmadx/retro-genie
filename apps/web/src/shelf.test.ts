@@ -2,7 +2,6 @@
 // Spec: cartridge-format, task 1.7. Requirements 4.1 to 4.5, 4.12, 4.13.
 import { type Cartridge, encodeCartridge, makeLineage, toShareText } from "@retrogenie/cartridge";
 import { describe, expect, it } from "vitest";
-import { loadSeedCatalog } from "./seed-catalog";
 import {
   listShelf,
   removeFromShelf,
@@ -11,11 +10,12 @@ import {
   type ShelfStorage,
   saveToShelf,
 } from "./shelf";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const INDEX_KEY = "rg.shelf.index";
 const entryKey = (id: string) => `rg.shelf.${id}`;
 
-const found = loadSeedCatalog().seeds.find((seed) => seed.id === "crypt-crawler");
+const found = loadLegacySeeds().seeds.find((seed) => seed.id === "crypt-crawler");
 if (!found) throw new Error("seed crypt-crawler is missing");
 // Re-bound so the narrowing reaches the function below.
 const baseRecipe = found.recipe;

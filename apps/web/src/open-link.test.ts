@@ -8,14 +8,14 @@ import {
 } from "@retrogenie/cartridge";
 import { describe, expect, it, vi } from "vitest";
 import { failedButtons, type OpenLinkDeps, openLink, previewButtons } from "./open-link";
-import { loadSeedCatalog } from "./seed-catalog";
 import { listShelf, type ShelfStorage, saveToShelf } from "./shelf";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const PATH_AND_SEARCH = "/play?mode=a&x=1";
 const BROKEN_LINE = "This cartridge is broken or too big. Try a new link?";
 const NEWER_LINE = "Update the app to play this cartridge.";
 
-const seed = loadSeedCatalog().seeds.find((entry) => entry.id === "crypt-crawler");
+const seed = loadLegacySeeds().seeds.find((entry) => entry.id === "crypt-crawler");
 if (!seed) throw new Error("seed crypt-crawler is missing");
 
 const encoded = encodeCartridge({ recipe: seed.recipe });

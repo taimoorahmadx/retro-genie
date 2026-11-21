@@ -3,9 +3,9 @@ import { SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it } from "vitest";
 import { applyAvatar, CAPTURE_MAX_SIDE, fitWithin, privacyLine, spriteToRgba } from "./camera-ops";
-import { loadSeedCatalog } from "./seed-catalog";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
-const { seeds } = loadSeedCatalog();
+const { seeds } = loadLegacySeeds();
 const ctx = { catalog: [], limits: SCHEMA_LIMITS, sizeFns: standInSizeFns };
 
 describe("fitWithin", () => {

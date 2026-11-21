@@ -9,11 +9,11 @@ import {
 } from "@retrogenie/cartridge";
 import { describe, expect, it } from "vitest";
 import { QR_TOO_LONG, TOO_BIG_TO_SHARE } from "./cartridge-lines";
-import { loadSeedCatalog } from "./seed-catalog";
 import { buildShareView } from "./share-view";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const BASE = "https://example.com/";
-const { seeds } = loadSeedCatalog();
+const { seeds } = loadLegacySeeds();
 
 function seedCartridge(id: string): Cartridge {
   const seed = seeds.find((entry) => entry.id === id);

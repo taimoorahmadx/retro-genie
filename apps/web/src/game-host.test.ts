@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { createGameHost, FRAME_MS, MAX_STEPS_PER_ADVANCE } from "./game-host";
-import { loadSeedCatalog } from "./seed-catalog";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
-const { seeds, rejected } = loadSeedCatalog();
+const { seeds, rejected } = loadLegacySeeds();
 const recipe = seeds[0]?.recipe;
 
 describe("seed catalog", () => {

@@ -6,7 +6,7 @@ import { SCHEMA_LIMITS } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it, vi } from "vitest";
 import { canSend, handleWish, type WishDeps } from "./genie-client";
-import { loadSeedCatalog } from "./seed-catalog";
+import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const TEXT_LENGTH_MAX = 60;
 
@@ -22,7 +22,7 @@ const CHIPS = [
   { label: "Spooky palette", line: "The colors went spooky. Lovely!", appliesOnSeed: true },
 ] as const;
 
-const { seeds } = loadSeedCatalog();
+const { seeds } = loadLegacySeeds();
 const catalog = seeds.map((seed) => ({ id: seed.id, recipe: seed.recipe }));
 
 // Offline, with a post that must never run: a chip is a preset, so the network is not needed.
