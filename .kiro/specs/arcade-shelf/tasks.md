@@ -213,6 +213,15 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`. Implementer: `spec-implementer`, then the usual checks.
   - _Requirements: 2.1 to 2.6, 3.4, 3.8; design C1_
 
+- [ ] 5.4b Make `pumpkin-patch` flow like an endless arcade, and fix the win banner (follow-up to 5.4)
+  - Goal: the nights feel like speed gears of one continuous run, and the win banner fits every game.
+  - Content, `templates/shelf/pumpkin-patch.json`: (1) remove the `play_sound` `win_snd` action from `go_night_2` to `go_night_5`; the level changes stay, but are silent. (2) `win_patch` stays the only rule with `win_snd`, and its `counter_reached` value on `score` rises from 78 to 300, so night 5 plays on until the player runs out of health in practice (R1.4 still needs a `win`). The score counter max already allows 300. (3) Story lines, each at most 20 characters, in order: "Catch the pumpkins!", "Rotten ones hurt!", "Golden ones are +5!", "Speeding up!", "Max speed! Survive!". Spawners, defs, tiles, and the other rules stay.
+  - Content, `apps/web/src/display.tsx` (one string, approved by the human as an exception to the package rule): the win banner title `You escaped!` becomes `Victory!`.
+  - Tests (test writer): in `tests/pumpkin-patch-art.test.ts` or a new `tests/pumpkin-patch-flow.test.ts`: no `go_night_*` rule has a `play_sound` action; exactly one rule uses `win_snd`, and it is the rule with the `win` action; its `score` value is at least 200; the five story texts (one `show_text` per night rule, as above) are each at most 20 characters; the existing difficulty ramp (strictly decreasing spawner intervals) still holds. No test for the banner string (`apps/web` has no display test); the implementer checks it with a search.
+  - Test writer: `spec-test-writer-simple`. Implementer: `spec-implementer`.
+  - Verification: `npx vitest run` and `tsc -p tsconfig.json` in `tests/` and `apps/web/`; `biome check` on the changed files.
+  - _Requirements: 2.2, 2.3, 3.4, 3.8; design C1_
+
 - [ ] 5.5 Author the `ghost-flap` shelf game
   - Goal: a 5-level flapping game where a ghost flies through tombstone gaps.
   - Content: `flap` controls; 5 levels of 80 × 18; tombstone walls with gaps, candles to collect, bats as hazards.
