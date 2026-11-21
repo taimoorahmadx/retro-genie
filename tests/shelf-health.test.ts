@@ -28,7 +28,7 @@ const SHELF_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "templates
 const FRAMES = 600;
 
 // The Wave 1 ids that must exist. Task 5.7 leaves exactly the six ids of R3.1 here.
-const EXPECTED_SHELF: readonly string[] = ["haunted-forest", "crypt-crawler"];
+const EXPECTED_SHELF: readonly string[] = ["haunted-forest", "crypt-crawler", "pumpkin-patch"];
 
 // One row per expected game: the control style, the level count, and a mechanic probe that
 // asserts with `expect` on the validated recipe (R3.2 to R3.7).
@@ -151,6 +151,60 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
             ),
         );
         expect(ender.length, "an entity_destroyed rule on the clock turns phase off").toBe(1);
+      }
+    },
+  },
+  // R3.4: a catcher with no gravity. Three kinds of pumpkin fall from spawners: good (+1 score),
+  // rotten (-1 health on touch), golden (+5 score). Each night spawns faster than the one before.
+  "pumpkin-patch": {
+    control: "platform",
+    levels: 5,
+    probe: (recipe) => {
+      expect(recipe.world.gravity, "the catcher has no world gravity").toBe(0);
+      // Nights are 20 x 18.
+      for (const level of recipe.levels) {
+        expect([level.width, level.height]).toEqual([20, 18]);
+      }
+
+      // The pumpkin defs are the defs that spawners make.
+      const spawnedIds = new Set(
+        recipe.levels.flatMap((level) => level.spawners.map((spawner) => spawner.def)),
+      );
+      const pumpkins = recipe.entityDefs.filter((def) => spawnedIds.has(def.id));
+      expect(pumpkins.length, "at least three spawned pumpkin defs").toBeGreaterThanOrEqual(3);
+
+      const scoreReward = (amount: number) =>
+        pumpkins.filter(
+          (def) =>
+            def.role === "collectible" &&
+            def.reward !== null &&
+            def.reward.counter === recipe.counters[0]?.id &&
+            def.reward.amount === amount,
+        );
+      expect(scoreReward(1).length, "a good pumpkin gives +1 score").toBeGreaterThan(0);
+      expect(scoreReward(5).length, "a golden pumpkin gives +5 score").toBeGreaterThan(0);
+      expect(
+        pumpkins.filter((def) => def.role === "hazard" && def.damage === 1).length,
+        "a rotten pumpkin is a hazard that costs 1 health",
+      ).toBeGreaterThan(0);
+
+      // The three effects differ: good, golden, and rotten are three different defs.
+      const effects = new Set(
+        pumpkins.map((def) =>
+          JSON.stringify([def.role, def.damage, def.reward?.counter ?? null, def.reward?.amount]),
+        ),
+      );
+      expect(effects.size, "three different pumpkin effects").toBeGreaterThanOrEqual(3);
+
+      // The lowest spawner interval of each night is finite and strictly shorter than the night before.
+      const lowest = recipe.levels.map((level) =>
+        level.spawners.reduce((low, spawner) => Math.min(low, spawner.everyFrames), Infinity),
+      );
+      for (const interval of lowest) expect(Number.isFinite(interval)).toBe(true);
+      for (let n = 1; n < lowest.length; n++) {
+        expect(lowest[n], `night ${n} spawns faster than night ${n - 1}`).toBeLessThan(
+          lowest[n - 1] ?? 0,
+        );
       }
     },
   },
