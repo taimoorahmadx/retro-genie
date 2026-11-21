@@ -28,7 +28,7 @@ const SHELF_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "templates
 const FRAMES = 600;
 
 // The Wave 1 ids that must exist. Task 5.7 leaves exactly the six ids of R3.1 here.
-const EXPECTED_SHELF: readonly string[] = ["haunted-forest"];
+const EXPECTED_SHELF: readonly string[] = ["haunted-forest", "crypt-crawler"];
 
 // One row per expected game: the control style, the level count, and a mechanic probe that
 // asserts with `expect` on the validated recipe (R3.2 to R3.7).
@@ -69,6 +69,88 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
       // R3.2: levels are 96 x 18.
       for (const level of recipe.levels) {
         expect([level.width, level.height]).toEqual([96, 18]);
+      }
+    },
+  },
+  // R3.3: dash, keys and doors through has_item, wandering and seeking ghosts, and a phase potion
+  // whose 300-frame effect is ended by a clock entity (D-107).
+  "crypt-crawler": {
+    control: "four_way",
+    levels: 6,
+    probe: (recipe) => {
+      expect(recipe.player.abilities).toContain("dash");
+      expect(recipe.player.abilities).not.toContain("phase");
+      // Floors are 20 x 18.
+      for (const level of recipe.levels) {
+        expect([level.width, level.height]).toEqual([20, 18]);
+      }
+      const placedAnywhere = (defId: string): boolean =>
+        recipe.levels.some((level) => level.placements.some((p) => p.def === defId));
+
+      // Door probe: a door def is placed, a key def is placed, and a touch rule on the door is
+      // guarded by has_item naming a key def.
+      const keyDefs = recipe.entityDefs.filter((def) => def.kind === "key").map((def) => def.id);
+      const doorDefs = recipe.entityDefs.filter((def) => def.kind === "door").map((def) => def.id);
+      expect(keyDefs.length, "a key def").toBeGreaterThan(0);
+      expect(doorDefs.length, "a door def").toBeGreaterThan(0);
+      expect(keyDefs.some(placedAnywhere), "a key is placed").toBe(true);
+      expect(doorDefs.some(placedAnywhere), "a door is placed").toBe(true);
+      const doorRules = recipe.rules.filter(
+        (rule) =>
+          rule.trigger.type === "touch" &&
+          rule.condition !== null &&
+          rule.condition.type === "has_item" &&
+          keyDefs.includes(rule.condition.item),
+      );
+      expect(doorRules.length, "a touch rule guarded by has_item on a key def").toBeGreaterThan(0);
+
+      // Ghost probe: ghosts wander, and ghosts seek the player.
+      const ghostDefs = recipe.entityDefs.filter((def) => def.kind === "ghost");
+      expect(ghostDefs.length, "a ghost def").toBeGreaterThan(0);
+      expect(ghostDefs.some((def) => def.behaviors.some((b) => b.type === "wander"))).toBe(true);
+      const seekers = ghostDefs.filter((def) =>
+        def.behaviors.some((b) => b.type === "seek" && b.target.match === "player"),
+      );
+      expect(seekers.length, "a ghost def that seeks the player").toBeGreaterThan(0);
+      expect(
+        ghostDefs.some((def) => placedAnywhere(def.id)),
+        "a ghost is placed",
+      ).toBe(true);
+
+      // Potion and clock probe (D-107).
+      const potionRules = recipe.rules.filter(
+        (rule) =>
+          rule.trigger.type === "touch" &&
+          rule.actions.some((a) => a.type === "toggle_ability" && a.ability === "phase" && a.on),
+      );
+      expect(potionRules.length, "a touch rule turns phase on").toBeGreaterThan(0);
+      for (const rule of potionRules) {
+        if (rule.trigger.type !== "touch") continue;
+        const sides = [rule.trigger.a, rule.trigger.b];
+        expect(sides.some((side) => side.match === "player")).toBe(true);
+        const potionIds = sides.flatMap((side) => (side.match === "def" ? [side.def] : []));
+        expect(potionIds.length, "the potion is matched by def").toBe(1);
+        expect(potionIds.some(placedAnywhere), "the potion is placed").toBe(true);
+
+        const spawned = rule.actions.flatMap((a) => (a.type === "spawn" ? [a.def] : []));
+        const clockId = spawned.find((defId) =>
+          recipe.entityDefs.some(
+            (def) =>
+              def.id === defId &&
+              def.behaviors.some((b) => b.type === "lifetime" && b.frames === 300),
+          ),
+        );
+        expect(clockId, "the potion rule spawns a clock def with lifetime 300").toBeDefined();
+        const ender = recipe.rules.filter(
+          (other) =>
+            other.trigger.type === "entity_destroyed" &&
+            other.trigger.who.match === "def" &&
+            other.trigger.who.def === clockId &&
+            other.actions.some(
+              (a) => a.type === "toggle_ability" && a.ability === "phase" && !a.on,
+            ),
+        );
+        expect(ender.length, "an entity_destroyed rule on the clock turns phase off").toBe(1);
       }
     },
   },
