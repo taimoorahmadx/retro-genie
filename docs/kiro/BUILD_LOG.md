@@ -1223,3 +1223,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - 2026-11-21 | clarifier | spec arcade-shelf task 4.5 | model: claude-sonnet-5.5 | question: size-fns-wiring test for findSeed in openLink deps can never pass (regex [^)]* stops at the first paren) | answer: test is wrong; loop regex must capture up to the closing semicolon and the loop must not be vacuous | source: tasks.md 4.5 Tests line, design.md C9 open-link flow | spec gap: none
 ### 2026-11-22 · arcade-shelf 4.5 · Wire the Arcade_Shelf, empty-shelf home, seed links, and seed sharing into apps/web
 - spec arcade-shelf task 4.5: app.tsx (loadPatternCatalog for the genie, defaultPatternRecipe fallback per D-103, findSeed inside windowLinkDeps, seedIdFor for ShareModal, home without a booted game), cartridge-rack.tsx (NOT_PLAYTESTED badge, ARCADE_ASLEEP when no game ships), share-modal.tsx (optional seedIdFor). Test commit e945208, one clarifier-approved test fix b65794a, implementation 254391d, passed on attempt 1. Vitest 323 of 323, tsc and biome clean, web build exit 0. Pipeline note: the implementer ran on Haiku 5.5 as the human decided; no Sonnet escalation was needed.
+
+### #115 · 2026-11-22 · Route arcade-shelf Phase 5 implementation to Sonnet 5.5 (D-97)
+- **Surface:** Kiro IDE · vibe (orchestrator chat) · claude-sonnet-5.5
+- **Features:** [agent] [workflow] [steering] [correction]
+- **Goal:** Switch the implementer from Haiku 5.5 to Sonnet 5.5 for the Phase 5 content tasks (5.1 to 5.7), as D-97 decided.
+- **What happened:** Changed `model` in `.kiro/agents/spec-implementer.md` and the `implement` step `modelId` in `spec-task-tdd-simple.workflow.json` and `spec-task-tdd.workflow.json`. Updated the `log_run` prompts in both workflows so BUILD_LOG and `spec-task-runs.md` record `claude-sonnet-5.5` as the implementation model. Commit 406a72e covers the agent and the simple workflow.
+- **Went wrong / surprised us:** The agent and workflows are shared by all specs, so the change is global, not limited to arcade-shelf. It also overrides the Haiku-implements rule in `model-routing.md`, which was not edited. The property-task workflow was missed in the first pass and found on review.
+- **Evidence:** commit 406a72e, `.kiro/agents/spec-implementer.md`, `.kiro/workflows/spec-task-tdd*.workflow.json`
+- **Judge questions:** Q2, Q4, Q5
