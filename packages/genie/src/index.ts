@@ -19,6 +19,7 @@ export {
   type PatternCatalog,
   type PatternEntry,
 } from "./pattern-catalog";
+export { selectPatterns, wishWords } from "./pattern-select";
 export { matchPreset } from "./preset-matcher";
 export { runGenie } from "./run-genie";
 export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
