@@ -1174,4 +1174,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Zod v4 drops a `__proto__` key when it parses a record, and the hostile-key test caught it. The fix reads the `tiles` and `sprites` maps as entry lists before validation. The test writer also noted that the committed-file comparison in `asset-library.test.ts` ignores `tags` for now, and task 5.1 must revisit it. Our own first log line landed under #112 by mistake, and was removed.
 - **Evidence:** commits 50e3b44 and a835e18; `packages/genie/src/tags.test.ts`, `library-build.test.ts`, `asset-library.test.ts`; `docs/kiro/spec-task-runs.md` row arcade-shelf/2.1
 - **Judge questions:** Q4 (spec-driven: each error code and the byte-stability rule came from design C4 and became a test before code), Q7 (no PBT in this task; the byte-equal and shuffled-order checks are example tests)
-- **spec arcade-shelf task 2.2:** Pattern_Catalog parser (`createPatternCatalog`, `PATTERN_BYTES_MAX` = 3000) and `templates/patterns/_index.json` (11 entries). Test commit d4d3caff, implementation 08602f6. Models: Sonnet 5.5 tests, Haiku 5.5 implementation, 1 attempt, no escalation. Verified: genie vitest 490 of 490, tsc and biome clean.
+
+### #114 · 2026-11-21 · Spec arcade-shelf task 2.2: pattern catalog parser and pattern index
+- **Surface:** Kiro IDE · spec (test-first pipeline) · Sonnet 5.5 tests, Haiku 5.5 implementation
+- **Features:** [spec] [agent]
+- **Goal:** Add the strict Pattern_Catalog parser, `PATTERN_BYTES_MAX` = 3000, and the `templates/patterns/_index.json` sidecar (11 entries, default `platform-coins`).
+- **What happened:** Test commit d4d3caff (`pattern-catalog.test.ts`, 55 example tests). Implementation 08602f6 (`pattern-catalog.ts`, `index.ts`, `_index.json`), passed on attempt 1. Orchestrator checks: genie vitest 490 of 490, tsc exit 0, biome clean on `packages/genie/src` and `templates/patterns`. Biome reformatted the JSON once.
+- **Went wrong / surprised us:** Nothing. The process-control tools were not in the catalogue, so checks ran as background jobs with EXIT markers. The test writer flagged that "strict" was an assumption (unknown keys rejected); the tests follow that reading.
+- **Evidence:** commits d4d3caff, 08602f6, 211dfb8; `docs/kiro/spec-task-runs.md` row arcade-shelf/2.2
+- **Judge questions:** Q4 (spec-driven: the parser rules come from design C5 and are tests before code), Q5 (steering-defined tag vocabulary reused by the catalog)
