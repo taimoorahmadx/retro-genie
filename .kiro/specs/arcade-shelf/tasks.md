@@ -184,7 +184,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.9, 8.4; design C4, C11 (legacy library helper)_
 
-- [ ] 5.2 Author the `haunted-forest` shelf game
+- [x] 5.2 Author the `haunted-forest` shelf game
   - Goal: a 6-level platformer through a haunted forest, where a feather unlocks the double jump.
   - Content: `platform` controls with `jump`; 6 levels of 96 × 18 (design C1); patrolling enemies, coins, an exit area; a feather item whose `touch` rule runs `toggle_ability double_jump on`. Expands the legacy `haunted-forest-runner` without editing it.
   - Tests (test writer): add `haunted-forest` to `EXPECTED_SHELF` and its `WAVE1` row: control `platform`, 6 levels, the feather probe.
