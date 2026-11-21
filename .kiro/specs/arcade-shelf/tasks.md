@@ -29,7 +29,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
 
 ### 1. Records
 
-- [ ] 1.1 Record the decisions, spec map row, deferrals, and the three-layer model in steering and docs
+- [x] 1.1 Record the decisions, spec map row, deferrals, and the three-layer model in steering and docs
   - Goal: the repo documents the three-layer model before any code changes, and every proposed choice is visible to the human.
   - Package: documents only, plus one check file in `tests/`.
   - Files:
