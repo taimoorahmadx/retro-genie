@@ -9,11 +9,14 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
+    "@retrogenie/cartridge": "workspace:*",
     "@retrogenie/console": "workspace:*",
     "@retrogenie/engines": "workspace:*",
+    "@retrogenie/genie": "workspace:*",
     "@retrogenie/schema": "workspace:*"
   },
   "devDependencies": {
+    "@types/node": "26.6.6",
     "fast-check": "4.10.2",
     "tsx": "4.23.15"
   }

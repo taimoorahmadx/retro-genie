@@ -326,16 +326,25 @@ importers:
 
   tests:
     dependencies:
+      '@retrogenie/cartridge':
+        specifier: workspace:*
+        version: link:../packages/cartridge
       '@retrogenie/console':
         specifier: workspace:*
         version: link:../packages/console
       '@retrogenie/engines':
         specifier: workspace:*
         version: link:../packages/engines
+      '@retrogenie/genie':
+        specifier: workspace:*
+        version: link:../packages/genie
       '@retrogenie/schema':
         specifier: workspace:*
         version: link:../packages/schema
     devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
       fast-check:
         specifier: 4.10.2
         version: 4.10.2
