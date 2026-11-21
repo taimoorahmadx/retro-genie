@@ -153,7 +153,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 5.3, 5.4, 6.2, 6.3, 6.4, 6.5; design C9_
 
-- [ ] 4.5 Wire the Arcade_Shelf, the empty-shelf home, seed links, and seed sharing into the app
+- [x] 4.5 Wire the Arcade_Shelf, the empty-shelf home, seed links, and seed sharing into the app
   - Goal: the player sees the Arcade_Shelf (or the empty-shelf line), picks a game, edits it with the genie, opens seed links, and shares unmodified games as seed links.
   - Package: `apps/web`.
   - Target implementer: Sonnet 5.5, not Haiku (D-97, proposed). See the pipeline gap in the scope notes.
