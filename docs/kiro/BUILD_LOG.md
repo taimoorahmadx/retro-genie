@@ -1216,3 +1216,6 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 
 ### 2026-11-22 · arcade-shelf 4.3 · Play-test gate and shelf and pattern catalogs in apps/web
 - spec arcade-shelf task 4.3: playtests.ts (parsePlaytests, shippedIds) and seed-catalog.ts (shipped flag, production filter, loadPatternCatalog) added. Test commit 20dec9d4, one clarifier-approved test fix c035aadf, implementation c462b84, passed on attempt 1. Vitest 227 of 227, tsc and biome clean. Known effect: production rack is empty until shelf games are shipped (task 4.5 and the human play test).
+
+- 2026-11-21 | clarifier | spec arcade-shelf task 4.4 | model: claude-sonnet-5.5 | question: seed-link long-base test (400 a, ~440-char link) expects showQr false but cap is 1,800 | answer: test is wrong; change repeat(400) to a count that makes the whole link exceed QR_MAX_LINK_CHARS (1,800), keep the assertions | source: docs/decisions.md D-90; design.md C9 Share view | spec gap: none
+- 2026-11-21 | clarifier | spec arcade-shelf task 4.4 | model: claude-sonnet-5.5 | question: createSeedMatcher takes ValidRecipe (design C9) but tests at share-view.test.ts lines 164, 191, 202 pass Recipe | answer: needs human | source: design.md C9 Share view (public API shape) | spec gap: decide ValidRecipe vs Recipe for createSeedMatcher input, or whether tests must brand recipes
