@@ -695,4 +695,104 @@ describe("the real Asset_Library in assets/library", () => {
     }
     expect(new Set(ids).size).toBe(ids.length);
   });
+
+  // @retrogenie/genie does not depend on @retrogenie/console and the schema package does not
+  // re-export its LIMITS, so these mirror packages/console/src/limits.ts (and CELL_HOLD and
+  // CELL_REST from audio/types.ts) as literals. The recipe schema checks the same bounds.
+  const SOUND_LIMITS = {
+    pitchMax: 2047,
+    musicRowsMax: 64,
+    rowFramesMax: 60,
+    sfxStepsMax: 32,
+    sfxStepFramesMax: 255,
+    volumeMax: 15,
+    envelopePeriodMax: 15,
+    sweepPeriodMax: 15,
+    sweepDeltaMax: 64,
+    waveSamples: 32,
+    waveLevels: 16,
+  } as const;
+  const CELL_HOLD = -1;
+  const CELL_REST = -2;
+
+  const inInt = (value: unknown, min: number, max: number): boolean =>
+    typeof value === "number" && Number.isInteger(value) && value >= min && value <= max;
+
+  // Returns what is wrong with an instrument, so one failure names the entry and the field.
+  const instrumentProblems = (id: string, raw: unknown): string[] => {
+    const problems: string[] = [];
+    const ins = raw as {
+      volume?: unknown;
+      envelope?: { dir?: unknown; period?: unknown };
+      duty?: unknown;
+      wave?: unknown;
+      noiseMode?: unknown;
+      sweep?: { delta?: unknown; period?: unknown };
+    } | null;
+    if (ins === null || typeof ins !== "object") return [`${id}: instrument is missing`];
+    if (!inInt(ins.volume, 0, SOUND_LIMITS.volumeMax)) problems.push(`${id}: volume ${ins.volume}`);
+    if (![-1, 0, 1].includes(ins.envelope?.dir as number)) problems.push(`${id}: envelope.dir`);
+    if (!inInt(ins.envelope?.period, 0, SOUND_LIMITS.envelopePeriodMax))
+      problems.push(`${id}: envelope.period ${ins.envelope?.period}`);
+    if (!inInt(ins.duty, 0, 3)) problems.push(`${id}: duty ${ins.duty}`);
+    if (!inInt(ins.noiseMode, 0, 1)) problems.push(`${id}: noiseMode ${ins.noiseMode}`);
+    if (!inInt(ins.sweep?.delta, -SOUND_LIMITS.sweepDeltaMax, SOUND_LIMITS.sweepDeltaMax))
+      problems.push(`${id}: sweep.delta ${ins.sweep?.delta}`);
+    if (!inInt(ins.sweep?.period, 0, SOUND_LIMITS.sweepPeriodMax))
+      problems.push(`${id}: sweep.period ${ins.sweep?.period}`);
+    const wave = ins.wave;
+    if (!Array.isArray(wave) || wave.length !== SOUND_LIMITS.waveSamples) {
+      problems.push(`${id}: wave must have ${SOUND_LIMITS.waveSamples} samples`);
+    } else {
+      for (const [i, level] of wave.entries()) {
+        if (!inInt(level, 0, SOUND_LIMITS.waveLevels - 1))
+          problems.push(`${id}: wave[${i}] ${level}`);
+      }
+    }
+    return problems;
+  };
+
+  it("every music and sfx entry in assets/library/sounds passes the recipe asset limits", () => {
+    const problems: string[] = [];
+
+    for (const entry of entriesOf("sounds/music.json")) {
+      const id = String(entry.id);
+      if (!inInt(entry.rows, 1, SOUND_LIMITS.musicRowsMax))
+        problems.push(`${id}: rows ${entry.rows} is not 1 to ${SOUND_LIMITS.musicRowsMax}`);
+      if (!inInt(entry.rowFrames, 1, SOUND_LIMITS.rowFramesMax))
+        problems.push(`${id}: rowFrames ${entry.rowFrames}`);
+      const tracks = entry.tracks as { instrument: unknown; cells: unknown[] }[];
+      if (!Array.isArray(tracks) || tracks.length !== 4) {
+        problems.push(`${id}: needs exactly 4 tracks`);
+        continue;
+      }
+      for (const [t, track] of tracks.entries()) {
+        problems.push(...instrumentProblems(`${id} track ${t}`, track.instrument));
+        for (const [c, cell] of track.cells.entries()) {
+          const ok =
+            cell === CELL_HOLD || cell === CELL_REST || inInt(cell, 0, SOUND_LIMITS.pitchMax);
+          if (!ok) problems.push(`${id} track ${t} cell ${c}: ${cell}`);
+        }
+      }
+    }
+
+    for (const entry of entriesOf("sounds/sfx.json")) {
+      const id = String(entry.id);
+      if (!inInt(entry.channel, 0, 3)) problems.push(`${id}: channel ${entry.channel}`);
+      problems.push(...instrumentProblems(id, entry.instrument));
+      const steps = entry.steps as { pitch: unknown; frames: unknown }[];
+      if (!Array.isArray(steps) || steps.length < 1 || steps.length > SOUND_LIMITS.sfxStepsMax) {
+        problems.push(`${id}: steps must be 1 to ${SOUND_LIMITS.sfxStepsMax}`);
+        continue;
+      }
+      for (const [s, step] of steps.entries()) {
+        const pitchOk = step.pitch === CELL_REST || inInt(step.pitch, 0, SOUND_LIMITS.pitchMax);
+        if (!pitchOk) problems.push(`${id} step ${s}: pitch ${step.pitch}`);
+        if (!inInt(step.frames, 1, SOUND_LIMITS.sfxStepFramesMax))
+          problems.push(`${id} step ${s}: frames ${step.frames}`);
+      }
+    }
+
+    expect(problems).toEqual([]);
+  });
 });
