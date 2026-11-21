@@ -28,7 +28,10 @@ describe("parsePlaytests", () => {
   });
 
   it("skips separator rows with colons and spaces", () => {
-    const text = ["| a | b | c | d | e | f |", "| :--- | :-: | ---: | --- | - | --- |"].join("\n");
+    const text = [
+      "| Template id | b | c | d | e | f |",
+      "| :--- | :-: | ---: | --- | - | --- |",
+    ].join("\n");
     expect(parsePlaytests(text)).toEqual([]);
   });
 
