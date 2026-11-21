@@ -199,7 +199,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.3, 3.8; design C1, D-107_
 
-- [ ] 5.4 Author the `pumpkin-patch` shelf game
+- [-] 5.4 Author the `pumpkin-patch` shelf game
   - Goal: a 5-night pumpkin catcher where the pumpkins fall faster each night.
   - Content: `platform` controls with world gravity 0 (catcher); 5 nights of 20 × 18; good (+1 score), rotten (−1 health), and golden (+5 score) pumpkins from spawners; the lowest spawner `everyFrames` strictly shorter each night. Expands the legacy `falling-pumpkins` without editing it.
   - Tests (test writer): add `pumpkin-patch` to `EXPECTED_SHELF` and its `WAVE1` row: no gravity, 5 levels, three pumpkin defs with different counter or health effects, strictly decreasing spawner intervals.

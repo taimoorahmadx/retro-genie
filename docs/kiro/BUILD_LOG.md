@@ -1273,3 +1273,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The request named a `win_game` action and `button: "A"`. The schema uses `win` and lowercase button names, so those were used. Two other tests (`haunted-forest-reach`, `shelf-art`) hard-coded 6 levels and needed updating too.
 - **Evidence:** `templates/shelf/haunted-forest.json`, `templates/shelf/crypt-crawler.json`, `.kiro/steering/template-authoring-guide.md`; `tests/` all pass, `packages/genie` 566 pass, `tsc` and `biome check .` clean.
 - **Judge questions:** Q5
+
+- spec arcade-shelf task 5.4: pumpkin-patch shelf game authored (5 nights, gravity 0, three pumpkin defs, spawner intervals 70/62/54/48/42). Test writer Sonnet 5.5 (configured), implementer Haiku 5.5 (configured), 1 attempt, no escalation. Golden pumpkin is a coin because only coins carry rewards.
