@@ -66,25 +66,6 @@ HERO_FACE = [
 HERO_A = HERO_HAT + HERO_FACE + [R(4, "32300323"), R(3, "3333003333")]
 HERO_B = HERO_HAT + HERO_FACE + [R(3, "3230000323"), R(2, "333300003333")]
 
-# ---- feather 16x16: long quill, notched vane, shaded on the lower side ------
-FEATHER = [
-    R(15, "3"),
-    R(14, "33"),
-    R(11, "31323"),
-    R(9, "3113223"),
-    R(7, "311132223"),
-    R(5, "311113223"),
-    R(3, "311111323"),
-    R(2, "311111323"),
-    R(4, "31132223"),
-    R(4, "3132223"),
-    R(2, "3113223"),
-    R(2, "31323"),
-    R(3, "33"),
-    R(2, "33"),
-    R(1, "33"),
-    R(0, "33"),
-]
 
 # name -> (role, rows)
 TILES = {}
@@ -111,7 +92,17 @@ add("hero_bl_a", "hero frame A, bottom left", _hero_a["bl"])
 add("hero_br_a", "hero frame A, bottom right", _hero_a["br"])
 add("hero_bl_b", "hero frame B, bottom left", _hero_b["bl"])
 add("hero_br_b", "hero frame B, bottom right", _hero_b["br"])
-add16("feather", "feather item 16x16", FEATHER)
+# ---- feather item, 8x8: a diagonal plume with a vein, barbs on the lower edge and a quill --------
+add("feather_0", "feather item 8x8", [
+    "00003330",
+    "00031113",
+    "00311123",
+    "03112133",
+    "31121330",
+    "32123300",
+    "32330000",
+    "33300000",
+])
 
 # ---- enemies and coins (8x8 sprites) ---------------------------------------
 add("wisp_0", "wisp enemy frame 0", [
@@ -195,6 +186,28 @@ add("can_b", "canopy bottom, hanging leaves (repeat across)", [
     "00200200",
     "00000000",
     "00000000",
+])
+# The bottom row of a canopy over its trunk: the bough runs straight down into trk_l / trk_r, so
+# there is no gap between the leaves and the wood. The last row of each matches row 0 of the trunk.
+add("can_bl", "canopy bottom over the trunk, left half", [
+    "22122212",
+    "21222122",
+    "22222322",
+    "02222222",
+    "02212222",
+    "00221222",
+    "00222122",
+    "00221222",
+])
+add("can_br", "canopy bottom over the trunk, right half", [
+    "22122212",
+    "21222122",
+    "22222322",
+    "22222220",
+    "22212220",
+    "22122220",
+    "22212220",
+    "22122220",
 ])
 add("can_l", "canopy left edge", [
     "00122222",
@@ -280,24 +293,24 @@ add("vine", "hanging vine", [
 ])
 
 # ---- far scenery: shade 1 only, so it recedes -------------------------------
-add("pine_t", "far pine, top (stack pine_b under it)", [
+add("pine_t", "far pine, top (stack pine_b under it): dithered edge, so it reads soft", [
     "00011000",
     "00011000",
     "00111100",
     "00111100",
+    "01011010",
     "01111110",
-    "01111110",
+    "10111101",
     "11111111",
-    "00111100",
 ])
-add("pine_b", "far pine, body (repeat to grow taller)", [
-    "00111100",
+add("pine_b", "far pine, body (repeat to grow taller): dithered edge", [
     "01111110",
     "01111110",
+    "10111101",
     "11111111",
-    "00111100",
-    "00111100",
     "01111110",
+    "01111110",
+    "10111101",
     "11111111",
 ])
 add("hill", "far hill (repeat across, one row above the grass)", [
@@ -324,7 +337,7 @@ add("decor", "ground decor: mushroom on the left, tuft on the right", [
 ])
 
 # ids of the current recipe tiles this art replaces or removes
-REMOVED_IDS = ["f_tree_trunk", "f_leaves", "hero_0", "hero_1", "feather_0"]
+REMOVED_IDS = ["f_tree_trunk", "f_leaves", "hero_0", "hero_1"]
 # ids already in the current recipe (redrawn ones count as replaced, not new)
 CURRENT_IDS = [
     "f_sky", "f_grass_top", "f_dirt", "f_tree_trunk", "f_leaves", "f_log_platform",
@@ -337,7 +350,7 @@ ART_SLOTS = [
         ["hero_tl", "hero_tr", "hero_bl_a", "hero_br_a"],
         ["hero_tl", "hero_tr", "hero_bl_b", "hero_br_b"],
     ]},
-    {"id": "feather_art", "frames": [["feather_tl", "feather_tr", "feather_bl", "feather_br"]]},
+    {"id": "feather_art", "frames": [["feather_0"]]},
 ]
 
 

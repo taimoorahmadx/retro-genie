@@ -28,6 +28,6 @@ python3 tools/art/render_level.py 4          # tools/art/level-4.png, the real r
 python3 tools/art/render_level.py 1 --screen 28   # one 160x144 phone screen from column 28, 3x
 ```
 `build_forest.py` checks its own layout rules (pit width 3-5, no log in the take-off or landing zone of a
-pit, trunks on ground, scenery clear of HUD rows, scenery in rows 2-7). Recipe tile ids for the ground and
+pit, trunks on ground, scenery clear of HUD rows, scenery in rows 2-9). Recipe tile ids for the ground and
 scenery are short (`RENAME` in the script) because every level legend repeats them. The 16 px hero jumps
 about 40 px high and 42 px far, so a pit of 3-5 tiles needs a take-off within about 17-33 px of the edge.

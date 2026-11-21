@@ -48,7 +48,7 @@ SCREEN_A = [
 SPRITES_A = [
     ("hero_a", 40, 112, True),
     ("hero_b", 104, 112, True),
-    ("feather", 72, 56, True),
+    ("feather_0", 72, 64, False),
     ("wisp_0", 76, 120, False),
     ("gloom_0", 128, 120, False),
     ("coin_0", 60, 92, False),
@@ -98,8 +98,6 @@ def draw_screen(rows, sprites):
             if kind[0] == "hero":
                 f = kind[1]
                 parts = [(f"hero_tl", 0, 0), (f"hero_tr", 8, 0), (f"hero_bl_{f}", 0, 8), (f"hero_br_{f}", 8, 8)]
-            else:
-                parts = [(f"feather_{p}", dx, dy) for p, dx, dy in (("tl", 0, 0), ("tr", 8, 0), ("bl", 0, 8), ("br", 8, 8))]
             for tname, dx, dy in parts:
                 art.blit(img, art.TILES[tname][1], x + dx, y + dy, transparent=True)
         else:
@@ -114,9 +112,8 @@ def hero_feather(scale=14):
         for tname, dx, dy in ((f"hero_tl", 0, 0), (f"hero_tr", 8, 0), (f"hero_bl_{f}", 0, 8), (f"hero_br_{f}", 8, 8)):
             art.blit(img, art.TILES[tname][1], x + dx, dy, transparent=True)
         x += 20
-    for tname, dx, dy in (("feather_tl", 0, 0), ("feather_tr", 8, 0), ("feather_bl", 0, 8), ("feather_br", 8, 8)):
-        art.blit(img, art.TILES[tname][1], x + dx, dy, transparent=True)
-    x += 20
+    art.blit(img, art.TILES["feather_0"][1], x, 4, transparent=True)
+    x += 12
     for tname in ("wisp_0", "gloom_0", "coin_0"):
         art.blit(img, art.TILES[tname][1], x, 4, transparent=True)
         x += 10

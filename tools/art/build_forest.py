@@ -21,15 +21,16 @@ CH = {
     ".": "sky", "G": "grs", "#": "dirt", "=": "log", "D": "door",
     "a": "pnt", "b": "pnb", "h": "hl", "m": "dc",
     "F": "cf", "T": "ct", "U": "cb", "l": "cl", "r": "cr",
-    "x": "tkl", "y": "tkr", "p": "rtl", "q": "rtr", "n": "ln", "v": "vn",
+    "A": "cjl", "B": "cjr", "x": "tkl", "y": "tkr", "p": "rtl", "q": "rtr", "n": "ln", "v": "vn",
 }
 SOLID = ["grs", "dirt", "log"]
+PINE_TOP, PINE_GAP = 9, 4
 # The recipe repeats tile ids in every level legend, so they are short there. tiles.json keeps the
 # art kit names; this table maps them (the pixels are copied unchanged).
 RENAME = {
     "f_sky": "sky", "f_grass_top": "grs", "f_dirt": "dirt", "f_log_platform": "log",
     "door_exit": "door", "pine_t": "pnt", "pine_b": "pnb", "hill": "hl", "decor": "dc",
-    "can_f": "cf", "can_t": "ct", "can_b": "cb", "can_l": "cl", "can_r": "cr",
+    "can_bl": "cjl", "can_br": "cjr", "can_f": "cf", "can_t": "ct", "can_b": "cb", "can_l": "cl", "can_r": "cr",
     "trk_l": "tkl", "trk_r": "tkr", "root_l": "rtl", "root_r": "rtr", "lean": "ln", "vine": "vn",
 }
 
@@ -55,6 +56,9 @@ class Level:
                 self.put(x, bottom, "U")
             for y in range(top + 1, bottom):
                 self.put(x, y, "l" if i == 0 else "r" if i == w - 1 else "F")
+        # the canopy's last row at the trunk joins the wood with no gap
+        self.put(tx, bottom, "A")
+        self.put(tx + 1, bottom, "B")
         for y in range(bottom + 1, 15):
             self.put(tx, y, "x")
             self.put(tx + 1, y, "y")
@@ -86,9 +90,12 @@ class Level:
             for hx in range(x, min(W, x + run)):
                 self.put(hx, 15, "h")
             x += run + rng.randint(2, 5)
-        for x, top in s["pines"]:
-            if x not in pits:
-                self.pine(x, top)
+        # far pines are a soft treeline: low (top row 9 or lower), and at least 4 columns apart
+        last = -99
+        for x, top in sorted(s["pines"]):
+            if x not in pits and x - last >= PINE_GAP:
+                self.pine(x, max(top, PINE_TOP))
+                last = x
         for t in s["trees"]:
             self.tree(*t[:4], lean=t[4] if len(t) > 4 else None, vines=t[5] if len(t) > 5 else ())
         # ground decor: mushrooms and tufts, never on a trunk, a hazard or a pit
@@ -102,7 +109,7 @@ class Level:
                 self.put(x, 15, "m")
         for x, y, n in s["logs"]:
             for i in range(n):
-                if self.g[y][x + i] in "xynpqTUFlr":
+                if self.g[y][x + i] in "xynpqTUFlrAB":
                     self.clash.append(f"{s['id']}: log at {x + i},{y} overlaps a tree")
                 self.g[y][x + i] = "="
         for x in range(W):
@@ -139,7 +146,7 @@ LEVELS = [
             (70, 6, 3, 4, 9, [(1, 1)]),
             (87, 5, 3, 4, None, [(3, 2)]),
         ],
-        pines=[(11, 7), (12, 9), (31, 6), (33, 8), (55, 7), (64, 8), (66, 6), (79, 7), (81, 9)],
+        pines=[(11, 7), (12, 9), (31, 6), (33, 8), (55, 7), (59, 7), (64, 8), (66, 6), (79, 7), (81, 9)],
         logs=[(34, 12, 4), (40, 9, 4), (14, 12, 3), (67, 12, 3)],
         coins=[(15, 10), (68, 10), (80, 14), (20, 14), (48, 14)],
         feather=(41, 7),
@@ -156,7 +163,7 @@ LEVELS = [
             (78, 7, 2, 4, 9, [(2, 2)]),
             (88, 5, 4, 3, None, []),
         ],
-        pines=[(3, 8), (13, 9), (28, 6), (29, 8), (46, 7), (47, 9), (61, 6), (71, 8), (72, 6), (92, 8)],
+        pines=[(3, 8), (13, 9), (28, 6), (29, 8), (46, 7), (47, 9), (61, 6), (68, 7), (71, 7), (72, 6), (92, 8)],
         logs=[(11, 12, 4), (30, 12, 3), (54, 12, 4), (56, 9, 3), (82, 12, 3)],
         coins=[(12, 10), (46, 14), (75, 14), (20, 14)],
         hazards=[("wisp", 11), ("wisp", 31), ("wisp", 52), ("wisp", 59), ("wisp", 82)],
@@ -253,8 +260,8 @@ def check(levels, maps):
                 problems.append(f"{lid}: trunk floats at col {x}")
         # no empty top: every 12-column window has scenery in rows 2-7
         for x0 in range(0, W - 11, 4):
-            if not any(rows[y][x] not in ".=" for y in range(2, 8) for x in range(x0, x0 + 12)):
-                problems.append(f"{lid}: empty sky rows 2-7 near col {x0}")
+            if not any(rows[y][x] not in ".=" for y in range(2, 10) for x in range(x0, x0 + 12)):
+                problems.append(f"{lid}: empty sky rows 2-9 near col {x0}")
         # hazards on ground, away from the start, and not under a log's feet
         for d, x in spec["hazards"]:
             if rows[GROUND][x] != "G":
@@ -297,7 +304,7 @@ def build():
     recipe["player"]["size"] = 16
     for d in recipe["entityDefs"]:
         if d["id"] == "feather":
-            d["size"] = 16
+            d["size"] = 8
     levels = []
     for spec, rows in zip(LEVELS, maps):
         used = [c for c in CH if any(c in r for r in rows)]
@@ -312,7 +319,7 @@ def build():
             placements.append({"id": f"c{n['coin']}", "def": "coin", "x": x, "y": y})
         if "feather" in spec:
             fx, fy = spec["feather"]
-            placements.append({"id": "f1", "def": "feather", "x": fx, "y": fy})
+            placements.append({"id": "f1", "def": "feather", "x": fx, "y": fy + 1})  # fy was the top of a 16 px item; 8 px rests one row lower
         levels.append({
             "id": spec["id"], "width": W, "height": H,
             "legend": [{"ch": c, "tile": CH[c]} for c in used],
