@@ -85,7 +85,7 @@ export function Display({
         <div className="lcd-grid" aria-hidden="true" />
         {outcome === 1 && (
           <div className="banner banner-win" role="status">
-            <p className="banner-title">You escaped!</p>
+            <p className="banner-title">Victory!</p>
             <button type="button" className="banner-button" onClick={onRestart}>
               Play Again
             </button>

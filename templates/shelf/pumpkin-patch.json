@@ -360,7 +360,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Catch good pumpkins!"
+          "text": "Catch the pumpkins!"
         }
       ]
     },
@@ -377,7 +377,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Dodge the rotten!"
+          "text": "Rotten ones hurt!"
         }
       ]
     },
@@ -411,7 +411,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Faster and faster!"
+          "text": "Speeding up!"
         }
       ]
     },
@@ -428,7 +428,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Last night. Go go!"
+          "text": "Max speed! Survive!"
         }
       ]
     },
@@ -454,10 +454,6 @@
           "type": "set_flag",
           "flag": "on_night_2",
           "value": true
-        },
-        {
-          "type": "play_sound",
-          "slot": "win_snd"
         },
         {
           "type": "change_level",
@@ -494,10 +490,6 @@
           "value": false
         },
         {
-          "type": "play_sound",
-          "slot": "win_snd"
-        },
-        {
           "type": "change_level",
           "level": "night_3"
         }
@@ -532,10 +524,6 @@
           "value": false
         },
         {
-          "type": "play_sound",
-          "slot": "win_snd"
-        },
-        {
           "type": "change_level",
           "level": "night_4"
         }
@@ -568,10 +556,6 @@
           "type": "set_flag",
           "flag": "on_night_4",
           "value": false
-        },
-        {
-          "type": "play_sound",
-          "slot": "win_snd"
         },
         {
           "type": "change_level",
@@ -653,7 +637,7 @@
       "trigger": {
         "type": "counter_reached",
         "counter": "score",
-        "value": 78
+        "value": 300
       },
       "condition": {
         "type": "flag_is",
