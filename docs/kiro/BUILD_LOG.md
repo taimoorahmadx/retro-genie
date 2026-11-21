@@ -1203,3 +1203,6 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 
 ### 2026-11-21 · arcade-shelf 3.1 · Health kit and shelf health suite
 - spec arcade-shelf task 3.1: tests/health-kit.ts added, seeds.test.ts retired. Test commit 6401a400, implementation adfe2c2f. Vitest 93 of 93, tsc exit 0, biome clean. Attempt 1 stopped for a human decision (pnpm install, @types/node dev dependency), approved and resumed.
+
+### 2026-11-21 · arcade-shelf 3.2 · Pattern recipes and pattern health suite
+- spec arcade-shelf task 3.2: 11 pattern recipes in templates/patterns/, tests/pattern-health.test.ts. Human raised PATTERN_BYTES_MAX from 3,000 to 4,000 (D-99 amended) because power-candy-chase needed its maze walls back. Test commits 13f1bd1 and 5499b44, implementation b774588. Tests 214 of 214, genie 537 of 537, tsc and biome clean.

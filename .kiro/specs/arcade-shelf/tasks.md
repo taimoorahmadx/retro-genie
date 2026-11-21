@@ -103,7 +103,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 2.1, 2.2, 2.3, 2.4, 2.5, 10.9; design C1 (story flags, music, budgets), C10_
 
-- [ ] 3.2 Author the 11 Pattern_Recipes and the pattern health suite
+- [x] 3.2 Author the 11 Pattern_Recipes and the pattern health suite
   - Goal: 11 small, single-screen recipes, one mechanic each, that the genie can switch to and copy from.
   - Package: `templates/patterns/` (data) and `tests/`.
   - Authored by Sonnet 5.5 (D-97); Opus 5.5 only after two Sonnet failures on this task. See the pipeline gap in the scope notes. The test writer writes the tests first.
