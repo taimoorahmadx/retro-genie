@@ -28,7 +28,12 @@ const SHELF_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "templates
 const FRAMES = 600;
 
 // The Wave 1 ids that must exist. Task 5.7 leaves exactly the six ids of R3.1 here.
-const EXPECTED_SHELF: readonly string[] = ["haunted-forest", "crypt-crawler", "pumpkin-patch"];
+const EXPECTED_SHELF: readonly string[] = [
+  "haunted-forest",
+  "crypt-crawler",
+  "pumpkin-patch",
+  "ghost-flap",
+];
 
 // One row per expected game: the control style, the level count, and a mechanic probe that
 // asserts with `expect` on the validated recipe (R3.2 to R3.7).
@@ -205,6 +210,69 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
         expect(lowest[n], `night ${n} spawns faster than night ${n - 1}`).toBeLessThan(
           lowest[n - 1] ?? 0,
         );
+      }
+    },
+  },
+  // R3.5: a flapping ghost. Candles are collectibles, bats are hazards, and every level has
+  // tombstone walls (solid tiles) with a gap the ghost can fly through.
+  "ghost-flap": {
+    control: "flap",
+    levels: 5,
+    probe: (recipe) => {
+      expect(recipe.world.gravity, "flap needs gravity to flap against").toBeGreaterThan(0);
+
+      const candle = recipe.entityDefs.find((def) => def.id.includes("candle"));
+      expect(candle, "a candle def").toBeDefined();
+      expect(candle?.role).toBe("collectible");
+      expect(candle?.reward?.counter).toBe(recipe.counters[0]?.id);
+      expect(candle?.reward?.amount ?? 0).toBeGreaterThan(0);
+
+      const bat = recipe.entityDefs.find((def) => def.id.includes("bat"));
+      expect(bat, "a bat def").toBeDefined();
+      expect(bat?.role).toBe("hazard");
+      expect(bat?.damage ?? 0).toBeGreaterThan(0);
+
+      for (const [n, level] of recipe.levels.entries()) {
+        // R3.5: levels are 80 x 18.
+        expect([level.width, level.height], `level ${n} size`).toEqual([80, 18]);
+
+        const placedDefs = new Set(level.placements.map((placement) => placement.def));
+        expect(
+          candle !== undefined && placedDefs.has(candle.id),
+          `level ${n} places a candle`,
+        ).toBe(true);
+        expect(bat !== undefined && placedDefs.has(bat.id), `level ${n} places a bat`).toBe(true);
+
+        // Tombstone walls are solid tiles. Read each column as solid or open.
+        const solidTiles = new Set(level.solidTiles);
+        const solidGlyphs = new Set(
+          level.legend.filter((entry) => solidTiles.has(entry.tile)).map((entry) => entry.ch),
+        );
+        const rows = level.rows.map((row) => [...row]);
+        const wallColumns: number[] = [];
+        for (let x = 0; x < level.width; x++) {
+          const column = rows.map((row) => solidGlyphs.has(row[x] ?? ""));
+          if (!column.some(Boolean)) continue;
+          wallColumns.push(x);
+          // A column holding tombstone tiles must leave a gap of at least 2 open rows in a row,
+          // so the ghost (8 px, one tile) can pass; a sealed column makes the level unwinnable.
+          let run = 0;
+          let longest = 0;
+          for (const solid of column) {
+            run = solid ? 0 : run + 1;
+            longest = Math.max(longest, run);
+          }
+          expect(
+            longest,
+            `level ${n} column ${x}: a gap of 2 or more open rows`,
+          ).toBeGreaterThanOrEqual(2);
+        }
+        expect(wallColumns.length, `level ${n} has tombstone walls`).toBeGreaterThan(0);
+        // At least one wall column is a real wall: it has solid tiles and an open gap too.
+        expect(
+          wallColumns.some((x) => rows.some((row) => !solidGlyphs.has(row[x] ?? ""))),
+          `level ${n} has a wall with a gap`,
+        ).toBe(true);
       }
     },
   },
