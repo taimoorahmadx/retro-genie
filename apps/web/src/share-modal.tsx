@@ -11,10 +11,12 @@ import { buildShareView } from "./share-view";
 interface ShareModalProps {
   readonly open: boolean;
   readonly recipe: ValidRecipe;
+  // Shipped games share as seed links. Absent means every game shares as a full #c= link.
+  readonly seedIdFor?: (recipe: ValidRecipe) => string | null;
   readonly onClose: () => void;
 }
 
-export function ShareModal({ open, recipe, onClose }: ShareModalProps) {
+export function ShareModal({ open, recipe, seedIdFor, onClose }: ShareModalProps) {
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [note, setNote] = useState<"copied" | "failed" | null>(null);
   const [qrFailed, setQrFailed] = useState(false);
@@ -22,8 +24,9 @@ export function ShareModal({ open, recipe, onClose }: ShareModalProps) {
 
   // The link is built each time the sheet opens, from the address the player is on.
   const view = useMemo(
-    () => (open ? buildShareView({ recipe }, window.location.href) : null),
-    [open, recipe],
+    () =>
+      open ? buildShareView({ recipe }, window.location.href, seedIdFor?.(recipe) ?? null) : null,
+    [open, recipe, seedIdFor],
   );
 
   useEffect(() => {

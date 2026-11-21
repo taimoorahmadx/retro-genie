@@ -5,6 +5,7 @@ import type { Cartridge } from "@retrogenie/cartridge";
 import { DEFAULT_PALETTE_ID, PALETTES, toRgba } from "@retrogenie/console";
 import type { ValidRecipe } from "@retrogenie/schema";
 import { useEffect, useRef, useState } from "react";
+import { ARCADE_ASLEEP, NOT_PLAYTESTED } from "./cartridge-lines";
 import { createGameHost, FRAME_MS } from "./game-host";
 import { GenieMascot, PixelIcon, PixelWordmark, SparklesIcon } from "./pixel-icon";
 import type { Seed } from "./seed-catalog";
@@ -187,19 +188,24 @@ export function CartridgeRack({
           Starter Pack
           <span className="section-count">({seeds.length})</span>
         </h2>
-        <ul className="grid">
-          {seeds.map((seed, i) => (
-            <li key={seed.id} className="tile-wrap">
-              <Tile
-                recipe={seed.recipe}
-                title={seed.title}
-                badge="Starter"
-                no={i + 1}
-                onPlay={() => onPlaySeed(seed)}
-              />
-            </li>
-          ))}
-        </ul>
+        {seeds.length === 0 ? (
+          <p className="wishes-empty">{ARCADE_ASLEEP}</p>
+        ) : (
+          <ul className="grid">
+            {seeds.map((seed, i) => (
+              // Unshipped games only show in development builds (D-102).
+              <li key={seed.id} className="tile-wrap">
+                <Tile
+                  recipe={seed.recipe}
+                  title={seed.title}
+                  badge={seed.shipped ? "Starter" : NOT_PLAYTESTED}
+                  no={i + 1}
+                  onPlay={() => onPlaySeed(seed)}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
       </section>
     </div>
   );

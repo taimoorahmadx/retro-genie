@@ -2,6 +2,7 @@ import { type Cartridge, cartridgeSizeFns, decodeCartridge } from "@retrogenie/c
 import { buttonForKeyCode } from "@retrogenie/console";
 import { type EditContext, SCHEMA_LIMITS, type ValidRecipe } from "@retrogenie/schema";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import patternIndex from "../../../templates/patterns/_index.json";
 import { createAudioSynth } from "./audio-synth";
 import { CameraModal } from "./camera-modal";
 import { CartridgeRack } from "./cartridge-rack";
@@ -15,8 +16,9 @@ import { LinkSheet } from "./link-sheet";
 import { createLocalStorageShelf } from "./local-storage-shelf";
 import { type OpenLinkDeps, openLink } from "./open-link";
 import { PixelIcon } from "./pixel-icon";
-import { loadSeedCatalog, type Seed } from "./seed-catalog";
+import { loadPatternCatalog, loadSeedCatalog, type Seed } from "./seed-catalog";
 import { ShareModal } from "./share-modal";
+import { createSeedMatcher } from "./share-view";
 import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
 
 // Console skins, in the order the palette button cycles through them. Each one is a block of CSS
@@ -38,11 +40,18 @@ const catalog = loadSeedCatalog();
 // The shelf reads localStorage only when a call runs, so a blocked store fails inside the shelf's try/catch.
 const shelfStorage = createLocalStorageShelf();
 
+// Built once from the shipped games. A Map lookup means no key such as "__proto__" can match.
+const shippedSeeds = catalog.seeds.filter((s) => s.shipped);
+const shippedRecipes = new Map(shippedSeeds.map((s) => [s.id, s.recipe] as const));
+const findSeed = (shelfId: string): ValidRecipe | null => shippedRecipes.get(shelfId) ?? null;
+const seedIdFor = createSeedMatcher(shippedSeeds);
+
 const windowLinkDeps = (): OpenLinkDeps => ({
   hash: window.location.hash,
   pathAndSearch: window.location.pathname + window.location.search,
   decode: decodeCartridge,
   replaceUrl: (url) => window.history.replaceState(window.history.state, "", url),
+  findSeed,
 });
 // Runs once at import, so React Strict Mode cannot read the fragment twice.
 const initialLink = openLink(windowLinkDeps());
@@ -52,10 +61,20 @@ const initialLink = openLink(windowLinkDeps());
 const CAMERA_ENABLED = false;
 // Shared by the genie and the camera, so both apply edits under the same limits.
 const editCtx: EditContext = {
-  catalog: catalog.seeds.map((s) => ({ id: s.id, recipe: s.recipe })),
+  catalog: loadPatternCatalog(),
   limits: SCHEMA_LIMITS,
   sizeFns: cartridgeSizeFns,
 };
+// The genie's default pattern (D-103). Shown to no one and never booted as a game. It stands in
+// for the drawer when no game is picked, so the drawer always has a recipe to read.
+function defaultPatternOf(catalog: EditContext["catalog"]): ValidRecipe {
+  const found = catalog.find((p) => p.id === patternIndex.defaultId);
+  if (found === undefined) {
+    throw new Error("templates/patterns has no valid default pattern. Check _index.json.");
+  }
+  return found.recipe;
+}
+const defaultPatternRecipe = defaultPatternOf(editCtx.catalog);
 // One runner for the page, so its pending flag covers every tap. The genie route is the only
 // network call the drawer makes.
 const wishRunner = createWishRunner({
@@ -82,7 +101,8 @@ export function App() {
   // Home is the cartridge rack. Play is the handheld.
   const [view, setView] = useState<"home" | "play">("home");
   const [composing, setComposing] = useState(false);
-  const [seedId, setSeedId] = useState(catalog.seeds[0]?.id ?? "");
+  // Empty until the player picks a game, so home runs with no booted game.
+  const [seedId, setSeedId] = useState("");
   // Picking the same game again restarts it.
   const [round, setRound] = useState(0);
   // The recipe after genie wishes. Null means the picked seed as it ships.
@@ -273,7 +293,9 @@ export function App() {
     );
   }
 
-  if (!activeRecipe || !host) {
+  // Only the play view needs a booted game. Home shows the rack even when nothing is booted.
+  const booted = activeRecipe !== null && host !== null ? { recipe: activeRecipe, host } : null;
+  if (view === "play" && booted === null) {
     return <p className="empty">The cartridges are asleep. Try again soon.</p>;
   }
 
@@ -353,14 +375,14 @@ export function App() {
           onCreate={openCompose}
           onCycleSkin={cycleTheme}
         />
-      ) : (
+      ) : booted === null ? null : (
         <>
           <Display
-            host={host}
+            host={booted.host}
             input={input}
             synth={synth}
-            paletteId={activeRecipe.skin.palette}
-            title={activeRecipe.title}
+            paletteId={booted.recipe.skin.palette}
+            title={booted.recipe.title}
             paused={paused || sheetOpen}
             onResume={() => setPaused(false)}
             onRestart={() => setRound((r) => r + 1)}
@@ -371,13 +393,18 @@ export function App() {
       )}
       <GenieDrawer
         open={drawerOpen}
-        recipe={activeRecipe}
+        recipe={activeRecipe ?? defaultPatternRecipe}
         mode={composing ? "compose" : "edit"}
         runner={wishRunner}
         onApply={applyWish}
         onClose={closeDrawer}
       />
-      <ShareModal open={shareOpen} recipe={activeRecipe} onClose={() => setShareOpen(false)} />
+      <ShareModal
+        open={shareOpen}
+        recipe={activeRecipe ?? defaultPatternRecipe}
+        seedIdFor={seedIdFor}
+        onClose={() => setShareOpen(false)}
+      />
       <LinkSheet
         state={incoming}
         storage={shelfStorage}
@@ -387,7 +414,7 @@ export function App() {
       {CAMERA_ENABLED ? (
         <CameraModal
           open={cameraOpen}
-          recipe={activeRecipe}
+          recipe={activeRecipe ?? defaultPatternRecipe}
           ctx={editCtx}
           onApply={(next) => setWorking(next)}
           onClose={closeCamera}
