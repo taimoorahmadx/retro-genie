@@ -280,6 +280,36 @@ if (shelfFiles.length > 0) {
       }
     });
 
+    it("a game with hazard entities plays hurt_snd when the player touches a hazard", () => {
+      const hazards = recipe.entityDefs.filter((def) => def.role === "hazard");
+      if (hazards.length === 0) return;
+      expect(
+        recipe.audioSlots.some((slot) => slot.id === "hurt_snd"),
+        `${file}: audio slot hurt_snd`,
+      ).toBe(true);
+      // One touch rule may cover every hazard through its kind, or one rule per def.
+      const hurtRules = recipe.rules.filter(
+        (rule) =>
+          rule.trigger.type === "touch" &&
+          rule.trigger.a.match === "player" &&
+          rule.actions.some((action) => action.type === "play_sound" && action.slot === "hurt_snd"),
+      );
+      for (const hazard of hazards) {
+        const covered = hurtRules.some((rule) => {
+          if (rule.trigger.type !== "touch") return false;
+          const b = rule.trigger.b;
+          return (
+            (b.match === "kind" && b.kind === hazard.kind) ||
+            (b.match === "def" && b.def === hazard.id)
+          );
+        });
+        expect(
+          covered,
+          `${file}: no player touch rule plays hurt_snd for hazard ${hazard.id}`,
+        ).toBe(true);
+      }
+    });
+
     for (const log of INPUT_LOGS) {
       it(`R1.2: every level runs ${FRAMES} frames under "${log.name}" without a throw`, () => {
         for (let n = 0; n < recipe.levels.length; n++) {
