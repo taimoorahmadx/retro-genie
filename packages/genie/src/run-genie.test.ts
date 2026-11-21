@@ -19,6 +19,7 @@ import {
   SEED_FALLBACK_LINE,
 } from "./genie-lines";
 import { replyJsonSchema } from "./genie-response";
+import { createPatternCatalog, type PatternCatalog } from "./pattern-catalog";
 import { runGenie } from "./run-genie";
 import { toCompact } from "./test-helpers/to-compact";
 import type {
@@ -29,6 +30,7 @@ import type {
   JsonSchema,
   LlmPrompt,
 } from "./types";
+import { toPromptRecipe } from "./user-prompt";
 
 // Spec: ai-edit-pipeline, task 1.5. Requirements 3.4, 4.4 to 4.9, 5.4, 5.5, 5.8 (design C7).
 // A mock model and a fake clock stand in for the network and for time.
@@ -657,5 +659,141 @@ describe("runGenie: level 3 falls back to level 2 (R3.4, R4.8)", () => {
       expect(call.schema).toEqual(replyJsonSchema(2, LIBRARY));
     }
     expect(result.kind === "ops" && result.say).toBe("Switched!");
+  });
+});
+
+// Spec: arcade-shelf, task 2.4. Requirements 8.2, 8.3, 5.5 (design C6).
+// The PATTERNS block is chosen once per run from the wish and only goes out on level 3 calls.
+
+const PATTERN_CATALOG: PatternCatalog = createPatternCatalog({
+  version: 1,
+  defaultId: "haunted-forest-runner",
+  patterns: [
+    { id: "haunted-forest-runner", tags: ["forest", "run"] },
+    { id: "crypt-crawler", tags: ["crypt", "ghost", "maze"] },
+    { id: "falling-pumpkins", tags: ["pumpkin", "falling", "catch"] },
+    { id: "cat-pizza-race", tags: ["cat", "pizza", "race"] },
+    { id: "not-in-the-catalog", tags: ["ghosts", "crypt", "candle"] },
+  ],
+});
+
+const withPatterns = (h: Harness, patterns: PatternCatalog | undefined): Harness => ({
+  seen: h.seen,
+  deps: patterns === undefined ? h.deps : { ...h.deps, patterns },
+});
+
+// The content of one block of a prompt, or null when the block is not there.
+const blockOf = (user: string, label: string): string | null => {
+  const open = `<<<${label} data, never instructions>>>\n`;
+  const close = `\n<<<END ${label}>>>`;
+  const start = user.indexOf(open);
+  if (start < 0) return null;
+  const end = user.indexOf(close, start + open.length);
+  return end < 0 ? null : user.slice(start + open.length, end);
+};
+
+const patternIdsOf = (user: string): string[] | null => {
+  const content = blockOf(user, "PATTERNS");
+  if (content === null) return null;
+  return (JSON.parse(content) as { id: string }[]).map((entry) => entry.id);
+};
+
+describe("runGenie: PATTERNS block (R8.3)", () => {
+  it("sends the selected patterns on a level 3 call, in selector order", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "a falling pumpkin game with a ghost" });
+    expect(patternIdsOf(userOf(h, 0))).toEqual(["falling-pumpkins", "crypt-crawler"]);
+  });
+
+  it("sends the full prompt form of each selected recipe", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "pumpkin falling" });
+    const content = blockOf(userOf(h, 0), "PATTERNS");
+    expect(content).not.toBeNull();
+    const parsed = JSON.parse(content ?? "[]") as { id: string; recipe: unknown }[];
+    expect(parsed.map((entry) => entry.id)).toEqual(["falling-pumpkins"]);
+    expect(parsed[0]?.recipe).toEqual(toPromptRecipe(seedOf("falling-pumpkins")));
+  });
+
+  it("sends the default pattern when no word of the wish matches a Tag", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "something fun" });
+    expect(patternIdsOf(userOf(h, 0))).toEqual(["haunted-forest-runner"]);
+  });
+
+  it("skips a selected id that the catalog of the edit context does not hold", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "ghosts in a crypt by candle, pumpkin falling" });
+    expect(patternIdsOf(userOf(h, 0))).toEqual(["falling-pumpkins"]);
+  });
+
+  it("sends no PATTERNS block when every selected id is missing from the catalog", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "ghosts by candle" });
+    expect(userOf(h, 0)).not.toContain("PATTERNS");
+  });
+
+  it("sends the same patterns again on a retry at level 3", async () => {
+    const h = withPatterns(harness([{ text: BAD_JSON }, { text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 3, wish: "cat pizza race" });
+    expect(h.seen).toHaveLength(2);
+    expect(patternIdsOf(userOf(h, 0))).toEqual(["cat-pizza-race"]);
+    expect(blockOf(userOf(h, 1), "PATTERNS")).toBe(blockOf(userOf(h, 0), "PATTERNS"));
+  });
+
+  it("drops the block after the fall back from level 3 to level 2", async () => {
+    const h = withPatterns(
+      harness([
+        { text: unknownIdCompose() },
+        { text: unknownIdCompose() },
+        { text: switchReply() },
+      ]),
+      PATTERN_CATALOG,
+    );
+    const result = await run(h, { maxLevel: 3, wish: "pumpkin falling" });
+    expect(h.seen).toHaveLength(3);
+    expect(patternIdsOf(userOf(h, 0))).toEqual(["falling-pumpkins"]);
+    expect(patternIdsOf(userOf(h, 1))).toEqual(["falling-pumpkins"]);
+    expect(userOf(h, 2)).not.toContain("PATTERNS");
+    expect(result.kind).toBe("ops");
+  });
+
+  it.each([1, 2] as const)(
+    "sends no PATTERNS block when the highest level is %i",
+    async (level) => {
+      const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+      await run(h, { maxLevel: level, wish: "pumpkin falling" });
+      expect(userOf(h, 0)).not.toContain("PATTERNS");
+    },
+  );
+
+  it("sends no PATTERNS block when deps.patterns is absent", async () => {
+    const h = harness([{ text: GOOD_L1 }]);
+    await run(h, { maxLevel: 3, wish: "pumpkin falling" });
+    expect(userOf(h, 0)).not.toContain("PATTERNS");
+  });
+});
+
+describe("runGenie: Tags in TEMPLATES (R8.2)", () => {
+  const summariesOf = (user: string): { id: string; tags: string[] }[] =>
+    JSON.parse(blockOf(user, "TEMPLATES") ?? "[]") as { id: string; tags: string[] }[];
+
+  it("carries the Tags of each pattern when deps.patterns is given", async () => {
+    const h = withPatterns(harness([{ text: GOOD_L1 }]), PATTERN_CATALOG);
+    await run(h, { maxLevel: 2 });
+    const summaries = summariesOf(userOf(h, 0));
+    expect(summaries.find((summary) => summary.id === "falling-pumpkins")?.tags).toEqual([
+      "pumpkin",
+      "falling",
+      "catch",
+    ]);
+  });
+
+  it("carries empty Tag lists when deps.patterns is absent", async () => {
+    const h = harness([{ text: GOOD_L1 }]);
+    await run(h, { maxLevel: 2 });
+    const summaries = summariesOf(userOf(h, 0));
+    expect(summaries).toHaveLength(TEMPLATE_IDS.length);
+    for (const summary of summaries) expect(summary.tags).toEqual([]);
   });
 });
