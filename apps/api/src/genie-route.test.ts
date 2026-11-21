@@ -699,9 +699,18 @@ describe("production wiring uses the Pattern_Catalog (R8.1, R8.4, R5.5)", () => 
   it("a switch_template op to a pattern id is accepted", async () => {
     const run = await runProduction([switchTemplateReply("feather-double-jump")], "a feather", 2);
     expect(run.response.status).toBe(200);
-    const body = (await run.response.json()) as { level: number; ops: unknown[] };
+    const body = (await run.response.json()) as {
+      level: number;
+      ops: { type: string; path?: string[] }[];
+    };
     expect(body.level).toBe(2);
-    expect(body.ops).toEqual([{ type: "switch_template", templateId: "feather-double-jump" }]);
+    expect(body.ops[0]).toEqual({ type: "switch_template", templateId: "feather-double-jump" });
+    // 1 switch_template + the 2 carry-over ops (title, label style)
+    expect(body.ops).toHaveLength(3);
+    expect(body.ops[1]?.type).toBe("set");
+    expect(body.ops[1]?.path).toEqual(["title"]);
+    expect(body.ops[2]?.type).toBe("set");
+    expect(body.ops[2]?.path).toEqual(["skin", "labelStyle"]);
     expect(run.prompts).toHaveLength(1);
   });
 
