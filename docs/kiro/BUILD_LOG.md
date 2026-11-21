@@ -1192,3 +1192,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first implementer call declined, saying it could not run tasks from this chat, and reported the marker as [-]. A retry with the same spec passed on attempt 1. The test writer also added a third property (each returned id shares a Tag with the wish when any entry does), which goes beyond the AS-P1 statement; it is kept as an extra check.
 - **Evidence:** commits 10851636, 1fe2343; docs/kiro/spec-task-runs.md row arcade-shelf/2.3
 - **Judge questions:** Q4, Q7
+
+### Spec arcade-shelf task 2.4 · 2026-11-21 · Tags in TEMPLATES and the level 3 PATTERNS block
+- **Features:** [spec] [agent]
+- **Goal:** Put Pattern Tags in the genie TEMPLATES block and add the level 3 PATTERNS block of the selected patterns.
+- **What happened:** Test commit 99ad9a7f adds tests in user-prompt.test.ts and run-genie.test.ts. Implementation 71115ed adds GenieDeps.patterns, UserPromptInput.patterns and examples, and selectPatterns in runGenie for askedMax 3 only. Genie vitest 537 of 537, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** The first implementer call returned without running, saying it had no sub-agent access. The retry with the same inputs passed on attempt 1. The test writer changed one existing assertion (the BLOCK_LABELS equality now lists five labels), because C6 adds the PATTERNS label; the spec's "existing assertions do not change" line conflicts with that. Flagged for human review.
+- **Evidence:** commits 99ad9a7f, 71115ed; docs/kiro/spec-task-runs.md row arcade-shelf/2.4
+- **Judge questions:** Q4, Q7

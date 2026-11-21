@@ -31,6 +31,25 @@
         "chatSessionId": "sess_0b24c5b1-7f11-4681-837e-f78f5fa5ab67",
         "timestamp": 1795239821821
       }
+    ],
+    "2.3 Build `selectPatterns` and write property test AS-P1": [
+      {
+        "executionId": "eeb76830-0e38-466b-916d-5d45e8e8aefe",
+        "chatSessionId": "sess_fcae0368-29ec-4170-adc6-1ead31c89ae7",
+        "timestamp": 1795240241267
+      }
+    ],
+    "2.4 Put Tags in `TEMPLATES` and add the level 3 `PATTERNS` block": [
+      {
+        "executionId": "14b0ca46-77e9-4cac-8c99-43eb28479e63",
+        "chatSessionId": "sess_23233b4f-e72e-41d6-b034-cf2000d14f80",
+        "timestamp": 1795240983068
+      },
+      {
+        "executionId": "14b0ca46-77e9-4cac-8c99-43eb28479e63",
+        "chatSessionId": "sess_23233b4f-e72e-41d6-b034-cf2000d14f80",
+        "timestamp": 1795241501657
+      }
     ]
   }
 }

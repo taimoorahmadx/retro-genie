@@ -82,7 +82,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer` (names `AS-P1`).
   - _Requirements: 9.1, 9.2, 9.3, 9.4; design C5, "Correctness Properties" Property 1_
 
-- [ ] 2.4 Put Tags in `TEMPLATES` and add the level 3 `PATTERNS` block
+- [x] 2.4 Put Tags in `TEMPLATES` and add the level 3 `PATTERNS` block
   - Goal: the genie sees each pattern's Tags, and at level 3 it gets the one or two selected patterns as full JSON data.
   - Package: `packages/genie`.
   - Files: `src/types.ts` (optional `GenieDeps.patterns`), `src/user-prompt.ts` (`BLOCK_LABELS.patterns = "PATTERNS"`, optional `UserPromptInput.patterns` and `examples`, `tags` right after `id` in each summary, the block order of C6), `src/run-genie.ts` (`selectPatterns` once per run before the call loop; ids missing from `ctx.catalog` are skipped; the block only on calls where `askedMax === 3`, so it disappears after the level 3 to level 2 fallback; content is compact `JSON.stringify` passed through `delimit`), `src/index.ts`.
