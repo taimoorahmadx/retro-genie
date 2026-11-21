@@ -50,6 +50,96 @@ describe("size-fns wiring: production files of apps/web/src", () => {
   });
 });
 
+// Spec: arcade-shelf, task 4.5. Requirements 4.1, 4.2, 5.1, 5.2, 5.3, 5.4, 6.2, 6.5, 7.6; design C7, C8, C9.
+// The rest of the wiring is the manual checklist of task 6.1.
+describe("arcade shelf wiring: production files of apps/web/src", () => {
+  const code = (name: string): string => {
+    const entry = production.find(([path]) => path === name);
+    return stripComments(entry?.[1] ?? "");
+  };
+  const app = code("./app.tsx");
+
+  // The JSX element that starts at `<Tag` and ends at the first `/>` after it.
+  const element = (text: string, tag: string): string => {
+    const start = text.indexOf(`<${tag}`);
+    if (start < 0) return "";
+    const end = text.indexOf("/>", start);
+    return end < 0 ? text.slice(start) : text.slice(start, end + 2);
+  };
+
+  it("only app.tsx and seed-catalog.ts mention loadPatternCatalog (R4.1, R7.6)", () => {
+    const offenders = production
+      .filter(([path]) => path !== "./app.tsx" && path !== "./seed-catalog.ts")
+      .filter(([, text]) => /loadPatternCatalog/.test(stripComments(text)))
+      .map(([path]) => path);
+    expect(offenders).toEqual([]);
+  });
+
+  it("app.tsx feeds the pattern catalog to the edit context only (R7.6)", () => {
+    expect(app).toMatch(/catalog\s*:\s*[\w.]*loadPatternCatalog\(\)/);
+    expect(app.match(/loadPatternCatalog/g)?.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("the rack gets only the shipped seeds and no pattern (R4.1, R7.6)", () => {
+    const rack = element(app, "CartridgeRack");
+    expect(rack).not.toBe("");
+    expect(rack).toMatch(/seeds=\{catalog\.seeds\}/);
+    expect(rack).not.toMatch(/pattern/i);
+  });
+
+  it("no rack, shelf, or picker file names a pattern (R7.6)", () => {
+    for (const file of ["./cartridge-rack.tsx", "./shelf-panel.tsx", "./link-sheet.tsx"]) {
+      expect(code(file)).not.toMatch(/pattern/i);
+    }
+  });
+
+  it("the genie drawer falls back to the default pattern recipe (D-103)", () => {
+    expect(element(app, "GenieDrawer")).toMatch(/activeRecipe\s*\?\?\s*defaultPatternRecipe/);
+  });
+
+  it("the asleep line only guards the play view (R4.2, C8)", () => {
+    const at = app.indexOf("asleep");
+    expect(at).toBeGreaterThan(-1);
+    const guardStart = app.lastIndexOf("if (", at);
+    expect(guardStart).toBeGreaterThan(-1);
+    expect(app.slice(guardStart, at)).toMatch(/view/);
+  });
+
+  it("app.tsx passes findSeed to openLink through the link deps (R6.2, R6.5)", () => {
+    const depsAt = app.indexOf("windowLinkDeps =");
+    const firstCall = app.indexOf("openLink(windowLinkDeps");
+    expect(depsAt).toBeGreaterThan(-1);
+    expect(firstCall).toBeGreaterThan(depsAt);
+    expect(app.slice(depsAt, firstCall)).toMatch(/findSeed/);
+    for (const call of app.matchAll(/openLink\(([^)]*)\)/g)) {
+      expect(call[1]).toMatch(/windowLinkDeps\(\)/);
+    }
+  });
+
+  it("app.tsx builds findSeed and seedIdFor once, outside the component (C9)", () => {
+    const componentAt = app.search(/function\s+App\b|const\s+App\b/);
+    expect(componentAt).toBeGreaterThan(-1);
+    const before = app.slice(0, componentAt);
+    expect(before).toMatch(/findSeed/);
+    expect(before).toMatch(/seedIdFor/);
+  });
+
+  it("the share modal gets seedIdFor from app.tsx and uses it (R5.1, R5.2, R5.4)", () => {
+    expect(element(app, "ShareModal")).toMatch(/seedIdFor/);
+    const modal = code("./share-modal.tsx");
+    expect(modal).toMatch(/seedIdFor\??:/);
+    expect(modal).toMatch(/buildShareView/);
+  });
+
+  it("the rack shows the not-play-tested badge and the asleep line (R4.2, R5.3)", () => {
+    const rack = code("./cartridge-rack.tsx");
+    expect(rack).toMatch(/NOT_PLAYTESTED/);
+    expect(rack).toMatch(/\.shipped/);
+    expect(rack).toMatch(/ARCADE_ASLEEP/);
+    expect(rack).toMatch(/seeds\.length/);
+  });
+});
+
 // Pixel value of a declaration like `min-height: 44px` inside a CSS block, or null.
 function pxOf(block: string, property: string): number | null {
   const match = new RegExp(`(?:^|[;\\s])${property}\\s*:\\s*(\\d+(?:\\.\\d+)?)px`).exec(block);
