@@ -1183,3 +1183,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Nothing. The process-control tools were not in the catalogue, so checks ran as background jobs with EXIT markers. The test writer flagged that "strict" was an assumption (unknown keys rejected); the tests follow that reading.
 - **Evidence:** commits d4d3caff, 08602f6, 211dfb8; `docs/kiro/spec-task-runs.md` row arcade-shelf/2.2
 - **Judge questions:** Q4 (spec-driven: the parser rules come from design C5 and are tests before code), Q5 (steering-defined tag vocabulary reused by the catalog)
+
+### #NNN · 2026-11-22 · Arcade Shelf task 2.3: pattern selection and AS-P1
+- **Surface:** Kiro IDE · session type (button task chat, agents spec-test-writer, spec-implementer) · model configured, unverified
+- **Features:** [spec] [pbt] [agent]
+- **Goal:** Build wishWords and selectPatterns in packages/genie, with property AS-P1 written first.
+- **What happened:** Test commit 10851636 adds AS-P1 (200 runs per property) and example tests. Implementation 1fe2343 adds pattern-select.ts. Genie vitest 513 of 513, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** The first implementer call declined, saying it could not run tasks from this chat, and reported the marker as [-]. A retry with the same spec passed on attempt 1. The test writer also added a third property (each returned id shares a Tag with the wish when any entry does), which goes beyond the AS-P1 statement; it is kept as an extra check.
+- **Evidence:** commits 10851636, 1fe2343; docs/kiro/spec-task-runs.md row arcade-shelf/2.3
+- **Judge questions:** Q4, Q7

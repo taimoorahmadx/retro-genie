@@ -70,7 +70,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 7.1, 7.3, 9.1; design C2 (index), C5 (catalog)_
 
-- [ ] 2.3 Build `selectPatterns` and write property test AS-P1
+- [x] 2.3 Build `selectPatterns` and write property test AS-P1
   - Goal: a pure, total function maps any wish to one or two pattern ids, using whole-word Tag matches.
   - Package: `packages/genie`.
   - Files (source): `src/pattern-select.ts` (`wishWords`, `selectPatterns`, design C5: lowercase with `toLowerCase`, words are maximal runs of `a-z` and `0-9` found by a character loop, each Tag counts once, one pass with no sort, ties by catalog order), `src/index.ts` exports.
