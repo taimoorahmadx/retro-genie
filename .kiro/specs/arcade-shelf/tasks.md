@@ -134,7 +134,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 6.1; design C9 (share-link additions)_
 
-- [ ] 4.3 Add the play-test gate and the shelf and pattern catalogs in `apps/web`
+- [x] 4.3 Add the play-test gate and the shelf and pattern catalogs in `apps/web`
   - Goal: the web build lists only shipped shelf games in production, every shelf game with a badge flag in development, and loads the patterns only for the genie.
   - Package: `apps/web`.
   - Files (source): `src/playtests.ts` (`PlaytestRow`, `parsePlaytests`, `shippedIds`, design C8), `src/seed-catalog.ts` (`Seed` gains `shipped`; `ShelfOptions`; `loadSeedCatalog` reads `templates/shelf/*.json` sorted by path, keeps only shipped games in production and every valid game in development; `loadPatternCatalog` reads `templates/patterns/*.json` without `_index.json`, validated, in index order; defaults from `import.meta.glob`, `templates/PLAYTESTS.md?raw`, and `import.meta.env.DEV || import.meta.env.VITE_PLAYTEST_BUILD === "1"`, D-102), `README.md` (one line on `VITE_PLAYTEST_BUILD=1`).
