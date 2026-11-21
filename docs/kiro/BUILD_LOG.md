@@ -1274,4 +1274,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `templates/shelf/haunted-forest.json`, `templates/shelf/crypt-crawler.json`, `.kiro/steering/template-authoring-guide.md`; `tests/` all pass, `packages/genie` 566 pass, `tsc` and `biome check .` clean.
 - **Judge questions:** Q5
 
-- spec arcade-shelf task 5.4: pumpkin-patch shelf game authored (5 nights, gravity 0, three pumpkin defs, spawner intervals 70/62/54/48/42). Test writer Sonnet 5.5 (configured), implementer Haiku 5.5 (configured), 1 attempt, no escalation. Golden pumpkin is a coin because only coins carry rewards.
+### #118 · 2026-11-22 · Arcade Shelf task 5.4: pumpkin-patch
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple then spec-implementer (task button chat) · models configured, unverified
+- **Features:** `[spec]` `[agent]` `[steering]`
+- **Goal:** author the 5-night `pumpkin-patch` shelf game, test first.
+- **What happened:** the test writer added `pumpkin-patch` to `EXPECTED_SHELF` and a `WAVE1` row in `tests/shelf-health.test.ts` (commit 1d4d652). The implementer wrote `templates/shelf/pumpkin-patch.json` (commit a75ee8f) in 1 attempt. Spawner intervals are 70/62/54/48/42. `tests/` 291 of 291 pass, tsc and biome clean. No correctness property (no AS-P id).
+- **Went wrong / surprised us:** only `coin` entities can carry a reward, so the golden pumpkin is a coin and shares the catch sound. Win and lose are rules, not goals, so the sound plays before the game ends.
+- **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/shelf-health.test.ts`
+- **Judge questions:** Q2, Q4
