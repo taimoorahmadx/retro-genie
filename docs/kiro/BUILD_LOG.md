@@ -1300,3 +1300,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** the test writer's note said the story-length test should fail before the change, but `story_5` was 18 characters. The first `task_update` call raced the commit that added the task and said the task was not found; a retry worked. Night changes still reset the screen, so a truly seamless mode needs a single-level redesign (not done).
 - **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/pumpkin-patch-flow.test.ts`, `apps/web/src/display.tsx`
 - **Judge questions:** Q4
+
+### #121 · 2026-11-22 · Arcade Shelf task 5.5: ghost-flap shelf game
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple then spec-implementer (task button chat) · models configured, unverified
+- **Features:** `[spec]` `[agent]`
+- **Goal:** author the Ghost Flap shelf game, 5 levels of 80 × 18 with `flap` controls, tombstone gaps, candles, and bats.
+- **What happened:** the test writer added `ghost-flap` to `EXPECTED_SHELF` and a `WAVE1` row (commit 07c1516), including a 2-row minimum gap and a no-sealed-column rule beyond the task text. The implementer wrote `templates/shelf/ghost-flap.json` on attempt 1 (commit a6a0a2a): six tombstone walls per level, gaps shrinking from 7 to 4 rows by level 4, 12 candles per level, 3 to 7 bats. Checks run by the orchestrator: vitest 327 of 327 in `tests/`, tsc exit 0, biome clean.
+- **Went wrong / surprised us:** nothing. Flap strength, gravity, and gap sizes are engine-math estimates; task 6.1 (human play test) judges them.
+- **Evidence:** `templates/shelf/ghost-flap.json`, `tests/shelf-health.test.ts`, commits 07c1516 and a6a0a2a
+- **Judge questions:** Q2, Q4

@@ -222,7 +222,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Verification: `npx vitest run` and `tsc -p tsconfig.json` in `tests/` and `apps/web/`; `biome check` on the changed files.
   - _Requirements: 2.2, 2.3, 3.4, 3.8; design C1_
 
-- [ ] 5.5 Author the `ghost-flap` shelf game
+- [x] 5.5 Author the `ghost-flap` shelf game
   - Goal: a 5-level flapping game where a ghost flies through tombstone gaps.
   - Content: `flap` controls; 5 levels of 80 × 18; tombstone walls with gaps, candles to collect, bats as hazards.
   - Tests (test writer): add `ghost-flap` to `EXPECTED_SHELF` and its `WAVE1` row: control `flap`, 5 levels, a collectible candle def, a hazard bat def, and solid tombstones with at least one gap per level.
