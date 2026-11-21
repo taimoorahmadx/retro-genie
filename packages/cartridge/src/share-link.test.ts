@@ -3,8 +3,10 @@
 import { describe, expect, it } from "vitest";
 import {
   buildFragmentLink,
+  buildSeedLink,
   FRAGMENT_LINK_MAX_CHARS,
   parseFragmentHash,
+  parseLinkFragment,
   QR_MAX_LINK_CHARS,
   shareDecision,
 } from "./share-link";
@@ -216,5 +218,132 @@ describe("shareDecision: a base that is not printable ASCII", () => {
 
   it("gives a QR for a base of plain printable ASCII with a query and a port", () => {
     expect(shareDecision("abc", "http://localhost:5173/play?a=1&b=2").qr).toBe(true);
+  });
+});
+
+// Seed links (design C9, D-104). Spec: arcade-shelf, task 4.2. Requirement 6.1.
+describe("parseLinkFragment", () => {
+  it("reads #c= as prefix c with the text after it", () => {
+    expect(parseLinkFragment("#c=x")).toEqual({ prefix: "c", text: "x" });
+    expect(parseLinkFragment("#c=Aa0-_")).toEqual({ prefix: "c", text: "Aa0-_" });
+  });
+
+  it("reads #seed= as prefix seed with the text after it", () => {
+    expect(parseLinkFragment("#seed=x")).toEqual({ prefix: "seed", text: "x" });
+    expect(parseLinkFragment("#seed=ghost-run")).toEqual({ prefix: "seed", text: "ghost-run" });
+  });
+
+  it("keeps an empty text for #seed= and #c=", () => {
+    expect(parseLinkFragment("#seed=")).toEqual({ prefix: "seed", text: "" });
+    expect(parseLinkFragment("#c=")).toEqual({ prefix: "c", text: "" });
+  });
+
+  it("returns null when the prefix has no equals sign", () => {
+    expect(parseLinkFragment("#cx")).toBeNull();
+    expect(parseLinkFragment("#seedx")).toBeNull();
+    expect(parseLinkFragment("#c")).toBeNull();
+    expect(parseLinkFragment("#seed")).toBeNull();
+  });
+
+  it("returns null for the empty string", () => {
+    expect(parseLinkFragment("")).toBeNull();
+  });
+
+  it("returns null for any other hash", () => {
+    for (const hash of [
+      "#",
+      "c=abc",
+      "seed=abc",
+      "#x=abc",
+      "#C=abc",
+      "#SEED=abc",
+      "#Seed=abc",
+      " #seed=abc",
+      "#/seed=abc",
+      "#cc=abc",
+      "#seeds=abc",
+      "#share=abc",
+      "?seed=abc",
+      "abc",
+    ]) {
+      expect(parseLinkFragment(hash)).toBeNull();
+    }
+  });
+
+  it("returns everything after the prefix, even characters a later guard will reject", () => {
+    expect(parseLinkFragment("#seed=a=b")).toEqual({ prefix: "seed", text: "a=b" });
+    expect(parseLinkFragment("#seed=abc#d")).toEqual({ prefix: "seed", text: "abc#d" });
+    expect(parseLinkFragment("#seed=a b")).toEqual({ prefix: "seed", text: "a b" });
+    expect(parseLinkFragment("#c=seed=x")).toEqual({ prefix: "c", text: "seed=x" });
+    expect(parseLinkFragment("#seed=c=x")).toEqual({ prefix: "seed", text: "c=x" });
+  });
+
+  it("agrees with parseFragmentHash on every #c= hash", () => {
+    for (const hash of ["#c=abc", "#c=", "#c=a=b", "#c=abc#d"]) {
+      expect(parseLinkFragment(hash)?.text).toBe(parseFragmentHash(hash));
+    }
+  });
+
+  it("leaves parseFragmentHash unchanged: it still ignores #seed=", () => {
+    expect(parseFragmentHash("#seed=x")).toBeNull();
+    expect(parseFragmentHash("#seed=")).toBeNull();
+    expect(parseFragmentHash("#c=x")).toBe("x");
+  });
+});
+
+describe("buildSeedLink", () => {
+  it("appends #seed= and the Shelf_Id to a base without a fragment", () => {
+    expect(buildSeedLink("https://example.com/play", "ghost-run")).toBe(
+      "https://example.com/play#seed=ghost-run",
+    );
+    expect(buildSeedLink("https://example.com", "ghost-run")).toBe(
+      "https://example.com#seed=ghost-run",
+    );
+    expect(buildSeedLink("https://example.com/play?x=1&y=2", "ghost-run")).toBe(
+      "https://example.com/play?x=1&y=2#seed=ghost-run",
+    );
+  });
+
+  it("replaces an existing fragment", () => {
+    expect(buildSeedLink("https://example.com/play#old", "ghost-run")).toBe(
+      "https://example.com/play#seed=ghost-run",
+    );
+    expect(buildSeedLink("https://example.com/play#c=zzz", "ghost-run")).toBe(
+      "https://example.com/play#seed=ghost-run",
+    );
+    expect(buildSeedLink("https://example.com/play#seed=other", "ghost-run")).toBe(
+      "https://example.com/play#seed=ghost-run",
+    );
+  });
+
+  it("cuts the base at its first #, so a second # goes too", () => {
+    expect(buildSeedLink("https://example.com/#a#b", "ghost-run")).toBe(
+      "https://example.com/#seed=ghost-run",
+    );
+  });
+
+  it("handles an empty fragment marker and an empty Shelf_Id", () => {
+    expect(buildSeedLink("https://example.com/#", "ghost-run")).toBe(
+      "https://example.com/#seed=ghost-run",
+    );
+    expect(buildSeedLink("https://example.com/", "")).toBe("https://example.com/#seed=");
+  });
+
+  it("uses the same cut rule as buildFragmentLink", () => {
+    for (const base of [
+      "https://example.com",
+      "https://example.com/play?x=1",
+      "https://example.com/#old",
+      "https://example.com/#a#b",
+    ]) {
+      expect(buildSeedLink(base, "ghost-run").replace("#seed=ghost-run", "")).toBe(
+        buildFragmentLink(base, "abc").replace("#c=abc", ""),
+      );
+    }
+  });
+
+  it("round-trips through a URL: parseLinkFragment of the link's hash gives the Shelf_Id back", () => {
+    const link = buildSeedLink("https://example.com/play?x=1#old", "ghost-run");
+    expect(parseLinkFragment(new URL(link).hash)).toEqual({ prefix: "seed", text: "ghost-run" });
   });
 });
