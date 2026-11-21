@@ -28,7 +28,7 @@ const SHELF_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "templates
 const FRAMES = 600;
 
 // The Wave 1 ids that must exist. Task 5.7 leaves exactly the six ids of R3.1 here.
-const EXPECTED_SHELF: readonly string[] = [];
+const EXPECTED_SHELF: readonly string[] = ["haunted-forest"];
 
 // One row per expected game: the control style, the level count, and a mechanic probe that
 // asserts with `expect` on the validated recipe (R3.2 to R3.7).
@@ -37,7 +37,42 @@ interface Wave1Row {
   readonly levels: number;
   readonly probe: (recipe: ValidRecipe) => void;
 }
-const WAVE1: Readonly<Record<string, Wave1Row>> = {};
+const WAVE1: Readonly<Record<string, Wave1Row>> = {
+  // R3.2: a feather item whose touch rule turns double_jump on; the player starts with jump only.
+  "haunted-forest": {
+    control: "platform",
+    levels: 6,
+    probe: (recipe) => {
+      expect(recipe.player.abilities).toContain("jump");
+      expect(recipe.player.abilities).not.toContain("double_jump");
+      const featherRules = recipe.rules.filter(
+        (rule) =>
+          rule.trigger.type === "touch" &&
+          rule.trigger.b.match === "def" &&
+          rule.trigger.b.def.includes("feather") &&
+          rule.actions.some(
+            (action) =>
+              action.type === "toggle_ability" && action.ability === "double_jump" && action.on,
+          ),
+      );
+      expect(featherRules.length, "a feather touch rule turns double_jump on").toBeGreaterThan(0);
+      for (const rule of featherRules) {
+        if (rule.trigger.type !== "touch" || rule.trigger.b.match !== "def") continue;
+        const featherDef = rule.trigger.b.def;
+        expect(rule.trigger.a.match).toBe("player");
+        expect(recipe.entityDefs.find((def) => def.id === featherDef)?.kind).toBe("item");
+        const placed = recipe.levels.some((level) =>
+          level.placements.some((placement) => placement.def === featherDef),
+        );
+        expect(placed, "the feather is placed in at least one level").toBe(true);
+      }
+      // R3.2: levels are 96 x 18.
+      for (const level of recipe.levels) {
+        expect([level.width, level.height]).toEqual([96, 18]);
+      }
+    },
+  },
+};
 
 const shelfFiles = readRecipeDir(SHELF_DIR);
 
