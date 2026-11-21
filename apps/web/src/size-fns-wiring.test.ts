@@ -111,7 +111,9 @@ describe("arcade shelf wiring: production files of apps/web/src", () => {
     expect(depsAt).toBeGreaterThan(-1);
     expect(firstCall).toBeGreaterThan(depsAt);
     expect(app.slice(depsAt, firstCall)).toMatch(/findSeed/);
-    for (const call of app.matchAll(/openLink\(([^)]*)\)/g)) {
+    const calls = [...app.matchAll(/openLink\(([^;]*?)\);/g)];
+    expect(calls.length).toBeGreaterThan(0);
+    for (const call of calls) {
       expect(call[1]).toMatch(/windowLinkDeps\(\)/);
     }
   });
