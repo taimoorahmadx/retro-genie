@@ -2,13 +2,14 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { createAssetLibrary, libraryMenu } from "./asset-library";
+import { legacyLibrary } from "./test-helpers/legacy-library";
 
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.5, 3.6, 3.7 (design C4, "Asset_Library").
 // Spec: arcade-shelf, task 2.1. Requirement 10.6 (design C4, runtime side): Tags on sprites and
 // level tiles, and the new libraryMenu line format.
-// The committed generated/asset-library.json must equal what the build step would produce from
-// templates/*.json. The tests rebuild the expected library on their own from the seed files and
-// compare through the AssetLibrary interface, so the raw JSON layout stays the implementer's choice.
+// Spec: arcade-shelf, task 5.1. The committed library now comes from assets/library (checked in
+// library-build.test.ts). The seed-based checks below test legacyLibrary(), the fixture the genie
+// tests use for the four frozen legacy seeds in templates/*.json.
 
 const TEMPLATE_FILES = [
   "cat-pizza-race",
@@ -41,6 +42,7 @@ const SEEDS: readonly Seed[] = TEMPLATE_FILES.map(loadSeed);
 const COMMITTED_PATH = fileURLToPath(fromHere("../generated/asset-library.json"));
 const loadCommitted = (): unknown => JSON.parse(readFileSync(COMMITTED_PATH, "utf8"));
 const LIBRARY = createAssetLibrary(loadCommitted());
+const LEGACY = legacyLibrary();
 
 const byKey = <T extends { id: string }>(list: readonly T[]): T[] =>
   [...list].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
@@ -69,21 +71,22 @@ const expected = () => {
   return { tiles, sprites, levelTiles };
 };
 
-describe("committed generated/asset-library.json", () => {
-  it("exists, is JSON, and createAssetLibrary accepts it", () => {
-    expect(() => createAssetLibrary(loadCommitted())).not.toThrow();
+describe("legacyLibrary() test helper", () => {
+  it("gives every sprite and level tile an empty Tags list", () => {
+    for (const sprite of LEGACY.sprites.values()) expect(sprite.tags).toEqual([]);
+    for (const entry of LEGACY.levelTiles) expect(entry.tags).toEqual([]);
   });
 
   it("equals an in-memory rebuild from templates/*.json: tiles", () => {
     const want = expected();
-    const got = [...LIBRARY.tiles.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const got = [...LEGACY.tiles.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     const wanted = [...want.tiles.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     expect(got).toEqual(wanted);
   });
 
   it("equals an in-memory rebuild: sprites", () => {
     const want = expected();
-    const got = [...LIBRARY.sprites.entries()]
+    const got = [...LEGACY.sprites.entries()]
       .map(([id, sprite]) => [id, { size: sprite.size, frames: sprite.frames }] as const)
       .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     const wanted = [...want.sprites.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
@@ -93,14 +96,14 @@ describe("committed generated/asset-library.json", () => {
   it("equals an in-memory rebuild: level tiles with their solid flag", () => {
     const want = expected();
     const wanted = byKey([...want.levelTiles.entries()].map(([id, solid]) => ({ id, solid })));
-    expect(
-      byKey(LIBRARY.levelTiles.map((entry) => ({ id: entry.id, solid: entry.solid }))),
-    ).toEqual(wanted);
+    expect(byKey(LEGACY.levelTiles.map((entry) => ({ id: entry.id, solid: entry.solid })))).toEqual(
+      wanted,
+    );
   });
 
   it("equals an in-memory rebuild: tile order is the plain code-unit sort of the tile ids", () => {
     const want = [...expected().tiles.keys()].sort();
-    expect([...LIBRARY.tileOrder]).toEqual(want);
+    expect([...LEGACY.tileOrder]).toEqual(want);
   });
 });
 
@@ -111,20 +114,20 @@ describe("createAssetLibrary", () => {
       for (const asset of seed.assets) {
         if (asset.kind !== "tile") continue;
         count += 1;
-        expect(LIBRARY.tiles.get(`${seed.templateId}.${asset.id}`)).toEqual(asset.rows);
+        expect(LEGACY.tiles.get(`${seed.templateId}.${asset.id}`)).toEqual(asset.rows);
       }
     }
-    expect(LIBRARY.tiles.size).toBe(count);
-    expect(LIBRARY.tileOrder.length).toBe(count);
+    expect(LEGACY.tiles.size).toBe(count);
+    expect(LEGACY.tileOrder.length).toBe(count);
   });
 
   it("keeps tileOrder as a list of exactly the tile ids, with no repeats", () => {
-    expect(new Set(LIBRARY.tileOrder).size).toBe(LIBRARY.tileOrder.length);
-    expect([...LIBRARY.tileOrder].sort()).toEqual([...LIBRARY.tiles.keys()].sort());
+    expect(new Set(LEGACY.tileOrder).size).toBe(LEGACY.tileOrder.length);
+    expect([...LEGACY.tileOrder].sort()).toEqual([...LEGACY.tiles.keys()].sort());
   });
 
   it("stores every tile as 8 rows of 8 shade digits 0 to 3", () => {
-    for (const rows of LIBRARY.tiles.values()) {
+    for (const rows of LEGACY.tiles.values()) {
       expect(rows).toHaveLength(8);
       for (const row of rows) expect(row).toMatch(/^[0-3]{8}$/);
     }
@@ -135,21 +138,21 @@ describe("createAssetLibrary", () => {
     for (const seed of SEEDS) {
       for (const slot of seed.artSlots) {
         count += 1;
-        const sprite = LIBRARY.sprites.get(`${seed.templateId}.${slot.id}`);
+        const sprite = LEGACY.sprites.get(`${seed.templateId}.${slot.id}`);
         expect(sprite).toBeDefined();
         expect([8, 16]).toContain(sprite?.size);
         expect(sprite?.frames).toHaveLength(slot.frames.length);
         for (const frame of sprite?.frames ?? []) {
-          for (const tile of frame) expect(LIBRARY.tiles.has(tile)).toBe(true);
+          for (const tile of frame) expect(LEGACY.tiles.has(tile)).toBe(true);
         }
       }
     }
-    expect(LIBRARY.sprites.size).toBe(count);
+    expect(LEGACY.sprites.size).toBe(count);
   });
 
   it("lists level tiles that exist in the tile table, with solid flags from the seeds", () => {
-    for (const entry of LIBRARY.levelTiles) expect(LIBRARY.tiles.has(entry.id)).toBe(true);
-    const solid = new Map(LIBRARY.levelTiles.map((entry) => [entry.id, entry.solid]));
+    for (const entry of LEGACY.levelTiles) expect(LEGACY.tiles.has(entry.id)).toBe(true);
+    const solid = new Map(LEGACY.levelTiles.map((entry) => [entry.id, entry.solid]));
     expect(solid.get("cat-pizza-race.wall_tile")).toBe(true);
     expect(solid.get("cat-pizza-race.floor_tile")).toBe(false);
     expect(solid.get("haunted-forest-runner.ground_top")).toBe(true);

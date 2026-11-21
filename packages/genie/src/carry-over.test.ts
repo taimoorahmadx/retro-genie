@@ -11,9 +11,9 @@ import {
 } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it } from "vitest";
-import { createAssetLibrary } from "./asset-library";
 import { CARRIED_OPS, carryOver } from "./carry-over";
 import { expandCompose } from "./compact-compose";
+import { legacyLibrary } from "./test-helpers/legacy-library";
 import { toCompact } from "./test-helpers/to-compact";
 
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.8, 3.9 (design C5).
@@ -45,7 +45,7 @@ const CTX = {
   ],
   ...CTX_BASE,
 };
-const LIBRARY = createAssetLibrary(readJson("../generated/asset-library.json"));
+const LIBRARY = legacyLibrary();
 
 const setTitle = (value: unknown): EditOp => ({ type: "set", path: ["title"], value });
 const setLabel = (value: unknown): EditOp => ({

@@ -11,7 +11,7 @@ import {
 } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it } from "vitest";
-import { createAssetLibrary, libraryMenu } from "./asset-library";
+import { libraryMenu } from "./asset-library";
 import {
   GENIE_DONE_LINE,
   PIPELINE_REFUSAL_OFFER,
@@ -21,6 +21,7 @@ import {
 import { replyJsonSchema } from "./genie-response";
 import { createPatternCatalog, type PatternCatalog } from "./pattern-catalog";
 import { runGenie } from "./run-genie";
+import { legacyLibrary } from "./test-helpers/legacy-library";
 import { toCompact } from "./test-helpers/to-compact";
 import type {
   GenieDeps,
@@ -61,7 +62,7 @@ const CTX: EditContext = {
   limits: SCHEMA_LIMITS,
   sizeFns: standInSizeFns,
 };
-const LIBRARY = createAssetLibrary(readJson("../generated/asset-library.json"));
+const LIBRARY = legacyLibrary();
 const FOREST = seedOf("haunted-forest-runner");
 const SYSTEM_PROMPT = "SYSTEM PROMPT FOR TESTS";
 const DEADLINE = 15_000;

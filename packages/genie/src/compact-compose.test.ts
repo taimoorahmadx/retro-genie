@@ -12,9 +12,9 @@ import {
 import { recipeJsonSchema } from "@retrogenie/schema/json-schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it } from "vitest";
-import { createAssetLibrary } from "./asset-library";
 import { compactJsonSchema, expandCompose } from "./compact-compose";
 import { replyJsonSchema } from "./genie-response";
+import { legacyLibrary } from "./test-helpers/legacy-library";
 import { toCompact } from "./test-helpers/to-compact";
 
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.5, 3.6, 3.7, 3.10, 4.2, 4.3 (design C3, C4).
@@ -33,7 +33,7 @@ const fromHere = (relative: string): URL => new URL(relative, import.meta.url);
 const readJson = (path: string): unknown =>
   JSON.parse(readFileSync(fileURLToPath(fromHere(path)), "utf8"));
 
-const LIBRARY = createAssetLibrary(readJson("../generated/asset-library.json"));
+const LIBRARY = legacyLibrary();
 
 const loadSeed = (id: string): ValidRecipe => {
   const result = validateRecipe(readJson(`../../../templates/${id}.json`), CTX);

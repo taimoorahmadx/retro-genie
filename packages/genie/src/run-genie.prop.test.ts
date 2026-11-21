@@ -17,8 +17,8 @@ import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { arbEditOps, arbHostile, arbMalformedOps } from "@retrogenie/schema/testing";
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { createAssetLibrary } from "./asset-library";
 import { runGenie } from "./run-genie";
+import { legacyLibrary } from "./test-helpers/legacy-library";
 import { toCompact } from "./test-helpers/to-compact";
 import type { GenieDeps, GenieLevel, GenieResult } from "./types";
 
@@ -51,7 +51,7 @@ const CTX: EditContext = {
   limits: SCHEMA_LIMITS,
   sizeFns: standInSizeFns,
 };
-const LIBRARY = createAssetLibrary(readJson("../generated/asset-library.json"));
+const LIBRARY = legacyLibrary();
 const DEADLINE = 15_000;
 
 // One scripted model call: a text reply, or a model failure.

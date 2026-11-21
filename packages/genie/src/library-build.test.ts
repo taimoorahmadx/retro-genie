@@ -1,7 +1,11 @@
+import { readdirSync, readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { SCHEMA_LIMITS } from "@retrogenie/schema";
 import { describe, expect, it } from "vitest";
 import { createAssetLibrary } from "./asset-library";
 import { buildAssetLibrary, type LibraryBuildErrorCode, type LibrarySource } from "./library-build";
+import { isTag } from "./tags";
+import { LEGACY_TEMPLATE_IDS } from "./test-helpers/legacy-library";
 
 // Spec: arcade-shelf, task 2.1. Requirements 10.3, 10.4, 10.5 (design C4, Library_Builder).
 // Every case runs on in-memory sources. The builder reads no file.
@@ -546,5 +550,149 @@ describe("buildAssetLibrary: errors name the path and the entry id", () => {
       spriteFile("sprites/tags.json", [sprite("coin.spin", 8, ["banana"], [oneFrame(1)])]),
     ];
     expect(build(sources)).toEqual(build(sources));
+  });
+});
+
+// Spec: arcade-shelf, task 5.1. Requirements 10.1 to 10.5, 8.4 (design C4, "Wave 1 slice").
+// These cases read the real assets/library folder and the committed generated file.
+const fromHere = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url));
+const LIBRARY_DIR = fromHere("../../../assets/library");
+const COMMITTED_PATH = fromHere("../generated/asset-library.json");
+
+// Every *.json file one level below assets/library, named relative to it, in sorted order.
+const readRealSources = (): LibrarySource[] => {
+  const sources: LibrarySource[] = [];
+  for (const group of readdirSync(LIBRARY_DIR, { withFileTypes: true })) {
+    if (!group.isDirectory()) continue;
+    for (const file of readdirSync(`${LIBRARY_DIR}/${group.name}`)) {
+      if (!file.endsWith(".json")) continue;
+      const path = `${group.name}/${file}`;
+      sources.push({ path, text: readFileSync(`${LIBRARY_DIR}/${path}`, "utf8") });
+    }
+  }
+  return sources.sort((a, b) => (a.path < b.path ? -1 : a.path > b.path ? 1 : 0));
+};
+const REAL = readRealSources();
+const entriesOf = (path: string): Json[] => {
+  const source = REAL.find((s) => s.path === path);
+  if (source === undefined) throw new Error(`missing ${path}`);
+  return (JSON.parse(source.text) as { entries: Json[] }).entries;
+};
+
+describe("the real Asset_Library in assets/library", () => {
+  it("has sprite files, the four tile set files, and the two sound files", () => {
+    const paths = REAL.map((s) => s.path);
+    expect(paths.filter((p) => p.startsWith("sprites/")).length).toBeGreaterThanOrEqual(1);
+    expect(paths.filter((p) => p.startsWith("tilesets/")).sort()).toEqual([
+      "tilesets/crypt.json",
+      "tilesets/forest.json",
+      "tilesets/graveyard.json",
+      "tilesets/night_sky.json",
+    ]);
+    expect(paths).toContain("sounds/sfx.json");
+    expect(paths).toContain("sounds/music.json");
+  });
+
+  it("builds without errors, and each error would name its path and entry", () => {
+    const result = build(REAL);
+    if (!result.ok) {
+      throw new Error(
+        result.error.map((e) => `${e.path}: ${e.entryId ?? "-"}: ${e.code}`).join("\n"),
+      );
+    }
+    expect(result.ok).toBe(true);
+  });
+
+  it("is the only input: the committed file equals a fresh build, byte for byte (R10.5)", () => {
+    const fresh = build(REAL);
+    expect(fresh.ok).toBe(true);
+    if (!fresh.ok) return;
+    expect(readFileSync(COMMITTED_PATH, "utf8")).toBe(fresh.value);
+  });
+
+  it("builds the same bytes from a reversed file order", () => {
+    const a = build(REAL);
+    const b = build([...REAL].reverse());
+    expect(a.ok && b.ok).toBe(true);
+    if (a.ok && b.ok) expect(b.value).toBe(a.value);
+  });
+
+  it("holds 24 to 36 sprites and exactly 4 tile sets (R10.2)", () => {
+    const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
+    const spriteCount = Object.keys(committed.sprites).length;
+    expect(spriteCount).toBeGreaterThanOrEqual(24);
+    expect(spriteCount).toBeLessThanOrEqual(36);
+    const tileSetIds = REAL.filter((s) => s.path.startsWith("tilesets/")).map(
+      (s) => (JSON.parse(s.text) as { id: string }).id,
+    );
+    expect([...tileSetIds].sort()).toEqual(["crypt", "forest", "graveyard", "night_sky"]);
+    const setPrefixes = new Set(committed.levelTiles.map((entry) => entry.id.split(".")[0]));
+    expect([...setPrefixes].sort()).toEqual(["crypt", "forest", "graveyard", "night_sky"]);
+  });
+
+  it("gives every sprite and every level tile 1 to 8 Tags (R10.1)", () => {
+    const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
+    for (const [id, sprite] of Object.entries(committed.sprites)) {
+      expect(sprite.tags.length, id).toBeGreaterThanOrEqual(1);
+      expect(sprite.tags.length, id).toBeLessThanOrEqual(8);
+    }
+    for (const tile of committed.levelTiles) {
+      expect(tile.tags.length, tile.id).toBeGreaterThanOrEqual(1);
+      expect(tile.tags.length, tile.id).toBeLessThanOrEqual(8);
+    }
+  });
+
+  it("makes a committed file that createAssetLibrary accepts, with every tile id in tileOrder", () => {
+    const library = createAssetLibrary(JSON.parse(readFileSync(COMMITTED_PATH, "utf8")));
+    expect(library.tileOrder.length).toBeLessThanOrEqual(999);
+    for (const sprite of library.sprites.values()) {
+      for (const frame of sprite.frames)
+        for (const tile of frame) expect(library.tiles.has(tile)).toBe(true);
+    }
+    for (const entry of library.levelTiles) expect(library.tiles.has(entry.id)).toBe(true);
+  });
+
+  it("names sprite ids <group>.<name> in snake_case", () => {
+    const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
+    for (const id of Object.keys(committed.sprites)) {
+      expect(id).toMatch(/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/);
+    }
+  });
+
+  it("uses no id that starts with a legacy template id (R8.4)", () => {
+    const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
+    const ids = [
+      ...Object.keys(committed.tiles),
+      ...committed.tileOrder,
+      ...Object.keys(committed.sprites),
+      ...committed.levelTiles.map((entry) => entry.id),
+    ];
+    expect(ids.length).toBeGreaterThan(0);
+    for (const id of ids) {
+      for (const legacy of LEGACY_TEMPLATE_IDS) expect(id.startsWith(legacy), id).toBe(false);
+    }
+  });
+
+  it("keeps the sound entries: sfx and music ids are unique, tagged 1 to 8 Tags from the vocabulary", () => {
+    const sfx = entriesOf("sounds/sfx.json");
+    const music = entriesOf("sounds/music.json");
+    expect(sfx.length).toBeGreaterThanOrEqual(1);
+    expect(music.length).toBeGreaterThanOrEqual(1);
+    const ids: string[] = [];
+    for (const [kind, list] of [
+      ["sfx", sfx],
+      ["music", music],
+    ] as const) {
+      for (const entry of list) {
+        expect(entry.kind).toBe(kind);
+        expect(entry.id).toMatch(/^[a-z][a-z0-9_]*\.[a-z][a-z0-9_]*$/);
+        const tags = entry.tags as string[];
+        expect(tags.length, String(entry.id)).toBeGreaterThanOrEqual(1);
+        expect(tags.length, String(entry.id)).toBeLessThanOrEqual(8);
+        for (const tag of tags) expect(isTag(tag), `${entry.id}: ${tag}`).toBe(true);
+        ids.push(String(entry.id));
+      }
+    }
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });
