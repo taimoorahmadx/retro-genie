@@ -15,6 +15,7 @@ export {
 } from "./genie-response";
 export { matchPreset } from "./preset-matcher";
 export { runGenie } from "./run-genie";
+export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
 export {
   DEFAULT_LIMITS,
   type GenieDeps,
