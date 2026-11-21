@@ -125,7 +125,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Find the feather, then hop to the door!"
+          "text": "Find the feather!"
         }
       ]
     },
@@ -142,7 +142,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Spooky pits ahead. Jump them all!"
+          "text": "Jump the pits!"
         }
       ]
     },
@@ -159,7 +159,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "The wisps are quick tonight. Stay light!"
+          "text": "Wisps are fast!"
         }
       ]
     },
@@ -176,7 +176,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Gloomy ghosts drift out of the mist."
+          "text": "Ghosts in the mist!"
         }
       ]
     },
@@ -193,7 +193,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Almost home. The trees whisper your name."
+          "text": "Trees whisper..."
         }
       ]
     },
@@ -210,7 +210,22 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Last stretch! The moon waits for you."
+          "text": "The moon awaits!"
+        }
+      ]
+    },
+    {
+      "id": "dismiss_story_text",
+      "trigger": {
+        "type": "timer",
+        "frames": 180,
+        "repeat": false
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "show_text",
+          "text": " "
         }
       ]
     },
@@ -399,7 +414,7 @@
         },
         {
           "type": "show_text",
-          "text": "Feather found! Jump twice!"
+          "text": "Double jump ready!"
         },
         {
           "type": "destroy",
