@@ -1,0 +1,160 @@
+{
+  "joints": [
+    {
+      "kit": "forest",
+      "first": "mid_canopy_bl",
+      "second": "mid_trunk_l",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_canopy_br",
+      "second": "mid_trunk_r",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_trunk_l",
+      "second": "mid_trunk_l",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_trunk_r",
+      "second": "mid_trunk_r",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_trunk_l",
+      "second": "mid_root_l",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_trunk_r",
+      "second": "mid_root_r",
+      "axis": "v"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_trunk_l",
+      "second": "mid_trunk_r",
+      "axis": "h"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_canopy_bl",
+      "second": "mid_canopy_br",
+      "axis": "h"
+    },
+    {
+      "kit": "forest",
+      "first": "mid_canopy_fill",
+      "second": "mid_canopy_fill",
+      "axis": "h"
+    },
+    {
+      "kit": "crypt",
+      "first": "mid_pillar_top",
+      "second": "mid_pillar_shaft",
+      "axis": "v"
+    },
+    {
+      "kit": "crypt",
+      "first": "mid_pillar_shaft",
+      "second": "mid_pillar_shaft",
+      "axis": "v"
+    },
+    {
+      "kit": "crypt",
+      "first": "mid_pillar_shaft",
+      "second": "mid_pillar_base",
+      "axis": "v"
+    },
+    {
+      "kit": "crypt",
+      "first": "far_arch_tl",
+      "second": "far_arch_bl",
+      "axis": "v"
+    },
+    {
+      "kit": "crypt",
+      "first": "far_arch_tr",
+      "second": "far_arch_br",
+      "axis": "v"
+    },
+    {
+      "kit": "crypt",
+      "first": "far_arch_tl",
+      "second": "far_arch_tr",
+      "axis": "h"
+    },
+    {
+      "kit": "crypt",
+      "first": "far_arch_bl",
+      "second": "far_arch_br",
+      "axis": "h"
+    },
+    {
+      "kit": "graveyard",
+      "first": "far_spire_top",
+      "second": "far_spire_body",
+      "axis": "v"
+    },
+    {
+      "kit": "graveyard",
+      "first": "far_spire_body",
+      "second": "far_spire_body",
+      "axis": "v"
+    },
+    {
+      "kit": "graveyard",
+      "first": "mid_tree_fork",
+      "second": "mid_tree_trunk",
+      "axis": "v"
+    },
+    {
+      "kit": "graveyard",
+      "first": "mid_tree_trunk",
+      "second": "mid_tree_trunk",
+      "axis": "v"
+    },
+    {
+      "kit": "graveyard",
+      "first": "mid_tree_trunk",
+      "second": "mid_tree_base",
+      "axis": "v"
+    },
+    {
+      "kit": "night_sky",
+      "first": "tower_up",
+      "second": "tower_body",
+      "axis": "v"
+    },
+    {
+      "kit": "night_sky",
+      "first": "tower_body",
+      "second": "tower_body",
+      "axis": "v"
+    },
+    {
+      "kit": "night_sky",
+      "first": "tower_body",
+      "second": "tower_window",
+      "axis": "v"
+    },
+    {
+      "kit": "night_sky",
+      "first": "tower_window",
+      "second": "tower_body",
+      "axis": "v"
+    },
+    {
+      "kit": "night_sky",
+      "first": "tower_body",
+      "second": "tower_down",
+      "axis": "v"
+    }
+  ]
+}

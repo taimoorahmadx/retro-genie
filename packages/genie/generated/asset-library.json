@@ -1,11 +1,109 @@
 {
   "levelTiles": [
     {
+      "id": "crypt.bones",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.cobweb",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.far_arch_bl",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.far_arch_br",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.far_arch_tl",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.far_arch_tr",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.far_wall",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
       "id": "crypt.floor",
       "solid": false,
       "tags": [
         "crypt",
         "floor",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.floor_b",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "floor",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.floor_c",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "floor",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.mid_pillar_base",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.mid_pillar_shaft",
+      "solid": false,
+      "tags": [
+        "crypt",
+        "stone"
+      ]
+    },
+    {
+      "id": "crypt.mid_pillar_top",
+      "solid": false,
+      "tags": [
+        "crypt",
         "stone"
       ]
     },
@@ -39,7 +137,55 @@
       ]
     },
     {
-      "id": "forest.dirt",
+      "id": "crypt.wall_top",
+      "solid": true,
+      "tags": [
+        "crypt",
+        "stone",
+        "wall",
+        "walls"
+      ]
+    },
+    {
+      "id": "crypt.wall_torch",
+      "solid": true,
+      "tags": [
+        "crypt",
+        "stone",
+        "wall",
+        "walls"
+      ]
+    },
+    {
+      "id": "forest.deco_mushroom",
+      "solid": false,
+      "tags": [
+        "forest"
+      ]
+    },
+    {
+      "id": "forest.far_hill",
+      "solid": false,
+      "tags": [
+        "forest"
+      ]
+    },
+    {
+      "id": "forest.far_pine_body",
+      "solid": false,
+      "tags": [
+        "forest"
+      ]
+    },
+    {
+      "id": "forest.far_pine_top",
+      "solid": false,
+      "tags": [
+        "forest"
+      ]
+    },
+    {
+      "id": "forest.fill_dirt",
       "solid": true,
       "tags": [
         "forest",
@@ -47,17 +193,15 @@
       ]
     },
     {
-      "id": "forest.grass_top",
+      "id": "forest.fill_dirt_b",
       "solid": true,
       "tags": [
-        "floor",
         "forest",
-        "grass",
         "ground"
       ]
     },
     {
-      "id": "forest.leaves",
+      "id": "forest.mid_bough",
       "solid": false,
       "tags": [
         "forest",
@@ -65,7 +209,103 @@
       ]
     },
     {
-      "id": "forest.log_platform",
+      "id": "forest.mid_canopy_bl",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_bottom",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_br",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_fill",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_left",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_right",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_canopy_top",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_root_l",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_root_r",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_trunk_l",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_trunk_r",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.mid_vine",
+      "solid": false,
+      "tags": [
+        "forest",
+        "tree"
+      ]
+    },
+    {
+      "id": "forest.platform_log",
       "solid": true,
       "tags": [
         "forest",
@@ -81,15 +321,62 @@
       ]
     },
     {
-      "id": "forest.tree_trunk",
-      "solid": false,
+      "id": "forest.top_grass",
+      "solid": true,
       "tags": [
+        "floor",
         "forest",
-        "tree"
+        "grass",
+        "ground"
       ]
     },
     {
-      "id": "graveyard.dirt",
+      "id": "forest.top_grass_b",
+      "solid": true,
+      "tags": [
+        "floor",
+        "forest",
+        "grass",
+        "ground"
+      ]
+    },
+    {
+      "id": "graveyard.deco_bones",
+      "solid": false,
+      "tags": [
+        "graveyard"
+      ]
+    },
+    {
+      "id": "graveyard.deco_pumpkin",
+      "solid": false,
+      "tags": [
+        "graveyard"
+      ]
+    },
+    {
+      "id": "graveyard.far_hill",
+      "solid": false,
+      "tags": [
+        "graveyard"
+      ]
+    },
+    {
+      "id": "graveyard.far_spire_body",
+      "solid": false,
+      "tags": [
+        "graveyard"
+      ]
+    },
+    {
+      "id": "graveyard.far_spire_top",
+      "solid": false,
+      "tags": [
+        "graveyard"
+      ]
+    },
+    {
+      "id": "graveyard.fill_dirt",
       "solid": true,
       "tags": [
         "graveyard",
@@ -97,7 +384,16 @@
       ]
     },
     {
-      "id": "graveyard.fence",
+      "id": "graveyard.fill_stones",
+      "solid": true,
+      "tags": [
+        "graveyard",
+        "ground",
+        "stone"
+      ]
+    },
+    {
+      "id": "graveyard.mid_fence",
       "solid": false,
       "tags": [
         "graveyard",
@@ -105,21 +401,62 @@
       ]
     },
     {
-      "id": "graveyard.grass_top",
-      "solid": true,
+      "id": "graveyard.mid_fence_post",
+      "solid": false,
       "tags": [
-        "grass",
         "graveyard",
-        "ground"
+        "wall"
       ]
     },
     {
-      "id": "graveyard.ground",
-      "solid": true,
+      "id": "graveyard.mid_tomb_cross",
+      "solid": false,
       "tags": [
-        "floor",
         "graveyard",
-        "ground"
+        "stone",
+        "tombstone"
+      ]
+    },
+    {
+      "id": "graveyard.mid_tomb_round",
+      "solid": false,
+      "tags": [
+        "graveyard",
+        "stone",
+        "tombstone"
+      ]
+    },
+    {
+      "id": "graveyard.mid_tomb_slab",
+      "solid": false,
+      "tags": [
+        "graveyard",
+        "stone",
+        "tombstone"
+      ]
+    },
+    {
+      "id": "graveyard.mid_tree_base",
+      "solid": false,
+      "tags": [
+        "graveyard",
+        "tree"
+      ]
+    },
+    {
+      "id": "graveyard.mid_tree_fork",
+      "solid": false,
+      "tags": [
+        "graveyard",
+        "tree"
+      ]
+    },
+    {
+      "id": "graveyard.mid_tree_trunk",
+      "solid": false,
+      "tags": [
+        "graveyard",
+        "tree"
       ]
     },
     {
@@ -131,28 +468,125 @@
       ]
     },
     {
-      "id": "graveyard.tomb_bg",
-      "solid": false,
+      "id": "graveyard.top_bare",
+      "solid": true,
       "tags": [
+        "floor",
         "graveyard",
-        "tombstone"
+        "ground"
       ]
     },
     {
-      "id": "night_sky.cloud",
+      "id": "graveyard.top_grass",
       "solid": true,
+      "tags": [
+        "floor",
+        "grass",
+        "graveyard",
+        "ground"
+      ]
+    },
+    {
+      "id": "graveyard.top_roots",
+      "solid": true,
+      "tags": [
+        "floor",
+        "graveyard",
+        "ground"
+      ]
+    },
+    {
+      "id": "night_sky.far_cloud_l",
+      "solid": false,
       "tags": [
         "cloud",
         "night",
-        "platform",
         "sky"
       ]
     },
     {
-      "id": "night_sky.moon",
+      "id": "night_sky.far_cloud_m",
+      "solid": false,
+      "tags": [
+        "cloud",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_cloud_r",
+      "solid": false,
+      "tags": [
+        "cloud",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_hills",
+      "solid": false,
+      "tags": [
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_moon_bl",
       "solid": false,
       "tags": [
         "moon",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_moon_br",
+      "solid": false,
+      "tags": [
+        "moon",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_moon_tl",
+      "solid": false,
+      "tags": [
+        "moon",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_moon_tr",
+      "solid": false,
+      "tags": [
+        "moon",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_star_a",
+      "solid": false,
+      "tags": [
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.far_star_b",
+      "solid": false,
+      "tags": [
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.fill_ground",
+      "solid": true,
+      "tags": [
+        "ground",
         "night",
         "sky"
       ]
@@ -166,11 +600,79 @@
       ]
     },
     {
-      "id": "night_sky.star",
+      "id": "night_sky.sky_dusk",
       "solid": false,
       "tags": [
         "night",
         "sky"
+      ]
+    },
+    {
+      "id": "night_sky.sky_haze",
+      "solid": false,
+      "tags": [
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.top_ground",
+      "solid": true,
+      "tags": [
+        "floor",
+        "ground",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.top_ground_b",
+      "solid": true,
+      "tags": [
+        "floor",
+        "ground",
+        "night",
+        "sky"
+      ]
+    },
+    {
+      "id": "night_sky.tower_body",
+      "solid": true,
+      "tags": [
+        "night",
+        "sky",
+        "stone",
+        "wall"
+      ]
+    },
+    {
+      "id": "night_sky.tower_down",
+      "solid": true,
+      "tags": [
+        "night",
+        "sky",
+        "stone",
+        "wall"
+      ]
+    },
+    {
+      "id": "night_sky.tower_up",
+      "solid": true,
+      "tags": [
+        "night",
+        "sky",
+        "stone",
+        "wall"
+      ]
+    },
+    {
+      "id": "night_sky.tower_window",
+      "solid": true,
+      "tags": [
+        "night",
+        "sky",
+        "stone",
+        "wall"
       ]
     }
   ],
@@ -178,13 +680,19 @@
     "bat.flap": {
       "frames": [
         [
-          "bat.flap.f0t0"
+          "bat.flap.f0t0",
+          "bat.flap.f0t1",
+          "bat.flap.f0t2",
+          "bat.flap.f0t3"
         ],
         [
-          "bat.flap.f1t0"
+          "bat.flap.f1t0",
+          "bat.flap.f1t1",
+          "bat.flap.f1t2",
+          "bat.flap.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "bat",
         "bats",
@@ -357,13 +865,19 @@
     "ghost.chaser": {
       "frames": [
         [
-          "ghost.chaser.f0t0"
+          "ghost.chaser.f0t0",
+          "ghost.chaser.f0t1",
+          "ghost.chaser.f0t2",
+          "ghost.chaser.f0t3"
         ],
         [
-          "ghost.chaser.f1t0"
+          "ghost.chaser.f1t0",
+          "ghost.chaser.f1t1",
+          "ghost.chaser.f1t2",
+          "ghost.chaser.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "chase",
         "crypt",
@@ -415,13 +929,19 @@
     "hero.crypt_explorer": {
       "frames": [
         [
-          "hero.crypt_explorer.f0t0"
+          "hero.crypt_explorer.f0t0",
+          "hero.crypt_explorer.f0t1",
+          "hero.crypt_explorer.f0t2",
+          "hero.crypt_explorer.f0t3"
         ],
         [
-          "hero.crypt_explorer.f1t0"
+          "hero.crypt_explorer.f1t0",
+          "hero.crypt_explorer.f1t1",
+          "hero.crypt_explorer.f1t2",
+          "hero.crypt_explorer.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "crypt",
         "dash",
@@ -433,13 +953,19 @@
     "hero.dash_runner": {
       "frames": [
         [
-          "hero.dash_runner.f0t0"
+          "hero.dash_runner.f0t0",
+          "hero.dash_runner.f0t1",
+          "hero.dash_runner.f0t2",
+          "hero.dash_runner.f0t3"
         ],
         [
-          "hero.dash_runner.f1t0"
+          "hero.dash_runner.f1t0",
+          "hero.dash_runner.f1t1",
+          "hero.dash_runner.f1t2",
+          "hero.dash_runner.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "graveyard",
         "hero",
@@ -451,13 +977,19 @@
     "hero.flap_ghost": {
       "frames": [
         [
-          "hero.flap_ghost.f0t0"
+          "hero.flap_ghost.f0t0",
+          "hero.flap_ghost.f0t1",
+          "hero.flap_ghost.f0t2",
+          "hero.flap_ghost.f0t3"
         ],
         [
-          "hero.flap_ghost.f1t0"
+          "hero.flap_ghost.f1t0",
+          "hero.flap_ghost.f1t1",
+          "hero.flap_ghost.f1t2",
+          "hero.flap_ghost.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "flap",
         "flappy",
@@ -470,13 +1002,19 @@
     "hero.forest_kid": {
       "frames": [
         [
-          "hero.forest_kid.f0t0"
+          "hero.forest_kid.f0t0",
+          "hero.forest_kid.f0t1",
+          "hero.forest_kid.f0t2",
+          "hero.forest_kid.f0t3"
         ],
         [
-          "hero.forest_kid.f1t0"
+          "hero.forest_kid.f1t0",
+          "hero.forest_kid.f1t1",
+          "hero.forest_kid.f1t2",
+          "hero.forest_kid.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "forest",
         "hero",
@@ -488,13 +1026,19 @@
     "hero.muncher": {
       "frames": [
         [
-          "hero.muncher.f0t0"
+          "hero.muncher.f0t0",
+          "hero.muncher.f0t1",
+          "hero.muncher.f0t2",
+          "hero.muncher.f0t3"
         ],
         [
-          "hero.muncher.f1t0"
+          "hero.muncher.f1t0",
+          "hero.muncher.f1t1",
+          "hero.muncher.f1t2",
+          "hero.muncher.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "candy",
         "chase",
@@ -506,13 +1050,19 @@
     "hero.pumpkin_kid": {
       "frames": [
         [
-          "hero.pumpkin_kid.f0t0"
+          "hero.pumpkin_kid.f0t0",
+          "hero.pumpkin_kid.f0t1",
+          "hero.pumpkin_kid.f0t2",
+          "hero.pumpkin_kid.f0t3"
         ],
         [
-          "hero.pumpkin_kid.f1t0"
+          "hero.pumpkin_kid.f1t0",
+          "hero.pumpkin_kid.f1t1",
+          "hero.pumpkin_kid.f1t2",
+          "hero.pumpkin_kid.f1t3"
         ]
       ],
-      "size": 8,
+      "size": 16,
       "tags": [
         "catch",
         "fall",
@@ -674,7 +1224,13 @@
   },
   "tileOrder": [
     "bat.flap.f0t0",
+    "bat.flap.f0t1",
+    "bat.flap.f0t2",
+    "bat.flap.f0t3",
     "bat.flap.f1t0",
+    "bat.flap.f1t1",
+    "bat.flap.f1t2",
+    "bat.flap.f1t3",
     "candle.flame.f0t0",
     "candle.flame.f1t0",
     "candy.pellet.f0t0",
@@ -689,21 +1245,58 @@
     "coin.spin.f1t0",
     "coin.spin.f2t0",
     "coin.spin.f3t0",
+    "crypt.bones",
+    "crypt.cobweb",
+    "crypt.far_arch_bl",
+    "crypt.far_arch_br",
+    "crypt.far_arch_tl",
+    "crypt.far_arch_tr",
+    "crypt.far_wall",
     "crypt.floor",
+    "crypt.floor_b",
+    "crypt.floor_c",
+    "crypt.mid_pillar_base",
+    "crypt.mid_pillar_shaft",
+    "crypt.mid_pillar_top",
     "crypt.rubble",
     "crypt.wall",
     "crypt.wall_dark",
+    "crypt.wall_top",
+    "crypt.wall_torch",
     "door.exit.f0t0",
     "door.locked.f0t0",
     "feather.double.f0t0",
-    "forest.dirt",
-    "forest.grass_top",
-    "forest.leaves",
-    "forest.log_platform",
+    "forest.deco_mushroom",
+    "forest.far_hill",
+    "forest.far_pine_body",
+    "forest.far_pine_top",
+    "forest.fill_dirt",
+    "forest.fill_dirt_b",
+    "forest.mid_bough",
+    "forest.mid_canopy_bl",
+    "forest.mid_canopy_bottom",
+    "forest.mid_canopy_br",
+    "forest.mid_canopy_fill",
+    "forest.mid_canopy_left",
+    "forest.mid_canopy_right",
+    "forest.mid_canopy_top",
+    "forest.mid_root_l",
+    "forest.mid_root_r",
+    "forest.mid_trunk_l",
+    "forest.mid_trunk_r",
+    "forest.mid_vine",
+    "forest.platform_log",
     "forest.sky",
-    "forest.tree_trunk",
+    "forest.top_grass",
+    "forest.top_grass_b",
     "ghost.chaser.f0t0",
+    "ghost.chaser.f0t1",
+    "ghost.chaser.f0t2",
+    "ghost.chaser.f0t3",
     "ghost.chaser.f1t0",
+    "ghost.chaser.f1t1",
+    "ghost.chaser.f1t2",
+    "ghost.chaser.f1t3",
     "ghost.float.f0t0",
     "ghost.float.f0t1",
     "ghost.float.f0t2",
@@ -714,29 +1307,94 @@
     "ghost.float.f1t3",
     "ghost.scared.f0t0",
     "ghost.scared.f1t0",
-    "graveyard.dirt",
-    "graveyard.fence",
-    "graveyard.grass_top",
-    "graveyard.ground",
+    "graveyard.deco_bones",
+    "graveyard.deco_pumpkin",
+    "graveyard.far_hill",
+    "graveyard.far_spire_body",
+    "graveyard.far_spire_top",
+    "graveyard.fill_dirt",
+    "graveyard.fill_stones",
+    "graveyard.mid_fence",
+    "graveyard.mid_fence_post",
+    "graveyard.mid_tomb_cross",
+    "graveyard.mid_tomb_round",
+    "graveyard.mid_tomb_slab",
+    "graveyard.mid_tree_base",
+    "graveyard.mid_tree_fork",
+    "graveyard.mid_tree_trunk",
     "graveyard.sky",
-    "graveyard.tomb_bg",
+    "graveyard.top_bare",
+    "graveyard.top_grass",
+    "graveyard.top_roots",
     "hero.crypt_explorer.f0t0",
+    "hero.crypt_explorer.f0t1",
+    "hero.crypt_explorer.f0t2",
+    "hero.crypt_explorer.f0t3",
     "hero.crypt_explorer.f1t0",
+    "hero.crypt_explorer.f1t1",
+    "hero.crypt_explorer.f1t2",
+    "hero.crypt_explorer.f1t3",
     "hero.dash_runner.f0t0",
+    "hero.dash_runner.f0t1",
+    "hero.dash_runner.f0t2",
+    "hero.dash_runner.f0t3",
     "hero.dash_runner.f1t0",
+    "hero.dash_runner.f1t1",
+    "hero.dash_runner.f1t2",
+    "hero.dash_runner.f1t3",
     "hero.flap_ghost.f0t0",
+    "hero.flap_ghost.f0t1",
+    "hero.flap_ghost.f0t2",
+    "hero.flap_ghost.f0t3",
     "hero.flap_ghost.f1t0",
+    "hero.flap_ghost.f1t1",
+    "hero.flap_ghost.f1t2",
+    "hero.flap_ghost.f1t3",
     "hero.forest_kid.f0t0",
+    "hero.forest_kid.f0t1",
+    "hero.forest_kid.f0t2",
+    "hero.forest_kid.f0t3",
     "hero.forest_kid.f1t0",
+    "hero.forest_kid.f1t1",
+    "hero.forest_kid.f1t2",
+    "hero.forest_kid.f1t3",
     "hero.muncher.f0t0",
+    "hero.muncher.f0t1",
+    "hero.muncher.f0t2",
+    "hero.muncher.f0t3",
     "hero.muncher.f1t0",
+    "hero.muncher.f1t1",
+    "hero.muncher.f1t2",
+    "hero.muncher.f1t3",
     "hero.pumpkin_kid.f0t0",
+    "hero.pumpkin_kid.f0t1",
+    "hero.pumpkin_kid.f0t2",
+    "hero.pumpkin_kid.f0t3",
     "hero.pumpkin_kid.f1t0",
+    "hero.pumpkin_kid.f1t1",
+    "hero.pumpkin_kid.f1t2",
+    "hero.pumpkin_kid.f1t3",
     "key.brass.f0t0",
-    "night_sky.cloud",
-    "night_sky.moon",
+    "night_sky.far_cloud_l",
+    "night_sky.far_cloud_m",
+    "night_sky.far_cloud_r",
+    "night_sky.far_hills",
+    "night_sky.far_moon_bl",
+    "night_sky.far_moon_br",
+    "night_sky.far_moon_tl",
+    "night_sky.far_moon_tr",
+    "night_sky.far_star_a",
+    "night_sky.far_star_b",
+    "night_sky.fill_ground",
     "night_sky.sky",
-    "night_sky.star",
+    "night_sky.sky_dusk",
+    "night_sky.sky_haze",
+    "night_sky.top_ground",
+    "night_sky.top_ground_b",
+    "night_sky.tower_body",
+    "night_sky.tower_down",
+    "night_sky.tower_up",
+    "night_sky.tower_window",
     "pizza.slice.f0t0",
     "potion.phase.f0t0",
     "pumpkin.golden.f0t0",
@@ -751,21 +1409,81 @@
   ],
   "tiles": {
     "bat.flap.f0t0": [
-      "30000003",
-      "33033033",
-      "33333333",
-      "03322330",
-      "00322300",
-      "00033000",
+      "00000000",
+      "30000300",
+      "33000330",
+      "32330333",
+      "32223321",
+      "32222312",
+      "32222322",
+      "33232322"
+    ],
+    "bat.flap.f0t1": [
+      "00000000",
+      "00300003",
+      "03300033",
+      "33303323",
+      "12332223",
+      "21322223",
+      "22322223",
+      "22323233"
+    ],
+    "bat.flap.f0t2": [
+      "00333323",
+      "00000031",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "bat.flap.f0t3": [
+      "32333300",
+      "13000000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000",
       "00000000",
       "00000000"
     ],
     "bat.flap.f1t0": [
       "00000000",
-      "00333300",
-      "03322330",
-      "33322333",
-      "30333303",
+      "00000300",
+      "00000330",
+      "00000333",
+      "00033321",
+      "03322312",
+      "32222322",
+      "32222322"
+    ],
+    "bat.flap.f1t1": [
+      "00000000",
+      "00300000",
+      "03300000",
+      "33300000",
+      "12333000",
+      "21322330",
+      "22322223",
+      "22322223"
+    ],
+    "bat.flap.f1t2": [
+      "32223323",
+      "32230031",
+      "32300033",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "bat.flap.f1t3": [
+      "32332223",
+      "13003223",
+      "33000323",
+      "00000033",
+      "00000000",
       "00000000",
       "00000000",
       "00000000"
@@ -776,8 +1494,8 @@
       "00313000",
       "00030000",
       "00311300",
-      "00311300",
-      "00311300",
+      "00312300",
+      "00312300",
       "03333330"
     ],
     "candle.flame.f1t0": [
@@ -786,39 +1504,39 @@
       "00313000",
       "00030000",
       "00311300",
-      "00311300",
-      "00311300",
+      "00312300",
+      "00312300",
       "03333330"
     ],
     "candy.pellet.f0t0": [
       "00000000",
       "00000000",
-      "00033000",
-      "00311300",
-      "00311300",
-      "00033000",
+      "30333303",
+      "33311333",
+      "33311333",
+      "30333303",
       "00000000",
       "00000000"
     ],
     "candy.power.f0t0": [
-      "00000000",
-      "30033003",
-      "33311333",
-      "33121133",
-      "33112133",
-      "33311333",
-      "30033003",
-      "00000000"
+      "00333300",
+      "03111130",
+      "31222213",
+      "31211213",
+      "31212213",
+      "31122113",
+      "03111130",
+      "00333300"
     ],
     "candy.power.f1t0": [
-      "00000000",
-      "30033003",
-      "33322333",
-      "33121133",
-      "33112133",
-      "33322333",
-      "30033003",
-      "00000000"
+      "00333300",
+      "03111130",
+      "31122113",
+      "31212213",
+      "31211213",
+      "31222213",
+      "03111130",
+      "00333300"
     ],
     "cat.hero.f0t0": [
       "03000030",
@@ -910,49 +1628,189 @@
       "00311300",
       "00033000"
     ],
-    "crypt.floor": [
-      "11111111",
-      "11111111",
+    "crypt.bones": [
+      "00000000",
+      "00333300",
+      "03111130",
+      "31311313",
+      "31111113",
+      "03111130",
+      "00313130",
+      "00333300"
+    ],
+    "crypt.cobweb": [
+      "22222220",
+      "22010100",
+      "20210100",
+      "21120100",
+      "20002100",
+      "21111200",
+      "20000020",
+      "00000000"
+    ],
+    "crypt.far_arch_bl": [
+      "00011100",
+      "00011100",
+      "00011100",
+      "00011100",
+      "00111111",
+      "00111111",
+      "00111111",
+      "00000000"
+    ],
+    "crypt.far_arch_br": [
+      "00111000",
+      "00111000",
+      "00111000",
+      "00111000",
+      "11111000",
+      "11111000",
+      "11111000",
+      "00000000"
+    ],
+    "crypt.far_arch_tl": [
+      "00000011",
+      "00000111",
+      "00001111",
+      "00001111",
+      "00011110",
+      "00011100",
+      "00011100",
+      "00011100"
+    ],
+    "crypt.far_arch_tr": [
+      "11000000",
+      "11100000",
+      "11110000",
+      "11110000",
+      "01111000",
+      "00111000",
+      "00111000",
+      "00111000"
+    ],
+    "crypt.far_wall": [
       "11101111",
-      "11111111",
-      "11111111",
-      "11111101",
-      "11111111",
-      "11111111"
+      "11101111",
+      "11101111",
+      "00000000",
+      "11111011",
+      "11111011",
+      "11111011",
+      "00000000"
+    ],
+    "crypt.floor": [
+      "00000001",
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000001",
+      "10101011"
+    ],
+    "crypt.floor_b": [
+      "00000001",
+      "00100000",
+      "00010001",
+      "00001000",
+      "00000001",
+      "00000000",
+      "00000001",
+      "10101011"
+    ],
+    "crypt.floor_c": [
+      "00000001",
+      "00000000",
+      "02000001",
+      "00000000",
+      "00000001",
+      "00002000",
+      "00000001",
+      "10101011"
+    ],
+    "crypt.mid_pillar_base": [
+      "00211200",
+      "00211200",
+      "00212200",
+      "02222220",
+      "02111120",
+      "02111120",
+      "02222220",
+      "00000000"
+    ],
+    "crypt.mid_pillar_shaft": [
+      "00211200",
+      "00211200",
+      "00212200",
+      "00211200",
+      "00211200",
+      "00211200",
+      "00212200",
+      "00211200"
+    ],
+    "crypt.mid_pillar_top": [
+      "00000000",
+      "02222220",
+      "02111120",
+      "02222220",
+      "00211200",
+      "00211200",
+      "00211200",
+      "00211200"
     ],
     "crypt.rubble": [
-      "11111111",
-      "11211111",
-      "12121111",
-      "11111121",
-      "11111212",
-      "11211111",
-      "12121111",
-      "11111111"
+      "00000000",
+      "00000000",
+      "00003300",
+      "00332230",
+      "03222223",
+      "32222233",
+      "33322333",
+      "03333330"
     ],
     "crypt.wall": [
-      "33333333",
-      "22232222",
-      "22232222",
-      "33333333",
       "22222322",
+      "21222322",
       "22222322",
       "33333333",
-      "22232222"
+      "23222222",
+      "23222122",
+      "23222222",
+      "33333333"
     ],
     "crypt.wall_dark": [
+      "33333233",
+      "33333233",
+      "33333233",
+      "22222222",
+      "32333333",
+      "32333333",
+      "32333333",
+      "22222222"
+    ],
+    "crypt.wall_top": [
+      "11111111",
+      "11111111",
+      "22222222",
       "33333333",
-      "33233323",
-      "33333333",
-      "32333233",
-      "33333333",
-      "33323332",
-      "33333333",
-      "33233323"
+      "23222222",
+      "23222122",
+      "23222222",
+      "33333333"
+    ],
+    "crypt.wall_torch": [
+      "22222322",
+      "22221222",
+      "22210122",
+      "22100122",
+      "22100122",
+      "22233322",
+      "22223222",
+      "33333333"
     ],
     "door.exit.f0t0": [
-      "03333330",
-      "32222223",
+      "00333300",
+      "03222230",
       "32111123",
       "32111123",
       "32111123",
@@ -961,26 +1819,66 @@
       "33333333"
     ],
     "door.locked.f0t0": [
-      "03333330",
+      "00333300",
+      "03222230",
       "32222223",
-      "32222223",
-      "32222223",
-      "32221223",
+      "32211223",
+      "32213223",
       "32222223",
       "32222223",
       "33333333"
     ],
     "feather.double.f0t0": [
-      "00000033",
-      "00000323",
-      "00003213",
-      "00032113",
-      "00321130",
-      "03211300",
-      "32130000",
-      "33000000"
+      "00003330",
+      "00031113",
+      "00311123",
+      "03112133",
+      "31121330",
+      "32123300",
+      "32330000",
+      "33300000"
     ],
-    "forest.dirt": [
+    "forest.deco_mushroom": [
+      "00000000",
+      "02222000",
+      "22122000",
+      "22222002",
+      "01100202",
+      "01100222",
+      "01102222",
+      "01122222"
+    ],
+    "forest.far_hill": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00011000",
+      "00111100",
+      "01111110",
+      "11111111",
+      "11111111"
+    ],
+    "forest.far_pine_body": [
+      "01111110",
+      "01111110",
+      "10111101",
+      "11111111",
+      "01111110",
+      "01111110",
+      "10111101",
+      "11111111"
+    ],
+    "forest.far_pine_top": [
+      "00011000",
+      "00011000",
+      "00111100",
+      "00111100",
+      "01011010",
+      "01111110",
+      "10111101",
+      "11111111"
+    ],
+    "forest.fill_dirt": [
       "21212121",
       "22222222",
       "22232222",
@@ -990,27 +1888,147 @@
       "23222322",
       "22222222"
     ],
-    "forest.grass_top": [
-      "01010010",
-      "11111111",
+    "forest.fill_dirt_b": [
       "21212121",
       "22222222",
-      "22232222",
+      "22222222",
+      "22233222",
       "22222232",
-      "22322222",
-      "22222222"
+      "23222222",
+      "22222222",
+      "22222322"
     ],
-    "forest.leaves": [
-      "11211211",
-      "12121212",
-      "21212112",
-      "12112121",
-      "11211211",
-      "21121212",
-      "12121121",
-      "11212112"
+    "forest.mid_bough": [
+      "22200000",
+      "12222000",
+      "01222222",
+      "00122222",
+      "00012222",
+      "00000000",
+      "00000000",
+      "00000000"
     ],
-    "forest.log_platform": [
+    "forest.mid_canopy_bl": [
+      "22122212",
+      "21222122",
+      "22222322",
+      "02222222",
+      "02212222",
+      "00221222",
+      "00222122",
+      "00221222"
+    ],
+    "forest.mid_canopy_bottom": [
+      "22122212",
+      "21222122",
+      "22222322",
+      "02222220",
+      "02202220",
+      "00200200",
+      "00000000",
+      "00000000"
+    ],
+    "forest.mid_canopy_br": [
+      "22122212",
+      "21222122",
+      "22222322",
+      "22222220",
+      "22212220",
+      "22122220",
+      "22212220",
+      "22122220"
+    ],
+    "forest.mid_canopy_fill": [
+      "22122212",
+      "21222122",
+      "22232222",
+      "12221222",
+      "22212232",
+      "21222122",
+      "22122212",
+      "22222122"
+    ],
+    "forest.mid_canopy_left": [
+      "00122222",
+      "01222122",
+      "12212222",
+      "12222212",
+      "12221222",
+      "01222222",
+      "00122212",
+      "00022222"
+    ],
+    "forest.mid_canopy_right": [
+      "22222100",
+      "22122210",
+      "22222221",
+      "21222221",
+      "22212221",
+      "22222210",
+      "21222100",
+      "22222000"
+    ],
+    "forest.mid_canopy_top": [
+      "00000000",
+      "00111100",
+      "01122211",
+      "12221222",
+      "22212222",
+      "22222122",
+      "21222122",
+      "22122212"
+    ],
+    "forest.mid_root_l": [
+      "00221222",
+      "02212222",
+      "02222122",
+      "22212222",
+      "22222222",
+      "22221222",
+      "22222222",
+      "23222222"
+    ],
+    "forest.mid_root_r": [
+      "22122220",
+      "22222220",
+      "22212222",
+      "22222222",
+      "22122222",
+      "22222222",
+      "22222122",
+      "22222232"
+    ],
+    "forest.mid_trunk_l": [
+      "00221222",
+      "02212222",
+      "22212222",
+      "22221322",
+      "22221222",
+      "02212222",
+      "00222122",
+      "00221222"
+    ],
+    "forest.mid_trunk_r": [
+      "22122220",
+      "22212200",
+      "22212000",
+      "22232000",
+      "22122000",
+      "22122200",
+      "22122220",
+      "22212220"
+    ],
+    "forest.mid_vine": [
+      "00220000",
+      "00220000",
+      "00221100",
+      "00220000",
+      "01122000",
+      "00220000",
+      "00022000",
+      "00033000"
+    ],
+    "forest.platform_log": [
       "33333333",
       "32222223",
       "32232223",
@@ -1030,35 +2048,105 @@
       "00000000",
       "00000000"
     ],
-    "forest.tree_trunk": [
-      "00322300",
-      "00232300",
-      "00223200",
-      "00322300",
-      "00232300",
-      "00322300",
-      "00223200",
-      "00322300"
+    "forest.top_grass": [
+      "01010010",
+      "11111111",
+      "21212121",
+      "22222222",
+      "22232222",
+      "22222232",
+      "22322222",
+      "22222222"
+    ],
+    "forest.top_grass_b": [
+      "10010100",
+      "11111111",
+      "21212121",
+      "22222222",
+      "22222222",
+      "23222222",
+      "22222322",
+      "22222222"
     ],
     "ghost.chaser.f0t0": [
-      "00333300",
-      "03222230",
-      "03122130",
-      "03222230",
-      "03222230",
-      "03222230",
-      "03222230",
-      "03033030"
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000322",
+      "00003222",
+      "00032222",
+      "00322332",
+      "00322111"
+    ],
+    "ghost.chaser.f0t1": [
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "22230000",
+      "22223000",
+      "23322300",
+      "11122300"
+    ],
+    "ghost.chaser.f0t2": [
+      "00322131",
+      "00322222",
+      "00322222",
+      "03222222",
+      "03222222",
+      "03222222",
+      "03222322",
+      "00333033"
+    ],
+    "ghost.chaser.f0t3": [
+      "13122300",
+      "22222300",
+      "22222300",
+      "22222230",
+      "22222230",
+      "22222230",
+      "22322230",
+      "33033300"
     ],
     "ghost.chaser.f1t0": [
-      "00333300",
-      "03222230",
-      "03122130",
-      "03222230",
-      "03222230",
-      "03222230",
-      "03222230",
-      "03303300"
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000322",
+      "00003222",
+      "00032222",
+      "00322332",
+      "00322111"
+    ],
+    "ghost.chaser.f1t1": [
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "22230000",
+      "22223000",
+      "23322300",
+      "11122300"
+    ],
+    "ghost.chaser.f1t2": [
+      "00322131",
+      "00322222",
+      "00322222",
+      "03222222",
+      "03222222",
+      "03222222",
+      "03223223",
+      "00330330"
+    ],
+    "ghost.chaser.f1t3": [
+      "13122300",
+      "22222300",
+      "22222300",
+      "22222230",
+      "22222230",
+      "22222230",
+      "22232230",
+      "33303300"
     ],
     "ghost.float.f0t0": [
       "00003333",
@@ -1143,62 +2231,172 @@
     "ghost.scared.f0t0": [
       "00333300",
       "03111130",
-      "03311330",
+      "31311313",
+      "31111113",
+      "31122113",
+      "03122130",
       "03111130",
-      "03131330",
-      "03111130",
-      "03111130",
-      "03033030"
+      "03333330"
     ],
     "ghost.scared.f1t0": [
       "00333300",
       "03111130",
-      "03311330",
-      "03111130",
-      "03131330",
-      "03111130",
-      "03111130",
-      "03303300"
-    ],
-    "graveyard.dirt": [
-      "21212121",
-      "22222222",
-      "22232222",
-      "22222232",
-      "22322222",
-      "22222222",
-      "23222322",
-      "22222222"
-    ],
-    "graveyard.fence": [
-      "03300330",
-      "03300330",
-      "33333333",
-      "03300330",
-      "03300330",
-      "33333333",
-      "03300330",
+      "31311313",
+      "31111113",
+      "31122113",
+      "03122130",
+      "03133130",
       "03300330"
     ],
-    "graveyard.grass_top": [
-      "01001010",
-      "11111111",
-      "21212121",
-      "22222222",
-      "22222322",
-      "22232222",
-      "22222222",
-      "23222222"
+    "graveyard.deco_bones": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "01000110",
+      "10101001",
+      "01001010"
     ],
-    "graveyard.ground": [
-      "12121212",
+    "graveyard.deco_pumpkin": [
+      "00000000",
+      "00000000",
+      "00030000",
+      "00222200",
+      "02222220",
+      "02232320",
+      "02322320",
+      "00222200"
+    ],
+    "graveyard.far_hill": [
+      "00000000",
+      "00000000",
+      "00001000",
+      "00111110",
+      "01111111",
+      "11111111",
+      "10111101",
+      "11111111"
+    ],
+    "graveyard.far_spire_body": [
+      "01111110",
+      "01100110",
+      "01100110",
+      "01100110",
+      "01111110",
+      "01111110",
+      "01111110",
+      "01111110"
+    ],
+    "graveyard.far_spire_top": [
+      "00011000",
+      "00011000",
+      "00111100",
+      "00111100",
+      "01111110",
+      "01111110",
+      "01111110",
+      "01111110"
+    ],
+    "graveyard.fill_dirt": [
       "22222222",
       "22232222",
+      "22222222",
       "22222322",
+      "23222222",
       "22222222",
-      "23222232",
+      "22222232",
+      "22222222"
+    ],
+    "graveyard.fill_stones": [
       "22222222",
-      "22232222"
+      "21122222",
+      "21112222",
+      "22222222",
+      "22222112",
+      "22222112",
+      "22222222",
+      "22222222"
+    ],
+    "graveyard.mid_fence": [
+      "00300030",
+      "02220222",
+      "00200020",
+      "22222222",
+      "00200020",
+      "00200020",
+      "00200020",
+      "00200020"
+    ],
+    "graveyard.mid_fence_post": [
+      "00011000",
+      "00122100",
+      "00022000",
+      "22222222",
+      "00212200",
+      "00212200",
+      "00212200",
+      "00212200"
+    ],
+    "graveyard.mid_tomb_cross": [
+      "00021000",
+      "00021000",
+      "02221220",
+      "02221220",
+      "00021000",
+      "00021000",
+      "00021000",
+      "00222100"
+    ],
+    "graveyard.mid_tomb_round": [
+      "00222200",
+      "02111120",
+      "02113120",
+      "02133320",
+      "02113120",
+      "02111120",
+      "02111120",
+      "02222220"
+    ],
+    "graveyard.mid_tomb_slab": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "02222220",
+      "21111112",
+      "21111112",
+      "22222222"
+    ],
+    "graveyard.mid_tree_base": [
+      "00212200",
+      "00221200",
+      "00212200",
+      "00212200",
+      "02212200",
+      "22221222",
+      "22222222",
+      "22222222"
+    ],
+    "graveyard.mid_tree_fork": [
+      "20000002",
+      "22000022",
+      "02200220",
+      "02222220",
+      "00212200",
+      "00221200",
+      "00212200",
+      "00212200"
+    ],
+    "graveyard.mid_tree_trunk": [
+      "00212200",
+      "00221200",
+      "00212300",
+      "00212200",
+      "00221200",
+      "00212200",
+      "00213200",
+      "00212200"
     ],
     "graveyard.sky": [
       "00000000",
@@ -1210,295 +2408,835 @@
       "00000000",
       "00000000"
     ],
-    "graveyard.tomb_bg": [
-      "00333300",
-      "03222230",
-      "03211230",
-      "03222230",
-      "03222230",
-      "03222230",
-      "03222230",
-      "33333333"
+    "graveyard.top_bare": [
+      "00010000",
+      "11111111",
+      "22222222",
+      "22122222",
+      "22222232",
+      "23222222",
+      "22222122",
+      "22222222"
+    ],
+    "graveyard.top_grass": [
+      "10101001",
+      "11111111",
+      "21212121",
+      "22222222",
+      "22232222",
+      "22222232",
+      "22322222",
+      "22222222"
+    ],
+    "graveyard.top_roots": [
+      "00000100",
+      "11111111",
+      "21212121",
+      "23222322",
+      "22322232",
+      "22232222",
+      "22222222",
+      "22222222"
     ],
     "hero.crypt_explorer.f0t0": [
-      "00333300",
-      "03111130",
-      "03133130",
-      "03111130",
-      "03322330",
-      "30322303",
-      "00322300",
-      "03300330"
+      "00000000",
+      "00000333",
+      "00003222",
+      "00032222",
+      "00322222",
+      "00322333",
+      "00323111",
+      "00323131"
+    ],
+    "hero.crypt_explorer.f0t1": [
+      "00000000",
+      "33300000",
+      "22230000",
+      "22223000",
+      "22222300",
+      "33322300",
+      "11132300",
+      "13132300"
+    ],
+    "hero.crypt_explorer.f0t2": [
+      "00323131",
+      "00323211",
+      "00032233",
+      "00032222",
+      "00032222",
+      "00032222",
+      "00032222",
+      "00033333"
+    ],
+    "hero.crypt_explorer.f0t3": [
+      "13132300",
+      "11232300",
+      "33223000",
+      "23333000",
+      "30033300",
+      "30311130",
+      "30311130",
+      "30333330"
     ],
     "hero.crypt_explorer.f1t0": [
-      "00333300",
-      "03111130",
-      "03133130",
-      "03111130",
-      "03322330",
-      "30322303",
-      "00322300",
-      "00333300"
+      "00000000",
+      "00000333",
+      "00003222",
+      "00032222",
+      "00322222",
+      "00322333",
+      "00323111",
+      "00323131"
+    ],
+    "hero.crypt_explorer.f1t1": [
+      "00000000",
+      "33300000",
+      "22230000",
+      "22223000",
+      "22222300",
+      "33322300",
+      "11132300",
+      "13132300"
+    ],
+    "hero.crypt_explorer.f1t2": [
+      "00323131",
+      "00323211",
+      "00032233",
+      "00032222",
+      "00032222",
+      "00032222",
+      "00032222",
+      "00033333"
+    ],
+    "hero.crypt_explorer.f1t3": [
+      "13132300",
+      "11232300",
+      "33223000",
+      "23333000",
+      "30033300",
+      "30322230",
+      "30311130",
+      "30333330"
     ],
     "hero.dash_runner.f0t0": [
-      "00333300",
-      "03111130",
-      "03131130",
-      "33311333",
-      "03223000",
-      "03222330",
-      "03202300",
-      "03000300"
+      "00000000",
+      "00000003",
+      "00000333",
+      "00003222",
+      "00003222",
+      "00003333",
+      "00003111",
+      "00003111"
+    ],
+    "hero.dash_runner.f0t1": [
+      "33000000",
+      "22300000",
+      "33333000",
+      "22222300",
+      "22222300",
+      "33333300",
+      "11111300",
+      "31131300"
+    ],
+    "hero.dash_runner.f0t2": [
+      "00003111",
+      "00003111",
+      "00333333",
+      "03222222",
+      "03333311",
+      "00000333",
+      "00000330",
+      "00003300"
+    ],
+    "hero.dash_runner.f0t3": [
+      "31131300",
+      "33111300",
+      "33333000",
+      "22222300",
+      "11111300",
+      "33333000",
+      "00330000",
+      "00003300"
     ],
     "hero.dash_runner.f1t0": [
-      "00333300",
-      "03111130",
-      "03131130",
-      "33311333",
-      "03223000",
-      "00322300",
-      "00322300",
-      "00330330"
+      "00000000",
+      "00000003",
+      "00000333",
+      "00003222",
+      "00003222",
+      "00003333",
+      "00003111",
+      "00003111"
+    ],
+    "hero.dash_runner.f1t1": [
+      "33000000",
+      "22300000",
+      "33333000",
+      "22222300",
+      "22222300",
+      "33333300",
+      "11111300",
+      "31131300"
+    ],
+    "hero.dash_runner.f1t2": [
+      "00003111",
+      "00003111",
+      "00033333",
+      "00322222",
+      "03333311",
+      "03000333",
+      "00000330",
+      "00000330"
+    ],
+    "hero.dash_runner.f1t3": [
+      "31131300",
+      "33111300",
+      "33333000",
+      "22222300",
+      "11111300",
+      "33333000",
+      "03300000",
+      "03300000"
     ],
     "hero.flap_ghost.f0t0": [
-      "00333300",
-      "03111130",
-      "03133130",
-      "03111130",
-      "03111130",
-      "33111133",
-      "03111130",
-      "03033030"
+      "00000333",
+      "00033111",
+      "00311111",
+      "00311111",
+      "00311331",
+      "00311331",
+      "00311331",
+      "00311111"
+    ],
+    "hero.flap_ghost.f0t1": [
+      "33300000",
+      "11133000",
+      "11111300",
+      "11112300",
+      "13312300",
+      "13312300",
+      "13312300",
+      "11112300"
+    ],
+    "hero.flap_ghost.f0t2": [
+      "00311113",
+      "33311111",
+      "31311111",
+      "03311111",
+      "00311111",
+      "00311111",
+      "00311131",
+      "00033303"
+    ],
+    "hero.flap_ghost.f0t3": [
+      "31112300",
+      "11112333",
+      "11112313",
+      "11112330",
+      "11112300",
+      "11112300",
+      "13112300",
+      "30333000"
     ],
     "hero.flap_ghost.f1t0": [
-      "00333300",
-      "03111130",
-      "03133130",
-      "33111133",
-      "03111130",
-      "03111130",
-      "03111130",
-      "03303300"
+      "00000333",
+      "00033111",
+      "00311111",
+      "00311111",
+      "00311331",
+      "00311331",
+      "00311331",
+      "00311111"
+    ],
+    "hero.flap_ghost.f1t1": [
+      "33300000",
+      "11133000",
+      "11111300",
+      "11112300",
+      "13312300",
+      "13312300",
+      "13312300",
+      "11112300"
+    ],
+    "hero.flap_ghost.f1t2": [
+      "00311113",
+      "00311111",
+      "00311111",
+      "00311111",
+      "03311111",
+      "31311111",
+      "33311311",
+      "00033033"
+    ],
+    "hero.flap_ghost.f1t3": [
+      "31112300",
+      "11112300",
+      "11112300",
+      "11112300",
+      "11112330",
+      "11112313",
+      "11312333",
+      "33033000"
     ],
     "hero.forest_kid.f0t0": [
-      "00333300",
-      "03222230",
-      "03111130",
-      "03131130",
-      "03111130",
-      "00322300",
-      "03222230",
-      "03300330"
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000321",
+      "00003211",
+      "00032112",
+      "00032222",
+      "03333333"
+    ],
+    "hero.forest_kid.f0t1": [
+      "33000000",
+      "22300000",
+      "22230000",
+      "22223000",
+      "22222300",
+      "22222230",
+      "22222230",
+      "33333330"
+    ],
+    "hero.forest_kid.f0t2": [
+      "00031111",
+      "00031311",
+      "00031311",
+      "00032113",
+      "00003333",
+      "00032113",
+      "00003230",
+      "00033330"
+    ],
+    "hero.forest_kid.f0t3": [
+      "11113000",
+      "11313000",
+      "11313000",
+      "31123000",
+      "33330000",
+      "31123000",
+      "03230000",
+      "03333000"
     ],
     "hero.forest_kid.f1t0": [
-      "00333300",
-      "03222230",
-      "03111130",
-      "03131130",
-      "03111130",
-      "00322300",
-      "03222230",
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000321",
+      "00003211",
+      "00032112",
+      "00032222",
+      "03333333"
+    ],
+    "hero.forest_kid.f1t1": [
+      "33000000",
+      "22300000",
+      "22230000",
+      "22223000",
+      "22222300",
+      "22222230",
+      "22222230",
+      "33333330"
+    ],
+    "hero.forest_kid.f1t2": [
+      "00031111",
+      "00031311",
+      "00031311",
+      "00032113",
+      "00003333",
+      "00032133",
+      "00032300",
+      "00333300"
+    ],
+    "hero.forest_kid.f1t3": [
+      "11113000",
+      "11313000",
+      "11313000",
+      "31123000",
+      "33330000",
+      "33123000",
+      "00323000",
       "00333300"
     ],
     "hero.muncher.f0t0": [
-      "00333300",
-      "03222230",
-      "32312223",
-      "32222330",
-      "32230000",
-      "32222330",
-      "03222230",
+      "00003003",
+      "00033333",
+      "00322122",
+      "03233332",
+      "03231132",
+      "03231332",
+      "03233332",
+      "03221222"
+    ],
+    "hero.muncher.f0t1": [
+      "30030000",
+      "33333000",
+      "22122300",
+      "23333230",
+      "23113230",
+      "23313230",
+      "23333230",
+      "22212230"
+    ],
+    "hero.muncher.f0t2": [
+      "03222212",
+      "03223333",
+      "03231333",
+      "03233222",
+      "03222333",
+      "00322222",
+      "00032233",
+      "00333300"
+    ],
+    "hero.muncher.f0t3": [
+      "22212230",
+      "33332230",
+      "33313230",
+      "22233230",
+      "33322230",
+      "22222300",
+      "33223000",
       "00333300"
     ],
     "hero.muncher.f1t0": [
-      "00333300",
-      "03222230",
-      "32312223",
-      "32222223",
-      "32333333",
-      "32222223",
-      "03222230",
-      "00333300"
+      "00003003",
+      "00033333",
+      "00322122",
+      "03233332",
+      "03231132",
+      "03231332",
+      "03233332",
+      "03221222"
+    ],
+    "hero.muncher.f1t1": [
+      "30030000",
+      "33333000",
+      "22122300",
+      "23333230",
+      "23113230",
+      "23313230",
+      "23333230",
+      "22212230"
+    ],
+    "hero.muncher.f1t2": [
+      "03222212",
+      "03222222",
+      "03223312",
+      "03222333",
+      "03222222",
+      "00322222",
+      "00032233",
+      "00033330"
+    ],
+    "hero.muncher.f1t3": [
+      "22212230",
+      "22222230",
+      "21332230",
+      "33322230",
+      "22222230",
+      "22222300",
+      "33223000",
+      "03333000"
     ],
     "hero.pumpkin_kid.f0t0": [
-      "30000003",
-      "32222223",
-      "03111130",
-      "00333300",
-      "03222230",
-      "30322303",
-      "00322300",
-      "03300330"
+      "00000003",
+      "00000032",
+      "00033333",
+      "00312112",
+      "03121112",
+      "03121311",
+      "03123331",
+      "03121113"
+    ],
+    "hero.pumpkin_kid.f0t1": [
+      "30000000",
+      "23000000",
+      "33333000",
+      "21121300",
+      "21112130",
+      "11312130",
+      "13332130",
+      "31112130"
+    ],
+    "hero.pumpkin_kid.f0t2": [
+      "03123111",
+      "03121331",
+      "03121112",
+      "00321112",
+      "00033333",
+      "00003222",
+      "00003233",
+      "00003303"
+    ],
+    "hero.pumpkin_kid.f0t3": [
+      "11132130",
+      "33312130",
+      "21112130",
+      "21112300",
+      "33333000",
+      "22230000",
+      "33230000",
+      "30330000"
     ],
     "hero.pumpkin_kid.f1t0": [
-      "30000003",
-      "32222223",
-      "03111130",
-      "00333300",
-      "03222230",
-      "30322303",
-      "00322300",
-      "00333300"
+      "00000003",
+      "00000032",
+      "00033333",
+      "00312112",
+      "03121112",
+      "03121311",
+      "03123331",
+      "03121113"
+    ],
+    "hero.pumpkin_kid.f1t1": [
+      "30000000",
+      "23000000",
+      "33333000",
+      "21121300",
+      "21112130",
+      "11312130",
+      "13332130",
+      "31112130"
+    ],
+    "hero.pumpkin_kid.f1t2": [
+      "03123111",
+      "03121331",
+      "03121112",
+      "00321112",
+      "00033333",
+      "00003222",
+      "00003233",
+      "00000330"
+    ],
+    "hero.pumpkin_kid.f1t3": [
+      "11132130",
+      "33312130",
+      "21112130",
+      "21112300",
+      "33333000",
+      "22230000",
+      "33230000",
+      "03300000"
     ],
     "key.brass.f0t0": [
-      "00333300",
-      "03111130",
-      "03122130",
-      "03111130",
-      "00313000",
-      "00313300",
-      "00313000",
-      "00313300"
+      "03300000",
+      "31130000",
+      "31013333",
+      "31131113",
+      "31133333",
+      "03300303",
+      "00000303",
+      "00000000"
     ],
-    "night_sky.cloud": [
-      "11000011",
-      "10000001",
+    "night_sky.far_cloud_l": [
+      "00000000",
+      "00000011",
+      "00001111",
+      "00111111",
+      "01111111",
+      "11111111",
+      "10101011",
+      "00000000"
+    ],
+    "night_sky.far_cloud_m": [
+      "00000000",
+      "11001100",
+      "11101110",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11010101",
+      "00000000"
+    ],
+    "night_sky.far_cloud_r": [
+      "00000000",
+      "10000000",
+      "11100000",
+      "11111000",
+      "11111100",
+      "11111111",
+      "11010100",
+      "00000000"
+    ],
+    "night_sky.far_hills": [
       "00000000",
       "00000000",
-      "00000000",
-      "01000010",
+      "00100000",
+      "01110010",
+      "11111111",
+      "11111111",
       "11111111",
       "11111111"
     ],
-    "night_sky.moon": [
-      "11333111",
-      "13000311",
-      "30001111",
-      "30001111",
-      "30001111",
-      "30001111",
-      "13000311",
-      "11333111"
+    "night_sky.far_moon_bl": [
+      "11000001",
+      "11000001",
+      "11100000",
+      "11100000",
+      "11110000",
+      "11111100",
+      "11111111",
+      "11111111"
     ],
-    "night_sky.sky": [
+    "night_sky.far_moon_br": [
+      "11111111",
+      "11111111",
+      "01111111",
+      "00000111",
+      "00001111",
+      "00111111",
+      "11111111",
+      "11111111"
+    ],
+    "night_sky.far_moon_tl": [
+      "11111111",
       "11111111",
       "11111101",
-      "11111111",
-      "11011111",
-      "11111111",
-      "11111110",
-      "11111111",
-      "10111111"
+      "11110001",
+      "11100011",
+      "11100011",
+      "11000011",
+      "11000011"
     ],
-    "night_sky.star": [
+    "night_sky.far_moon_tr": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "night_sky.far_star_a": [
+      "11111111",
       "11111111",
       "11101111",
       "11000111",
       "11101111",
       "11111111",
       "11111011",
+      "11111111"
+    ],
+    "night_sky.far_star_b": [
+      "11111111",
+      "11110111",
+      "11110111",
+      "11000011",
+      "11110111",
+      "11110111",
       "11111111",
       "11111111"
+    ],
+    "night_sky.fill_ground": [
+      "22222222",
+      "21122222",
+      "21112222",
+      "22222222",
+      "22222112",
+      "22222112",
+      "22222222",
+      "22222222"
+    ],
+    "night_sky.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "night_sky.sky_dusk": [
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111",
+      "11111111"
+    ],
+    "night_sky.sky_haze": [
+      "10101010",
+      "01010101",
+      "10101010",
+      "01010101",
+      "10101010",
+      "01010101",
+      "10101010",
+      "01010101"
+    ],
+    "night_sky.top_ground": [
+      "00010000",
+      "11111111",
+      "22222222",
+      "22122222",
+      "22222232",
+      "23222222",
+      "22222122",
+      "22222222"
+    ],
+    "night_sky.top_ground_b": [
+      "00000100",
+      "11111111",
+      "21212121",
+      "23222322",
+      "22322232",
+      "22232222",
+      "22222222",
+      "22222222"
+    ],
+    "night_sky.tower_body": [
+      "32222223",
+      "32122223",
+      "32222223",
+      "33333333",
+      "32222223",
+      "32222213",
+      "32222223",
+      "33333333"
+    ],
+    "night_sky.tower_down": [
+      "32222223",
+      "33333333",
+      "32222223",
+      "03222230",
+      "03222230",
+      "00322300",
+      "00322300",
+      "00033000"
+    ],
+    "night_sky.tower_up": [
+      "00033000",
+      "00322300",
+      "00322300",
+      "03222230",
+      "03222230",
+      "32222223",
+      "33333333",
+      "32222223"
+    ],
+    "night_sky.tower_window": [
+      "32222223",
+      "32211223",
+      "32200223",
+      "32200223",
+      "32200223",
+      "32333323",
+      "32222223",
+      "33333333"
     ],
     "pizza.slice.f0t0": [
       "33333333",
       "32222223",
-      "03122130",
+      "03111130",
       "03211230",
-      "00321230",
-      "00312300",
+      "00311300",
+      "00321300",
       "00033000",
       "00000000"
     ],
     "potion.phase.f0t0": [
-      "00333300",
-      "00033000",
+      "00322300",
+      "00311300",
       "00311300",
       "03111130",
-      "03122130",
-      "03122130",
-      "03111130",
+      "31111113",
+      "32212223",
+      "03222230",
       "00333300"
     ],
     "pumpkin.golden.f0t0": [
-      "00033030",
-      "03333330",
-      "30111113",
-      "30111113",
-      "31111113",
+      "00033000",
+      "03322330",
+      "31211113",
+      "32221113",
+      "31211113",
       "31111113",
       "03111130",
       "00333300"
     ],
     "pumpkin.golden.f1t0": [
-      "00303300",
-      "03333330",
+      "00033000",
+      "03322330",
       "31111113",
-      "31101113",
-      "31111113",
-      "31111113",
+      "31111213",
+      "31112223",
+      "31111213",
       "03111130",
       "00333300"
     ],
     "pumpkin.good.f0t0": [
       "00033000",
-      "03333330",
-      "31122113",
-      "31122113",
-      "31122113",
-      "31122113",
+      "03322330",
+      "31112113",
+      "31211213",
+      "31211213",
+      "31211213",
       "03122130",
       "00333300"
     ],
     "pumpkin.rotten.f0t0": [
-      "00033000",
-      "03333330",
+      "00003300",
+      "03322330",
+      "32212223",
+      "32122123",
       "32222223",
-      "32322323",
-      "32222223",
-      "32333223",
-      "32222223",
-      "03333330"
+      "32211223",
+      "03122130",
+      "00333300"
     ],
     "spikes.floor.f0t0": [
       "00000000",
-      "00000000",
-      "00300300",
-      "03230323",
-      "03230323",
-      "32233223",
-      "32233223",
+      "03000300",
+      "03000300",
+      "31303130",
+      "31303130",
+      "31133113",
+      "33333333",
       "33333333"
     ],
     "tombstone.cross.f0t0": [
       "00033000",
-      "00033000",
-      "03333330",
-      "00033000",
-      "00033000",
-      "00033000",
-      "03333330",
-      "33333333"
+      "00311300",
+      "33311333",
+      "31111113",
+      "33311333",
+      "00311300",
+      "00311300",
+      "03333330"
     ],
     "tombstone.small.f0t0": [
       "00333300",
-      "03222230",
-      "32211223",
-      "32111123",
-      "32211223",
-      "32211223",
-      "32222223",
+      "03111130",
+      "31122113",
+      "31222213",
+      "31122113",
+      "31122113",
+      "31111113",
       "33333333"
     ],
     "wisp.glow.f0t0": [
       "00030000",
       "00323000",
-      "03212300",
+      "00321300",
       "03211230",
-      "03211230",
-      "03211230",
-      "00322300",
-      "00033000"
+      "31111113",
+      "31311313",
+      "31111113",
+      "03333330"
     ],
     "wisp.glow.f1t0": [
       "00003000",
       "00032300",
       "00321300",
       "03211230",
-      "03211230",
-      "03211230",
-      "00322300",
-      "00033000"
+      "31111113",
+      "31311313",
+      "31111113",
+      "03333330"
     ]
   }
 }

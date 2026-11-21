@@ -31,3 +31,17 @@ python3 tools/art/render_level.py 1 --screen 28   # one 160x144 phone screen fro
 pit, trunks on ground, scenery clear of HUD rows, scenery in rows 2-9). Recipe tile ids for the ground and
 scenery are short (`RENAME` in the script) because every level legend repeats them. The 16 px hero jumps
 about 40 px high and 42 px far, so a pit of 3-5 tiles needs a take-off within about 17-33 px of the edge.
+## The Asset Library (task 5.2, phase 2)
+The library heroes, monsters, pickups, props and the four kits (`forest` 23 tiles, `crypt` 18, `graveyard` 19, `night_sky` 20) are drawn here and stored in `assets/library/`.
+```
+python3 tools/art/library_art.py build                       # lib_*.py -> assets/library/{sprites,tilesets}/*.json + joints.json
+node_modules/.bin/biome format --write assets/library
+node node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs packages/genie/scripts/build-generated.ts --dev   # run from packages/genie
+python3 tools/art/library_preview.py all                     # tools/art/previews/: sprite sheets, kit sheets, mock phone screens
+python3 tools/art/library_scenes.py forest --scale 1 --out /tmp/s1.png   # true phone size
+```
+`lib_heroes.py` (six 16 x 16 heroes), `lib_monsters.py` (`ghost.chaser` and `bat.flap` at 16 x 16, `wisp.glow` and `ghost.scared` at 8 x 8),
+`lib_props.py` (pickups and props), `lib_kits.py` (kits and their joint pairs). `library_art.py` keeps ids, sizes of unchanged entries and Tags
+from the JSON already there, so a redraw never renames anything. The rules are in `.kiro/steering/art-style.md` ("Polish bar") and are tested by
+`packages/genie/src/library-art.test.ts`. Run `cd packages/genie && npx vitest run` after every change.
+Kit tile names carry the layer: `far_*` (shades 0 and 1), `mid_*`, `top_*` and `fill_*` (solid ground), `deco_*`, `sky*`.
