@@ -1200,3 +1200,6 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first implementer call returned without running, saying it had no sub-agent access. The retry with the same inputs passed on attempt 1. The test writer changed one existing assertion (the BLOCK_LABELS equality now lists five labels), because C6 adds the PATTERNS label; the spec's "existing assertions do not change" line conflicts with that. Flagged for human review.
 - **Evidence:** commits 99ad9a7f, 71115ed; docs/kiro/spec-task-runs.md row arcade-shelf/2.4
 - **Judge questions:** Q4, Q7
+
+### 2026-11-21 · arcade-shelf 3.1 · Health kit and shelf health suite
+- spec arcade-shelf task 3.1: tests/health-kit.ts added, seeds.test.ts retired. Test commit 6401a400, implementation adfe2c2f. Vitest 93 of 93, tsc exit 0, biome clean. Attempt 1 stopped for a human decision (pnpm install, @types/node dev dependency), approved and resumed.

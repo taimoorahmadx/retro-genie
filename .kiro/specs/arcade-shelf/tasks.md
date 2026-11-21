@@ -93,7 +93,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
 
 ### 3. Health_Suite and Pattern_Recipes
 
-- [ ] 3.1 Build the health kit and the shelf health suite, and retire `tests/seeds.test.ts`
+- [x] 3.1 Build the health kit and the shelf health suite, and retire `tests/seeds.test.ts`
   - Goal: one headless suite that can judge any shelf game against R1, R2, and the D-106 budgets, ready before the first game exists.
   - Package: `tests/`.
   - Files (source): `tests/health-kit.ts` (no vitest import): `readRecipeDir`, the three input logs of today's `tests/seeds.test.ts` (no input, right held, fixed LCG with Start masked), `bootRun(file, recipe, log, frames)` that throws with file, level, and frame, `startAtLevel(recipe, n)` (D-105: the level n first, every other level kept, so every reference still resolves), `difficultyKnobs(recipe, n)` (the three knobs of C10 R2.5), `storyRuleFor(recipe, n)` (the story flag convention of C1), `playerArtKey(recipe)`, and `SHELF_BUDGET` (the D-106 values). `tests/package.json` adds `@retrogenie/cartridge` and `@retrogenie/genie` as `workspace:*`. Delete `tests/seeds.test.ts`.
