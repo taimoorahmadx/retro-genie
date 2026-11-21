@@ -278,9 +278,12 @@ export function createAudioSynth(): AudioSynth {
       if (!voices) return;
       const at = voices.ctx.currentTime;
       for (const gain of [...voices.pulseGains, voices.waveGain, ...voices.noiseGains]) {
+        // Play() schedules events slightly ahead, so drop everything still queued before the fade.
+        gain.gain.cancelScheduledValues(at);
         setGain(voices.ctx, gain, 0, at);
       }
       voices.noiseOn = false;
+      voices.noiseVolume = 0;
     },
     setMuted(next) {
       muted = next;

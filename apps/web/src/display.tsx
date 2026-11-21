@@ -52,7 +52,7 @@ export function Display({
     if (paused || shownOutcome !== 0) synth.silence();
 
     const tick = (now: number) => {
-      if (!paused) host.advance(now - last, input.sample, synth.play);
+      if (!paused && shownOutcome === 0) host.advance(now - last, input.sample, synth.play);
       last = now;
       const state = host.state();
       if (state.playerHealth < health) {
