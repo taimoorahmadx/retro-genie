@@ -31,3 +31,8 @@ export const TOO_BIG_TO_SHARE = "This game is too big to share by link yet.";
 export const QR_TOO_LONG = "This link is too long for a QR code. Copy it instead!";
 export const COPIED = "Link copied!";
 export const COPY_FAILED = "Could not copy. Select the link and copy it by hand.";
+
+// Spec: arcade-shelf, task 4.4. Requirements 5.3, 6.3; design C8, C9.
+export const ARCADE_ASLEEP = "The arcade games are still haunting. Make your own!";
+export const SEED_NOT_FOUND = "This game is not in the arcade. Try a new link?";
+export const NOT_PLAYTESTED = "Not play-tested";

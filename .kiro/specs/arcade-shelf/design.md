@@ -459,9 +459,11 @@ stateDiagram-v2
 ```ts
 // Canonical bytes of each shipped recipe, computed once. Returns the Shelf_Id whose bytes equal the
 // recipe's canonical bytes, else null. Uses canonicalize from @retrogenie/cartridge.
-export function createSeedMatcher(shipped: readonly Seed[]): (recipe: ValidRecipe) => string | null;
+export function createSeedMatcher(shipped: readonly Seed[]): (recipe: Recipe) => string | null;
 export function buildShareView(cartridge: Cartridge, base: string, seedId?: string | null): ShareView;
 ```
+
+The matcher takes `Recipe` rather than `ValidRecipe` because the share view accepts any recipe, and the test fixtures pass plain `Recipe` values; `ValidRecipe` is a `Recipe`, so existing callers still compile.
 
 - With a `seedId`, the view is `buildSeedLink(base, seedId)`. The QR still goes through the D-90 check (`QR_MAX_LINK_CHARS` on the whole link, printable ASCII). The link is short and ASCII, so any ordinary app address passes. No encoding runs.
 - A remixed shelf game (at most 5,600 encoded bytes, D-106) is usually above the QR cap, so it shares as a `#c=` link without a QR, with the D-90 line.
