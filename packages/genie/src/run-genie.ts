@@ -10,6 +10,7 @@ import {
   SEED_FALLBACK_LINE,
 } from "./genie-lines";
 import { GenieResponse, replyJsonSchema } from "./genie-response";
+import { selectPatterns } from "./pattern-select";
 import {
   DEFAULT_LIMITS,
   type GenieDeps,
@@ -21,7 +22,7 @@ import {
   type GenieResult,
   type RunMeta,
 } from "./types";
-import { buildUserPrompt } from "./user-prompt";
+import { buildUserPrompt, type PatternExample } from "./user-prompt";
 
 // Spec: ai-edit-pipeline, task 1.5. Requirements 3.4, 4.4 to 4.9, 5.4 to 5.6, 5.8, 5.9 (design C7).
 // The pipeline never throws. Every reply is checked before any op reaches the game, so a model
@@ -147,8 +148,22 @@ const judge = (
   };
 };
 
+// The patterns the wish selects, as recipes from the edit context. An id the context does not hold
+// is skipped, so the block never names a game the app cannot load.
+const selectExamples = (wish: string, deps: GenieDeps): PatternExample[] => {
+  if (deps.patterns === undefined) return [];
+  const examples: PatternExample[] = [];
+  for (const id of selectPatterns(wish, deps.patterns)) {
+    const entry = deps.ctx.catalog.find((candidate) => candidate.id === id);
+    if (entry !== undefined) examples.push({ id, recipe: entry.recipe });
+  }
+  return examples;
+};
+
 export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<GenieResult> {
   const limits = deps.limits ?? DEFAULT_LIMITS;
+  // Chosen once per run, so every retry sees the same examples.
+  const examples = selectExamples(input.wish, deps);
   const codes: GenieErrorCode[] = [];
   let calls = 0;
   let gotReply = false;
@@ -171,6 +186,8 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
       const user = buildUserPrompt({
         recipe: input.recipe,
         catalog: deps.ctx.catalog,
+        patterns: deps.patterns,
+        examples: askedMax === 3 ? examples : [],
         library: askedMax === 3 ? { menu: libraryMenu(deps.library) } : null,
         wish: input.wish,
         maxLevel: askedMax,

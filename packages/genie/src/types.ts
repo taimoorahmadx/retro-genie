@@ -2,6 +2,7 @@ import type { EditContext, EditOp, ErrorCode, ValidRecipe } from "@retrogenie/sc
 import type { z } from "zod";
 import type { AssetLibrary } from "./asset-library";
 import type { GenieResponse } from "./genie-response";
+import type { PatternCatalog } from "./pattern-catalog";
 
 export type GenieLevel = 1 | 2 | 3;
 
@@ -50,6 +51,8 @@ export interface GenieDeps {
   readonly ctx: EditContext;
   readonly library: AssetLibrary;
   readonly limits?: GenieLimits;
+  // Absent: TEMPLATES carries no Tags and no PATTERNS block is sent (arcade-shelf, C6).
+  readonly patterns?: PatternCatalog;
 }
 
 // Codes of the schema package pass through unchanged. The rest are genie pipeline codes (design C4, C6).
