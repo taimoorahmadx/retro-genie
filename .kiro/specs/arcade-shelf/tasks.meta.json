@@ -96,6 +96,18 @@
         "chatSessionId": "sess_404070fe-85b1-4fca-8cac-ce11bc03a98b",
         "timestamp": 1795244859976
       }
+    ],
+    "4.2 Add `parseLinkFragment` and `buildSeedLink` to `@retrogenie/cartridge`": [
+      {
+        "executionId": "c8a5fb71-f1a9-4208-bf02-37caceec5512",
+        "chatSessionId": "sess_62b902c0-b26e-4b6d-9d20-70a997f7d8a9",
+        "timestamp": 1795244995544
+      },
+      {
+        "executionId": "c8a5fb71-f1a9-4208-bf02-37caceec5512",
+        "chatSessionId": "sess_62b902c0-b26e-4b6d-9d20-70a997f7d8a9",
+        "timestamp": 1795245216358
+      }
     ]
   }
 }

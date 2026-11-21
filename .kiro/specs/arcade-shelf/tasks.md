@@ -125,7 +125,7 @@ One correctness property is live: **AS-P1** (pattern selection is total, bounded
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 8.1, 8.4, 5.5, 10.9; design C7 (`apps/api`)_
 
-- [ ] 4.2 Add `parseLinkFragment` and `buildSeedLink` to `@retrogenie/cartridge`
+- [x] 4.2 Add `parseLinkFragment` and `buildSeedLink` to `@retrogenie/cartridge`
   - Goal: one parser that recognizes `#c=` and `#seed=`, and a builder for seed links, with `parseFragmentHash` unchanged.
   - Package: `packages/cartridge`.
   - Files: `src/share-link.ts` (`LinkFragment`, `parseLinkFragment`, `buildSeedLink`, design C9, D-104), `src/index.ts` exports.
