@@ -1,0 +1,1 @@
+- Task 4.1: a successful `switch_template` reply from the production route returns `CARRIED_OPS` (2) extra ops after the switch: `set ["title"]` then `set ["skin","labelStyle"]` (ai-edit-pipeline C5); tests assert ops[0] is the switch, not the whole list.
