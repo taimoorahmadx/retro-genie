@@ -1232,3 +1232,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The agent and workflows are shared by all specs, so the change is global, not limited to arcade-shelf. It also overrides the Haiku-implements rule in `model-routing.md`, which was not edited. The property-task workflow was missed in the first pass and found on review.
 - **Evidence:** commit 406a72e, `.kiro/agents/spec-implementer.md`, `.kiro/workflows/spec-task-tdd*.workflow.json`
 - **Judge questions:** Q2, Q4, Q5
+
+- spec arcade-shelf task 5.1: Wave 1 Asset_Library slice authored (30 sprites, 4 tile sets, 14 sfx, 6 music), builder switched to assets/library. Test writer Sonnet 5.5, implementer unverified, 1 attempt, no escalation. Open: art needs a visual check; script runner needs a human decision (tsx is not a declared dependency).

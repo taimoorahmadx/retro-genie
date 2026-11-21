@@ -174,7 +174,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
 - Files changed: only `templates/shelf/<id>.json` (data) and, by the test writer, `tests/shelf-health.test.ts`. Never `templates/PLAYTESTS.md`.
 - Verification: `npx vitest run` and `tsc -p tsconfig.json` in `tests/`; `npx vitest run` in `apps/web` (the catalog picks the file up); `biome check tests templates/shelf` from the root.
 
-- [ ] 5.1 Author the Wave 1 Asset_Library slice and switch the builder to it
+- [x] 5.1 Author the Wave 1 Asset_Library slice and switch the builder to it
   - Goal: the tagged art and sound the six games need, and a generated library built only from it.  
   - Package: `assets/library/` (data), `packages/genie`, and one constant in `apps/web/vite-api-proxy.ts`.
   - Files (data): `assets/library/sprites/*.json` (24 to 36 sprites: one unique hero per Shelf_Game, ghosts, bats, pumpkins of three kinds, candles, coins, keys, doors, potion, feather, spikes, tombstones, candy, power candy, wisp, cat, rival cat, pizza, one blank clock sprite), `assets/library/tilesets/{forest,crypt,graveyard,night_sky}.json`, `assets/library/sounds/{sfx,music}.json` with the sfx and the music patterns the six games use. Art follows `art-style.md`; ids are `<group>.<name>` in snake_case; every entry has 1 to 8 Tags from `TAG_VOCABULARY`.
