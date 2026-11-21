@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "defaultId": "platform-coins",
+  "patterns": [
+    {
+      "id": "platform-coins",
+      "tags": ["platform", "jump", "coin", "coins", "enemy", "exit", "forest"]
+    },
+    {
+      "id": "feather-double-jump",
+      "tags": ["platform", "double", "jump", "feather", "power", "sky"]
+    },
+    {
+      "id": "auto-run-spikes",
+      "tags": ["run", "runner", "spike", "spikes", "gap", "gaps", "coin", "graveyard"]
+    },
+    {
+      "id": "flap-gaps",
+      "tags": ["flap", "flappy", "fly", "bat", "bats", "candle", "tombstone", "gap"]
+    },
+    {
+      "id": "catch-falling",
+      "tags": ["catch", "fall", "falling", "pumpkin", "pumpkins", "score", "timer"]
+    },
+    { "id": "key-door-maze", "tags": ["maze", "key", "door", "ghost", "ghosts", "crypt", "exit"] },
+    { "id": "dash-escape", "tags": ["dash", "chase", "dodge", "ghost", "ghosts", "survive"] },
+    { "id": "phase-potion", "tags": ["phase", "potion", "wall", "walls", "ghost", "timer"] },
+    { "id": "shoot-bats", "tags": ["shoot", "blast", "bat", "bats", "wisp", "score"] },
+    { "id": "rival-race", "tags": ["race", "rival", "versus", "cat", "cats", "pizza", "score"] },
+    {
+      "id": "power-candy-chase",
+      "tags": ["maze", "candy", "power", "chase", "eat", "ghost", "ghosts"]
+    }
+  ]
+}

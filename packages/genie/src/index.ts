@@ -13,6 +13,12 @@ export {
   GenieRequest,
   GenieResponse,
 } from "./genie-response";
+export {
+  createPatternCatalog,
+  PATTERN_BYTES_MAX,
+  type PatternCatalog,
+  type PatternEntry,
+} from "./pattern-catalog";
 export { matchPreset } from "./preset-matcher";
 export { runGenie } from "./run-genie";
 export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
