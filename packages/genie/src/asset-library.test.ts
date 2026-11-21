@@ -4,6 +4,8 @@ import { describe, expect, it } from "vitest";
 import { createAssetLibrary, libraryMenu } from "./asset-library";
 
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.5, 3.6, 3.7 (design C4, "Asset_Library").
+// Spec: arcade-shelf, task 2.1. Requirement 10.6 (design C4, runtime side): Tags on sprites and
+// level tiles, and the new libraryMenu line format.
 // The committed generated/asset-library.json must equal what the build step would produce from
 // templates/*.json. The tests rebuild the expected library on their own from the seed files and
 // compare through the AssetLibrary interface, so the raw JSON layout stays the implementer's choice.
@@ -81,7 +83,9 @@ describe("committed generated/asset-library.json", () => {
 
   it("equals an in-memory rebuild: sprites", () => {
     const want = expected();
-    const got = [...LIBRARY.sprites.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+    const got = [...LIBRARY.sprites.entries()]
+      .map(([id, sprite]) => [id, { size: sprite.size, frames: sprite.frames }] as const)
+      .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     const wanted = [...want.sprites.entries()].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
     expect(got).toEqual(wanted);
   });
@@ -169,22 +173,163 @@ describe("createAssetLibrary", () => {
   });
 });
 
+const cmp = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
+
+const rows = (digit: string): string[] => Array.from({ length: 8 }, () => digit.repeat(8));
+
+// A small raw library written by hand, in deliberately unsorted order.
+const rawSmall = (): unknown => ({
+  tiles: {
+    "crypt.wall": rows("3"),
+    "crypt.floor": rows("1"),
+    "ghost.float.f0t0": rows("2"),
+  },
+  tileOrder: ["crypt.floor", "crypt.wall", "ghost.float.f0t0"],
+  sprites: {
+    "ghost.float": {
+      size: 16,
+      tags: ["ghost", "ghosts"],
+      frames: [["ghost.float.f0t0", "ghost.float.f0t0", "ghost.float.f0t0", "ghost.float.f0t0"]],
+    },
+    "coin.spin": { size: 8, tags: [], frames: [["ghost.float.f0t0"]] },
+  },
+  levelTiles: [
+    { id: "crypt.wall", solid: true, tags: ["crypt", "stone", "wall"] },
+    { id: "crypt.floor", solid: false, tags: [] },
+  ],
+});
+
+describe("Tags in createAssetLibrary", () => {
+  it("accepts Tags and exposes them on sprites and level tiles", () => {
+    const library = createAssetLibrary(rawSmall());
+    expect(library.sprites.get("ghost.float")?.tags).toEqual(["ghost", "ghosts"]);
+    expect(library.levelTiles.find((e) => e.id === "crypt.wall")?.tags).toEqual([
+      "crypt",
+      "stone",
+      "wall",
+    ]);
+  });
+
+  it("defaults missing Tags to an empty list, for sprites and level tiles", () => {
+    const raw = {
+      tiles: { "a.b": rows("0") },
+      tileOrder: ["a.b"],
+      sprites: { "a.spr": { size: 8, frames: [["a.b"]] } },
+      levelTiles: [{ id: "a.b", solid: false }],
+    };
+    const library = createAssetLibrary(raw);
+    expect(library.sprites.get("a.spr")?.tags).toEqual([]);
+    expect(library.levelTiles[0]?.tags).toEqual([]);
+  });
+
+  it("gives every entry of the committed library a Tags list", () => {
+    for (const sprite of LIBRARY.sprites.values()) expect(Array.isArray(sprite.tags)).toBe(true);
+    for (const entry of LIBRARY.levelTiles) expect(Array.isArray(entry.tags)).toBe(true);
+  });
+
+  it("still rejects a key it does not know, on a sprite and on a level tile", () => {
+    const withSprite = rawSmall() as { sprites: Record<string, Record<string, unknown>> };
+    const coin = withSprite.sprites["coin.spin"];
+    if (coin) coin.extra = 1;
+    expect(() => createAssetLibrary(withSprite)).toThrow();
+    const withTile = rawSmall() as { levelTiles: Record<string, unknown>[] };
+    const wall = withTile.levelTiles[0];
+    if (wall) wall.extra = 1;
+    expect(() => createAssetLibrary(withTile)).toThrow();
+  });
+
+  it("rejects Tags that are not a list of strings", () => {
+    const raw = rawSmall() as { sprites: Record<string, Record<string, unknown>> };
+    const coin = raw.sprites["coin.spin"];
+    if (coin) coin.tags = "coin";
+    expect(() => createAssetLibrary(raw)).toThrow();
+  });
+});
+
 describe("libraryMenu", () => {
-  it("names every sprite with its size, one line per entry", () => {
-    const menu = libraryMenu(LIBRARY);
-    expect(typeof menu).toBe("string");
-    const lines = menu.split("\n");
+  it("writes the exact line formats for a sprite and a solid tile", () => {
+    const lines = libraryMenu(createAssetLibrary(rawSmall())).split("\n");
+    expect(lines).toContain("ghost.float sprite 16 tags=ghost,ghosts");
+    expect(lines).toContain("crypt.wall tile solid tags=crypt,stone,wall");
+  });
+
+  it("ends a line with no Tags in `tags=`, for sprites and for tiles", () => {
+    const lines = libraryMenu(createAssetLibrary(rawSmall())).split("\n");
+    expect(lines).toContain("coin.spin sprite 8 tags=");
+    expect(lines).toContain("crypt.floor tile tags=");
+  });
+
+  it("lists sprites first, then tiles, each group sorted by id", () => {
+    expect(libraryMenu(createAssetLibrary(rawSmall())).split("\n")).toEqual([
+      "coin.spin sprite 8 tags=",
+      "ghost.float sprite 16 tags=ghost,ghosts",
+      "crypt.floor tile tags=",
+      "crypt.wall tile solid tags=crypt,stone,wall",
+    ]);
+  });
+
+  it("sorts ids by code unit, not by locale", () => {
+    const raw = {
+      tiles: { "a.b": rows("0") },
+      tileOrder: ["a.b"],
+      sprites: {
+        "ghostly.x": { size: 8, tags: [], frames: [["a.b"]] },
+        "ghost.ab": { size: 8, tags: [], frames: [["a.b"]] },
+        "ghost.a_b": { size: 8, tags: [], frames: [["a.b"]] },
+      },
+      levelTiles: [],
+    };
+    const ids = libraryMenu(createAssetLibrary(raw))
+      .split("\n")
+      .map((line) => line.split(" ")[0] ?? "");
+    expect(ids).toEqual(["ghost.a_b", "ghost.ab", "ghostly.x"]);
+  });
+
+  it("gives an empty text for an empty library", () => {
+    const empty = createAssetLibrary({ tiles: {}, tileOrder: [], sprites: {}, levelTiles: [] });
+    expect(libraryMenu(empty)).toBe("");
+  });
+
+  it("writes one line for every sprite and level tile of the committed library", () => {
+    const lines = libraryMenu(LIBRARY).split("\n");
+    expect(lines).toHaveLength(LIBRARY.sprites.size + LIBRARY.levelTiles.length);
     for (const [id, sprite] of LIBRARY.sprites) {
-      expect(lines).toContain(`${id} sprite ${sprite.size}`);
+      expect(lines).toContain(`${id} sprite ${sprite.size} tags=${sprite.tags.join(",")}`);
+    }
+    for (const entry of LIBRARY.levelTiles) {
+      expect(lines).toContain(
+        `${entry.id} tile${entry.solid ? " solid" : ""} tags=${entry.tags.join(",")}`,
+      );
     }
   });
 
-  it("names every level tile id", () => {
-    const menu = libraryMenu(LIBRARY);
-    for (const entry of LIBRARY.levelTiles) expect(menu).toContain(entry.id);
+  it("puts the sprites before the tiles and sorts each group, for the committed library", () => {
+    const lines = libraryMenu(LIBRARY).split("\n");
+    const spriteIds = [...LIBRARY.sprites.keys()].sort(cmp);
+    const tileIds = LIBRARY.levelTiles.map((e) => e.id).sort(cmp);
+    expect(lines.map((line) => line.split(" ")[0])).toEqual([...spriteIds, ...tileIds]);
+  });
+
+  it("keeps a hostile __proto__ key as an ordinary entry", () => {
+    // JSON.parse makes "__proto__" an own key, as a hostile file would.
+    const raw = JSON.parse(
+      `{"tiles":{"__proto__":${JSON.stringify(rows("1"))}},"tileOrder":["__proto__"],` +
+        `"sprites":{"__proto__":{"size":8,"tags":["ghost"],"frames":[["__proto__"]]}},` +
+        `"levelTiles":[{"id":"__proto__","solid":true,"tags":["wall"]}]}`,
+    );
+    const library = createAssetLibrary(raw);
+    expect(library.tiles.has("__proto__")).toBe(true);
+    expect(library.sprites.has("__proto__")).toBe(true);
+    expect(libraryMenu(library).split("\n")).toEqual([
+      "__proto__ sprite 8 tags=ghost",
+      "__proto__ tile solid tags=wall",
+    ]);
   });
 
   it("gives equal output for equal input", () => {
     expect(libraryMenu(LIBRARY)).toBe(libraryMenu(LIBRARY));
+    expect(libraryMenu(createAssetLibrary(rawSmall()))).toBe(
+      libraryMenu(createAssetLibrary(rawSmall())),
+    );
   });
 });

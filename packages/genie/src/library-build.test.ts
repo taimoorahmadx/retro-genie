@@ -1,0 +1,550 @@
+import { SCHEMA_LIMITS } from "@retrogenie/schema";
+import { describe, expect, it } from "vitest";
+import { createAssetLibrary } from "./asset-library";
+import { buildAssetLibrary, type LibraryBuildErrorCode, type LibrarySource } from "./library-build";
+
+// Spec: arcade-shelf, task 2.1. Requirements 10.3, 10.4, 10.5 (design C4, Library_Builder).
+// Every case runs on in-memory sources. The builder reads no file.
+
+type Json = Record<string, unknown>;
+
+// 8 rows of 8 shade digits 0 to 3. The seed makes tiles differ, so a mix-up of tiles shows.
+const tileRows = (seed: number): string[] =>
+  Array.from({ length: 8 }, (_, r) =>
+    Array.from({ length: 8 }, (_, c) => String((seed + r + c) % 4)).join(""),
+  );
+
+const sprite = (id: string, size: 8 | 16, tags: string[], frames: string[][][]): Json => ({
+  id,
+  kind: "sprite",
+  size,
+  tags,
+  frames,
+});
+
+const oneFrame = (tiles: number, seed = 0): string[][] =>
+  Array.from({ length: tiles }, (_, t) => tileRows(seed + t));
+
+const spriteFile = (path: string, entries: Json[]): LibrarySource => ({
+  path,
+  text: JSON.stringify({ entries }),
+});
+
+const tileset = (id: string, tags: string[], tiles: Json[]): Json => ({
+  id,
+  kind: "tileset",
+  tags,
+  tiles,
+});
+
+const tilesetFile = (path: string, entry: Json): LibrarySource => ({
+  path,
+  text: JSON.stringify(entry),
+});
+
+const GHOST = sprite("ghost.float", 16, ["ghosts", "ghost"], [oneFrame(4, 0), oneFrame(4, 1)]);
+const COIN = sprite("coin.spin", 8, ["coin"], [oneFrame(1, 2)]);
+const CRYPT = tileset(
+  "crypt",
+  ["stone", "crypt"],
+  [
+    { name: "floor", solid: false, rows: tileRows(1) },
+    { name: "wall", solid: true, tags: ["wall", "stone"], rows: tileRows(2) },
+  ],
+);
+const FOREST = tileset(
+  "forest",
+  ["forest"],
+  [{ name: "grass_top", solid: true, tags: ["grass"], rows: tileRows(3) }],
+);
+
+const GOOD: LibrarySource[] = [
+  spriteFile("sprites/ghost.json", [GHOST]),
+  spriteFile("sprites/pickups.json", [COIN]),
+  tilesetFile("tilesets/crypt.json", CRYPT),
+  tilesetFile("tilesets/forest.json", FOREST),
+];
+
+const build = (sources: readonly LibrarySource[]) => buildAssetLibrary(sources);
+
+interface BuiltJson {
+  tiles: Record<string, string[]>;
+  tileOrder: string[];
+  sprites: Record<string, { size: number; tags: string[]; frames: string[][] }>;
+  levelTiles: { id: string; solid: boolean; tags: string[] }[];
+}
+
+const built = (sources: readonly LibrarySource[]): { text: string; json: BuiltJson } => {
+  const result = build(sources);
+  if (!result.ok) throw new Error(`expected ok, got ${JSON.stringify(result.error)}`);
+  return { text: result.value, json: JSON.parse(result.value) };
+};
+
+const expectErrors = (
+  sources: readonly LibrarySource[],
+  code: LibraryBuildErrorCode,
+  path: string,
+  entryId: unknown,
+): void => {
+  const result = build(sources);
+  expect(result.ok).toBe(false);
+  if (result.ok) return;
+  // No output text at all on an error, so the script cannot write a half result.
+  expect("value" in result).toBe(false);
+  expect(result.error.length).toBeGreaterThan(0);
+  expect(result.error).toContainEqual(expect.objectContaining({ path, entryId, code }));
+};
+
+describe("buildAssetLibrary: success output", () => {
+  it("returns ok with text that is JSON in the generated-file shape", () => {
+    const { json } = built(GOOD);
+    expect(Object.keys(json)).toEqual(["levelTiles", "sprites", "tileOrder", "tiles"]);
+  });
+
+  it("names sprite tiles <spriteId>.f<frame>t<tile> and keeps their rows", () => {
+    const { json } = built(GOOD);
+    expect(json.tiles["ghost.float.f0t0"]).toEqual(tileRows(0));
+    expect(json.tiles["ghost.float.f0t3"]).toEqual(tileRows(3));
+    expect(json.tiles["ghost.float.f1t0"]).toEqual(tileRows(1));
+    expect(json.tiles["ghost.float.f1t2"]).toEqual(tileRows(3));
+    expect(json.tiles["coin.spin.f0t0"]).toEqual(tileRows(2));
+  });
+
+  it("lists each sprite with size, sorted Tags, and its frames of tile ids", () => {
+    const { json } = built(GOOD);
+    expect(json.sprites["ghost.float"]).toEqual({
+      size: 16,
+      tags: ["ghost", "ghosts"],
+      frames: [
+        ["ghost.float.f0t0", "ghost.float.f0t1", "ghost.float.f0t2", "ghost.float.f0t3"],
+        ["ghost.float.f1t0", "ghost.float.f1t1", "ghost.float.f1t2", "ghost.float.f1t3"],
+      ],
+    });
+    expect(json.sprites["coin.spin"]).toEqual({
+      size: 8,
+      tags: ["coin"],
+      frames: [["coin.spin.f0t0"]],
+    });
+  });
+
+  it("names tile-set tiles <setId>.<name> with solid and rows", () => {
+    const { json } = built(GOOD);
+    expect(json.tiles["crypt.floor"]).toEqual(tileRows(1));
+    expect(json.tiles["crypt.wall"]).toEqual(tileRows(2));
+    expect(json.tiles["forest.grass_top"]).toEqual(tileRows(3));
+  });
+
+  it("gives each tile the sorted union of its set Tags and its own Tags", () => {
+    const { json } = built(GOOD);
+    const byId = new Map<string, { solid: boolean; tags: string[] }>(
+      json.levelTiles.map((e) => [e.id, e]),
+    );
+    expect(byId.get("crypt.floor")).toEqual({
+      id: "crypt.floor",
+      solid: false,
+      tags: ["crypt", "stone"],
+    });
+    // "stone" is in both lists and appears once.
+    expect(byId.get("crypt.wall")).toEqual({
+      id: "crypt.wall",
+      solid: true,
+      tags: ["crypt", "stone", "wall"],
+    });
+    expect(byId.get("forest.grass_top")).toEqual({
+      id: "forest.grass_top",
+      solid: true,
+      tags: ["forest", "grass"],
+    });
+  });
+
+  it("puts only tile-set tiles in levelTiles, sorted by id", () => {
+    const { json } = built(GOOD);
+    expect(json.levelTiles.map((e) => e.id)).toEqual([
+      "crypt.floor",
+      "crypt.wall",
+      "forest.grass_top",
+    ]);
+  });
+
+  it("sorts tileOrder by id and includes the tiles of sprites and tile sets", () => {
+    const { json } = built(GOOD);
+    const all = [
+      "coin.spin.f0t0",
+      "crypt.floor",
+      "crypt.wall",
+      "forest.grass_top",
+      "ghost.float.f0t0",
+      "ghost.float.f0t1",
+      "ghost.float.f0t2",
+      "ghost.float.f0t3",
+      "ghost.float.f1t0",
+      "ghost.float.f1t1",
+      "ghost.float.f1t2",
+      "ghost.float.f1t3",
+    ];
+    expect(json.tileOrder).toEqual([...all].sort());
+    expect(Object.keys(json.tiles).sort()).toEqual([...all].sort());
+  });
+
+  it("puts Tags on every sprite and every level tile", () => {
+    const { json } = built(GOOD);
+    for (const entry of Object.values(json.sprites)) {
+      expect(entry.tags.length).toBeGreaterThanOrEqual(1);
+    }
+    for (const entry of json.levelTiles) {
+      expect(entry.tags.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it("produces text that createAssetLibrary accepts and that keeps the Tags", () => {
+    const { json } = built(GOOD);
+    const library = createAssetLibrary(json);
+    expect(library.sprites.get("ghost.float")?.tags).toEqual(["ghost", "ghosts"]);
+    expect(library.levelTiles.find((e) => e.id === "crypt.wall")?.tags).toEqual([
+      "crypt",
+      "stone",
+      "wall",
+    ]);
+    for (const id of library.tileOrder) expect(library.tiles.has(id)).toBe(true);
+  });
+
+  it("builds an empty library from no sources", () => {
+    const { json } = built([]);
+    expect(json).toEqual({ levelTiles: [], sprites: {}, tileOrder: [], tiles: {} });
+  });
+});
+
+describe("buildAssetLibrary: byte stability (R10.5)", () => {
+  const sortedKeysEverywhere = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) sortedKeysEverywhere(item);
+    } else if (value !== null && typeof value === "object") {
+      const keys = Object.keys(value);
+      expect(keys).toEqual([...keys].sort());
+      for (const item of Object.values(value)) sortedKeysEverywhere(item);
+    }
+  };
+
+  it("writes JSON.stringify(value, null, 2) plus one newline", () => {
+    const { text, json } = built(GOOD);
+    expect(text).toBe(`${JSON.stringify(json, null, 2)}\n`);
+    expect(text.endsWith("}\n")).toBe(true);
+  });
+
+  it("sorts the keys of every object", () => {
+    sortedKeysEverywhere(built(GOOD).json);
+  });
+
+  it("gives byte-equal text for two builds of the same sources", () => {
+    expect(built(GOOD).text).toBe(built(GOOD).text);
+  });
+
+  it("gives the same bytes for a shuffled source order", () => {
+    const reversed = [...GOOD].reverse();
+    const rotated = [GOOD[2], GOOD[0], GOOD[3], GOOD[1]] as LibrarySource[];
+    const base = built(GOOD).text;
+    expect(built(reversed).text).toBe(base);
+    expect(built(rotated).text).toBe(base);
+  });
+
+  it("gives the same bytes when the entries inside a file change order", () => {
+    const a = [spriteFile("sprites/all.json", [GHOST, COIN]), ...GOOD.slice(2)];
+    const b = [spriteFile("sprites/all.json", [COIN, GHOST]), ...GOOD.slice(2)];
+    expect(built(a).text).toBe(built(b).text);
+  });
+
+  it("gives the same bytes when the Tags of an entry change order", () => {
+    const flipped = sprite(
+      "ghost.float",
+      16,
+      ["ghost", "ghosts"],
+      [oneFrame(4, 0), oneFrame(4, 1)],
+    );
+    const a = [spriteFile("sprites/ghost.json", [GHOST]), ...GOOD.slice(1)];
+    const b = [spriteFile("sprites/ghost.json", [flipped]), ...GOOD.slice(1)];
+    expect(built(a).text).toBe(built(b).text);
+  });
+
+  it("does not change its sources", () => {
+    const before = JSON.stringify(GOOD);
+    build(GOOD);
+    expect(JSON.stringify(GOOD)).toBe(before);
+  });
+});
+
+describe("buildAssetLibrary: errors name the path and the entry id", () => {
+  it("bad_json: text that is not JSON, with no entry id", () => {
+    expectErrors(
+      [{ path: "sprites/broken.json", text: "{ not json" }],
+      "bad_json",
+      "sprites/broken.json",
+      null,
+    );
+  });
+
+  it("bad_entry: a sprite with a size that is not 8 or 16", () => {
+    const entry = sprite("ghost.float", 8, ["ghost"], [oneFrame(1)]);
+    entry.size = 12;
+    expectErrors(
+      [spriteFile("sprites/ghost.json", [entry])],
+      "bad_entry",
+      "sprites/ghost.json",
+      "ghost.float",
+    );
+  });
+
+  it("bad_entry: a sprite with an id that is not <group>.<name>", () => {
+    expectErrors(
+      [spriteFile("sprites/ghost.json", [sprite("Ghost", 8, ["ghost"], [oneFrame(1)])])],
+      "bad_entry",
+      "sprites/ghost.json",
+      "Ghost",
+    );
+  });
+
+  it("bad_entry: a sprite file whose entries is not a list", () => {
+    expectErrors(
+      [{ path: "sprites/ghost.json", text: JSON.stringify({ entries: 5 }) }],
+      "bad_entry",
+      "sprites/ghost.json",
+      null,
+    );
+  });
+
+  it("duplicate_id: two sprites with the same id in different files", () => {
+    const other = sprite("ghost.float", 8, ["ghost"], [oneFrame(1)]);
+    const result = build([
+      spriteFile("sprites/a.json", [GHOST]),
+      spriteFile("sprites/b.json", [other]),
+    ]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect("value" in result).toBe(false);
+    const dup = result.error.filter((e) => e.code === "duplicate_id");
+    expect(dup.length).toBeGreaterThan(0);
+    for (const e of dup) {
+      expect(e.entryId).toBe("ghost.float");
+      expect(["sprites/a.json", "sprites/b.json"]).toContain(e.path);
+    }
+  });
+
+  it("duplicate_id: two sprites with the same id in one file", () => {
+    const result = build([spriteFile("sprites/a.json", [COIN, COIN])]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error).toContainEqual(
+      expect.objectContaining({
+        path: "sprites/a.json",
+        entryId: "coin.spin",
+        code: "duplicate_id",
+      }),
+    );
+  });
+
+  it("bad_tag: a sprite Tag that is not in the vocabulary", () => {
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, ["coin", "banana"], [oneFrame(1)])])],
+      "bad_tag",
+      "sprites/a.json",
+      "coin.spin",
+    );
+  });
+
+  it("bad_tag: a tile Tag that is not in the vocabulary", () => {
+    const set = tileset(
+      "crypt",
+      ["crypt"],
+      [{ name: "floor", solid: false, tags: ["Banana"], rows: tileRows(0) }],
+    );
+    const result = build([tilesetFile("tilesets/crypt.json", set)]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error).toContainEqual(
+      expect.objectContaining({
+        path: "tilesets/crypt.json",
+        code: "bad_tag",
+        entryId: expect.stringMatching(/^crypt(\.floor)?$/),
+      }),
+    );
+  });
+
+  it("tag_count: a sprite with no Tags", () => {
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, [], [oneFrame(1)])])],
+      "tag_count",
+      "sprites/a.json",
+      "coin.spin",
+    );
+  });
+
+  it("tag_count: a sprite with 9 Tags, while 8 Tags are fine", () => {
+    const nine = ["bat", "cat", "coin", "door", "exit", "fall", "gap", "hero", "key"];
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, nine, [oneFrame(1)])])],
+      "tag_count",
+      "sprites/a.json",
+      "coin.spin",
+    );
+    const ok = build([
+      spriteFile("sprites/a.json", [sprite("coin.spin", 8, nine.slice(0, 8), [oneFrame(1)])]),
+    ]);
+    expect(ok.ok).toBe(true);
+  });
+
+  it("tag_count: a tile whose set Tags plus own Tags make 9, while 8 after merging is fine", () => {
+    const setTags = ["crypt", "stone", "wall", "door", "key"];
+    const nine = tileset("crypt", setTags, [
+      { name: "floor", solid: false, tags: ["tree", "moon", "exit", "fall"], rows: tileRows(0) },
+    ]);
+    const result = build([tilesetFile("tilesets/crypt.json", nine)]);
+    expect(result.ok).toBe(false);
+    if (!result.ok) {
+      expect(result.error).toContainEqual(
+        expect.objectContaining({
+          path: "tilesets/crypt.json",
+          code: "tag_count",
+          entryId: expect.stringMatching(/^crypt(\.floor)?$/),
+        }),
+      );
+    }
+    // "crypt" is in both lists, so the union is 5 + 3 = 8.
+    const eight = tileset("crypt", setTags, [
+      { name: "floor", solid: false, tags: ["crypt", "tree", "moon", "exit"], rows: tileRows(0) },
+    ]);
+    const ok = build([tilesetFile("tilesets/crypt.json", eight)]);
+    expect(ok.ok).toBe(true);
+  });
+
+  it("bad_row: a row with 7 digits", () => {
+    const rows = tileRows(0);
+    rows[3] = "0123012";
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, ["coin"], [[rows]])])],
+      "bad_row",
+      "sprites/a.json",
+      "coin.spin",
+    );
+  });
+
+  it("bad_row: a row with the digit 4", () => {
+    const rows = tileRows(0);
+    rows[0] = "01230124";
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, ["coin"], [[rows]])])],
+      "bad_row",
+      "sprites/a.json",
+      "coin.spin",
+    );
+  });
+
+  it("bad_row: a tile-set tile with 7 rows", () => {
+    const set = tileset(
+      "crypt",
+      ["crypt"],
+      [{ name: "floor", solid: false, rows: tileRows(0).slice(0, 7) }],
+    );
+    const result = build([tilesetFile("tilesets/crypt.json", set)]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect(result.error).toContainEqual(
+      expect.objectContaining({
+        path: "tilesets/crypt.json",
+        code: "bad_row",
+        entryId: expect.stringMatching(/^crypt(\.floor)?$/),
+      }),
+    );
+  });
+
+  it("too_many_frames: one frame above the frame limit, while the limit itself is fine", () => {
+    const frames = (n: number): string[][][] => Array.from({ length: n }, (_, i) => oneFrame(1, i));
+    expectErrors(
+      [
+        spriteFile("sprites/a.json", [
+          sprite("coin.spin", 8, ["coin"], frames(SCHEMA_LIMITS.artFramesMax + 1)),
+        ]),
+      ],
+      "too_many_frames",
+      "sprites/a.json",
+      "coin.spin",
+    );
+    const ok = build([
+      spriteFile("sprites/a.json", [
+        sprite("coin.spin", 8, ["coin"], frames(SCHEMA_LIMITS.artFramesMax)),
+      ]),
+    ]);
+    expect(ok.ok).toBe(true);
+  });
+
+  it("bad_frame_size: a size 8 sprite with a 4-tile frame", () => {
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("coin.spin", 8, ["coin"], [oneFrame(4)])])],
+      "bad_frame_size",
+      "sprites/a.json",
+      "coin.spin",
+    );
+  });
+
+  it("bad_frame_size: a size 16 sprite with a 1-tile frame", () => {
+    expectErrors(
+      [spriteFile("sprites/a.json", [sprite("ghost.float", 16, ["ghost"], [oneFrame(1)])])],
+      "bad_frame_size",
+      "sprites/a.json",
+      "ghost.float",
+    );
+  });
+
+  // 1,000 unique ids from letters only, so no id rule about digits can interfere.
+  const manySprites = (count: number): Json[] =>
+    Array.from({ length: count }, (_, i) => {
+      const name = String(i)
+        .padStart(4, "0")
+        .replace(/\d/g, (d) => String.fromCharCode(97 + Number(d)));
+      return sprite(`lot.s${name}`, 8, ["coin"], [oneFrame(1, i)]);
+    });
+
+  it("tile_order_overflow: 1,000 tiles fail, while 999 tiles are fine", () => {
+    const over = build([spriteFile("sprites/lot.json", manySprites(1_000))]);
+    expect(over.ok).toBe(false);
+    if (!over.ok) {
+      expect("value" in over).toBe(false);
+      const hit = over.error.filter((e) => e.code === "tile_order_overflow");
+      expect(hit.length).toBeGreaterThan(0);
+      for (const e of hit) expect(e.path).toBeTypeOf("string");
+    }
+    const under = build([spriteFile("sprites/lot.json", manySprites(999))]);
+    expect(under.ok).toBe(true);
+  });
+
+  it("returns every error found, from several sources", () => {
+    const result = build([
+      { path: "sprites/broken.json", text: "nope" },
+      spriteFile("sprites/tags.json", [sprite("coin.spin", 8, ["banana"], [oneFrame(1)])]),
+      spriteFile("sprites/size.json", [sprite("ghost.float", 16, ["ghost"], [oneFrame(1)])]),
+      tilesetFile("tilesets/forest.json", FOREST),
+    ]);
+    expect(result.ok).toBe(false);
+    if (result.ok) return;
+    expect("value" in result).toBe(false);
+    expect(result.error).toContainEqual(
+      expect.objectContaining({ path: "sprites/broken.json", code: "bad_json" }),
+    );
+    expect(result.error).toContainEqual(
+      expect.objectContaining({ path: "sprites/tags.json", entryId: "coin.spin", code: "bad_tag" }),
+    );
+    expect(result.error).toContainEqual(
+      expect.objectContaining({
+        path: "sprites/size.json",
+        entryId: "ghost.float",
+        code: "bad_frame_size",
+      }),
+    );
+  });
+
+  it("gives the same errors in the same order for the same sources", () => {
+    const sources = [
+      { path: "sprites/broken.json", text: "nope" },
+      spriteFile("sprites/tags.json", [sprite("coin.spin", 8, ["banana"], [oneFrame(1)])]),
+    ];
+    expect(build(sources)).toEqual(build(sources));
+  });
+});
