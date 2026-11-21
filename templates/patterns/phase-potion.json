@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "engine": "arcade",
+  "engineVersion": 1,
+  "templateId": "phase-potion",
+  "title": "Phase Potion",
+  "world": { "gravity": 0, "wrap": false },
+  "player": {
+    "control": "four_way",
+    "abilities": [],
+    "health": 3,
+    "size": 8,
+    "artSlot": "hero_art",
+    "walkSpeed": 256,
+    "runSpeed": 384,
+    "jumpStrength": 0,
+    "flapStrength": 0,
+    "dashSpeed": 0,
+    "dashFrames": 1,
+    "projectileSpeed": 0,
+    "projectileDef": null
+  },
+  "counters": [{ "id": "score", "label": "score", "start": 0, "max": 999 }],
+  "entityDefs": [
+    {
+      "id": "ghost",
+      "kind": "ghost",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "ghost_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [{ "type": "wander", "speed": 128, "everyFrames": 60 }]
+    },
+    {
+      "id": "potion",
+      "kind": "item",
+      "role": "collectible",
+      "size": 8,
+      "artSlot": "potion_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 0,
+      "reward": null,
+      "behaviors": []
+    },
+    {
+      "id": "phase_clock",
+      "kind": "item",
+      "role": "neutral",
+      "size": 8,
+      "artSlot": "blank_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 0,
+      "reward": null,
+      "behaviors": [{ "type": "lifetime", "frames": 240 }]
+    }
+  ],
+  "rules": [
+    {
+      "id": "drink_potion",
+      "trigger": {
+        "type": "touch",
+        "a": { "match": "player" },
+        "b": { "match": "def", "def": "potion" }
+      },
+      "condition": null,
+      "actions": [
+        { "type": "toggle_ability", "ability": "phase", "on": true },
+        { "type": "spawn", "def": "phase_clock", "x": 0, "y": 0, "spreadX": 0 }
+      ]
+    },
+    {
+      "id": "phase_ends",
+      "trigger": { "type": "entity_destroyed", "who": { "match": "def", "def": "phase_clock" } },
+      "condition": null,
+      "actions": [{ "type": "toggle_ability", "ability": "phase", "on": false }]
+    }
+  ],
+  "winGoals": [{ "type": "reach_exit", "area": "gate" }],
+  "loseGoals": [{ "type": "health_zero" }],
+  "levels": [
+    {
+      "id": "level_1",
+      "width": 16,
+      "height": 9,
+      "legend": [{ "ch": ".", "tile": "blank_a" }, { "ch": "#", "tile": "wall_tile" }],
+      "rows": [
+        "################",
+        "#..............#",
+        "#..##.....##...#",
+        "#..##.....##...#",
+        "#..............#",
+        "#..##.....##...#",
+        "#..##.....##...#",
+        "#..............#",
+        "################"
+      ],
+      "solidTiles": ["wall_tile"],
+      "start": { "x": 1, "y": 4 },
+      "areas": [{ "id": "gate", "x": 14, "y": 4, "w": 1, "h": 1 }],
+      "placements": [
+        { "id": "potion_a", "def": "potion", "x": 5, "y": 1 },
+        { "id": "ghost_a", "def": "ghost", "x": 8, "y": 2 },
+        { "id": "ghost_b", "def": "ghost", "x": 13, "y": 6 }
+      ],
+      "spawners": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "wall_tile",
+      "kind": "tile",
+      "rows": [
+        "33333333",
+        "32222223",
+        "32222223",
+        "33333333",
+        "33333333",
+        "32222223",
+        "32222223",
+        "33333333"
+      ]
+    },
+    {
+      "id": "hero_a",
+      "kind": "tile",
+      "rows": [
+        "00111100",
+        "01111110",
+        "01030130",
+        "01111110",
+        "00111100",
+        "00101000",
+        "01101100",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ghost_a",
+      "kind": "tile",
+      "rows": [
+        "00111100",
+        "01111110",
+        "11011011",
+        "11111111",
+        "11111111",
+        "11111111",
+        "10101101",
+        "00000000"
+      ]
+    },
+    {
+      "id": "potion_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00020000",
+        "00222000",
+        "00222000",
+        "02222200",
+        "02222200",
+        "00222000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "blank_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    }
+  ],
+  "artSlots": [
+    { "id": "hero_art", "frames": [["hero_a"]] },
+    { "id": "ghost_art", "frames": [["ghost_a"]] },
+    { "id": "potion_art", "frames": [["potion_a"]] },
+    { "id": "blank_art", "frames": [["blank_a"]] }
+  ],
+  "audioSlots": [],
+  "skin": { "palette": "graveyard_green", "labelStyle": "plain_cart" },
+  "startingItems": []
+}

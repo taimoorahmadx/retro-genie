@@ -1,0 +1,163 @@
+{
+  "schemaVersion": 1,
+  "engine": "arcade",
+  "engineVersion": 1,
+  "templateId": "catch-falling",
+  "title": "Catch Falling",
+  "world": { "gravity": 0, "wrap": false },
+  "player": {
+    "control": "platform",
+    "abilities": [],
+    "health": 3,
+    "size": 8,
+    "artSlot": "hero_art",
+    "walkSpeed": 256,
+    "runSpeed": 384,
+    "jumpStrength": 0,
+    "flapStrength": 0,
+    "dashSpeed": 0,
+    "dashFrames": 1,
+    "projectileSpeed": 0,
+    "projectileDef": null
+  },
+  "counters": [{ "id": "score", "label": "score", "start": 0, "max": 999 }],
+  "entityDefs": [
+    {
+      "id": "pumpkin_good",
+      "kind": "coin",
+      "role": "collectible",
+      "size": 8,
+      "artSlot": "good_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 0,
+      "reward": { "counter": "score", "amount": 1 },
+      "behaviors": [{ "type": "drift", "vx": 0, "vy": 96 }]
+    },
+    {
+      "id": "pumpkin_bad",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "bad_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [{ "type": "drift", "vx": 0, "vy": 96 }]
+    }
+  ],
+  "rules": [],
+  "winGoals": [{ "type": "reach_counter", "counter": "score", "value": 10 }],
+  "loseGoals": [{ "type": "timer_out", "frames": 1800 }],
+  "levels": [
+    {
+      "id": "level_1",
+      "width": 12,
+      "height": 8,
+      "legend": [{ "ch": ".", "tile": "floor_tile" }],
+      "rows": [
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............",
+        "............"
+      ],
+      "solidTiles": [],
+      "start": { "x": 6, "y": 7 },
+      "areas": [],
+      "placements": [],
+      "spawners": [
+        {
+          "id": "good_spawner",
+          "def": "pumpkin_good",
+          "startFrames": 60,
+          "everyFrames": 90,
+          "x": 3,
+          "y": 0,
+          "spreadX": 6,
+          "maxAlive": 4
+        },
+        {
+          "id": "bad_spawner",
+          "def": "pumpkin_bad",
+          "startFrames": 90,
+          "everyFrames": 75,
+          "x": 8,
+          "y": 0,
+          "spreadX": 6,
+          "maxAlive": 6
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor_tile",
+      "kind": "tile",
+      "rows": [
+        "11111111",
+        "10101010",
+        "11111111",
+        "01010101",
+        "11111111",
+        "10101010",
+        "11111111",
+        "11111111"
+      ]
+    },
+    {
+      "id": "hero_a",
+      "kind": "tile",
+      "rows": [
+        "00111100",
+        "01111110",
+        "01030130",
+        "01111110",
+        "00111100",
+        "00101000",
+        "01101100",
+        "00000000"
+      ]
+    },
+    {
+      "id": "good_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00333300",
+        "03222230",
+        "03211230",
+        "03211230",
+        "03222230",
+        "00333300",
+        "00000000"
+      ]
+    },
+    {
+      "id": "bad_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00333300",
+        "03000030",
+        "30300303",
+        "30000003",
+        "03333330",
+        "00333300",
+        "00000000"
+      ]
+    }
+  ],
+  "artSlots": [
+    { "id": "hero_art", "frames": [["hero_a"]] },
+    { "id": "good_art", "frames": [["good_a"]] },
+    { "id": "bad_art", "frames": [["bad_a"]] }
+  ],
+  "audioSlots": [],
+  "skin": { "palette": "graveyard_green", "labelStyle": "plain_cart" },
+  "startingItems": []
+}

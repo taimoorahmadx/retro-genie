@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "engine": "arcade",
+  "engineVersion": 1,
+  "templateId": "dash-escape",
+  "title": "Dash Escape",
+  "world": { "gravity": 0, "wrap": false },
+  "player": {
+    "control": "four_way",
+    "abilities": ["dash"],
+    "health": 3,
+    "size": 8,
+    "artSlot": "hero_art",
+    "walkSpeed": 256,
+    "runSpeed": 384,
+    "jumpStrength": 0,
+    "flapStrength": 0,
+    "dashSpeed": 512,
+    "dashFrames": 8,
+    "projectileSpeed": 0,
+    "projectileDef": null
+  },
+  "counters": [{ "id": "score", "label": "score", "start": 0, "max": 999 }],
+  "entityDefs": [
+    {
+      "id": "ghost",
+      "kind": "ghost",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "ghost_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [{ "type": "seek", "target": { "match": "player" }, "speed": 48 }]
+    }
+  ],
+  "rules": [],
+  "winGoals": [{ "type": "survive", "frames": 1800 }],
+  "loseGoals": [{ "type": "health_zero" }],
+  "levels": [
+    {
+      "id": "level_1",
+      "width": 12,
+      "height": 8,
+      "legend": [{ "ch": ".", "tile": "floor_tile" }, { "ch": "#", "tile": "wall_tile" }],
+      "rows": [
+        "############",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "#..........#",
+        "############"
+      ],
+      "solidTiles": ["wall_tile"],
+      "start": { "x": 6, "y": 4 },
+      "areas": [],
+      "placements": [
+        { "id": "ghost_a", "def": "ghost", "x": 2, "y": 2 },
+        { "id": "ghost_b", "def": "ghost", "x": 9, "y": 6 }
+      ],
+      "spawners": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "floor_tile",
+      "kind": "tile",
+      "rows": [
+        "11111111",
+        "10101010",
+        "11111111",
+        "01010101",
+        "11111111",
+        "10101010",
+        "11111111",
+        "11111111"
+      ]
+    },
+    {
+      "id": "wall_tile",
+      "kind": "tile",
+      "rows": [
+        "33333333",
+        "32222223",
+        "32222223",
+        "33333333",
+        "33333333",
+        "32222223",
+        "32222223",
+        "33333333"
+      ]
+    },
+    {
+      "id": "hero_a",
+      "kind": "tile",
+      "rows": [
+        "00111100",
+        "01111110",
+        "01030130",
+        "01111110",
+        "00111100",
+        "00101000",
+        "01101100",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ghost_a",
+      "kind": "tile",
+      "rows": [
+        "00111100",
+        "01111110",
+        "11011011",
+        "11111111",
+        "11111111",
+        "11111111",
+        "10101101",
+        "00000000"
+      ]
+    }
+  ],
+  "artSlots": [
+    { "id": "hero_art", "frames": [["hero_a"]] },
+    { "id": "ghost_art", "frames": [["ghost_a"]] }
+  ],
+  "audioSlots": [],
+  "skin": { "palette": "graveyard_green", "labelStyle": "plain_cart" },
+  "startingItems": []
+}

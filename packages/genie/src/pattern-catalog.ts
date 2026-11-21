@@ -5,7 +5,8 @@ import { isTag, type Tag } from "./tags";
 // Spec: arcade-shelf, task 2.2. Requirements 7.1, 7.3, 9.1 (design C2 index, C5 catalog, D-99).
 // The index is a sidecar file, not part of the recipes, so the genie can pick a pattern by its
 // Tags without loading every recipe. PATTERN_BYTES_MAX is a prompt budget, not a recipe limit.
-export const PATTERN_BYTES_MAX = 3_000;
+// 4,000 bytes (D-99 amendment): the power-candy-chase maze needed more room than 3,000.
+export const PATTERN_BYTES_MAX = 4_000;
 
 export interface PatternEntry {
   readonly id: string;
