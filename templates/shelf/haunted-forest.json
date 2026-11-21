@@ -215,21 +215,6 @@
       ]
     },
     {
-      "id": "dismiss_story_text",
-      "trigger": {
-        "type": "timer",
-        "frames": 180,
-        "repeat": false
-      },
-      "condition": null,
-      "actions": [
-        {
-          "type": "show_text",
-          "text": " "
-        }
-      ]
-    },
-    {
       "id": "go_level_2",
       "trigger": {
         "type": "area_entered",
