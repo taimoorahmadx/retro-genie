@@ -1,1 +1,2 @@
 - Task 4.1: a successful `switch_template` reply from the production route returns `CARRIED_OPS` (2) extra ops after the switch: `set ["title"]` then `set ["skin","labelStyle"]` (ai-edit-pipeline C5); tests assert ops[0] is the switch, not the whole list.
+- Task 4.3: parsePlaytests skips a header row only when its first cell is "Template id", and a separator row only when every cell is made of space, "-" and ":"; any other 6-cell "|" row is a data row, so test inputs meant to be skipped must use those forms.
