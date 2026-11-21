@@ -223,7 +223,7 @@ describe("sharing a shipped shelf game as a seed link", () => {
   });
 
   it("a seed link keeps the D-90 QR check: a long base hides the QR (R5.3)", () => {
-    const longBase = `https://example.com/${"a".repeat(400)}/`;
+    const longBase = `https://example.com/${"a".repeat(1800)}/`;
     const view = buildShareView({ recipe: shippedSeed.recipe }, longBase, SHIPPED_ID);
     expect(view.link).toBe(buildSeedLink(longBase, SHIPPED_ID));
     expect(view.showQr).toBe(false);
