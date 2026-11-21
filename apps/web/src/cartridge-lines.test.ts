@@ -112,3 +112,59 @@ describe("every line the module exports", () => {
     }
   });
 });
+
+// Spec: arcade-shelf, task 4.4. Requirements 5.3, 6.3; design C8, C9. Wording per haunted-voice.md.
+describe("the arcade shelf lines", () => {
+  const SHELF_LINES_NEW = [
+    ["ARCADE_ASLEEP", lines.ARCADE_ASLEEP],
+    ["SEED_NOT_FOUND", lines.SEED_NOT_FOUND],
+    ["NOT_PLAYTESTED", lines.NOT_PLAYTESTED],
+  ] as const;
+  // Words haunted-voice.md bans from player-facing text, plus the code names of this module.
+  const FORBIDDEN = [
+    "json",
+    "schema",
+    "validation",
+    "api",
+    "error",
+    "nintendo",
+    "game boy",
+    ...DECODE_CODES,
+    ...SHELF_CODES,
+    ...ENCODE_CODES,
+  ];
+
+  it("uses the wording of the design", () => {
+    expect(lines.ARCADE_ASLEEP).toBe("The arcade games are still haunting. Make your own!");
+    expect(lines.SEED_NOT_FOUND).toBe("This game is not in the arcade. Try a new link?");
+    expect(lines.NOT_PLAYTESTED).toMatch(/^not play-?tested$/i);
+  });
+
+  it.each(SHELF_LINES_NEW)(
+    "%s is not empty and at most textLengthMax characters",
+    (_name, line) => {
+      expect(typeof line).toBe("string");
+      expect(line.trim().length).toBeGreaterThan(0);
+      expect(line.length).toBeLessThanOrEqual(LINE_MAX);
+    },
+  );
+
+  it.each(SHELF_LINES_NEW)("%s holds no forbidden word", (_name, line) => {
+    const lower = line.toLowerCase();
+    for (const word of FORBIDDEN) {
+      // Whole-word check, so "api" does not match inside "rapid".
+      const pattern = new RegExp(`(^|[^a-z])${word.toLowerCase()}([^a-z]|$)`);
+      expect(pattern.test(lower), `"${line}" holds "${word}"`).toBe(false);
+    }
+  });
+
+  it("SEED_NOT_FOUND ends in a next step and does not blame the player", () => {
+    expect(lines.SEED_NOT_FOUND).toMatch(/\?$/);
+    expect(lines.SEED_NOT_FOUND.toLowerCase()).not.toMatch(/your fault|you (did|made|typed)/);
+  });
+
+  it("the new lines are among the exports that the general checks cover", () => {
+    const all = allLines();
+    for (const [, line] of SHELF_LINES_NEW) expect(all).toContain(line);
+  });
+});
