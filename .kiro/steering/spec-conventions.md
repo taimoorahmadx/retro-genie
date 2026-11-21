@@ -17,6 +17,7 @@ Build in this order. A spec starts only when the specs it depends on have approv
 | 5 | `camera-to-sprite` | CS | `packages/camera`, capture UI in `apps/web` | CR |
 | 6 | `link-cable` | LC | `packages/link`, relay in `apps/api` | GS (battle engine), **deferred (D-73)** |
 | 7 | `studio-ui-and-haunted-skin` | UI | `apps/web` | all of the above |
+| 8 | `arcade-shelf` | AS | `templates/shelf`, `templates/patterns`, `assets/library`, pattern selection in `packages/genie` | GS, CF, AI |
 
 The PWA shell (manifest, service worker, on-screen controls, portrait layout) is needed in week 1. Whether it is its own small spec or the first slice of spec 7 is open (D-17).
 

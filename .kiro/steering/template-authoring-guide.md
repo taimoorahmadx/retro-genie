@@ -9,6 +9,14 @@ Draft until the `game-schema-and-template-system` spec (revision 2, Arcade) ship
 
 A template (also called a seed recipe) is a game recipe (JSON data) at `templates/<template-id>.json`. The genie composes new games from wishes and uses seeds as patterns and fallbacks, and players can start from one, so every seed must be valid, bootable, and fun. A seed is a starting point, not the product (D-72).
 
+## Three layers (D-94, spec arcade-shelf)
+The four-seed model is replaced by three layers. Each has its own folder and its own audience:
+- **Arcade Shelf** (`templates/shelf/<id>.json`): six Wave 1 Shelf_Games, 5 to 8 levels each. Players see them, after a `ship` verdict in `templates/PLAYTESTS.md`. Each game follows the story flag convention in its levels and stays inside the per-game budgets: at most 12,288 cells, 64 tile assets, 12 sound effects, 1 or 2 music patterns, 32,768 bytes of canonical JSON, and 5,600 bytes encoded (D-106). Timed abilities such as the phase potion and the power candy use a clock entity with the `lifetime` behavior, not a plain timer (D-107).
+- **Pattern Recipes** (`templates/patterns/<id>.json`, indexed by `_index.json`): 11 small single-screen recipes, one mechanic each, with Tags. Players never see them. The genie uses them for `switch_template` and as examples at level 3.
+- **Asset Library** (`assets/library/**.json`): tagged tiles, sprites, tile sets, sound effects, and music. Recipe authors and the genie use it. Art comes from the library first, so a game does not invent new tiles when one already fits.
+
+The legacy seed files stay as frozen fixtures for package tests (D-95). New games do not use them.
+
 ## Hard rules
 - Use only the `arcade` engine, controls, abilities, entity kinds, roles, behaviors, triggers, conditions, and actions in `console-spec.md`. If a template needs something missing, stop and propose a spec change.
 - Stay inside every console limit: sprites, tiles, level size, cartridge size.

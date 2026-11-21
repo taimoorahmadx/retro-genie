@@ -276,7 +276,7 @@ The [full design](docs/architecture.md) also covers the frame loop and determini
 | `apps/web/` | the PWA |
 | `apps/api/` | serverless routes (the Link Cable relay is deferred) |
 | `packages/` | console runtime, schema, the Arcade engine, cartridge format, genie, camera (Link Cable deferred) |
-| `templates/` | starter games as JSON recipes |
+| `templates/` | the Arcade Shelf games (`shelf/`) and pattern recipes (`patterns/`) as JSON data |
 | `assets/` | original art and sound data |
 | `tools/retrogenie-mcp/` | custom MCP server so Kiro can validate, boot, and see cartridges |
 | `docs/` | architecture and system design, decision register, Kiro usage evidence |

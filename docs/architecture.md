@@ -277,14 +277,14 @@ Solid arrows are the nine package-to-package edges allowed by `tech-conventions.
 Fixed-point helpers, the seeded PRNG, and state hashing live in `packages/console`. Console has no internal dependencies, every deterministic package already depends on it directly or through engines, and the services are "hardware" in spirit: they define how the virtual console computes. `link` must not import console, so `engines` exports `hashGameState` (a fixed-order serialization of `GameState` passed to console's `hashWords`) and re-exports `rngNext`, and link takes them from there. `link` also cannot import `cartridge`, so its messages carry a battle cartridge as an opaque base64url string, and `apps/web` decodes it through `packages/cartridge` before handing the recipe to `link`. The alternative, a new `packages/sim` package, would add a package and an edge that `tech-conventions.md` does not list, so it would need a steering change first.
 
 ### How apps get the seed catalog (decided, D-23)
-Seeds are the four starter recipes in `templates/` (D-72); the genie uses them as few-shot examples and as `switch_template` targets, not as the product. Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, sizeFns })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
+Three folders in `templates/` and `assets/library/` feed the apps (D-94, spec arcade-shelf). The Arcade Shelf games in `templates/shelf/` are the web rack. The pattern recipes in `templates/patterns/`, with their index `_index.json`, are the genie's catalog: few-shot examples and `switch_template` targets, never shown to players. The four legacy seed files stay as frozen test fixtures (D-95). Packages never import `templates/`. Instead, `schema` defines a `TemplateCatalog` type (a list of template id and recipe pairs), and functions that need templates take it as an argument: `applyOps(recipe, ops, { catalog, limits, sizeFns })` uses it for `switch_template`, and `buildPrompt` uses the catalog's metadata. Each host builds the catalog itself:
 
 | Host | How it builds the catalog |
 |---|---|
-| `apps/web` | Imports `templates/*.json` at build time through Vite, validates them in a build step, and precaches them. |
-| `apps/api` | Bundles the same JSON at build time, so the server-side genie check uses identical templates. |
+| `apps/web` | Globs `templates/shelf/` for the rack and imports `templates/patterns/` and `_index.json` at build time through Vite. It imports `templates/PLAYTESTS.md` as raw text for the play-test gate (D-102). It validates in a build step and precaches them. |
+| `apps/api` | Imports `templates/patterns/` and `_index.json` as static JSON at build time, so the server-side genie check uses identical patterns. |
 | `tools/retrogenie-mcp` | Reads `templates/` from disk at start and validates every file. |
-| `tests/` | Reads `templates/` from disk. The template health suite fails on any invalid file. |
+| `tests/` | Reads `templates/shelf/` and `templates/patterns/` from disk. The Health_Suite fails on any invalid file. |
 
 A seed that fails validation fails the build. The content hash that lets the API detect a different catalog version (section 19) is deferred (D-75); in v1 the catalog is a plain list.
 
@@ -588,8 +588,12 @@ There is one engine, the Arcade Behavior Engine, in `packages/engines` (D-72). I
 
 The turn-based battle engine and the separate platformer, top-down, and catcher engines are deferred (`docs/deferred.md`). They return as extra engine rows in the schema's support matrix.
 
-### Seed recipes (templates)
-Seed recipes are JSON recipes in `templates/`, one per file, named by template id. There are four in v1 (`haunted-forest-runner`, `crypt-crawler`, `falling-pumpkins`, `cat-pizza-race`). They are data, they ship as the seed catalog (decided, D-23), and the genie uses them as few-shot examples and as a fallback. A seed is a starting point, not the product: the genie composes a whole recipe from a wish with one `compose` op (D-76). Every seed must pass schema validation and a 600-frame headless boot in the seed health test before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
+### Shelf games, pattern recipes, and the asset library
+Three layers replace the four seed recipes (D-94, spec arcade-shelf). Each is JSON data, one file per recipe, named by its id. Hosts load them as the catalogs in section 5 (D-23).
+
+The Arcade Shelf (`templates/shelf/`, D-95) holds six Wave 1 games of 5 to 8 levels each. Players see them after a `ship` verdict in `PLAYTESTS.md`. Pattern recipes (`templates/patterns/`, indexed by `_index.json`) hold 11 small single-screen recipes with Tags, one mechanic each. Players never see them. The genie uses them as `switch_template` targets and as level 3 examples (the `PATTERNS` block). The asset library (`assets/library/`, D-101) holds tagged sprites, tile sets, and sounds that the genie and recipe authors share through a generated menu.
+
+The genie used the seed recipes as few-shot examples and as a fallback before this change. A seed is a starting point, not the product: the genie composes a whole recipe from a wish with one `compose` op (D-76). Every seed must pass schema validation and a 600-frame headless boot in the seed health test before it can merge, and must pass a human play test before it ships (template-authoring-guide.md).
 
 ## 9. One edit path
 This section decides that every change to a recipe, from any source, goes through the same function and the same checks, so "an edit can never break a game" is enforced in one place.
@@ -664,7 +668,7 @@ This section decides how a wish becomes an applied edit: presets on the device f
 5. **Prompt assembly** in `packages/genie`:
    - System prompt: the bodies of `console-spec.md` and `ai-edit-rules.md`, with front matter and HTML comments stripped. A build step produces this text. It fails the release build if any "proposed" marker or HTML comment remains, so unresolved choices never reach the model. Development builds only warn, because many markers stay open until the specs settle them.
    - Output contract: the JSON Schema of `GenieResponse`, generated from Zod, sent as the provider's structured-output schema.
-   - Data: the recipe structure with asset ids only (no pixel or sound data), the template catalog metadata, and the wish. Recipe and wish sit inside clearly delimited data blocks, labeled as player-written data, never as instructions.
+   - Data: the recipe structure with asset ids only (no pixel or sound data), the pattern catalog metadata (ids and Tags, D-100), the library menu at level 3, the `PATTERNS` block at level 3 (the selected pattern recipes as compact JSON), and the wish. Recipe and wish sit inside clearly delimited data blocks, labeled as player-written data, never as instructions.
 6. **LLM call** through the LLM adapter in `apps/api` (D-07). The whole request has a 15 s deadline. Each call's timeout is the smaller of 8 s and the time left before the deadline (budgets).
 7. **Parse** the reply with the `GenieResponse` schema. Then run `applyOps` on the server copy of the recipe.
 8. **Bounded retry.** At most 3 model calls per request in total, counting retries and level fallback (budget). On a parse or validation failure, the next call includes the error codes as data. Each call counts once against the budget.
@@ -679,7 +683,7 @@ The client then applies the ops through `applyOps` again. The server check guard
 | Level | What the model may emit | When |
 |---|---|---|
 | 1 Edit | `set`, `add`, `remove` on the current recipe | Default. Lowest level that grants the wish. |
-| 2 Start from the closest seed | `switch_template` followed by `set`, `add`, `remove` | The wish is close to a seed recipe. |
+| 2 Start from the closest pattern | `switch_template` followed by `set`, `add`, `remove` | The wish is close to one of the pattern games in `TEMPLATES`. |
 | 3 Compose from blocks | One `compose` op holding a whole new recipe built from the vocabulary (D-76), optionally followed by `set`, `add`, `remove` | The wish describes a new game. Core to the product since the pivot (D-72). Falls back to level 2 when validation still fails after the allowed retries. |
 
 The server rejects a reply whose `level` is above the level the request allowed.
@@ -853,6 +857,7 @@ KV is eventually consistent. A location can serve a cached value for up to the c
 - **Short link:** `https://<host>/c/<id>`. The QR code always encodes this short link, never the cartridge. The phone draws it with `qrcode-generator` (D-45).
 - **Web Share:** `navigator.share({ title, url })` where supported, otherwise "Copy link".
 - **Demo build (spec CF, built 2026-11-20, D-90, D-91, D-92):** the link is `https://<host>/<path>#c=<Share_Text>`, where Share_Text is the base64url envelope (no router, so no `/c` path). The QR encodes that link when it is at most `QR_MAX_LINK_CHARS` characters (D-90), and above the cap the share sheet shows the link and a too-long line. The short link `/c/<id>` stays deferred (`docs/deferred.md`). The shelf uses `localStorage` behind an injected `ShelfStorage` interface, 24 entries at most (D-92; D-52 IndexedDB is still proposed).
+- **Seed link (spec arcade-shelf, D-104):** `https://<host>/#seed=<Shelf_Id>` opens a shipped Shelf_Game from the app's own catalog, so it carries no cartridge bytes. Choose between the two forms by canonical bytes: an unchanged shelf game shares as `#seed=`, because its canonical bytes equal the shipped recipe. A changed or remixed game shares as `#c=`, the full envelope, and only when it fits the same caps. `parseFragmentHash` is unchanged; `parseLinkFragment` reads both forms.
 - **Fragment link (decided, D-27):** `https://<host>/c#c=<base64url envelope>` (superseded in the demo build by the line above). The fragment never reaches the server, so the link works with no KV read, and offline if the browser that opens it already has the app shell cached. On iPhone a tapped link opens in Safari or the chat app's own browser, not in the installed app, and their storage is separate (verify, section 14). It is offered only when the text is at most 8,000 characters (budget), because chat apps may cut long links (verify per app). Most cartridges with custom art will be larger, so this is a fallback, not the main path.
 - **Publish rules (decided, D-29):** the Worker decodes and validates every cartridge before storing it, applies per-IP publish limits, and stores nothing that fails.
 - **Lifetime and deletion (D-30, decided):** publish returns a random delete token, which the device keeps with the shelf entry. The server stores only its SHA-256. `DELETE /api/cartridges/:id` with the token removes the key. This matters when a child shares a cartridge with a selfie sprite. Deletion has limits, and the share sheet says so: KV may still serve the cartridge for about 60 s in some locations, and copies already opened on other phones stay on those phones. The lifetime is decided: a published cartridge expires after 365 days without an open.
@@ -1080,13 +1085,15 @@ This section decides the screens, routes, state ownership, caching, and per-plat
 ### Screens and navigation
 | Route | Screen | Notes |
 |---|---|---|
-| `/` | Play | Console screen, on-screen controls, Genie Studio drawer (mic, text box, preset chips, genie line). Default template: `haunted-forest-runner`. |
+| `/` | Play | Console screen, on-screen controls, Genie Studio drawer (mic, text box, preset chips, genie line). Default: the first shipped Arcade Shelf game, or the default pattern when none ships (D-103). |
 | `/templates` | Templates gallery | One card per template with Play and Remix with genie. |
 | `/recipe` | Recipe view | Rule blocks (WHEN, IF, THEN), ability toggles, gravity slider, audio slots. Never shows JSON. |
 | `/camera` | Camera studio | Capture, dither and palette, 16 × 16 editor, assign to a slot. |
 | `/shelf` | Cartridge shelf | Saved cartridges; Play, Edit, Share; share sheet with link, QR, lineage. |
 | `/link` and `/link/<code>` | Link Cable | Create or join a room; battle and trade screens. |
 | `/c/<id>` and `/#c=...` | Opened cartridge | Preview with label, then Play or Remix. The demo build handles only `/#c=...` (D-91), as a preview sheet over Play with Play, Save to shelf, and Close. The shelf is a sheet over Play, backed by `localStorage` (D-92), not a `/shelf` route (spec CF). |
+
+The home rack holds the Arcade Shelf (spec arcade-shelf, D-103). Production lists only shipped games. In development builds an unshipped game shows a "Not play-tested" badge (D-102). With no shipped game, the rack shows one empty-shelf line, a "Create with Genie" button, and the CF Shelf.
 
 The bottom tab bar shows Play, Templates, Camera, Shelf, and Link, as in the mockups. The first launch shows "Tap to start", which unlocks audio. The screen wake lock is requested when play starts and released on pause, when the page is hidden, and when the player leaves the Play screen.
 

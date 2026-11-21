@@ -1,6 +1,10 @@
 # templates
-Starter games as JSON recipes, one file per template: `templates/<template-id>.json`. Templates are data, not code.
+Game data as JSON, one file per recipe. Templates are data, not code. Three layers (D-94, spec arcade-shelf):
+- **`shelf/`:** the Arcade Shelf, six Wave 1 Shelf_Games named `<id>.json`. Players see them after a `ship` verdict in `PLAYTESTS.md`.
+- **`patterns/`:** 11 pattern recipes, one mechanic each, named `<id>.json`, plus `_index.json` (ids, Tags, and the default pattern). Players never see them. The genie uses them.
+- **Legacy files** (`haunted-forest-runner.json`, `crypt-crawler.json`, `falling-pumpkins.json`, `cat-pizza-race.json`): frozen test fixtures for package unit tests (D-95). Do not edit them, and do not use them for new games.
+
 - **Format:** defined by the `game-schema-and-template-system` spec (GS).
 - **How to write one:** `.kiro/steering/template-authoring-guide.md`.
-- **Gate:** every template must validate, boot headless for 600 frames, and pass a human play-test (`PLAYTESTS.md`) before it ships.
-- **Status:** four seed recipes exist: `haunted-forest-runner` (default), `crypt-crawler`, `falling-pumpkins`, and `cat-pizza-race`. The health test (`tests/seeds.test.ts`) validates and boots each one. All four have verdict `pending` in `PLAYTESTS.md`, so none ships yet. The other six seeds and `ghost-duel` are deferred (`docs/deferred.md`).
+- **Gate:** every shelf game must validate, boot headless for 600 frames, and pass a human play-test (`PLAYTESTS.md`) before it ships.
+- **Status:** the Wave 1 shelf and pattern files are being added by spec arcade-shelf. The Wave 2 games are deferred (`docs/deferred.md`). The health tests in `tests/` validate and boot each file.

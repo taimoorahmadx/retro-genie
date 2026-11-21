@@ -1155,3 +1155,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The spec reviewer found the missing skip rule only because the task text said "agents never run it" while the batch rules had no matching tag. The steering was changed, not the task.
 - **Evidence:** `.kiro/steering/task-workflow-trigger.md`, `.kiro/specs/arcade-shelf/tasks.md`
 - **Judge questions:** Q4, Q5
+
+### #112 · 2026-11-21 · Spec arcade-shelf task 1.1: records and steering written
+- **Surface:** Kiro IDE · spec (implementer, Path B button chat) · Claude Sonnet 5.5 for the test writer, Haiku 5.5 for the implementation · model roles per `model-routing.md`
+- **Features:** [steering] [spec] [hook]
+- **Goal:** Record the arcade-shelf decisions D-94 to D-107 and the three-layer model in steering and docs, so the committed records test (`tests/arcade-shelf-records.test.ts`, 38 tests) passes without code changes.
+- **What happened:** Added D-94 to D-107 as `proposed` rows in `docs/decisions.md`, with superseded notes on D-58 and D-72. Added spec map row 8 (`AS`, `arcade-shelf`) in `spec-conventions.md`, Wave 2 and library deferrals in `docs/deferred.md`, and the C6 wording in `ai-edit-rules.md`: "closest pattern", the `PATTERNS` block, `tags=`, and no `(proposed)` marker. Updated `template-authoring-guide.md`, `product-overview.md`, `templates/README.md`, `assets/README.md`, the README templates row, and architecture sections 5, 8, 10, 11, and 14. Result: `tests/` and `packages/genie` ran 15 files and 451 tests, all green.
+- **Went wrong / surprised us:** The save hook fired four times, once for each steering file. Each time it asked for a BUILD_LOG entry, so this one entry covers all four saves. The first D-94 insert failed because the register has no blank line before the table end. The rows were then appended as five-column rows, with the options column pointing to design.md. `ai-edit-rules.md` now names the `PATTERNS` block before the prompt compiler sends it, as design task 1.1 allowed.
+- **Evidence:** commit (see git log, "docs(spec): record arcade-shelf decisions and three layers"); `tests/arcade-shelf-records.test.ts`; `docs/decisions.md` rows D-94 to D-107
+- **Judge questions:** Q4 (spec-driven: the records test names the rows, so the docs cannot drift from the decisions), Q5 (steering edits are the product's memory for the genie prompt)
