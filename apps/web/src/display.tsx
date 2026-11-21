@@ -49,7 +49,7 @@ export function Display({
     let health = host.state().playerHealth;
     let shownOutcome = host.state().outcome;
     setOutcome(shownOutcome);
-    if (paused) synth.silence();
+    if (paused || shownOutcome !== 0) synth.silence();
 
     const tick = (now: number) => {
       if (!paused) host.advance(now - last, input.sample, synth.play);
@@ -68,6 +68,7 @@ export function Display({
       if (state.outcome !== shownOutcome) {
         shownOutcome = state.outcome;
         setOutcome(shownOutcome);
+        if (shownOutcome !== 0) synth.silence();
       }
       toRgba(host.render(), palette, image.data);
       ctx.putImageData(image, 0, 0);
