@@ -1282,3 +1282,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** only `coin` entities can carry a reward, so the golden pumpkin is a coin and shares the catch sound. Win and lose are rules, not goals, so the sound plays before the game ends.
 - **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/shelf-health.test.ts`
 - **Judge questions:** Q2, Q4
+
+### #119 · 2026-11-22 · Arcade Shelf task 5.4a: pumpkin-patch visual polish
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple then spec-implementer (task button chat) · models configured, unverified
+- **Features:** `[spec]` `[agent]` `[correction]`
+- **Goal:** after a playtest screenshot, make the rotten pumpkin readable as a hazard and clear the stage clutter.
+- **What happened:** a prompt written by another model was reviewed before use. Review found: its rotten sprite used transparent `0` where it said "dark shade 3"; it missed the `tmr` stone decoy; it said "clean row 15" and "fence in the midground" at once. The fixes became follow-up task 5.4a in tasks.md. New `tests/pumpkin-patch-art.test.ts` (commit 4389e42); the recipe was edited in 1 attempt (5b5436b): new `rotten_0`, hills row 14, fence row 15, grass row 16, six unused tiles and legend entries removed. `tests/` 298 of 298 pass, tsc and biome clean. No correctness property.
+- **Went wrong / surprised us:** my own task text first said the size budget was `PATTERN_BYTES_MAX`'s; the test writer was told the real budget is the one in `shelf-health.test.ts`. The first game version (5.4) shipped a rotten pumpkin that looked like the good one, which no test could catch.
+- **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/pumpkin-patch-art.test.ts`
+- **Judge questions:** Q4
