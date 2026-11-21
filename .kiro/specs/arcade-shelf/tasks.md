@@ -199,12 +199,19 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.3, 3.8; design C1, D-107_
 
-- [-] 5.4 Author the `pumpkin-patch` shelf game
+- [x] 5.4 Author the `pumpkin-patch` shelf game
   - Goal: a 5-night pumpkin catcher where the pumpkins fall faster each night.
   - Content: `platform` controls with world gravity 0 (catcher); 5 nights of 20 × 18; good (+1 score), rotten (−1 health), and golden (+5 score) pumpkins from spawners; the lowest spawner `everyFrames` strictly shorter each night. Expands the legacy `falling-pumpkins` without editing it.
   - Tests (test writer): add `pumpkin-patch` to `EXPECTED_SHELF` and its `WAVE1` row: no gravity, 5 levels, three pumpkin defs with different counter or health effects, strictly decreasing spawner intervals.
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.4, 3.8; design C1_
+
+- [ ] 5.4a Polish the `pumpkin-patch` visuals (follow-up to 5.4)
+  - Goal: the rotten pumpkin reads as danger at a glance, and the stage looks like a farm with a clean running track.
+  - Content, only in `templates/shelf/pumpkin-patch.json`: (1) tile `rotten_0` becomes `00300000`, `03323330`, `32222223`, `32322323`, `33222233`, `32333323`, `03232320`, `00333300` (crooked stem, cracked top, shade 3 eyes and brow, jagged grimace). `good_0`, `golden_0`, `golden_1` stay unchanged. (2) In all five nights: rows 0 to 13 are sky only, row 14 holds `hil` hills (sky between them), row 15 is a continuous `fnc` fence, row 16 is `grs` grass, row 17 stays `drt`. The spires `spt` and `spb` and the decoys `pmk`, `tmc`, `tms`, and `tmr` (the `o` glyph) disappear from every level. (3) Delete the tiles `spt`, `spb`, `pmk`, `tmc`, `tms`, `tmr` from `assets`, and every legend entry no row uses. Spawners, defs, rules, counters, story lines, audio, and the kid art do not change.
+  - Tests (test writer): in `tests/shelf-health.test.ts` or a new `tests/pumpkin-patch-art.test.ts`: `rotten_0` equals the rows above and differs from `good_0` and `golden_0`; resolved through each level's legend, rows 0 to 13 are all `sky`, row 14 uses only `sky` and `hil` (at least one `hil`), row 15 is all `fnc`, row 16 is all `grs`; no asset tile is named `spt`, `spb`, `pmk`, `tmc`, `tms`, or `tmr`; every legend glyph of every level appears in at least one row of that level; canonical size stays under `PATTERN_BYTES_MAX`'s shelf budget already used by the health test (32,768 bytes).
+  - Test writer: `spec-test-writer-simple`. Implementer: `spec-implementer`, then the usual checks.
+  - _Requirements: 2.1 to 2.6, 3.4, 3.8; design C1_
 
 - [ ] 5.5 Author the `ghost-flap` shelf game
   - Goal: a 5-level flapping game where a ghost flies through tombstone gaps.
