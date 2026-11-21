@@ -6,6 +6,7 @@ import {
   GenieRequest,
   type GenieResult,
   type LlmAdapter,
+  type PatternCatalog,
   runGenie,
 } from "@retrogenie/genie";
 import assetLibraryJson from "@retrogenie/genie/asset-library.json";
@@ -15,7 +16,7 @@ import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import type { GenieEnv } from "./bindings";
 import { type LogEntry, writeLog } from "./log";
 import { createRateLimiter } from "./rate-limit";
-import { seedEditContext } from "./seeds";
+import { seedEditContext, seedPatternCatalog } from "./seeds";
 import { createWorkersAiAdapter } from "./workers-ai-adapter";
 
 export type { LogEntry } from "./log";
@@ -30,6 +31,8 @@ export interface RouteDeps {
   readonly systemPrompt: string;
   readonly library: AssetLibrary;
   readonly ctx: () => EditContext;
+  // The Pattern_Catalog. Absent: TEMPLATES has no Tags and no PATTERNS block (arcade-shelf, C7).
+  readonly patterns?: PatternCatalog;
   // Optional overrides for local dev, where Workers AI over REST is slower than the binding.
   // Production never sets them, so the spec values apply (R6, 15 s deadline, 8 s per call).
   readonly limits?: GenieLimits;
@@ -181,6 +184,7 @@ async function runGuards(request: Request, deps: RouteDeps, startedAt: number): 
       systemPrompt: deps.systemPrompt,
       ctx,
       library: deps.library,
+      ...(deps.patterns === undefined ? {} : { patterns: deps.patterns }),
       ...(deps.limits === undefined ? {} : { limits: deps.limits }),
     },
   );
@@ -226,6 +230,7 @@ export function handleGenieRequest(
     systemPrompt: SYSTEM_PROMPT,
     library: LIBRARY,
     ctx: seedEditContext,
+    patterns: seedPatternCatalog(),
     ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);

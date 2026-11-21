@@ -1,32 +1,62 @@
-import type { EditContext, TemplateCatalog, ValidRecipe } from "@retrogenie/schema";
+import { createPatternCatalog, type PatternCatalog } from "@retrogenie/genie";
+import type { EditContext, ValidRecipe } from "@retrogenie/schema";
 import { SCHEMA_LIMITS, validateRecipe } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
-import catPizzaRace from "../../../templates/cat-pizza-race.json";
-import cryptCrawler from "../../../templates/crypt-crawler.json";
-import fallingPumpkins from "../../../templates/falling-pumpkins.json";
-import hauntedForestRunner from "../../../templates/haunted-forest-runner.json";
+import patternsIndex from "../../../templates/patterns/_index.json";
+import autoRunSpikes from "../../../templates/patterns/auto-run-spikes.json";
+import catchFalling from "../../../templates/patterns/catch-falling.json";
+import dashEscape from "../../../templates/patterns/dash-escape.json";
+import featherDoubleJump from "../../../templates/patterns/feather-double-jump.json";
+import flapGaps from "../../../templates/patterns/flap-gaps.json";
+import keyDoorMaze from "../../../templates/patterns/key-door-maze.json";
+import phasePotion from "../../../templates/patterns/phase-potion.json";
+import platformCoins from "../../../templates/patterns/platform-coins.json";
+import powerCandyChase from "../../../templates/patterns/power-candy-chase.json";
+import rivalRace from "../../../templates/patterns/rival-race.json";
+import shootBats from "../../../templates/patterns/shoot-bats.json";
 
-// Spec: ai-edit-pipeline, task 1.6 (design C8, "Workers Free note"). The four seed games are
-// validated once per isolate, on first use. A broken seed is a bug, so it throws.
-const SEED_FILES: readonly unknown[] = [
-  catPizzaRace,
-  cryptCrawler,
-  fallingPumpkins,
-  hauntedForestRunner,
+// Spec: arcade-shelf, task 4.1 (design C7). The genie catalog is the Pattern_Catalog: the 11
+// pattern recipes, in `_index.json` order. The imports are static, so the bundle holds exactly
+// these files. A test checks that this list equals the files in templates/patterns/.
+// The 11 files are validated once per isolate, on first use. A broken pattern is a bug, so it throws.
+const PATTERN_FILES: readonly { readonly id: string; readonly file: unknown }[] = [
+  { id: "platform-coins", file: platformCoins },
+  { id: "feather-double-jump", file: featherDoubleJump },
+  { id: "auto-run-spikes", file: autoRunSpikes },
+  { id: "flap-gaps", file: flapGaps },
+  { id: "catch-falling", file: catchFalling },
+  { id: "key-door-maze", file: keyDoorMaze },
+  { id: "dash-escape", file: dashEscape },
+  { id: "phase-potion", file: phasePotion },
+  { id: "shoot-bats", file: shootBats },
+  { id: "rival-race", file: rivalRace },
+  { id: "power-candy-chase", file: powerCandyChase },
 ];
 
 let cached: EditContext | undefined;
 
+export function seedPatternCatalog(): PatternCatalog {
+  return createPatternCatalog(patternsIndex);
+}
+
 export function seedEditContext(): EditContext {
   if (cached !== undefined) return cached;
+  const index = seedPatternCatalog();
+  const indexIds = index.entries.map((entry) => entry.id);
+  const fileIds = PATTERN_FILES.map((pattern) => pattern.id);
+  if (indexIds.length !== fileIds.length || indexIds.some((id, i) => id !== fileIds[i])) {
+    throw new Error("the bundled pattern files do not match templates/patterns/_index.json");
+  }
   const base: EditContext = { catalog: [], limits: SCHEMA_LIMITS, sizeFns: standInSizeFns };
   const catalog: { id: string; recipe: ValidRecipe }[] = [];
-  for (const file of SEED_FILES) {
-    const result = validateRecipe(file, base);
-    if (!result.ok) throw new Error("a bundled seed template failed validation");
-    catalog.push({ id: result.value.templateId, recipe: result.value });
+  for (const pattern of PATTERN_FILES) {
+    const result = validateRecipe(pattern.file, base);
+    if (!result.ok) throw new Error(`bundled pattern ${pattern.id} failed validation`);
+    if (result.value.templateId !== pattern.id) {
+      throw new Error(`bundled pattern ${pattern.id} has a different templateId`);
+    }
+    catalog.push({ id: pattern.id, recipe: result.value });
   }
-  const sorted: TemplateCatalog = catalog.sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
-  cached = { ...base, catalog: sorted };
+  cached = { ...base, catalog };
   return cached;
 }
