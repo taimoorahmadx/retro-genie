@@ -1,0 +1,224 @@
+// Shelf health: every game in templates/shelf/ must be valid, boot on every level, and meet the
+// content bar and the D-106 budgets. The list of games starts empty and grows by one id per
+// shelf-game task (5.2 to 5.7), together with its WAVE1 row, so the first test below fails until
+// the recipe file exists.
+// Spec: arcade-shelf, task 3.1. Requirements 1.1 to 1.5, 2.1 to 2.5, 3.1; design C1, C10, D-105, D-106.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { cartridgeSizeFns } from "@retrogenie/cartridge";
+import {
+  type ControlStyle,
+  SCHEMA_LIMITS,
+  type ValidRecipe,
+  validateRecipe,
+} from "@retrogenie/schema";
+import { describe, expect, it } from "vitest";
+import {
+  bootRun,
+  difficultyKnobs,
+  INPUT_LOGS,
+  playerArtKey,
+  readRecipeDir,
+  SHELF_BUDGET,
+  startAtLevel,
+  storyRuleFor,
+} from "./health-kit";
+
+const SHELF_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "templates", "shelf");
+const FRAMES = 600;
+
+// The Wave 1 ids that must exist. Task 5.7 leaves exactly the six ids of R3.1 here.
+const EXPECTED_SHELF: readonly string[] = [];
+
+// One row per expected game: the control style, the level count, and a mechanic probe that
+// asserts with `expect` on the validated recipe (R3.2 to R3.7).
+interface Wave1Row {
+  readonly control: ControlStyle;
+  readonly levels: number;
+  readonly probe: (recipe: ValidRecipe) => void;
+}
+const WAVE1: Readonly<Record<string, Wave1Row>> = {};
+
+const shelfFiles = readRecipeDir(SHELF_DIR);
+
+function validate(file: string, input: unknown): ValidRecipe {
+  const result = validateRecipe(input, {
+    catalog: [],
+    limits: SCHEMA_LIMITS,
+    sizeFns: cartridgeSizeFns,
+  });
+  if (!result.ok) {
+    const first = result.error.slice(0, 5).map((e) => `${e.code} at ${JSON.stringify(e.path)}`);
+    throw new Error(`${file}: validateRecipe failed: ${first.join("; ")}`);
+  }
+  return result.value;
+}
+
+function hasWinAndLose(recipe: ValidRecipe): { win: boolean; lose: boolean } {
+  const actions = recipe.rules.flatMap((rule) => rule.actions.map((action) => action.type));
+  return {
+    win: recipe.winGoals.length > 0 || actions.includes("win"),
+    lose: recipe.loseGoals.length > 0 || actions.includes("lose"),
+  };
+}
+
+describe("arcade shelf: the expected set", () => {
+  it("the files of templates/shelf/ equal EXPECTED_SHELF", () => {
+    expect(shelfFiles.map((entry) => entry.id).sort()).toEqual([...EXPECTED_SHELF].sort());
+  });
+
+  it("EXPECTED_SHELF and the WAVE1 table list the same ids", () => {
+    expect(Object.keys(WAVE1).sort()).toEqual([...EXPECTED_SHELF].sort());
+  });
+
+  it("EXPECTED_SHELF has no duplicate id and no more than the six Wave 1 games", () => {
+    expect(new Set(EXPECTED_SHELF).size).toBe(EXPECTED_SHELF.length);
+    expect(EXPECTED_SHELF.length).toBeLessThanOrEqual(6);
+  });
+
+  it("the player art keys of the games present are pairwise different (R2.4)", () => {
+    const keys = shelfFiles.map((entry) => playerArtKey(validate(entry.file, entry.json)));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+// describe.each over an empty list registers no tests, and an empty list is the starting state,
+// so the guard keeps that case explicit and gives no failing test.
+if (shelfFiles.length > 0) {
+  describe.each(shelfFiles)("shelf health: $file", ({ file, id, json }) => {
+    const recipe = validate(file, json);
+
+    it("R1.4: templateId equals the file name", () => {
+      expect(`${file}: templateId is ${JSON.stringify(recipe.templateId)}`).toBe(
+        `${file}: templateId is ${JSON.stringify(id)}`,
+      );
+    });
+
+    it("R1.1: validateRecipe accepts it with SCHEMA_LIMITS and the real size functions", () => {
+      expect(() => validate(file, json)).not.toThrow();
+    });
+
+    it("R1.3: uses the arcade engine", () => {
+      expect(recipe.engine).toBe("arcade");
+    });
+
+    it("R1.4: has a win and a lose condition", () => {
+      expect(`${file}: ${JSON.stringify(hasWinAndLose(recipe))}`).toBe(
+        `${file}: ${JSON.stringify({ win: true, lose: true })}`,
+      );
+    });
+
+    it("R2.1: has 5 to 8 levels", () => {
+      expect(recipe.levels.length).toBeGreaterThanOrEqual(5);
+      expect(recipe.levels.length).toBeLessThanOrEqual(8);
+    });
+
+    it("R2.2: every level has one story line, within the text limit, and the flags are set", () => {
+      for (let n = 0; n < recipe.levels.length; n++) {
+        const story = storyRuleFor(recipe, n);
+        expect(story.rules, `${file}: level ${n} story rules`).toHaveLength(1);
+        const lines = (story.rules[0]?.actions ?? []).filter(
+          (action) => action.type === "show_text",
+        );
+        expect(lines, `${file}: level ${n} show_text actions`).toHaveLength(1);
+        for (const line of lines) {
+          expect([...line.text].length).toBeLessThanOrEqual(SCHEMA_LIMITS.textLengthMax);
+        }
+        expect(story.problems, `${file}: level ${n} story flags`).toEqual([]);
+      }
+    });
+
+    it("R2.3: assigns a music pattern and plays it from a game_start rule with no condition", () => {
+      const musicIds = new Set(
+        recipe.assets.filter((asset) => asset.kind === "music").map((asset) => asset.id),
+      );
+      const slots = recipe.audioSlots
+        .filter((slot) => slot.asset !== null && musicIds.has(slot.asset))
+        .map((slot) => slot.id);
+      expect(slots.length, `${file}: music audio slots`).toBeGreaterThan(0);
+      const played = recipe.rules.some(
+        (rule) =>
+          rule.trigger.type === "game_start" &&
+          rule.condition === null &&
+          rule.actions.some(
+            (action) => action.type === "play_sound" && slots.includes(action.slot),
+          ),
+      );
+      expect(played, `${file}: a game_start rule plays the music`).toBe(true);
+    });
+
+    it("R2.4: the player art key is not empty", () => {
+      expect(playerArtKey(recipe).length).toBeGreaterThan(0);
+    });
+
+    it("R2.5: every level after the first is harder than the one before it", () => {
+      for (let n = 1; n < recipe.levels.length; n++) {
+        const before = difficultyKnobs(recipe, n - 1);
+        const now = difficultyKnobs(recipe, n);
+        const harder =
+          now.hazardPlacements > before.hazardPlacements ||
+          now.hazardSpeed > before.hazardSpeed ||
+          now.spawnerInterval < before.spawnerInterval;
+        expect(harder, `${file}: level ${n} is harder than level ${n - 1}`).toBe(true);
+      }
+    });
+
+    for (const log of INPUT_LOGS) {
+      it(`R1.2: every level runs ${FRAMES} frames under "${log.name}" without a throw`, () => {
+        for (let n = 0; n < recipe.levels.length; n++) {
+          const hashes = bootRun(file, startAtLevel(recipe, n), log, FRAMES);
+          expect(hashes).toHaveLength(FRAMES + 1);
+        }
+      });
+
+      it(`R1.2: level 0 under "${log.name}" replays to equal hashes`, () => {
+        expect(bootRun(file, recipe, log, FRAMES)).toEqual(bootRun(file, recipe, log, FRAMES));
+      });
+    }
+
+    it("WAVE1: the control style, the level count, and the mechanic probe of its row", () => {
+      const row = WAVE1[id];
+      expect(row, `${file}: no WAVE1 row`).toBeDefined();
+      if (row === undefined) return;
+      expect(recipe.player.control).toBe(row.control);
+      expect(recipe.levels).toHaveLength(row.levels);
+      row.probe(recipe);
+    });
+
+    describe("D-106 budgets", () => {
+      it("level cells are at most the cell budget", () => {
+        const cells = recipe.levels.reduce((sum, level) => sum + level.width * level.height, 0);
+        expect(cells).toBeLessThanOrEqual(SHELF_BUDGET.cellsMax);
+      });
+
+      it("tile assets are at most the tile budget", () => {
+        const tiles = recipe.assets.filter((asset) => asset.kind === "tile").length;
+        expect(tiles).toBeLessThanOrEqual(SHELF_BUDGET.tileAssetsMax);
+      });
+
+      it("sound effects (sfx assets plus distinct presets) are at most the sound budget", () => {
+        const sfxAssets = recipe.assets.filter((asset) => asset.kind === "sfx").length;
+        const presets = new Set(
+          recipe.audioSlots.flatMap((slot) => (slot.preset === null ? [] : [slot.preset])),
+        );
+        expect(sfxAssets + presets.size).toBeLessThanOrEqual(SHELF_BUDGET.soundEffectsMax);
+      });
+
+      it("music assets number between the minimum and the maximum", () => {
+        const music = recipe.assets.filter((asset) => asset.kind === "music").length;
+        expect(music).toBeGreaterThanOrEqual(SHELF_BUDGET.musicMin);
+        expect(music).toBeLessThanOrEqual(SHELF_BUDGET.musicMax);
+      });
+
+      it("canonical JSON is at most the byte budget", () => {
+        expect(cartridgeSizeFns.decompressed(recipe)).toBeLessThanOrEqual(
+          SHELF_BUDGET.canonicalBytesMax,
+        );
+      });
+
+      it("the encoded cartridge is at most the byte budget", () => {
+        expect(cartridgeSizeFns.encoded(recipe)).toBeLessThanOrEqual(SHELF_BUDGET.encodedBytesMax);
+      });
+    });
+  });
+}
