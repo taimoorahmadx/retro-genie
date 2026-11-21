@@ -1291,3 +1291,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** my own task text first said the size budget was `PATTERN_BYTES_MAX`'s; the test writer was told the real budget is the one in `shelf-health.test.ts`. The first game version (5.4) shipped a rotten pumpkin that looked like the good one, which no test could catch.
 - **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/pumpkin-patch-art.test.ts`
 - **Judge questions:** Q4
+
+### #120 · 2026-11-22 · Arcade Shelf task 5.4b: endless-feel pumpkin-patch and win banner
+- **Surface:** Kiro IDE · agent: spec-test-writer-simple then spec-implementer (task button chat) · models configured, unverified
+- **Features:** `[spec]` `[agent]` `[correction]`
+- **Goal:** make Pumpkin Patch play like a continuous arcade run, and stop the win banner saying "You escaped!" for every game.
+- **What happened:** the proposed prompt was checked against the engine first. `enterLevel` in `packages/engines/src/rules.ts` still resets the player and clears entities at each night, so removing sounds alone would not be seamless. The human chose near-endless: silent night changes, win moved from score 78 to 300 (R1.4 still needs a `win`). Two story lines were 23 characters against a 20-character HUD line, so they were shortened. New `tests/pumpkin-patch-flow.test.ts` (commit 334148d); implementation in 1 attempt (6d178f1) also changed the banner title in `apps/web/src/display.tsx` to "Victory!". `tests/` 304 of 304, `apps/web` 326 of 326, tsc and biome clean. No correctness property.
+- **Went wrong / surprised us:** the test writer's note said the story-length test should fail before the change, but `story_5` was 18 characters. The first `task_update` call raced the commit that added the task and said the task was not found; a retry worked. Night changes still reset the screen, so a truly seamless mode needs a single-level redesign (not done).
+- **Evidence:** `templates/shelf/pumpkin-patch.json`, `tests/pumpkin-patch-flow.test.ts`, `apps/web/src/display.tsx`
+- **Judge questions:** Q4
