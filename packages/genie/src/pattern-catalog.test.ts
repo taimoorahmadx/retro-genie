@@ -75,8 +75,8 @@ const rejects = (raw: unknown): void => {
 };
 
 describe("PATTERN_BYTES_MAX", () => {
-  it("is 3,000 bytes (D-99)", () => {
-    expect(PATTERN_BYTES_MAX).toBe(3_000);
+  it("is 4,000 bytes (D-99)", () => {
+    expect(PATTERN_BYTES_MAX).toBe(4_000);
   });
 });
 
