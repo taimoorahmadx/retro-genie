@@ -24,7 +24,7 @@ Rules for every trigger:
 TASKS = `.kiro/specs/<SPEC>/tasks.md`. Build the list yourself by reading TASKS:
 - **Run all tasks** and **Run all required tasks**: every task still marked `- [ ] ` or `- [~] `, in file order, skipping optional tasks (marked `- [ ]* `).
 - **Run all required and optional tasks**: the same list, with optional tasks included in file order.
-- Skip `- [x] ` tasks, and skip every task tagged `[DEFERRED]` in all three batch kinds, including "required and optional", unless the user says "include deferred". A single task the user names runs even when deferred. Deferred tasks are tracked in `docs/deferred.md`. If the list is empty, say so and stop.
+- Skip `- [x] ` tasks, and skip every task tagged `[DEFERRED]` in all three batch kinds, including "required and optional", unless the user says "include deferred". Also skip every task tagged `[HUMAN]` in all three batch kinds, with no override: only a person can do it. A single task the user names runs even when deferred. Deferred tasks are tracked in `docs/deferred.md`. If the list is empty, say so and stop.
 - Tell the user the list (task IDs only) before starting.
 
 Run the tasks **one at a time, in order**, each through the full per-task path below (A or B, whichever you have). Never run two tasks at once, because each task depends on the one before it. Do not start the next task until the current one is finished: on Path A, wait for the run's completion notification; on Path B, wait until step 7 is done.
