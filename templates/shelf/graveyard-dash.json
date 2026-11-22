@@ -1,0 +1,1428 @@
+{
+  "schemaVersion": 1,
+  "engine": "arcade",
+  "engineVersion": 1,
+  "templateId": "graveyard-dash",
+  "title": "Graveyard Dash",
+  "world": {
+    "gravity": 48,
+    "wrap": true
+  },
+  "player": {
+    "control": "auto_run",
+    "abilities": ["jump"],
+    "health": 3,
+    "size": 16,
+    "artSlot": "hero_art",
+    "walkSpeed": 320,
+    "runSpeed": 320,
+    "jumpStrength": 1024,
+    "flapStrength": 0,
+    "dashSpeed": 0,
+    "dashFrames": 1,
+    "projectileSpeed": 0,
+    "projectileDef": null
+  },
+  "counters": [
+    {
+      "id": "score",
+      "label": "score",
+      "start": 0,
+      "max": 999
+    }
+  ],
+  "entityDefs": [
+    {
+      "id": "spike",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "spike_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": []
+    },
+    {
+      "id": "spike_late",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "spike_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": []
+    },
+    {
+      "id": "coin",
+      "kind": "coin",
+      "role": "collectible",
+      "size": 8,
+      "artSlot": "coin_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 0,
+      "reward": {
+        "counter": "score",
+        "amount": 5
+      },
+      "behaviors": []
+    }
+  ],
+  "rules": [
+    {
+      "id": "music_start",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "music_slot"
+        }
+      ]
+    },
+    {
+      "id": "story_1",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "story_moved",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "show_text",
+          "text": "Tap A to jump!"
+        }
+      ]
+    },
+    {
+      "id": "jump_sound",
+      "trigger": {
+        "type": "button_pressed",
+        "button": "a"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "jump_snd"
+        }
+      ]
+    },
+    {
+      "id": "coin_chime",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "kind",
+          "kind": "coin"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "coin_snd"
+        }
+      ]
+    },
+    {
+      "id": "player_hurt_sound",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "kind",
+          "kind": "enemy"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        }
+      ]
+    },
+    {
+      "id": "lose_sound",
+      "trigger": {
+        "type": "health_zero",
+        "who": {
+          "match": "player"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "lose_snd"
+        }
+      ]
+    },
+    {
+      "id": "lap_coins_a",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "def",
+            "def": "coin"
+          }
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 12,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 13,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 14,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 26,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 27,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 28,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 40,
+          "y": 13,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "lap_coins_b",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 41,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 52,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 53,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 64,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 65,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 78,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 79,
+          "y": 13,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 98,
+          "y": 13,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "lap_coins_c",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 20,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 34,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 46,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 58,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 71,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 84,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 92,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "coin",
+          "x": 105,
+          "y": 8,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "more_spikes",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 100
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "more_spikes",
+          "value": true
+        },
+        {
+          "type": "show_text",
+          "text": "More spikes!"
+        }
+      ]
+    },
+    {
+      "id": "spike_storm",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 300
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "spike_storm",
+          "value": true
+        },
+        {
+          "type": "show_text",
+          "text": "Spike storm!"
+        }
+      ]
+    },
+    {
+      "id": "lap_spikes",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "more_spikes",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "def",
+            "def": "spike_late"
+          }
+        },
+        {
+          "type": "spawn",
+          "def": "spike_late",
+          "x": 8,
+          "y": 13,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "lap_spikes_more",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "spike_storm",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "spawn",
+          "def": "spike_late",
+          "x": 52,
+          "y": 13,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "win_dash",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 500
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "win_snd"
+        },
+        {
+          "type": "show_text",
+          "text": "You outran them!"
+        },
+        {
+          "type": "win"
+        }
+      ]
+    }
+  ],
+  "winGoals": [],
+  "loseGoals": [
+    {
+      "type": "health_zero"
+    }
+  ],
+  "levels": [
+    {
+      "id": "dash",
+      "width": 112,
+      "height": 18,
+      "legend": [
+        {
+          "ch": ".",
+          "tile": "sky"
+        },
+        {
+          "ch": "a",
+          "tile": "hill"
+        },
+        {
+          "ch": "^",
+          "tile": "spt"
+        },
+        {
+          "ch": "v",
+          "tile": "spb"
+        },
+        {
+          "ch": "f",
+          "tile": "fnc"
+        },
+        {
+          "ch": "p",
+          "tile": "fpo"
+        },
+        {
+          "ch": "T",
+          "tile": "tmr"
+        },
+        {
+          "ch": "X",
+          "tile": "tmx"
+        },
+        {
+          "ch": "S",
+          "tile": "tms"
+        },
+        {
+          "ch": "G",
+          "tile": "grs"
+        },
+        {
+          "ch": "B",
+          "tile": "bar"
+        },
+        {
+          "ch": "R",
+          "tile": "rts"
+        },
+        {
+          "ch": "#",
+          "tile": "drt"
+        },
+        {
+          "ch": "%",
+          "tile": "stn"
+        }
+      ],
+      "rows": [
+        "................................................................................................................",
+        "................................................................................................................",
+        "................................................................................................................",
+        "................................................................................................................",
+        "................................................................................................................",
+        "................................................................................................................",
+        "................................................................................................................",
+        "................^...........................................^.......................................^...........",
+        "................v...........................................v.......................................v...........",
+        "................v...........................................v.......................................v...........",
+        "................v...........................................v.......................................v...........",
+        "aaaaaa......aaaaaa.....aaaaaaa..a...aaaaaa......aaaaaa.....aaaaaaa..a...aaaaaa......aaaaaa.....aaaaaaa..a...aaaa",
+        "pfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfffpfff",
+        ".....X...........T......X............X.....S......X..........T.............T......X.....S......X.............T..",
+        "GGGGGGGGGBGBBGGGGBRBGBBGBGGGRGBG....GGGGGRBGGBGGRRRRGRGBGGGGGGGGGGGGGB....GGBGBRGRGGRGGGGBGBGGGGGGGGRRGB....RGGG",
+        "################################....##################################....##############################....####",
+        "%#%#%######%#%##################....##########%####%#########%%##%####....####%###########%#####%#######....##%#",
+        "################################....##################################....##############################....####"
+      ],
+      "solidTiles": ["grs", "bar", "rts", "drt", "stn"],
+      "start": {
+        "x": 2,
+        "y": 12
+      },
+      "areas": [
+        {
+          "id": "lap",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 18
+        }
+      ],
+      "placements": [
+        {
+          "id": "sp1",
+          "def": "spike",
+          "x": 20,
+          "y": 13
+        },
+        {
+          "id": "sp2",
+          "def": "spike",
+          "x": 46,
+          "y": 13
+        },
+        {
+          "id": "sp3",
+          "def": "spike",
+          "x": 58,
+          "y": 13
+        },
+        {
+          "id": "sp4",
+          "def": "spike",
+          "x": 84,
+          "y": 13
+        },
+        {
+          "id": "sp5",
+          "def": "spike",
+          "x": 92,
+          "y": 13
+        },
+        {
+          "id": "c1",
+          "def": "coin",
+          "x": 12,
+          "y": 13
+        },
+        {
+          "id": "c2",
+          "def": "coin",
+          "x": 13,
+          "y": 13
+        },
+        {
+          "id": "c3",
+          "def": "coin",
+          "x": 14,
+          "y": 13
+        },
+        {
+          "id": "c4",
+          "def": "coin",
+          "x": 26,
+          "y": 13
+        },
+        {
+          "id": "c5",
+          "def": "coin",
+          "x": 27,
+          "y": 13
+        },
+        {
+          "id": "c6",
+          "def": "coin",
+          "x": 28,
+          "y": 13
+        },
+        {
+          "id": "c7",
+          "def": "coin",
+          "x": 40,
+          "y": 13
+        },
+        {
+          "id": "c8",
+          "def": "coin",
+          "x": 41,
+          "y": 13
+        },
+        {
+          "id": "c9",
+          "def": "coin",
+          "x": 52,
+          "y": 13
+        },
+        {
+          "id": "c10",
+          "def": "coin",
+          "x": 53,
+          "y": 13
+        },
+        {
+          "id": "c11",
+          "def": "coin",
+          "x": 64,
+          "y": 13
+        },
+        {
+          "id": "c12",
+          "def": "coin",
+          "x": 65,
+          "y": 13
+        },
+        {
+          "id": "c13",
+          "def": "coin",
+          "x": 78,
+          "y": 13
+        },
+        {
+          "id": "c14",
+          "def": "coin",
+          "x": 79,
+          "y": 13
+        },
+        {
+          "id": "c15",
+          "def": "coin",
+          "x": 98,
+          "y": 13
+        },
+        {
+          "id": "c16",
+          "def": "coin",
+          "x": 20,
+          "y": 7
+        },
+        {
+          "id": "c17",
+          "def": "coin",
+          "x": 34,
+          "y": 8
+        },
+        {
+          "id": "c18",
+          "def": "coin",
+          "x": 46,
+          "y": 7
+        },
+        {
+          "id": "c19",
+          "def": "coin",
+          "x": 58,
+          "y": 7
+        },
+        {
+          "id": "c20",
+          "def": "coin",
+          "x": 71,
+          "y": 8
+        },
+        {
+          "id": "c21",
+          "def": "coin",
+          "x": 84,
+          "y": 7
+        },
+        {
+          "id": "c22",
+          "def": "coin",
+          "x": 92,
+          "y": 7
+        },
+        {
+          "id": "c23",
+          "def": "coin",
+          "x": 105,
+          "y": 8
+        }
+      ],
+      "spawners": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "sky",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "hill",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00001000",
+        "00111110",
+        "01111111",
+        "11111111",
+        "10111101",
+        "11111111"
+      ]
+    },
+    {
+      "id": "spt",
+      "kind": "tile",
+      "rows": [
+        "00011000",
+        "00011000",
+        "00111100",
+        "00111100",
+        "01111110",
+        "01111110",
+        "01111110",
+        "01111110"
+      ]
+    },
+    {
+      "id": "spb",
+      "kind": "tile",
+      "rows": [
+        "01111110",
+        "01100110",
+        "01100110",
+        "01100110",
+        "01111110",
+        "01111110",
+        "01111110",
+        "01111110"
+      ]
+    },
+    {
+      "id": "fnc",
+      "kind": "tile",
+      "rows": [
+        "00300030",
+        "02220222",
+        "00200020",
+        "22222222",
+        "00200020",
+        "00200020",
+        "00200020",
+        "00200020"
+      ]
+    },
+    {
+      "id": "fpo",
+      "kind": "tile",
+      "rows": [
+        "00011000",
+        "00122100",
+        "00022000",
+        "22222222",
+        "00212200",
+        "00212200",
+        "00212200",
+        "00212200"
+      ]
+    },
+    {
+      "id": "tmr",
+      "kind": "tile",
+      "rows": [
+        "00222200",
+        "02111120",
+        "02113120",
+        "02133320",
+        "02113120",
+        "02111120",
+        "02111120",
+        "02222220"
+      ]
+    },
+    {
+      "id": "tmx",
+      "kind": "tile",
+      "rows": [
+        "00021000",
+        "00021000",
+        "02221220",
+        "02221220",
+        "00021000",
+        "00021000",
+        "00021000",
+        "00222100"
+      ]
+    },
+    {
+      "id": "tms",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "02222220",
+        "21111112",
+        "21111112",
+        "22222222"
+      ]
+    },
+    {
+      "id": "grs",
+      "kind": "tile",
+      "rows": [
+        "10101001",
+        "11111111",
+        "21212121",
+        "22222222",
+        "22232222",
+        "22222232",
+        "22322222",
+        "22222222"
+      ]
+    },
+    {
+      "id": "bar",
+      "kind": "tile",
+      "rows": [
+        "00010000",
+        "11111111",
+        "22222222",
+        "22122222",
+        "22222232",
+        "23222222",
+        "22222122",
+        "22222222"
+      ]
+    },
+    {
+      "id": "rts",
+      "kind": "tile",
+      "rows": [
+        "00000100",
+        "11111111",
+        "21212121",
+        "23222322",
+        "22322232",
+        "22232222",
+        "22222222",
+        "22222222"
+      ]
+    },
+    {
+      "id": "drt",
+      "kind": "tile",
+      "rows": [
+        "22222222",
+        "22232222",
+        "22222222",
+        "22222322",
+        "23222222",
+        "22222222",
+        "22222232",
+        "22222222"
+      ]
+    },
+    {
+      "id": "stn",
+      "kind": "tile",
+      "rows": [
+        "22222222",
+        "21122222",
+        "21112222",
+        "22222222",
+        "22222112",
+        "22222112",
+        "22222222",
+        "22222222"
+      ]
+    },
+    {
+      "id": "run_0_0",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000003",
+        "00000333",
+        "00003222",
+        "00003222",
+        "00003333",
+        "00003111",
+        "00003111"
+      ]
+    },
+    {
+      "id": "run_0_1",
+      "kind": "tile",
+      "rows": [
+        "33000000",
+        "22300000",
+        "33333000",
+        "22222300",
+        "22222300",
+        "33333300",
+        "11111300",
+        "31131300"
+      ]
+    },
+    {
+      "id": "run_0_2",
+      "kind": "tile",
+      "rows": [
+        "00003111",
+        "00003111",
+        "00333333",
+        "03222222",
+        "03333311",
+        "00000333",
+        "00000330",
+        "00003300"
+      ]
+    },
+    {
+      "id": "run_0_3",
+      "kind": "tile",
+      "rows": [
+        "31131300",
+        "33111300",
+        "33333000",
+        "22222300",
+        "11111300",
+        "33333000",
+        "00330000",
+        "00003300"
+      ]
+    },
+    {
+      "id": "run_1_2",
+      "kind": "tile",
+      "rows": [
+        "00003111",
+        "00003111",
+        "00033333",
+        "00322222",
+        "03333311",
+        "03000333",
+        "00000330",
+        "00000330"
+      ]
+    },
+    {
+      "id": "run_1_3",
+      "kind": "tile",
+      "rows": [
+        "31131300",
+        "33111300",
+        "33333000",
+        "22222300",
+        "11111300",
+        "33333000",
+        "03300000",
+        "03300000"
+      ]
+    },
+    {
+      "id": "spk_0_0",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "03000300",
+        "03000300",
+        "31303130",
+        "31303130",
+        "31133113",
+        "33333333",
+        "33333333"
+      ]
+    },
+    {
+      "id": "coin_0_0",
+      "kind": "tile",
+      "rows": [
+        "00333300",
+        "03111130",
+        "31122113",
+        "31122113",
+        "31122113",
+        "31122113",
+        "03111130",
+        "00333300"
+      ]
+    },
+    {
+      "id": "coin_1_0",
+      "kind": "tile",
+      "rows": [
+        "00033000",
+        "00311300",
+        "00311300",
+        "00311300",
+        "00311300",
+        "00311300",
+        "00311300",
+        "00033000"
+      ]
+    },
+    {
+      "id": "coin_2_0",
+      "kind": "tile",
+      "rows": [
+        "00033000",
+        "00033000",
+        "00033000",
+        "00033000",
+        "00033000",
+        "00033000",
+        "00033000",
+        "00033000"
+      ]
+    },
+    {
+      "id": "dash_theme",
+      "kind": "music",
+      "rowFrames": 8,
+      "rows": 32,
+      "tracks": [
+        {
+          "instrument": {
+            "volume": 9,
+            "envelope": {
+              "dir": -1,
+              "period": 10
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            1104, 1104, 1152, 1104, 1184, 1104, 1152, 1104, 1072, 1072, 1136, 1072, 1152, 1072,
+            1136, 1072, 1104, 1104, 1152, 1104, 1184, 1216, 1232, 1216, 1184, 1152, 1136, 1104,
+            1088, 1104, 1136, -2
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 6,
+            "envelope": {
+              "dir": 0,
+              "period": 0
+            },
+            "duty": 1,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            912, -1, 912, -1, 960, -1, 960, -1, 880, -1, 880, -1, 944, -1, 944, -1, 912, -1, 912,
+            -1, 960, -1, 960, -1, 832, -1, 832, -1, 896, -1, 896, -1
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 12,
+            "envelope": {
+              "dir": 0,
+              "period": 0
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            528, -1, 720, -1, 528, -1, 720, -1, 496, -1, 688, -1, 496, -1, 688, -1, 528, -1, 720,
+            -1, 528, -1, 720, -1, 448, -1, 640, -1, 448, -1, 640, -1
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 7,
+            "envelope": {
+              "dir": -1,
+              "period": 1
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228,
+            2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228,
+            2047, 1228, 2047, 1228
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jump_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 10,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 24,
+          "period": 1
+        }
+      },
+      "steps": [
+        {
+          "pitch": 960,
+          "frames": 18
+        }
+      ]
+    },
+    {
+      "id": "coin_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 3
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1328,
+          "frames": 4
+        },
+        {
+          "pitch": 1408,
+          "frames": 12
+        }
+      ]
+    },
+    {
+      "id": "hurt_sfx",
+      "kind": "sfx",
+      "channel": 3,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 1
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 1,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 800,
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "id": "win_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 5
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 1400,
+          "frames": 6
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        },
+        {
+          "pitch": 1900,
+          "frames": 20
+        }
+      ]
+    },
+    {
+      "id": "lose_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 4
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 8
+        },
+        {
+          "pitch": 1000,
+          "frames": 8
+        },
+        {
+          "pitch": 800,
+          "frames": 8
+        },
+        {
+          "pitch": 600,
+          "frames": 20
+        }
+      ]
+    }
+  ],
+  "artSlots": [
+    {
+      "id": "hero_art",
+      "frames": [
+        ["run_0_0", "run_0_1", "run_0_2", "run_0_3"],
+        ["run_0_0", "run_0_1", "run_1_2", "run_1_3"]
+      ]
+    },
+    {
+      "id": "spike_art",
+      "frames": [["spk_0_0"]]
+    },
+    {
+      "id": "coin_art",
+      "frames": [["coin_0_0"], ["coin_1_0"], ["coin_2_0"], ["coin_1_0"]]
+    }
+  ],
+  "audioSlots": [
+    {
+      "id": "music_slot",
+      "asset": "dash_theme",
+      "preset": null
+    },
+    {
+      "id": "jump_snd",
+      "asset": "jump_sfx",
+      "preset": null
+    },
+    {
+      "id": "coin_snd",
+      "asset": "coin_sfx",
+      "preset": null
+    },
+    {
+      "id": "hurt_snd",
+      "asset": "hurt_sfx",
+      "preset": null
+    },
+    {
+      "id": "win_snd",
+      "asset": "win_sfx",
+      "preset": null
+    },
+    {
+      "id": "lose_snd",
+      "asset": "lose_sfx",
+      "preset": null
+    }
+  ],
+  "skin": {
+    "palette": "graveyard_green",
+    "labelStyle": "crypt_stone"
+  },
+  "startingItems": []
+}
