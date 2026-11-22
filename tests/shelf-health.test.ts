@@ -396,6 +396,34 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
       const placedAnywhere = (defId: string): boolean =>
         recipe.levels.some((level) => level.placements.some((p) => p.def === defId));
 
+      // Sprite budget (task 5.8): 8 px candies keep one hardware sprite each, so the maze stays
+      // inside the per-screen and per-line sprite limits and the ghosts are not culled.
+      for (const id of ["candy", "power_candy"]) {
+        const def = recipe.entityDefs.find((item) => item.id === id);
+        expect(def, `a ${id} def`).toBeDefined();
+        expect(def?.size, `${id} is 8 px`).toBe(8);
+      }
+      for (const [n, level] of recipe.levels.entries()) {
+        const count = (defId: string) => level.placements.filter((p) => p.def === defId).length;
+        expect(count("candy"), `level ${n} places 18 candy`).toBe(18);
+        expect(count("power_candy"), `level ${n} places 2 power candy`).toBe(2);
+        const ghost = level.placements.find((p) => p.id === "g1");
+        expect([ghost?.x, ghost?.y], `level ${n} ghost g1 position`).toEqual([16, 15]);
+        if (n <= 3) {
+          const jar = level.placements.find((p) => p.def === "sweet_jar");
+          expect([jar?.x, jar?.y], `level ${n} sweet_jar position`).toEqual([0, 17]);
+        }
+      }
+      for (const id of ["clear_1", "clear_2", "clear_3", "clear_4"]) {
+        const rule = recipe.rules.find((item) => item.id === id);
+        expect(rule, `rule ${id}`).toBeDefined();
+        expect(rule?.trigger.type).toBe("counter_reached");
+        if (rule?.trigger.type === "counter_reached") {
+          expect(rule.trigger.counter, `${id} counter`).toBe("candy");
+          expect(rule.trigger.value, `${id} threshold`).toBe(18);
+        }
+      }
+
       // Candy probe: coin defs are placed in every level, and the win list collects all coins.
       const coinDefs = recipe.entityDefs.filter((def) => def.kind === "coin");
       expect(coinDefs.length, "a candy def of kind coin").toBeGreaterThan(0);
