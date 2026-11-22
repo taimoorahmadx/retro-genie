@@ -120,7 +120,7 @@ Each Shelf_Game is a plain Recipe file `templates/shelf/<Shelf_Id>.json` whose `
 | `crypt-crawler` | Crypt Crawler | `four_way`, `dash`; potion turns on `phase` | 6 floors | 20 × 18 | 2,160 | keys and doors (`has_item`), ghosts with `wander` and `seek`, phase for 300 frames by clock entity |
 | `pumpkin-patch` | Pumpkin Patch | `platform`, world gravity 0 (catcher) | 5 nights | 20 × 18 | 1,800 | good (+1 score), rotten (−1 health), golden (+5 score) pumpkins from spawners; `everyFrames` shorter each night |
 | `ghost-flap` | Ghost Flap | `flap` | 5 | 80 × 18 | 7,200 | tombstone walls with gaps, candles to collect, bats as hazards |
-| `graveyard-dash` | Graveyard Dash | `auto_run`, `jump` | 5 stages | 112 × 18 | 10,080 | gaps, spikes (hazard enemies with no behavior), coins |
+| `graveyard-dash` | Graveyard Dash | `auto_run`, `jump` | 1 endless level (`world.wrap`, D-108) | 112 × 18 | 2,016 | gaps, spikes (hazard enemies with no behavior), coins |
 | `candy-muncher` | Candy Muncher | `four_way` | 5 | 20 × 18 | 1,800 | maze, candy is kind `coin`, win `collect_all coin`, ghosts `seek` the player, power candy sets flag `power` |
 
 Candy Muncher ghosts use role `neutral` and two `touch` rules on player and ghost: with `flag_is power false` the player loses health, with `flag_is power true` the ghost is destroyed and the score rises. The power candy's touch rule sets `power` on and spawns a clock entity; the clock's `entity_destroyed` rule sets `power` off (D-107).
