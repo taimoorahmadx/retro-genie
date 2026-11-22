@@ -6,7 +6,7 @@
   "description": "RetroGenie web shell: canvas display, touch input, and the game host loop.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "VITE_PLAYTEST_BUILD=1 vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"
