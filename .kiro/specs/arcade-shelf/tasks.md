@@ -229,12 +229,12 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.5, 3.8; design C1_
 
-- [ ] 5.6 Author the `graveyard-dash` shelf game
-  - Goal: a 5-stage auto-runner through a graveyard.
-  - Content: `auto_run` controls with `jump`; 5 stages of 112 × 18; gaps, spikes (hazard enemies with no behavior), and coins.
-  - Tests (test writer): add `graveyard-dash` to `EXPECTED_SHELF` and its `WAVE1` row: control `auto_run`, 5 levels, a spike hazard def with no behavior, a coin def, and at least one floor gap per level.
+- [x] 5.6 Author the `graveyard-dash` shelf game
+  - Goal: an endless graveyard runner in the Chrome Dino style: the player runs on by itself, jumps spikes and gaps, grabs coins, and plays on until the score reaches the goal or health runs out. Follows the endless pattern of D-108, like `ghost-flap` and `pumpkin-patch`.
+  - Content: `auto_run` controls with the `jump` ability (A jumps). Exactly 1 level of 112 × 18 with `world.wrap: true`, so the run loops forever and the camera wraps too (the level is at least 176 px wide). Gravity stays on, so the bottom is a pit: falling into a floor gap costs health or ends the run, per the existing hazard rules. The level has several floor gaps (columns where the ground row is empty) and ground spikes: an entity def of kind `enemy` with role `hazard` and **no behaviors** (they stand still; the auto-run scroll is the motion). Coins are kind `coin`, role `collectible`, each adds to the first counter (`score`). Spikes and gaps are spaced so every one can be cleared with one jump (no unavoidable hit). Win: one `counter_reached` rule on `score` at 500 with a `win` action and the only `win_snd`; lose: health reaches zero. A graveyard look (tombstones as background decoration only, never solid blockers on the run line), one music pattern, and a few short story lines of at most 20 characters each. Stay inside the D-106 budgets (the 5.4a visual style applies: sky, hills, fence, ground). Spawners are optional; if used, they must not make the level unwinnable. No `go_stage_*` rules and no `change_level`: this game has one level only.
+  - Tests (test writer): add `graveyard-dash` to `EXPECTED_SHELF` and its `WAVE1` row: control `auto_run`, ability `jump`, exactly 1 level of 112 × 18, `world.wrap` is true, a spike def with kind `enemy`, role `hazard`, and an empty `behaviors` list, a coin def with kind `coin`, at least one floor gap in the level (a column where the ground row has no solid tile), exactly one rule with a `win` action, whose `counter_reached` value on `score` is at least 300 and at most 999, the only rule using `win_snd`, no `change_level` action anywhere, and every story text at most 20 characters. The size budgets are already checked by `shelf-health.test.ts`.
   - Test writer: `spec-test-writer-simple`.
-  - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.6, 3.8; design C1_
+  - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.6, 3.8; design C1, D-108_
 
 - [ ] 5.7 Author the `candy-muncher` shelf game
   - Goal: a 5-level candy maze where a power candy makes the chasing ghosts edible for a short time.
