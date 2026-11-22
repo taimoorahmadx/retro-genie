@@ -34,6 +34,7 @@ const EXPECTED_SHELF: readonly string[] = [
   "pumpkin-patch",
   "ghost-flap",
   "graveyard-dash",
+  "candy-muncher",
 ];
 
 // One row per expected game: the control style, the level count (each game picks its own, 1 to 8), and a mechanic probe that
@@ -377,6 +378,127 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
       expect(texts.length, "at least one story text").toBeGreaterThan(0);
       for (const text of texts) {
         expect([...text].length, `story text ${JSON.stringify(text)}`).toBeLessThanOrEqual(20);
+      }
+    },
+  },
+  // R3.7: a maze with no gravity. Candy is kind coin and the win is collect_all on coin. Ghosts
+  // are neutral and seek the player. Two touch rules on player and ghost: with power off the
+  // player loses health, with power on the ghost is destroyed and the score rises. The power
+  // candy sets the power flag and spawns a clock whose entity_destroyed rule clears it (D-107).
+  "candy-muncher": {
+    control: "four_way",
+    levels: 5,
+    probe: (recipe) => {
+      // Mazes are 20 x 18.
+      for (const level of recipe.levels) {
+        expect([level.width, level.height]).toEqual([20, 18]);
+      }
+      const placedAnywhere = (defId: string): boolean =>
+        recipe.levels.some((level) => level.placements.some((p) => p.def === defId));
+
+      // Candy probe: coin defs are placed in every level, and the win list collects all coins.
+      const coinDefs = recipe.entityDefs.filter((def) => def.kind === "coin");
+      expect(coinDefs.length, "a candy def of kind coin").toBeGreaterThan(0);
+      for (const [n, level] of recipe.levels.entries()) {
+        const placedKinds = level.placements.flatMap((placement) =>
+          coinDefs.some((def) => def.id === placement.def) ? [placement.def] : [],
+        );
+        expect(placedKinds.length, `level ${n} places candy`).toBeGreaterThan(0);
+      }
+      expect(
+        recipe.winGoals.some((goal) => goal.type === "collect_all" && goal.kind === "coin"),
+        "win goal collect_all on coin",
+      ).toBe(true);
+
+      // Ghost probe: ghosts are neutral, seek the player, and are placed.
+      const ghostDefs = recipe.entityDefs.filter((def) => def.kind === "ghost");
+      expect(ghostDefs.length, "a ghost def").toBeGreaterThan(0);
+      const seekers = ghostDefs.filter((def) =>
+        def.behaviors.some((b) => b.type === "seek" && b.target.match === "player"),
+      );
+      expect(seekers.length, "a ghost def that seeks the player").toBeGreaterThan(0);
+      for (const ghost of seekers) {
+        expect(ghost.role, `ghost ${ghost.id} is neutral`).toBe("neutral");
+      }
+      expect(
+        seekers.some((def) => placedAnywhere(def.id)),
+        "a seeking ghost is placed",
+      ).toBe(true);
+
+      // Touch rules on player and ghost, guarded by the power flag.
+      const ghostTouch = (rule: ValidRecipe["rules"][number]): boolean => {
+        if (rule.trigger.type !== "touch") return false;
+        const sides = [rule.trigger.a, rule.trigger.b];
+        const withPlayer = sides.some((side) => side.match === "player");
+        const withGhost = sides.some(
+          (side) =>
+            (side.match === "kind" && side.kind === "ghost") ||
+            (side.match === "def" && ghostDefs.some((def) => def.id === side.def)),
+        );
+        return withPlayer && withGhost;
+      };
+      const flagRules = (value: boolean) =>
+        recipe.rules.filter(
+          (rule) =>
+            ghostTouch(rule) &&
+            rule.condition !== null &&
+            rule.condition.type === "flag_is" &&
+            rule.condition.flag === "power" &&
+            rule.condition.value === value,
+        );
+      const hurtRules = flagRules(false).filter((rule) =>
+        rule.actions.some((a) => a.type === "change_health" && a.amount < 0),
+      );
+      expect(hurtRules.length, "a ghost touch rule with power off hurts the player").toBe(1);
+      const eatRules = flagRules(true).filter(
+        (rule) =>
+          rule.actions.some((a) => a.type === "destroy") &&
+          rule.actions.some((a) => a.type === "add_counter" && a.amount > 0),
+      );
+      expect(eatRules.length, "a ghost touch rule with power on destroys it and scores").toBe(1);
+      for (const rule of eatRules) {
+        expect(
+          rule.actions.some(
+            (a) => a.type === "add_counter" && a.counter === recipe.counters[0]?.id,
+          ),
+          "the eaten ghost adds to the first counter (the score)",
+        ).toBe(true);
+        expect(
+          rule.actions.some((a) => a.type === "change_health" && a.amount < 0),
+          "eating a ghost does not hurt the player",
+        ).toBe(false);
+      }
+
+      // Power candy and clock probe (D-107).
+      const candyRules = recipe.rules.filter(
+        (rule) =>
+          rule.trigger.type === "touch" &&
+          rule.actions.some((a) => a.type === "set_flag" && a.flag === "power" && a.value),
+      );
+      expect(candyRules.length, "a touch rule sets power on").toBeGreaterThan(0);
+      for (const rule of candyRules) {
+        if (rule.trigger.type !== "touch") continue;
+        const sides = [rule.trigger.a, rule.trigger.b];
+        expect(sides.some((side) => side.match === "player")).toBe(true);
+        const candyIds = sides.flatMap((side) => (side.match === "def" ? [side.def] : []));
+        expect(candyIds.length, "the power candy is matched by def").toBe(1);
+        expect(candyIds.some(placedAnywhere), "the power candy is placed").toBe(true);
+
+        const spawned = rule.actions.flatMap((a) => (a.type === "spawn" ? [a.def] : []));
+        const clockId = spawned.find((defId) =>
+          recipe.entityDefs.some(
+            (def) => def.id === defId && def.behaviors.some((b) => b.type === "lifetime"),
+          ),
+        );
+        expect(clockId, "the power candy rule spawns a clock def with lifetime").toBeDefined();
+        const ender = recipe.rules.filter(
+          (other) =>
+            other.trigger.type === "entity_destroyed" &&
+            other.trigger.who.match === "def" &&
+            other.trigger.who.def === clockId &&
+            other.actions.some((a) => a.type === "set_flag" && a.flag === "power" && !a.value),
+        );
+        expect(ender.length, "an entity_destroyed rule on the clock sets power off").toBe(1);
       }
     },
   },
