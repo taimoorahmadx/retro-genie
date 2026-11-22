@@ -236,7 +236,7 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.6, 3.8; design C1, D-108_
 
-- [ ] 5.7 Author the `candy-muncher` shelf game
+- [x] 5.7 Author the `candy-muncher` shelf game
   - Goal: a 5-level candy maze where a power candy makes the chasing ghosts edible for a short time.
   - Content: `four_way` controls; 5 maze levels of 20 × 18; candy is kind `coin`; win `collect_all coin`; ghosts with role `neutral` `seek` the player; two `touch` rules on player and ghost (with `flag_is power false` the player loses health, with `flag_is power true` the ghost is destroyed and the score rises); the power candy sets `power` on and spawns a clock entity whose `entity_destroyed` rule sets `power` off (D-107).
   - Precondition: if the human rejected D-107, stop and ask before writing the power candy.
