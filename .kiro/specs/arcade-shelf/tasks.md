@@ -244,6 +244,14 @@ Every task in this group is authored by Sonnet 5.5 (D-97), with Opus 5.5 only af
   - Test writer: `spec-test-writer-simple`.
   - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.1, 3.7, 3.8; design C1, D-107_
 
+- [x] 5.8 Fix sprite culling and the invisible ghost in `candy-muncher`
+  - Goal: every candy and the ghosts show on screen. Root cause: `candy` and `power_candy` are 16 px (4 hardware sprites each), so 27 candies and the power candies pass the per-screen sprite limit in `console-spec.md` and the console culls the rest, including the ghost.
+  - Content (all in `templates/shelf/candy-muncher.json`): (1) `candy` def `size` 8 and `candy_art` one 8 × 8 frame, tile `candy_pellet` with rows `00000000`, `00300300`, `03133130`, `31133113`, `31133113`, `03133130`, `00300300`, `00000000`. (2) `power_candy` def `size` 8 and `power_art` as 8 × 8 frames taken from `candy.power` in `assets/library/sprites/pickups.json`. (3) Exactly 18 `candy` and 2 `power_candy` placements per level, spaced in the middle of the 2-tile corridors so no scanline holds more than the per-line sprite limit; ghost `g1` at x 16, y 15; `sweet_jar` at x 0, y 17 in levels 1 to 4. (4) The `clear_1` to `clear_4` rules use the `candy` counter value 18 instead of 27. (5) `ghost_art` tiles use shade 1 for the body and shade 3 for the eyes, so ghosts show on cream floors and dark walls. Every maze stays fully reachable, and the D-107 power candy and clock rules stay as they are.
+  - Open points for the implementer: the 18 count must match how the `candy` counter is bumped (power candies must not add to it, or the threshold must say otherwise), and `collect_all coin` on maze 5 must still be reachable by eating all coins. If these conflict, stop and ask.
+  - Tests (test writer): update the `candy-muncher` row of `WAVE1` and any maze check that asserted 27 candies or 16 px candy defs; add checks for 8 px `candy` and `power_candy` defs, 18 `candy` and 2 `power_candy` placements per level, the four `clear_*` thresholds at 18, and `g1` at x 16, y 15. Add one `candy-muncher` check that boots each level and, on every frame of an idle 600-frame run, the console reports at most the per-screen sprite limit and at most the per-line sprite limit, and that the ghost sprite is among the drawn ones. The sprite check applies to `candy-muncher` only; a check for all shelf games is left to a later task.
+  - Test writer: `spec-test-writer-simple`.
+  - _Requirements: 1.1 to 1.4, 2.1 to 2.6, 3.1, 3.7, 3.8; design C1, D-107_
+
 ### 6. Human play test
 
 - [ ]* 6.1 [HUMAN] Play-test the Wave 1 games on real phones and record the verdicts

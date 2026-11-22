@@ -242,6 +242,18 @@
         "chatSessionId": "sess_b1412d58-c9e6-4627-a0e8-7e4b4bd8665c",
         "timestamp": 1795336599985
       }
+    ],
+    "5.8 Fix sprite culling and the invisible ghost in `candy-muncher`": [
+      {
+        "executionId": "b74921bc-7317-4fe1-ad2b-c30e53c20488",
+        "chatSessionId": "sess_b1412d58-c9e6-4627-a0e8-7e4b4bd8665c",
+        "timestamp": 1795337951561
+      },
+      {
+        "executionId": "b74921bc-7317-4fe1-ad2b-c30e53c20488",
+        "chatSessionId": "sess_b1412d58-c9e6-4627-a0e8-7e4b4bd8665c",
+        "timestamp": 1795338932416
+      }
     ]
   }
 }
