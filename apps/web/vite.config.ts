@@ -29,6 +29,7 @@ export default defineConfig(({ mode }) => {
     server: {
       // Lets templates/ at the repo root load through import.meta.glob in dev.
       fs: { allow: ["../.."] },
+      allowedHosts: true,
     },
   };
 });
