@@ -33,6 +33,7 @@ const EXPECTED_SHELF: readonly string[] = [
   "crypt-crawler",
   "pumpkin-patch",
   "ghost-flap",
+  "graveyard-dash",
 ];
 
 // One row per expected game: the control style, the level count (each game picks its own, 1 to 8), and a mechanic probe that
@@ -280,6 +281,102 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
           wallColumns.some((x) => rows.some((row) => !solidGlyphs.has(row[x] ?? ""))),
           `level ${n} has a wall with a gap`,
         ).toBe(true);
+      }
+    },
+  },
+  // R3.6: an endless runner in the Chrome Dino style (D-108). The player runs by itself and A
+  // jumps. One level of 112 x 18 that wraps. Spikes are standing hazards with no behaviors (the
+  // scroll is their motion), coins add to the score, and the floor has gaps (pits). Score 300 to
+  // 999 wins, with the only win sound; the level never changes.
+  "graveyard-dash": {
+    control: "auto_run",
+    levels: 1,
+    probe: (recipe) => {
+      expect(recipe.player.abilities).toContain("jump");
+      expect(recipe.world.gravity, "a runner has gravity, so the bottom is a pit").toBeGreaterThan(
+        0,
+      );
+      expect(recipe.world.wrap, "the endless run loops").toBe(true);
+
+      const level = recipe.levels[0];
+      expect(level).toBeDefined();
+      if (level === undefined) return;
+      expect([level.width, level.height]).toEqual([112, 18]);
+      const placed = new Set(level.placements.map((placement) => placement.def));
+
+      // Spike probe: a standing hazard of kind enemy, with no behaviors, placed in the level.
+      const spikes = recipe.entityDefs.filter(
+        (def) => def.kind === "enemy" && def.role === "hazard" && def.behaviors.length === 0,
+      );
+      expect(spikes.length, "a spike def: kind enemy, role hazard, no behaviors").toBeGreaterThan(
+        0,
+      );
+      expect(
+        spikes.some((def) => placed.has(def.id)),
+        "a spike is placed",
+      ).toBe(true);
+      for (const spike of spikes) expect(spike.damage).toBeGreaterThan(0);
+
+      // Coin probe: a collectible coin that adds to the first counter (the score), placed.
+      const coins = recipe.entityDefs.filter(
+        (def) => def.kind === "coin" && def.role === "collectible",
+      );
+      expect(coins.length, "a coin def").toBeGreaterThan(0);
+      expect(
+        coins.some(
+          (def) =>
+            placed.has(def.id) &&
+            def.reward !== null &&
+            def.reward.counter === recipe.counters[0]?.id &&
+            def.reward.amount > 0,
+        ),
+        "a placed coin adds to the first counter",
+      ).toBe(true);
+
+      // Floor gap probe. The ground row is the topmost row with solid tiles in at least half of
+      // its columns. A gap is a column where that row has no solid tile.
+      const solidTiles = new Set(level.solidTiles);
+      const solidGlyphs = new Set(
+        level.legend.filter((entry) => solidTiles.has(entry.tile)).map((entry) => entry.ch),
+      );
+      const rows = level.rows.map((row) => [...row]);
+      const groundRow = rows.findIndex(
+        (row) => row.filter((glyph) => solidGlyphs.has(glyph)).length * 2 >= level.width,
+      );
+      expect(groundRow, "a ground row of solid tiles").toBeGreaterThanOrEqual(0);
+      const gapColumns: number[] = [];
+      for (let x = 0; x < level.width; x++) {
+        if (!solidGlyphs.has(rows[groundRow]?.[x] ?? "")) gapColumns.push(x);
+      }
+      expect(gapColumns.length, "at least one floor gap").toBeGreaterThan(0);
+      expect(gapColumns.length, "the floor is mostly ground").toBeLessThan(level.width / 2);
+
+      // Win probe: exactly one rule wins, on a score between 300 and 999, and it alone plays
+      // win_snd.
+      const winRules = recipe.rules.filter((rule) =>
+        rule.actions.some((action) => action.type === "win"),
+      );
+      expect(winRules, "exactly one rule with a win action").toHaveLength(1);
+      const winRule = winRules[0];
+      expect(winRule?.trigger.type).toBe("counter_reached");
+      if (winRule?.trigger.type === "counter_reached") {
+        expect(winRule.trigger.counter).toBe(recipe.counters[0]?.id);
+        expect(winRule.trigger.value).toBeGreaterThanOrEqual(300);
+        expect(winRule.trigger.value).toBeLessThanOrEqual(999);
+      }
+      const winSound = recipe.rules.filter((rule) =>
+        rule.actions.some((action) => action.type === "play_sound" && action.slot === "win_snd"),
+      );
+      expect(winSound).toHaveLength(1);
+      expect(winSound[0]?.id).toBe(winRule?.id);
+
+      // One level only: nothing changes it. Every story text fits one 20-character row.
+      const actions = recipe.rules.flatMap((rule) => rule.actions);
+      expect(actions.some((action) => action.type === "change_level")).toBe(false);
+      const texts = actions.flatMap((action) => (action.type === "show_text" ? [action.text] : []));
+      expect(texts.length, "at least one story text").toBeGreaterThan(0);
+      for (const text of texts) {
+        expect([...text].length, `story text ${JSON.stringify(text)}`).toBeLessThanOrEqual(20);
       }
     },
   },
