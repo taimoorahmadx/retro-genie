@@ -5,7 +5,7 @@
 // Requirements 9.1 to 9.10.
 import { BUTTON, type ButtonName, fxFloor } from "@retrogenie/console";
 import { ABILITIES } from "@retrogenie/schema";
-import { type BlockDir, isGrounded, moveBox, VELOCITY_MAX, wrapUnits } from "./collide";
+import { type BlockDir, isGrounded, moveBox, VELOCITY_MAX, wrapsY, wrapUnits } from "./collide";
 import type { GameState } from "./state";
 
 // Engine constants, pinned by engineVersion 1 (design "Engine constants").
@@ -127,8 +127,9 @@ function setVelocity(
       body.vy = clampVelocity(body.vy + state.gravity);
       return;
     case "flap":
-      if (intent !== 0) body.facing = intent as 1 | -1;
-      body.vx = dashing ? dashVx : intent * p.walkSpeed;
+      // One-thumb control: the flapper flies forward by itself, like auto_run (D-108).
+      body.facing = 1;
+      body.vx = dashing ? dashVx : p.walkSpeed;
       // A flap replaces the gravity step of its frame.
       if (pressed(state, "a")) body.vy = -p.flapStrength;
       else body.vy = clampVelocity(body.vy + state.gravity);
@@ -176,11 +177,11 @@ export function movePlayer(state: GameState): { x: BlockDir; y: BlockDir } {
     body.vy = 0;
   }
 
-  // Wrap, or the pit: with gravity and no wrap, a player whose top passes the bottom dies.
+  // Wrap, then the pit: with gravity, a player whose top passes the bottom dies, wrap or not.
   const levelWidth = level.width * 8;
   const levelHeight = level.height * 8;
-  if (state.def.wrap) {
-    body.x = wrapUnits(body.x, levelWidth);
+  if (state.def.wrap) body.x = wrapUnits(body.x, levelWidth);
+  if (wrapsY(state)) {
     body.y = wrapUnits(body.y, levelHeight);
   } else if (state.gravity > 0 && fxFloor(body.y) >= levelHeight) {
     state.playerHealth = 0;

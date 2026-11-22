@@ -318,11 +318,13 @@ describe("flap control (R9.3)", () => {
     expect(at(states, 5).player.vy).toBe(160);
   });
 
-  it("moves horizontally by walkSpeed toward exactly one held direction", () => {
+  it("flies forward by walkSpeed each frame by itself, whatever the D-pad holds (D-108)", () => {
     const start = fresh({ control: "flap", gravity: 0, walkSpeed: 300, start: { x: 4, y: 10 } });
-    expect(lastOf(trace(start, hold(mask("right"), 5))).player.x).toBe(start.player.x + 1500);
-    expect(lastOf(trace(start, hold(mask("left"), 5))).player.x).toBe(start.player.x - 1500);
-    expect(lastOf(trace(start, hold(mask("left", "right"), 5))).player.x).toBe(start.player.x);
+    for (const buttons of [0, mask("right"), mask("left"), mask("left", "right")]) {
+      const end = lastOf(trace(start, hold(buttons, 5)));
+      expect(end.player.x).toBe(start.player.x + 1500);
+      expect(end.player.facing).toBe(1);
+    }
   });
 });
 
@@ -655,7 +657,7 @@ describe("level edges, wrap, and the pit (R9.7, R9.10)", () => {
     expect(after.player.x).toBe((WIDTH_PX - 20) * PX);
   });
 
-  it("wraps a falling player past the bottom instead of using the pit", () => {
+  it("with wrap and gravity, still uses the pit: Y does not wrap (D-108)", () => {
     const start = fresh({
       control: "platform",
       gravity: 32,
@@ -663,12 +665,40 @@ describe("level edges, wrap, and the pit (R9.7, R9.10)", () => {
       floor: "none",
       start: { x: 4, y: 1 },
     });
-    const states = trace(start, idle(300));
-    for (const state of states) {
-      expect(state.playerHealth).toBe(3);
-      expect(pxY(state)).toBeGreaterThanOrEqual(0);
-      expect(pxY(state)).toBeLessThan(HEIGHT_PX);
-    }
+    const states = trace(start, idle(200));
+    const death = states.findIndex((state) => state.playerHealth === 0);
+    expect(death).toBeGreaterThan(0);
+    expect(pxY(at(states, death))).toBeGreaterThanOrEqual(HEIGHT_PX);
+    for (let n = 0; n < death; n++) expect(pxY(at(states, n))).toBeGreaterThanOrEqual(0);
+  });
+  it("with wrap and gravity, the level top is a ceiling for a flapper (D-108)", () => {
+    const start = fresh({
+      control: "flap",
+      gravity: 32,
+      wrap: true,
+      floor: "none",
+      flapStrength: 1536,
+      walkSpeed: 0,
+      start: { x: 4, y: 2 },
+    });
+    const states = trace(start, [mask("a"), 0, mask("a"), 0, mask("a"), 0]);
+    for (const state of states) expect(pxY(state)).toBeGreaterThanOrEqual(0);
+    expect(states.some((state) => pxY(state) === 0)).toBe(true);
+  });
+  it("with wrap and gravity 0, wraps a player across the bottom and top", () => {
+    const base: Options = {
+      control: "four_way",
+      gravity: 0,
+      wrap: true,
+      floor: "none",
+      walkSpeed: 256,
+    };
+    const down = lastOf(
+      trace(fresh({ ...base, start: { x: 4, y: HEIGHT - 1 } }), hold(mask("down"), 20)),
+    );
+    expect(down.player.y).toBe(((HEIGHT_PX - 8 + 20) % HEIGHT_PX) * PX);
+    const up = lastOf(trace(fresh({ ...base, start: { x: 4, y: 0 } }), hold(mask("up"), 20)));
+    expect(up.player.y).toBe((HEIGHT_PX - 20) * PX);
   });
 });
 

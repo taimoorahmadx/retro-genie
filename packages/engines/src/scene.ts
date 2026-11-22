@@ -52,6 +52,26 @@ function scrollFor(center: number, levelPx: number, screenPx: number, nudge: num
   return clamp(follow + nudge, 0, max);
 }
 
+// A wrapping level wide enough to scroll gets a camera that wraps too, so the view never jumps
+// back at the seam (D-108). The console draws no wrap-around, so the map sent to it has its first
+// screen of columns copied again after its last column. A screen is 20 columns; one more covers a
+// scroll that stops inside a tile.
+const SEAM_COLUMNS = HUD_COLS + 1;
+// Wider than the screen by the largest body, so a wrapped sprite position is never ambiguous.
+const SEAMLESS_MIN_PX = SCREEN_W + 2 * TILE;
+const seamCache = new WeakMap<Uint8Array, Uint8Array>();
+const wrapPx = (value: number, span: number): number => ((value % span) + span) % span;
+function seamCells(cells: Uint8Array, width: number, height: number): Uint8Array {
+  const cached = seamCache.get(cells);
+  if (cached) return cached;
+  const wide = width + SEAM_COLUMNS;
+  const out = new Uint8Array(wide * height);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < wide; x++) out[y * wide + x] = cells[y * width + (x % width)] ?? 0;
+  }
+  seamCache.set(cells, out);
+  return out;
+}
 // The tiles of the art frame for this game frame. An animation advances one frame every 8 game
 // frames and wraps around.
 function frameOf(slot: CompiledArtSlot | undefined, frame: number): readonly number[] {
@@ -143,8 +163,14 @@ function buildScene(state: GameState): Scene {
   const shake = state.shake > 0 ? (state.frame % 2 === 0 ? -SHAKE_PIXELS : SHAKE_PIXELS) : 0;
   const levelWidth = (level?.width ?? 0) * TILE;
   const levelHeight = (level?.height ?? 0) * TILE;
-  const scrollX = scrollFor(playerX + half, levelWidth, SCREEN_W, shake);
+  const seamless = level !== undefined && state.def.wrap && levelWidth >= SEAMLESS_MIN_PX;
+  const scrollX = seamless
+    ? wrapPx(playerX + half - Math.floor(SCREEN_W / 2) + shake, levelWidth)
+    : scrollFor(playerX + half, levelWidth, SCREEN_W, shake);
   const scrollY = scrollFor(playerY + half, levelHeight, SCREEN_H, 0);
+  // Screen X of a world X. With the wrapping camera, a body just left of the view stays left of it.
+  const screenX = (worldX: number): number =>
+    seamless ? wrapPx(worldX - scrollX + 2 * TILE, levelWidth) - 2 * TILE : worldX - scrollX;
 
   const layer: Layer = { sprites: [], lines: Array.from({ length: SCREEN_H }, () => 0) };
 
@@ -155,7 +181,7 @@ function buildScene(state: GameState): Scene {
     const tiles = frameOf(state.def.artSlots[state.def.player.artSlot], state.frame);
     addGroup(
       layer,
-      bodySprites(playerX - scrollX, playerY - scrollY, size, tiles, state.player.facing === -1),
+      bodySprites(screenX(playerX), playerY - scrollY, size, tiles, state.player.facing === -1),
     );
   }
 
@@ -166,7 +192,7 @@ function buildScene(state: GameState): Scene {
     if (!def) continue;
     const tiles = frameOf(state.def.artSlots[def.artSlot], state.frame);
     const group = bodySprites(
-      fxFloor(entity.x) - scrollX,
+      screenX(fxFloor(entity.x)),
       fxFloor(entity.y) - scrollY,
       def.size,
       tiles,
@@ -181,9 +207,9 @@ function buildScene(state: GameState): Scene {
     ...(level
       ? {
           background: {
-            widthTiles: level.width,
+            widthTiles: seamless ? level.width + SEAM_COLUMNS : level.width,
             heightTiles: level.height,
-            cells: level.tiles,
+            cells: seamless ? seamCells(level.tiles, level.width, level.height) : level.tiles,
             scrollX,
             scrollY,
           },

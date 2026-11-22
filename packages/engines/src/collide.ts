@@ -31,24 +31,26 @@ export interface MoveOptions {
 function wrapIndex(value: number, size: number): number {
   return ((value % size) + size) % size;
 }
+// With `wrap`, X always wraps. Y wraps only while gravity is 0: under gravity the top is a ceiling
+// and the bottom stays a pit, so a falling player dies instead of dropping in from the top (D-108).
+export function wrapsY(state: GameState): boolean {
+  return state.def.wrap && state.gravity === 0;
+}
 
 function cellSolid(state: GameState, tx: number, ty: number): boolean {
   const level = state.def.levels[state.levelIndex];
   if (!level) return false;
   let x = tx;
   let y = ty;
-  if (state.def.wrap) {
-    x = wrapIndex(tx, level.width);
-    y = wrapIndex(ty, level.height);
-  } else if (x < 0 || y < 0 || x >= level.width || y >= level.height) {
-    return false;
-  }
+  if (state.def.wrap) x = wrapIndex(tx, level.width);
+  if (wrapsY(state)) y = wrapIndex(ty, level.height);
+  if (x < 0 || y < 0 || x >= level.width || y >= level.height) return false;
   return level.solid[y * level.width + x] === 1;
 }
 
 // Blocker spans along one axis for a box whose other-axis range is [q, q + qSize). `lo` and `hi`
 // bound the along-axis pixels the move can reach. Tile spans and entity spans come first, then
-// the level edges (only when `edges` is set and the level does not wrap).
+// the level edges (only when `edges` is set; a wrapping axis has no edges).
 function collectSpans(
   state: GameState,
   axis: "x" | "y",
@@ -82,11 +84,11 @@ function collectSpans(
       if (cross < q + qSize && q < cross + size) spans.push({ a: along, b: along + size });
     });
   }
-  if (options.edges && !state.def.wrap) {
+  if (options.edges) {
     const bottomSolid = state.gravity === 0;
     if (axis === "x") {
-      spans.push({ a: -FAR, b: 0 }, { a: level.width * TILE_PX, b: FAR });
-    } else {
+      if (!state.def.wrap) spans.push({ a: -FAR, b: 0 }, { a: level.width * TILE_PX, b: FAR });
+    } else if (!wrapsY(state)) {
       spans.push({ a: -FAR, b: 0 });
       if (bottomSolid) spans.push({ a: level.height * TILE_PX, b: FAR });
     }

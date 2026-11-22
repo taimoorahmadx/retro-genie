@@ -35,7 +35,7 @@ const EXPECTED_SHELF: readonly string[] = [
   "ghost-flap",
 ];
 
-// One row per expected game: the control style, the level count, and a mechanic probe that
+// One row per expected game: the control style, the level count (each game picks its own, 1 to 8), and a mechanic probe that
 // asserts with `expect` on the validated recipe (R3.2 to R3.7).
 interface Wave1Row {
   readonly control: ControlStyle;
@@ -214,12 +214,14 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
     },
   },
   // R3.5: a flapping ghost. Candles are collectibles, bats are hazards, and every level has
-  // tombstone walls (solid tiles) with a gap the ghost can fly through.
+  // tombstone walls (solid tiles) with a gap the ghost can fly through. It is one endless level
+  // that wraps (D-108): each lap refreshes the candles, and score 300 wins.
   "ghost-flap": {
     control: "flap",
-    levels: 5,
+    levels: 1,
     probe: (recipe) => {
       expect(recipe.world.gravity, "flap needs gravity to flap against").toBeGreaterThan(0);
+      expect(recipe.world.wrap, "the endless course loops").toBe(true);
 
       const candle = recipe.entityDefs.find((def) => def.id.includes("candle"));
       expect(candle, "a candle def").toBeDefined();
@@ -347,8 +349,8 @@ if (shelfFiles.length > 0) {
       );
     });
 
-    it("R2.1: has 5 to 8 levels", () => {
-      expect(recipe.levels.length).toBeGreaterThanOrEqual(5);
+    it("R2.1: has 1 to 8 levels", () => {
+      expect(recipe.levels.length).toBeGreaterThanOrEqual(1);
       expect(recipe.levels.length).toBeLessThanOrEqual(8);
     });
 

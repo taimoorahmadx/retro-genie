@@ -9,6 +9,7 @@ import {
   type MoveOptions,
   moveBox,
   VELOCITY_MAX,
+  wrapsY,
   wrapUnits,
 } from "./collide";
 import type { CompiledBehavior, CompiledEntityDef, CompiledLevel, CompiledMatch } from "./compile";
@@ -74,22 +75,24 @@ function updateEntity(state: GameState, level: CompiledLevel, e: Entity): boolea
 
   const W = level.width * TILE_PX;
   const H = level.height * TILE_PX;
-  if (state.def.wrap) {
-    e.x = wrapUnits(e.x, W);
+  const wrapX = state.def.wrap;
+  if (wrapX) e.x = wrapUnits(e.x, W);
+  if (wrapsY(state)) {
     e.y = wrapUnits(e.y, H);
     return true;
   }
   // Patrol and bounce turn around at the level edge before they are wholly outside it, so they
   // are never removed by the edge. Other entities leave and are removed once wholly outside.
+  // A wrapping X axis has no edge to turn at.
   const fx = fxFloor(e.x);
   const fy = fxFloor(e.y);
   for (const b of def.behaviors) {
     if (b.type === "patrol") {
-      if (b.axis === "x" && outward(fx, def.size, W, e.dir)) e.dir = flip(e.dir);
+      if (!wrapX && b.axis === "x" && outward(fx, def.size, W, e.dir)) e.dir = flip(e.dir);
       if (b.axis === "y" && outward(fy, def.size, H, e.dir)) e.dir = flip(e.dir);
     }
     if (b.type === "bounce") {
-      if (outward(fx, def.size, W, signOf(e.vx))) e.vx = 0 - e.vx;
+      if (!wrapX && outward(fx, def.size, W, signOf(e.vx))) e.vx = 0 - e.vx;
       if (outward(fy, def.size, H, signOf(e.vy))) e.vy = 0 - e.vy;
     }
   }
@@ -290,16 +293,15 @@ export function applySpawnsAndDestroys(state: GameState): void {
     const def = state.def.entityDefs[request.def];
     if (!def || state.entities.length >= LIVE_ENTITIES_MAX) continue;
     // Spawns get the same level rule as phase 3, applied in this frame instead of the next one, so
-    // no frame ends with a spawn outside the level. A wrapping level wraps the position. Any other
+    // no frame ends with a spawn outside the level. A wrapping axis wraps the position. Any other
     // level drops a spawn that is wholly outside it, with no entity_destroyed event. The index is
     // still used, as if the entity had been created, so later spawn indices do not change.
     let x = request.x;
     let y = request.y;
     if (level) {
-      if (state.def.wrap) {
-        x = wrapUnits(x, level.width * TILE_PX);
-        y = wrapUnits(y, level.height * TILE_PX);
-      } else if (whollyOutside(x, y, def.size, level)) {
+      if (state.def.wrap) x = wrapUnits(x, level.width * TILE_PX);
+      if (wrapsY(state)) y = wrapUnits(y, level.height * TILE_PX);
+      if (!wrapsY(state) && whollyOutside(x, y, def.size, level)) {
         state.nextIndex += 1;
         continue;
       }

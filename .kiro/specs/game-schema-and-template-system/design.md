@@ -443,23 +443,23 @@ Everything is plain data. Flags use a byte array indexed by the sorted flag tabl
 |---|---|
 | `platform` | `vx = ±walkSpeed` for exactly one of Left or Right, else 0. A jumps (below). `vy = clamp(vy + gravity)`. Swept move X then Y. |
 | `auto_run` | `vx = runSpeed` always, stopped flush by a blocker. A jumps. Gravity applies. |
-| `flap` | A newly pressed: `vy = -flapStrength`; otherwise `vy = clamp(vy + gravity)`. `vx = ±walkSpeed` for exactly one of Left or Right. |
+| `flap` | A newly pressed: `vy = -flapStrength`; otherwise `vy = clamp(vy + gravity)`. `vx = walkSpeed` (forward, by itself) and facing is right, whatever the D-pad holds (D-108). |
 | `four_way` | One axis, first held of Up, Down, Left, Right, by up to `walkSpeed` (the largest whole-unit distance that does not overlap a blocker). No velocity kept, no gravity. |
 **Jump.** `grounded` is true when the box shifted one pixel down overlaps a blocker (or the level bottom is solid, as in the level edge rule); then `airJumpUsed` resets. A newly pressed with `jump` and grounded: `vy = -jumpStrength`. In the air with `double_jump` and not `airJumpUsed`: the same once, then `airJumpUsed` is set.
 **Dash.** B newly pressed with `dash`, no cooldown: `dashLeft = dashFrames`. While `dashLeft > 0`, `vx = facing × dashSpeed` (four_way: the last moved direction on its axis), `dashLeft` decrements, and when it reaches 0 the cooldown `DASH_COOLDOWN_FRAMES` starts.
 **Shoot.** B newly pressed with `shoot`, no cooldown: spawn `projectileDef` `PROJECTILE_OFFSET` pixels ahead moving at `facing × projectileSpeed` (`owner` 1), then `SHOOT_COOLDOWN_FRAMES`.
 **Phase.** The player's swept move ignores solid tiles and solid-role entities. The level bounds still hold (or wrap).
 **Facing** is set by the last non-zero horizontal move (`four_way`: the last move on either axis), starting right.
-**Pit.** With gravity above 0 and `wrap` false, a player whose top passes the level bottom gets health 0.
+**Pit.** With gravity above 0, a player whose top passes the level bottom gets health 0, with or without `wrap` (D-108).
 
 ### Entity movement, roles, and collision (R10)
-- **Blockers:** solid tiles (the level's `solid` grid) and live entities with role `solid`. **Level edges:** the player cannot leave the level: left, right, and top are solid, and the bottom is solid unless world gravity is above 0 and `wrap` is false (then it is a pit, see Player control). Other entities do not collide with edges: `patrol` and `bounce` reverse at them, and an entity wholly outside the level is removed. With `wrap`, no edge is solid and positions wrap.
+- **Blockers:** solid tiles (the level's `solid` grid) and live entities with role `solid`. **Level edges:** the player cannot leave the level: left, right, and top are solid, and the bottom is solid unless world gravity is above 0 and `wrap` is false (then it is a pit, see Player control). Other entities do not collide with edges: `patrol` and `bounce` reverse at them, and an entity wholly outside the level is removed. With `wrap`, X always wraps and the left and right edges are not solid. Y wraps only while gravity is 0; under gravity the top edge stays solid for the player and the bottom is the pit (D-108).
 - **Ignore blockers:** kind `ghost` entities, and the player with `phase`.
 - **Swept axis move:** for one axis, take the box covering the start and end along that axis with the entity's extent on the other, find blocker edges inside it, move to the nearest edge in the direction of travel flush, and zero the velocity on that axis if blocked. Arithmetic is `fxAdd`, `fxSub`, `fxFloor`, and integer comparison only. X first, then Y.
 - **Overlap:** integer boxes `[floor(x), floor(x) + size)` per axis; two things overlap when both axes share at least one pixel.
 - **Pair order:** the player against each entity by ascending spawn index first, then entity pairs by the lower index and then the higher. Entity pairs are tested only if a `touch` rule involves two non-player matches, or a projectile exists. A pair key is `(low + 1) * 4096 + (high + 1)`, with the player as 0.
 - **Role reactions** (built in, before recipe rules, R8.10): player touches `hazard` and `hurtFrames` is 0: `change_health(player, -damage)` and `hurtFrames = HURT_FRAMES`. Player touches `collectible`: `destroy(entity)` and either `add_counter(reward)` or an inventory add (a full inventory leaves the pickup in the level). Player-owned projectile touches a `hazard` entity: the projectile is destroyed and the entity's `hp` falls by 1 (removed at 0). Entity-owned projectile touches the player: a hazard touch, then the projectile is destroyed. A projectile also disappears when blocked or on `lifetime`.
-- **Removal outside the level:** at the end of the entity movement phase, an entity whose box is wholly outside the level is removed and records `entity_destroyed`, unless `wrap`, where its position wraps modulo the level size.
+- **Removal outside the level:** at the end of the entity movement phase, an entity whose box is wholly outside the level is removed and records `entity_destroyed`, unless `wrap`, where its X wraps modulo the level width, and its Y too while gravity is 0 (D-108).
 - **Contact with a blocking entity:** the collisions phase treats the player and a flush `solid` entity the player is pushing against as touching, so a `touch(player, door)` rule works for a door the player walks into.
 
 ### Rules, triggers, and spawners
@@ -480,7 +480,7 @@ A false condition still counts the firing as used (R8.8). Numeric actions clamp 
 
 ### Scene builder and HUD (R12)
 - **Tile bank:** `scene.tiles = def.tileBank`. The renderer owns the font. The host picks the palette from `skin.palette`.
-- **Scroll:** `scrollX = clamp(playerCenterX - 80, 0, levelPixelWidth - 160)`, and the same for Y with 72 and 144; 0 on an axis where the level fits. `screen_shake` offsets by plus or minus 2 pixels on alternate frames and clamps again.
+- **Scroll:** `scrollX = clamp(playerCenterX - 80, 0, levelPixelWidth - 160)`, and the same for Y with 72 and 144; 0 on an axis where the level fits. `screen_shake` offsets by plus or minus 2 pixels on alternate frames and clamps again. With `wrap` and a level at least 176 pixels wide, `scrollX = (playerCenterX - 80 + shake) mod levelPixelWidth` instead, and the map sent to the console has its first 21 columns copied after its last, so the view never jumps at the seam (the console itself never wraps) (D-108).
 - **Sprites:** the player (1 or 4 via `metaSprite`), then entities by spawn index, skipping those wholly off screen, stopping before the first that would not fit the sprite limits. The art frame is `floor(frame / 8) % frameCount`. `flipX` follows `facing` or `dir`. While `hurtFrames` is above 0, the player is drawn on every other 4-frame block (a blink).
 - **HUD (20 × 18 tiles, text only):** row 0: first counter label and value from column 0, `HP` and health right-aligned to column 19. Row 1: second counter label and value when it exists. Rows 15 to 17: `show_text` text, bottom-anchored, cut into 20-character lines, at most 3 lines, no word wrap. Numbers are decimal without leading zeros. Text is only drawn, never parsed (R3.10).
 

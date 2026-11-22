@@ -70,6 +70,7 @@ interface Options {
   rules?: unknown[];
   health?: number;
   oneCounter?: boolean;
+  wrap?: boolean;
 }
 
 function levelOf(o: Options) {
@@ -102,7 +103,7 @@ function sceneRecipe(o: Options = {}): ValidRecipe {
     engineVersion: 1,
     templateId: "scene-test",
     title: "SCENE TEST",
-    world: { gravity: 0, wrap: false },
+    world: { gravity: 0, wrap: o.wrap ?? false },
     player: {
       control: "four_way",
       abilities: [],
@@ -306,6 +307,35 @@ describe("renderGame scroll", () => {
     expect(px(fb, 296 - 160 + 2, 50)).toBe(2);
   });
 
+  // A wrapping 320-pixel level with bricks at columns 0 (x 0) and 36 (x 288), rows 8 and 9.
+  const looped = (playerX: number): GameState =>
+    sceneState({
+      width: 40,
+      height: 18,
+      wrap: true,
+      solid: [
+        [0, 8],
+        [0, 9],
+        [36, 8],
+        [36, 9],
+      ],
+      start: { x: playerX / 8, y: 6 },
+    });
+  it("with wrap, keeps following past the right end and shows the level start after it (D-108)", () => {
+    // Player at x 296: center 300, scroll 220. Brick 36 is at 288 - 220, brick 0 at 320 - 220.
+    const fb = renderGame(looped(296));
+    expect(firstInkX(fb, WIDE_ROW)).toBe(68);
+    expect(px(fb, 100, WIDE_ROW)).toBe(3);
+    expect(px(fb, 296 - 220 + 2, 50)).toBe(2);
+  });
+  it("with wrap, keeps the player centered near the left end, with the level end before it", () => {
+    // Player at x 8: center 12, scroll 12 - 80 wraps to 252. Brick 36 is at 288 - 252, brick 0
+    // at 320 - 252, and the player at 8 + 320 - 252.
+    const fb = renderGame(looped(8));
+    expect(firstInkX(fb, WIDE_ROW)).toBe(36);
+    expect(px(fb, 68, WIDE_ROW)).toBe(3);
+    expect(px(fb, 76 + 2, 50)).toBe(2);
+  });
   it("does not scroll when the level fits the screen", () => {
     // An 80 × 80 level, with a brick at column 2 and row 5. The player's spot makes no difference.
     const near = renderGame(

@@ -62,7 +62,7 @@ Other engines, such as a turn-based battle engine, do not exist yet. Racing with
 ## Game recipe
 A game is a recipe made of these parts and nothing else:
 - **Engine:** `arcade`, the one engine ID in the table above.
-- **Controls:** how the player is steered, pick one: `platform` (left and right, gravity, jumping), `four_way` (up, down, left, right, no gravity), `flap` (A flaps against gravity, left and right move), `auto_run` (runs right by itself, A jumps).
+- **Controls:** how the player is steered, pick one: `platform` (left and right, gravity, jumping), `four_way` (up, down, left, right, no gravity), `flap` (flies right by itself, A flaps against gravity), `auto_run` (runs right by itself, A jumps).
 - **Player:** abilities that rules can switch on or off: `jump`, `double_jump`, `dash`, `phase`, `shoot`. Dash and shoot both use B, so a player has only one of them. Phase lets the player pass through walls.
 - **Entities:** `enemy`, `coin`, `door`, `key`, `ghost`, `wall`, `projectile`, `item`.
 - **Roles:** what touching an entity does by default: `hazard` (hurts the player), `collectible` (is picked up), `solid` (blocks), `neutral` (nothing; rules decide).

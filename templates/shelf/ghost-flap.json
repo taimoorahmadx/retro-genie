@@ -5,19 +5,19 @@
   "templateId": "ghost-flap",
   "title": "Ghost Flap",
   "world": {
-    "gravity": 24,
-    "wrap": false
+    "gravity": 32,
+    "wrap": true
   },
   "player": {
     "control": "flap",
     "abilities": [],
-    "health": 5,
+    "health": 1,
     "size": 16,
     "artSlot": "ghost_art",
     "walkSpeed": 320,
     "runSpeed": 320,
     "jumpStrength": 0,
-    "flapStrength": 440,
+    "flapStrength": 512,
     "dashSpeed": 0,
     "dashFrames": 1,
     "projectileSpeed": 0,
@@ -49,6 +49,25 @@
     },
     {
       "id": "bat",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 16,
+      "artSlot": "bat_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "patrol",
+          "axis": "x",
+          "speed": 128,
+          "ledgeTurn": false
+        }
+      ]
+    },
+    {
+      "id": "bat_late",
       "kind": "enemy",
       "role": "hazard",
       "size": 16,
@@ -99,197 +118,52 @@
       ]
     },
     {
-      "id": "story_2",
+      "id": "hover_start",
       "trigger": {
         "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_2",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "Dodge the bats!"
-        }
-      ]
-    },
-    {
-      "id": "story_3",
-      "trigger": {
-        "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_3",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "Grab the candles!"
-        }
-      ]
-    },
-    {
-      "id": "story_4",
-      "trigger": {
-        "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_4",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "Gaps get tighter!"
-        }
-      ]
-    },
-    {
-      "id": "story_5",
-      "trigger": {
-        "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_5",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "Last gap. Careful!"
-        }
-      ]
-    },
-    {
-      "id": "go_night_2",
-      "trigger": {
-        "type": "area_entered",
-        "area": "exit_1"
       },
       "condition": null,
       "actions": [
         {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
+          "type": "set_gravity",
+          "gravity": 0
         },
         {
-          "type": "set_flag",
-          "flag": "on_night_2",
-          "value": true
-        },
-        {
-          "type": "play_sound",
-          "slot": "door_snd"
-        },
-        {
-          "type": "change_level",
-          "level": "night_2"
+          "type": "set_velocity",
+          "target": {
+            "ref": "player"
+          },
+          "vx": 0,
+          "vy": 0
         }
       ]
     },
     {
-      "id": "go_night_3",
+      "id": "hover_end_tap",
       "trigger": {
-        "type": "area_entered",
-        "area": "exit_2"
+        "type": "button_pressed",
+        "button": "a"
       },
       "condition": null,
       "actions": [
         {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_3",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_2",
-          "value": false
-        },
-        {
-          "type": "play_sound",
-          "slot": "door_snd"
-        },
-        {
-          "type": "change_level",
-          "level": "night_3"
+          "type": "set_gravity",
+          "gravity": 32
         }
       ]
     },
     {
-      "id": "go_night_4",
+      "id": "hover_end_timer",
       "trigger": {
-        "type": "area_entered",
-        "area": "exit_3"
+        "type": "timer",
+        "frames": 120,
+        "repeat": false
       },
       "condition": null,
       "actions": [
         {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_4",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_3",
-          "value": false
-        },
-        {
-          "type": "play_sound",
-          "slot": "door_snd"
-        },
-        {
-          "type": "change_level",
-          "level": "night_4"
-        }
-      ]
-    },
-    {
-      "id": "go_night_5",
-      "trigger": {
-        "type": "area_entered",
-        "area": "exit_4"
-      },
-      "condition": null,
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_5",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_4",
-          "value": false
-        },
-        {
-          "type": "play_sound",
-          "slot": "door_snd"
-        },
-        {
-          "type": "change_level",
-          "level": "night_5"
+          "type": "set_gravity",
+          "gravity": 32
         }
       ]
     },
@@ -364,10 +238,225 @@
       ]
     },
     {
-      "id": "win_ghost",
+      "id": "lap_candles",
       "trigger": {
         "type": "area_entered",
-        "area": "exit_5"
+        "area": "lap"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "def",
+            "def": "candle"
+          }
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 10,
+          "y": 7,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 16,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 20,
+          "y": 10,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 26,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 30,
+          "y": 6,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 36,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 40,
+          "y": 11,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "lap_candles_more",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 46,
+          "y": 10,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 50,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 56,
+          "y": 8,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 60,
+          "y": 9,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "candle",
+          "x": 69,
+          "y": 9,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "more_bats",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 24
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "more_bats",
+          "value": true
+        },
+        {
+          "type": "show_text",
+          "text": "More bats!"
+        }
+      ]
+    },
+    {
+      "id": "bat_swarm",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 60
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "bat_swarm",
+          "value": true
+        },
+        {
+          "type": "show_text",
+          "text": "Bat swarm!"
+        }
+      ]
+    },
+    {
+      "id": "lap_bats",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "more_bats",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "def",
+            "def": "bat_late"
+          }
+        },
+        {
+          "type": "spawn",
+          "def": "bat_late",
+          "x": 35,
+          "y": 4,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "bat_late",
+          "x": 56,
+          "y": 12,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "lap_bats_more",
+      "trigger": {
+        "type": "area_entered",
+        "area": "lap"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "bat_swarm",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "spawn",
+          "def": "bat_late",
+          "x": 25,
+          "y": 12,
+          "spreadX": 0
+        },
+        {
+          "type": "spawn",
+          "def": "bat_late",
+          "x": 54,
+          "y": 6,
+          "spreadX": 0
+        }
+      ]
+    },
+    {
+      "id": "win_ghost",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "score",
+        "value": 300
       },
       "condition": null,
       "actions": [
@@ -385,12 +474,7 @@
       ]
     }
   ],
-  "winGoals": [
-    {
-      "type": "reach_exit",
-      "area": "exit_5"
-    }
-  ],
+  "winGoals": [],
   "loseGoals": [
     {
       "type": "health_zero"
@@ -473,32 +557,34 @@
         {
           "ch": "e",
           "tile": "tomb_cap_dn_r"
+        },
+        {
+          "ch": "C",
+          "tile": "ceiling"
         }
       ],
       "rows": [
-        "################################################################################",
-        "################################################################################",
-        "..........lr........lr........de....s...lr........lr........lr..............~~~~",
-        "..........de.mn.....lr..................lr...S....lr........lr..............~~~~",
-        ".............op.....lr.............S....lr........de........lr..............~~~~",
-        "........s...........lr..................lr..................de..............~~~~",
-        "...................Sde.............S.S..lr................................s.~~~~",
-        ".......s................................de..................................~~~~",
-        "..ss........................................................................~~~~",
-        "......S........................................S............................~~~~",
-        "..............................uv...............ss...........................~~~~",
-        "..........uv..................lr............................................~~~~",
-        "..........lr..................lr..................uv...S....................~~~~",
-        "..........lr..................lr..................lr........uv..............~~~~",
-        "..........lr........uv........lr..................lr........lr..............~~~~",
-        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhuvhhhhhhhhlrhhhhhhhhlrhhhhhhhhhhhhhh~~~~",
+        "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC",
+        "..........lr........lr........de....s...lr........lr........lr........lr........",
+        "..........de.mn.....lr..................lr...S....lr........lr........lr........",
+        ".............op.....lr.............S....lr........de........lr........lr........",
+        "........s...........lr..................lr..................de........de........",
+        "...................Sde.............S.S..lr................................s.....",
+        ".......s................................de......................................",
+        "..ss............................................................................",
+        "......S........................................S................................",
+        "..............................uv...............ss...............................",
+        "..........uv..................lr................................................",
+        "..........lr..................lr..................uv...S..............uv........",
+        "..........lr..................lr..................lr........uv........lr........",
+        "..........lr........uv........lr..................lr........lr........lr........",
+        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhuvhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhh",
         "gGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGG",
         "################################################################################"
       ],
       "solidTiles": [
-        "ground_a",
-        "ground_b",
-        "ground_fill",
+        "ceiling",
         "tomb_body_l",
         "tomb_body_r",
         "tomb_cap_up_l",
@@ -512,11 +598,11 @@
       },
       "areas": [
         {
-          "id": "exit_1",
-          "x": 76,
-          "y": 2,
-          "w": 4,
-          "h": 14
+          "id": "lap",
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 18
         }
       ],
       "placements": [
@@ -609,930 +695,6 @@
           "def": "candle",
           "x": 69,
           "y": 9
-        }
-      ],
-      "spawners": []
-    },
-    {
-      "id": "night_2",
-      "width": 80,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "s",
-          "tile": "star_a"
-        },
-        {
-          "ch": "S",
-          "tile": "star_b"
-        },
-        {
-          "ch": "m",
-          "tile": "moon_tl"
-        },
-        {
-          "ch": "n",
-          "tile": "moon_tr"
-        },
-        {
-          "ch": "o",
-          "tile": "moon_bl"
-        },
-        {
-          "ch": "p",
-          "tile": "moon_br"
-        },
-        {
-          "ch": "h",
-          "tile": "hills"
-        },
-        {
-          "ch": "~",
-          "tile": "haze"
-        },
-        {
-          "ch": "G",
-          "tile": "ground_a"
-        },
-        {
-          "ch": "g",
-          "tile": "ground_b"
-        },
-        {
-          "ch": "#",
-          "tile": "ground_fill"
-        },
-        {
-          "ch": "l",
-          "tile": "tomb_body_l"
-        },
-        {
-          "ch": "r",
-          "tile": "tomb_body_r"
-        },
-        {
-          "ch": "u",
-          "tile": "tomb_cap_up_l"
-        },
-        {
-          "ch": "v",
-          "tile": "tomb_cap_up_r"
-        },
-        {
-          "ch": "d",
-          "tile": "tomb_cap_dn_l"
-        },
-        {
-          "ch": "e",
-          "tile": "tomb_cap_dn_r"
-        }
-      ],
-      "rows": [
-        "################################################################################",
-        "################################################################################",
-        "..........lr........lr........de........lr........lr........lr.........s....~~~~",
-        "..........lr........lr.mn...............lr........de....S...lr..............~~~~",
-        "..........de........lr.op...............lr..................lr...........s..~~~~",
-        "....................lr..................lr.......s..........lr............s.~~~~",
-        "............S.......lr..................de..................lr..............~~~~",
-        "....................de...................................S..lr..............~~~~",
-        ".........................S..................S...............de.s.......S....~~~~",
-        "...........................S..uv............................................~~~~",
-        "..............................lr.......s..........uv........................~~~~",
-        "..........uv..................lr..............s...lr........................~~~~",
-        "..........lr..................lr................S.lr...s....................~~~~",
-        "..........lr..................lr........uv........lr........................~~~~",
-        "..........lr........uv........lr........lr........lr........................~~~~",
-        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhuvhhhhhhhhhhhhhh~~~~",
-        "GGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGG",
-        "################################################################################"
-      ],
-      "solidTiles": [
-        "ground_a",
-        "ground_b",
-        "ground_fill",
-        "tomb_body_l",
-        "tomb_body_r",
-        "tomb_cap_up_l",
-        "tomb_cap_up_r",
-        "tomb_cap_dn_l",
-        "tomb_cap_dn_r"
-      ],
-      "start": {
-        "x": 2,
-        "y": 8
-      },
-      "areas": [
-        {
-          "id": "exit_2",
-          "x": 76,
-          "y": 2,
-          "w": 4,
-          "h": 14
-        }
-      ],
-      "placements": [
-        {
-          "id": "b1",
-          "def": "bat",
-          "x": 13,
-          "y": 6
-        },
-        {
-          "id": "b2",
-          "def": "bat",
-          "x": 33,
-          "y": 12
-        },
-        {
-          "id": "b3",
-          "def": "bat",
-          "x": 43,
-          "y": 4
-        },
-        {
-          "id": "b4",
-          "def": "bat",
-          "x": 64,
-          "y": 8
-        },
-        {
-          "id": "c1",
-          "def": "candle",
-          "x": 10,
-          "y": 8
-        },
-        {
-          "id": "c2",
-          "def": "candle",
-          "x": 16,
-          "y": 10
-        },
-        {
-          "id": "c3",
-          "def": "candle",
-          "x": 20,
-          "y": 11
-        },
-        {
-          "id": "c4",
-          "def": "candle",
-          "x": 26,
-          "y": 8
-        },
-        {
-          "id": "c5",
-          "def": "candle",
-          "x": 30,
-          "y": 6
-        },
-        {
-          "id": "c6",
-          "def": "candle",
-          "x": 36,
-          "y": 8
-        },
-        {
-          "id": "c7",
-          "def": "candle",
-          "x": 40,
-          "y": 10
-        },
-        {
-          "id": "c8",
-          "def": "candle",
-          "x": 46,
-          "y": 8
-        },
-        {
-          "id": "c9",
-          "def": "candle",
-          "x": 50,
-          "y": 7
-        },
-        {
-          "id": "c10",
-          "def": "candle",
-          "x": 56,
-          "y": 10
-        },
-        {
-          "id": "c11",
-          "def": "candle",
-          "x": 60,
-          "y": 12
-        },
-        {
-          "id": "c12",
-          "def": "candle",
-          "x": 69,
-          "y": 12
-        }
-      ],
-      "spawners": []
-    },
-    {
-      "id": "night_3",
-      "width": 80,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "s",
-          "tile": "star_a"
-        },
-        {
-          "ch": "S",
-          "tile": "star_b"
-        },
-        {
-          "ch": "m",
-          "tile": "moon_tl"
-        },
-        {
-          "ch": "n",
-          "tile": "moon_tr"
-        },
-        {
-          "ch": "o",
-          "tile": "moon_bl"
-        },
-        {
-          "ch": "p",
-          "tile": "moon_br"
-        },
-        {
-          "ch": "h",
-          "tile": "hills"
-        },
-        {
-          "ch": "~",
-          "tile": "haze"
-        },
-        {
-          "ch": "G",
-          "tile": "ground_a"
-        },
-        {
-          "ch": "g",
-          "tile": "ground_b"
-        },
-        {
-          "ch": "#",
-          "tile": "ground_fill"
-        },
-        {
-          "ch": "l",
-          "tile": "tomb_body_l"
-        },
-        {
-          "ch": "r",
-          "tile": "tomb_body_r"
-        },
-        {
-          "ch": "u",
-          "tile": "tomb_cap_up_l"
-        },
-        {
-          "ch": "v",
-          "tile": "tomb_cap_up_r"
-        },
-        {
-          "ch": "d",
-          "tile": "tomb_cap_dn_l"
-        },
-        {
-          "ch": "e",
-          "tile": "tomb_cap_dn_r"
-        }
-      ],
-      "rows": [
-        "################################################################################",
-        "################################################################################",
-        "..........lr........de........lr......S.lr........lr........lr..............~~~~",
-        "..........lr..................lr.mn.....de........lr........lr..............~~~~",
-        "..........lr..................lr.op...............lr........de..............~~~~",
-        "..........de..S.S.............lr..................lr..............S.........~~~~",
-        "................s.............lr..................lr........................~~~~",
-        "..............................de..................lr............S...........~~~~",
-        "....................uv............................de........................~~~~",
-        "....s..s............lr..................uv..................................~~~~",
-        "....................lr..s...............lr..s.......s.......uv......S.......~~~~",
-        "..s.......uv......S.lr..................lr......S...........lr..............~~~~",
-        "..........lr.....s..lr..................lr..................lr..............~~~~",
-        "..........lr........lr........uv........lr..................lr..............~~~~",
-        "..........lr........lr........lr........lr........uv........lr..............~~~~",
-        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhhhhhhh~~~~",
-        "GGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGg",
-        "################################################################################"
-      ],
-      "solidTiles": [
-        "ground_a",
-        "ground_b",
-        "ground_fill",
-        "tomb_body_l",
-        "tomb_body_r",
-        "tomb_cap_up_l",
-        "tomb_cap_up_r",
-        "tomb_cap_dn_l",
-        "tomb_cap_dn_r"
-      ],
-      "start": {
-        "x": 2,
-        "y": 8
-      },
-      "areas": [
-        {
-          "id": "exit_3",
-          "x": 76,
-          "y": 2,
-          "w": 4,
-          "h": 14
-        }
-      ],
-      "placements": [
-        {
-          "id": "b1",
-          "def": "bat",
-          "x": 13,
-          "y": 10
-        },
-        {
-          "id": "b2",
-          "def": "bat",
-          "x": 23,
-          "y": 10
-        },
-        {
-          "id": "b3",
-          "def": "bat",
-          "x": 43,
-          "y": 6
-        },
-        {
-          "id": "b4",
-          "def": "bat",
-          "x": 53,
-          "y": 6
-        },
-        {
-          "id": "b5",
-          "def": "bat",
-          "x": 64,
-          "y": 10
-        },
-        {
-          "id": "c1",
-          "def": "candle",
-          "x": 10,
-          "y": 8
-        },
-        {
-          "id": "c2",
-          "def": "candle",
-          "x": 16,
-          "y": 6
-        },
-        {
-          "id": "c3",
-          "def": "candle",
-          "x": 20,
-          "y": 5
-        },
-        {
-          "id": "c4",
-          "def": "candle",
-          "x": 26,
-          "y": 8
-        },
-        {
-          "id": "c5",
-          "def": "candle",
-          "x": 30,
-          "y": 10
-        },
-        {
-          "id": "c6",
-          "def": "candle",
-          "x": 36,
-          "y": 8
-        },
-        {
-          "id": "c7",
-          "def": "candle",
-          "x": 40,
-          "y": 6
-        },
-        {
-          "id": "c8",
-          "def": "candle",
-          "x": 46,
-          "y": 8
-        },
-        {
-          "id": "c9",
-          "def": "candle",
-          "x": 50,
-          "y": 11
-        },
-        {
-          "id": "c10",
-          "def": "candle",
-          "x": 56,
-          "y": 9
-        },
-        {
-          "id": "c11",
-          "def": "candle",
-          "x": 60,
-          "y": 7
-        },
-        {
-          "id": "c12",
-          "def": "candle",
-          "x": 69,
-          "y": 7
-        }
-      ],
-      "spawners": []
-    },
-    {
-      "id": "night_4",
-      "width": 80,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "s",
-          "tile": "star_a"
-        },
-        {
-          "ch": "S",
-          "tile": "star_b"
-        },
-        {
-          "ch": "m",
-          "tile": "moon_tl"
-        },
-        {
-          "ch": "n",
-          "tile": "moon_tr"
-        },
-        {
-          "ch": "o",
-          "tile": "moon_bl"
-        },
-        {
-          "ch": "p",
-          "tile": "moon_br"
-        },
-        {
-          "ch": "h",
-          "tile": "hills"
-        },
-        {
-          "ch": "~",
-          "tile": "haze"
-        },
-        {
-          "ch": "G",
-          "tile": "ground_a"
-        },
-        {
-          "ch": "g",
-          "tile": "ground_b"
-        },
-        {
-          "ch": "#",
-          "tile": "ground_fill"
-        },
-        {
-          "ch": "l",
-          "tile": "tomb_body_l"
-        },
-        {
-          "ch": "r",
-          "tile": "tomb_body_r"
-        },
-        {
-          "ch": "u",
-          "tile": "tomb_cap_up_l"
-        },
-        {
-          "ch": "v",
-          "tile": "tomb_cap_up_r"
-        },
-        {
-          "ch": "d",
-          "tile": "tomb_cap_dn_l"
-        },
-        {
-          "ch": "e",
-          "tile": "tomb_cap_dn_r"
-        }
-      ],
-      "rows": [
-        "################################################################################",
-        "################################################################################",
-        "..........lr........lr.....s..lr.......sde......s.lr........lr..............~~~~",
-        "..........de........lr........lr......S....mn.....lr........lr..............~~~~",
-        "....................lr........lr...........op.....lr........de..............~~~~",
-        ".......S............lr........de..................lr.......S................~~~~",
-        "....................lr............................lr......s.................~~~~",
-        "....................lrs.................uv........lr........................~~~~",
-        "..........uv........de.S................lr........lr........................~~~~",
-        ".....S....lr............................lr........de........uv...S.....s....~~~~",
-        "..........lr..................uv........lr..................lr.......s......~~~~",
-        "..........lr....s.............lr........lr..................lr..............~~~~",
-        "..........lr.............S....lr........lr.......S..........lr..............~~~~",
-        "..........lr........uv........lr........lr..................lr..............~~~~",
-        "..........lr........lr........lr........lr........uv........lr..............~~~~",
-        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhhhhhhh~~~~",
-        "GgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGG",
-        "################################################################################"
-      ],
-      "solidTiles": [
-        "ground_a",
-        "ground_b",
-        "ground_fill",
-        "tomb_body_l",
-        "tomb_body_r",
-        "tomb_cap_up_l",
-        "tomb_cap_up_r",
-        "tomb_cap_dn_l",
-        "tomb_cap_dn_r"
-      ],
-      "start": {
-        "x": 2,
-        "y": 8
-      },
-      "areas": [
-        {
-          "id": "exit_4",
-          "x": 76,
-          "y": 2,
-          "w": 4,
-          "h": 14
-        }
-      ],
-      "placements": [
-        {
-          "id": "b1",
-          "def": "bat",
-          "x": 13,
-          "y": 6
-        },
-        {
-          "id": "b2",
-          "def": "bat",
-          "x": 23,
-          "y": 8
-        },
-        {
-          "id": "b3",
-          "def": "bat",
-          "x": 33,
-          "y": 8
-        },
-        {
-          "id": "b4",
-          "def": "bat",
-          "x": 43,
-          "y": 6
-        },
-        {
-          "id": "b5",
-          "def": "bat",
-          "x": 53,
-          "y": 8
-        },
-        {
-          "id": "b6",
-          "def": "bat",
-          "x": 64,
-          "y": 9
-        },
-        {
-          "id": "c1",
-          "def": "candle",
-          "x": 10,
-          "y": 6
-        },
-        {
-          "id": "c2",
-          "def": "candle",
-          "x": 16,
-          "y": 8
-        },
-        {
-          "id": "c3",
-          "def": "candle",
-          "x": 20,
-          "y": 11
-        },
-        {
-          "id": "c4",
-          "def": "candle",
-          "x": 26,
-          "y": 10
-        },
-        {
-          "id": "c5",
-          "def": "candle",
-          "x": 30,
-          "y": 8
-        },
-        {
-          "id": "c6",
-          "def": "candle",
-          "x": 36,
-          "y": 6
-        },
-        {
-          "id": "c7",
-          "def": "candle",
-          "x": 40,
-          "y": 5
-        },
-        {
-          "id": "c8",
-          "def": "candle",
-          "x": 46,
-          "y": 8
-        },
-        {
-          "id": "c9",
-          "def": "candle",
-          "x": 50,
-          "y": 12
-        },
-        {
-          "id": "c10",
-          "def": "candle",
-          "x": 56,
-          "y": 10
-        },
-        {
-          "id": "c11",
-          "def": "candle",
-          "x": 60,
-          "y": 7
-        },
-        {
-          "id": "c12",
-          "def": "candle",
-          "x": 69,
-          "y": 7
-        }
-      ],
-      "spawners": []
-    },
-    {
-      "id": "night_5",
-      "width": 80,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "s",
-          "tile": "star_a"
-        },
-        {
-          "ch": "S",
-          "tile": "star_b"
-        },
-        {
-          "ch": "m",
-          "tile": "moon_tl"
-        },
-        {
-          "ch": "n",
-          "tile": "moon_tr"
-        },
-        {
-          "ch": "o",
-          "tile": "moon_bl"
-        },
-        {
-          "ch": "p",
-          "tile": "moon_br"
-        },
-        {
-          "ch": "h",
-          "tile": "hills"
-        },
-        {
-          "ch": "~",
-          "tile": "haze"
-        },
-        {
-          "ch": "G",
-          "tile": "ground_a"
-        },
-        {
-          "ch": "g",
-          "tile": "ground_b"
-        },
-        {
-          "ch": "#",
-          "tile": "ground_fill"
-        },
-        {
-          "ch": "l",
-          "tile": "tomb_body_l"
-        },
-        {
-          "ch": "r",
-          "tile": "tomb_body_r"
-        },
-        {
-          "ch": "u",
-          "tile": "tomb_cap_up_l"
-        },
-        {
-          "ch": "v",
-          "tile": "tomb_cap_up_r"
-        },
-        {
-          "ch": "d",
-          "tile": "tomb_cap_dn_l"
-        },
-        {
-          "ch": "e",
-          "tile": "tomb_cap_dn_r"
-        }
-      ],
-      "rows": [
-        "################################################################################",
-        "################################################################################",
-        ".....s....lr........de........lr........lr........lr........lr..............~~~~",
-        "..........lr..................lr........de........lr.mn.....lr..............~~~~",
-        "...s...s..lr..................lr..................lr.op.....lr..............~~~~",
-        "..........lr..................lr...........S......lr........de..............~~~~",
-        "..S.......lr..................lr..................lr........................~~~~",
-        "..........lr.S......uv........lr..................lr........................~~~~",
-        "..........lr........lr........de........uv........lr........................~~~~",
-        "..........de...S....lr..................lr........lr.......s................~~~~",
-        "..s.................lr..................lr........de........uv..............~~~~",
-        "..............S.....lr...S..............lr..................lr..............~~~~",
-        ".....S........s.....lrSs................lr..................lr.......s......~~~~",
-        "....................lr........uv........lr..................lr..............~~~~",
-        "..........uv........lr........lr........lr..................lr..............~~~~",
-        "hhhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhlrhhhhhhhhuvhhhhhhhhlrhhhhhhhhhhhhhh~~~~",
-        "GGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgGGGGgG",
-        "################################################################################"
-      ],
-      "solidTiles": [
-        "ground_a",
-        "ground_b",
-        "ground_fill",
-        "tomb_body_l",
-        "tomb_body_r",
-        "tomb_cap_up_l",
-        "tomb_cap_up_r",
-        "tomb_cap_dn_l",
-        "tomb_cap_dn_r"
-      ],
-      "start": {
-        "x": 2,
-        "y": 8
-      },
-      "areas": [
-        {
-          "id": "exit_5",
-          "x": 76,
-          "y": 2,
-          "w": 4,
-          "h": 14
-        }
-      ],
-      "placements": [
-        {
-          "id": "b1",
-          "def": "bat",
-          "x": 13,
-          "y": 8
-        },
-        {
-          "id": "b2",
-          "def": "bat",
-          "x": 23,
-          "y": 8
-        },
-        {
-          "id": "b3",
-          "def": "bat",
-          "x": 33,
-          "y": 8
-        },
-        {
-          "id": "b4",
-          "def": "bat",
-          "x": 43,
-          "y": 10
-        },
-        {
-          "id": "b5",
-          "def": "bat",
-          "x": 53,
-          "y": 10
-        },
-        {
-          "id": "b6",
-          "def": "bat",
-          "x": 64,
-          "y": 8
-        },
-        {
-          "id": "b7",
-          "def": "bat",
-          "x": 70,
-          "y": 8
-        },
-        {
-          "id": "c1",
-          "def": "candle",
-          "x": 10,
-          "y": 12
-        },
-        {
-          "id": "c2",
-          "def": "candle",
-          "x": 16,
-          "y": 8
-        },
-        {
-          "id": "c3",
-          "def": "candle",
-          "x": 20,
-          "y": 5
-        },
-        {
-          "id": "c4",
-          "def": "candle",
-          "x": 26,
-          "y": 8
-        },
-        {
-          "id": "c5",
-          "def": "candle",
-          "x": 30,
-          "y": 11
-        },
-        {
-          "id": "c6",
-          "def": "candle",
-          "x": 36,
-          "y": 8
-        },
-        {
-          "id": "c7",
-          "def": "candle",
-          "x": 40,
-          "y": 6
-        },
-        {
-          "id": "c8",
-          "def": "candle",
-          "x": 46,
-          "y": 10
-        },
-        {
-          "id": "c9",
-          "def": "candle",
-          "x": 50,
-          "y": 13
-        },
-        {
-          "id": "c10",
-          "def": "candle",
-          "x": 56,
-          "y": 10
-        },
-        {
-          "id": "c11",
-          "def": "candle",
-          "x": 60,
-          "y": 8
-        },
-        {
-          "id": "c12",
-          "def": "candle",
-          "x": 69,
-          "y": 8
         }
       ],
       "spawners": []
@@ -1781,84 +943,84 @@
       "id": "star_a",
       "kind": "tile",
       "rows": [
-        "11111111",
-        "11111111",
-        "11101111",
-        "11000111",
-        "11101111",
-        "11111111",
-        "11111011",
-        "11111111"
+        "00000000",
+        "00000000",
+        "00020000",
+        "00232000",
+        "00020000",
+        "00000000",
+        "00000200",
+        "00000000"
       ]
     },
     {
       "id": "star_b",
       "kind": "tile",
       "rows": [
-        "11111111",
-        "11110111",
-        "11110111",
-        "11000011",
-        "11110111",
-        "11110111",
-        "11111111",
-        "11111111"
+        "00000000",
+        "00002000",
+        "00002000",
+        "00223200",
+        "00002000",
+        "00002000",
+        "00000000",
+        "00000000"
       ]
     },
     {
       "id": "moon_tl",
       "kind": "tile",
       "rows": [
-        "11111111",
-        "11111111",
-        "11111101",
-        "11110001",
-        "11100011",
-        "11100011",
-        "11000011",
-        "11000011"
+        "00000000",
+        "00000000",
+        "00000020",
+        "00002220",
+        "00022200",
+        "00022200",
+        "00222200",
+        "00222200"
       ]
     },
     {
       "id": "moon_tr",
       "kind": "tile",
       "rows": [
-        "11111111",
-        "11111111",
-        "11111111",
-        "11111111",
-        "11111111",
-        "11111111",
-        "11111111",
-        "11111111"
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
       ]
     },
     {
       "id": "moon_bl",
       "kind": "tile",
       "rows": [
-        "11000001",
-        "11000001",
-        "11100000",
-        "11100000",
-        "11110000",
-        "11111100",
-        "11111111",
-        "11111111"
+        "00222220",
+        "00222220",
+        "00022222",
+        "00022222",
+        "00002222",
+        "00000022",
+        "00000000",
+        "00000000"
       ]
     },
     {
       "id": "moon_br",
       "kind": "tile",
       "rows": [
-        "11111111",
-        "11111111",
-        "01111111",
-        "00000111",
-        "00001111",
-        "00111111",
-        "11111111",
-        "11111111"
+        "00000000",
+        "00000000",
+        "20000000",
+        "22222000",
+        "22220000",
+        "22000000",
+        "00000000",
+        "00000000"
       ]
     },
     {
@@ -1919,6 +1081,20 @@
     },
     {
       "id": "ground_fill",
+      "kind": "tile",
+      "rows": [
+        "22222222",
+        "21122222",
+        "21112222",
+        "22222222",
+        "22222112",
+        "22222112",
+        "22222222",
+        "22222222"
+      ]
+    },
+    {
+      "id": "ceiling",
       "kind": "tile",
       "rows": [
         "22222222",
@@ -2208,42 +1384,6 @@
       ]
     },
     {
-      "id": "door_sfx",
-      "kind": "sfx",
-      "channel": 2,
-      "instrument": {
-        "volume": 15,
-        "envelope": {
-          "dir": 0,
-          "period": 0
-        },
-        "duty": 2,
-        "wave": [
-          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
-          5, 4, 3, 2, 1, 0
-        ],
-        "noiseMode": 0,
-        "sweep": {
-          "delta": 0,
-          "period": 0
-        }
-      },
-      "steps": [
-        {
-          "pitch": 900,
-          "frames": 5
-        },
-        {
-          "pitch": 1100,
-          "frames": 5
-        },
-        {
-          "pitch": 1300,
-          "frames": 10
-        }
-      ]
-    },
-    {
       "id": "win_sfx",
       "kind": "sfx",
       "channel": 0,
@@ -2363,11 +1503,6 @@
     {
       "id": "hurt_snd",
       "asset": "hurt_sfx",
-      "preset": null
-    },
-    {
-      "id": "door_snd",
-      "asset": "door_sfx",
       "preset": null
     },
     {

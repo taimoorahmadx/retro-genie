@@ -718,6 +718,23 @@ describe("removal outside the level and wrap (R10.7)", () => {
     expect(mustHave(end, 1).x).toBe((((4 - 20) % WIDTH_PX) + WIDTH_PX) * PX);
     expect(mustHave(end, 2).y).toBe(((188 + 20) % HEIGHT_PX) * PX);
   });
+  it("with wrap and gravity, wraps X only and removes an entity below the bottom (D-108)", () => {
+    const start = fresh({
+      wrap: true,
+      gravity: 32,
+      defs: [
+        def("right", "enemy", "neutral", { behaviors: [drift(256, 0)] }),
+        def("down", "enemy", "neutral", { behaviors: [drift(0, 256)] }),
+      ],
+    });
+    put(start, "right", 120, 100);
+    put(start, "down", 60, HEIGHT_PX - 8);
+    const states = trace(start, idle(20));
+    const end = lastOf(states);
+    expect(mustHave(end, 0).x).toBe(((120 + 20) % WIDTH_PX) * PX);
+    expect(byIndex(at(states, 7), 1)).toBeDefined();
+    expect(byIndex(at(states, 8), 1)).toBeUndefined();
+  });
 });
 
 // ===================================================================================
