@@ -93,87 +93,6 @@
       ]
     },
     {
-      "id": "good_2",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "good_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 1
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 150
-        }
-      ]
-    },
-    {
-      "id": "rotten_2",
-      "kind": "enemy",
-      "role": "hazard",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "rotten_art",
-      "damage": 1,
-      "reward": null,
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 150
-        }
-      ]
-    },
-    {
-      "id": "golden_2",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "golden_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 5
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 150
-        }
-      ]
-    },
-    {
-      "id": "good_3",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "good_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 1
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 170
-        }
-      ]
-    },
-    {
       "id": "rotten_3",
       "kind": "enemy",
       "role": "hazard",
@@ -188,147 +107,6 @@
           "type": "drift",
           "vx": 0,
           "vy": 170
-        }
-      ]
-    },
-    {
-      "id": "golden_3",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "golden_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 5
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 170
-        }
-      ]
-    },
-    {
-      "id": "good_4",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "good_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 1
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 195
-        }
-      ]
-    },
-    {
-      "id": "rotten_4",
-      "kind": "enemy",
-      "role": "hazard",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "rotten_art",
-      "damage": 1,
-      "reward": null,
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 195
-        }
-      ]
-    },
-    {
-      "id": "golden_4",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "golden_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 5
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 195
-        }
-      ]
-    },
-    {
-      "id": "good_5",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "good_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 1
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 220
-        }
-      ]
-    },
-    {
-      "id": "rotten_5",
-      "kind": "enemy",
-      "role": "hazard",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "rotten_art",
-      "damage": 1,
-      "reward": null,
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 220
-        }
-      ]
-    },
-    {
-      "id": "golden_5",
-      "kind": "coin",
-      "role": "collectible",
-      "size": 8,
-      "gravity": false,
-      "health": 1,
-      "artSlot": "golden_art",
-      "damage": 0,
-      "reward": {
-        "counter": "score",
-        "amount": 5
-      },
-      "behaviors": [
-        {
-          "type": "drift",
-          "vx": 0,
-          "vy": 220
         }
       ]
     }
@@ -365,15 +143,13 @@
       ]
     },
     {
-      "id": "story_2",
+      "id": "hint_rotten",
       "trigger": {
-        "type": "game_start"
+        "type": "timer",
+        "frames": 300,
+        "repeat": false
       },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_2",
-        "value": true
-      },
+      "condition": null,
       "actions": [
         {
           "type": "show_text",
@@ -382,15 +158,13 @@
       ]
     },
     {
-      "id": "story_3",
+      "id": "hint_golden",
       "trigger": {
-        "type": "game_start"
+        "type": "timer",
+        "frames": 900,
+        "repeat": false
       },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_3",
-        "value": true
-      },
+      "condition": null,
       "actions": [
         {
           "type": "show_text",
@@ -399,167 +173,17 @@
       ]
     },
     {
-      "id": "story_4",
+      "id": "hint_faster",
       "trigger": {
-        "type": "game_start"
+        "type": "timer",
+        "frames": 1800,
+        "repeat": false
       },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_4",
-        "value": true
-      },
+      "condition": null,
       "actions": [
         {
           "type": "show_text",
           "text": "Speeding up!"
-        }
-      ]
-    },
-    {
-      "id": "story_5",
-      "trigger": {
-        "type": "game_start"
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_5",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "show_text",
-          "text": "Max speed! Survive!"
-        }
-      ]
-    },
-    {
-      "id": "go_night_2",
-      "trigger": {
-        "type": "counter_reached",
-        "counter": "score",
-        "value": 10
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "story_moved",
-        "value": false
-      },
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_2",
-          "value": true
-        },
-        {
-          "type": "change_level",
-          "level": "night_2"
-        }
-      ]
-    },
-    {
-      "id": "go_night_3",
-      "trigger": {
-        "type": "counter_reached",
-        "counter": "score",
-        "value": 24
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_2",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_3",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_2",
-          "value": false
-        },
-        {
-          "type": "change_level",
-          "level": "night_3"
-        }
-      ]
-    },
-    {
-      "id": "go_night_4",
-      "trigger": {
-        "type": "counter_reached",
-        "counter": "score",
-        "value": 40
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_3",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_4",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_3",
-          "value": false
-        },
-        {
-          "type": "change_level",
-          "level": "night_4"
-        }
-      ]
-    },
-    {
-      "id": "go_night_5",
-      "trigger": {
-        "type": "counter_reached",
-        "counter": "score",
-        "value": 58
-      },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_4",
-        "value": true
-      },
-      "actions": [
-        {
-          "type": "set_flag",
-          "flag": "story_moved",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_5",
-          "value": true
-        },
-        {
-          "type": "set_flag",
-          "flag": "on_night_4",
-          "value": false
-        },
-        {
-          "type": "change_level",
-          "level": "night_5"
         }
       ]
     },
@@ -639,11 +263,7 @@
         "counter": "score",
         "value": 300
       },
-      "condition": {
-        "type": "flag_is",
-        "flag": "on_night_5",
-        "value": true
-      },
+      "condition": null,
       "actions": [
         {
           "type": "play_sound",
@@ -729,7 +349,7 @@
         {
           "id": "rotten",
           "def": "rotten_1",
-          "startFrames": 90,
+          "startFrames": 300,
           "everyFrames": 100,
           "x": 0,
           "y": 1,
@@ -739,356 +359,22 @@
         {
           "id": "golden",
           "def": "golden_1",
-          "startFrames": 150,
+          "startFrames": 900,
           "everyFrames": 330,
           "x": 0,
           "y": 1,
           "spreadX": 19,
           "maxAlive": 2
-        }
-      ]
-    },
-    {
-      "id": "night_2",
-      "width": 20,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
         },
         {
-          "ch": "h",
-          "tile": "hil"
-        },
-        {
-          "ch": "f",
-          "tile": "fnc"
-        },
-        {
-          "ch": "G",
-          "tile": "grs"
-        },
-        {
-          "ch": "#",
-          "tile": "drt"
-        }
-      ],
-      "rows": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        ".h....hh...hh...hh..",
-        "ffffffffffffffffffff",
-        "GGGGGGGGGGGGGGGGGGGG",
-        "####################"
-      ],
-      "solidTiles": [],
-      "start": {
-        "x": 9,
-        "y": 14
-      },
-      "areas": [],
-      "placements": [],
-      "spawners": [
-        {
-          "id": "good",
-          "def": "good_2",
-          "startFrames": 20,
-          "everyFrames": 62,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 6
-        },
-        {
-          "id": "rotten",
-          "def": "rotten_2",
-          "startFrames": 90,
-          "everyFrames": 86,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 5
-        },
-        {
-          "id": "golden",
-          "def": "golden_2",
-          "startFrames": 150,
-          "everyFrames": 300,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 2
-        }
-      ]
-    },
-    {
-      "id": "night_3",
-      "width": 20,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "h",
-          "tile": "hil"
-        },
-        {
-          "ch": "f",
-          "tile": "fnc"
-        },
-        {
-          "ch": "G",
-          "tile": "grs"
-        },
-        {
-          "ch": "#",
-          "tile": "drt"
-        }
-      ],
-      "rows": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        ".hh....h...hh...hh..",
-        "ffffffffffffffffffff",
-        "GGGGGGGGGGGGGGGGGGGG",
-        "####################"
-      ],
-      "solidTiles": [],
-      "start": {
-        "x": 9,
-        "y": 14
-      },
-      "areas": [],
-      "placements": [],
-      "spawners": [
-        {
-          "id": "good",
-          "def": "good_3",
-          "startFrames": 20,
-          "everyFrames": 54,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 6
-        },
-        {
-          "id": "rotten",
+          "id": "rotten_fast",
           "def": "rotten_3",
-          "startFrames": 90,
-          "everyFrames": 74,
+          "startFrames": 1800,
+          "everyFrames": 75,
           "x": 0,
           "y": 1,
           "spreadX": 19,
           "maxAlive": 5
-        },
-        {
-          "id": "golden",
-          "def": "golden_3",
-          "startFrames": 150,
-          "everyFrames": 280,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 2
-        }
-      ]
-    },
-    {
-      "id": "night_4",
-      "width": 20,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "h",
-          "tile": "hil"
-        },
-        {
-          "ch": "f",
-          "tile": "fnc"
-        },
-        {
-          "ch": "G",
-          "tile": "grs"
-        },
-        {
-          "ch": "#",
-          "tile": "drt"
-        }
-      ],
-      "rows": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "..h...hh...hh...hh..",
-        "ffffffffffffffffffff",
-        "GGGGGGGGGGGGGGGGGGGG",
-        "####################"
-      ],
-      "solidTiles": [],
-      "start": {
-        "x": 9,
-        "y": 14
-      },
-      "areas": [],
-      "placements": [],
-      "spawners": [
-        {
-          "id": "good",
-          "def": "good_4",
-          "startFrames": 20,
-          "everyFrames": 48,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 6
-        },
-        {
-          "id": "rotten",
-          "def": "rotten_4",
-          "startFrames": 90,
-          "everyFrames": 62,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 5
-        },
-        {
-          "id": "golden",
-          "def": "golden_4",
-          "startFrames": 150,
-          "everyFrames": 260,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 2
-        }
-      ]
-    },
-    {
-      "id": "night_5",
-      "width": 20,
-      "height": 18,
-      "legend": [
-        {
-          "ch": ".",
-          "tile": "sky"
-        },
-        {
-          "ch": "h",
-          "tile": "hil"
-        },
-        {
-          "ch": "f",
-          "tile": "fnc"
-        },
-        {
-          "ch": "G",
-          "tile": "grs"
-        },
-        {
-          "ch": "#",
-          "tile": "drt"
-        }
-      ],
-      "rows": [
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        "....................",
-        ".hh...hh...hh...hh..",
-        "ffffffffffffffffffff",
-        "GGGGGGGGGGGGGGGGGGGG",
-        "####################"
-      ],
-      "solidTiles": [],
-      "start": {
-        "x": 9,
-        "y": 14
-      },
-      "areas": [],
-      "placements": [],
-      "spawners": [
-        {
-          "id": "good",
-          "def": "good_5",
-          "startFrames": 20,
-          "everyFrames": 42,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 6
-        },
-        {
-          "id": "rotten",
-          "def": "rotten_5",
-          "startFrames": 90,
-          "everyFrames": 52,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 5
-        },
-        {
-          "id": "golden",
-          "def": "golden_5",
-          "startFrames": 150,
-          "everyFrames": 240,
-          "x": 0,
-          "y": 1,
-          "spreadX": 19,
-          "maxAlive": 2
         }
       ]
     }

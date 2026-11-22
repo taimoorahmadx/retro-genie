@@ -62,8 +62,9 @@ function resolveRow(level: Level, row: string): string[] {
 }
 
 describe("pumpkin-patch art", () => {
-  it("has five nights", () => {
-    expect(recipe.levels).toHaveLength(5);
+  // One endless night since the one-level rework (D-108); it was five nights in task 5.4a.
+  it("has one night", () => {
+    expect(recipe.levels).toHaveLength(1);
   });
 
   it("rotten_0 is the new cracked, scowling pumpkin and differs from good_0 and golden_0", () => {

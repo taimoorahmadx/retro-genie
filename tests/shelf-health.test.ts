@@ -160,13 +160,14 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
     },
   },
   // R3.4: a catcher with no gravity. Three kinds of pumpkin fall from spawners: good (+1 score),
-  // rotten (-1 health on touch), golden (+5 score). Each night spawns faster than the one before.
+  // rotten (-1 health on touch), golden (+5 score). It is one endless level: spawners start at
+  // staggered times, so the rain gets busier the longer you last. Score 300 wins; losing is the usual end.
   "pumpkin-patch": {
     control: "platform",
-    levels: 5,
+    levels: 1,
     probe: (recipe) => {
       expect(recipe.world.gravity, "the catcher has no world gravity").toBe(0);
-      // Nights are 20 x 18.
+      // The level is 20 x 18.
       for (const level of recipe.levels) {
         expect([level.width, level.height]).toEqual([20, 18]);
       }
@@ -201,16 +202,20 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
       );
       expect(effects.size, "three different pumpkin effects").toBeGreaterThanOrEqual(3);
 
-      // The lowest spawner interval of each night is finite and strictly shorter than the night before.
-      const lowest = recipe.levels.map((level) =>
-        level.spawners.reduce((low, spawner) => Math.min(low, spawner.everyFrames), Infinity),
+      // Endless ramp: one level, spawners that start at different times (the later ones are the
+      // pressure), and at least one hazard spawner that starts after the first pumpkin falls.
+      expect(recipe.levels).toHaveLength(1);
+      const spawners = recipe.levels[0]?.spawners ?? [];
+      for (const spawner of spawners) expect(Number.isFinite(spawner.everyFrames)).toBe(true);
+      const starts = new Set(spawners.map((spawner) => spawner.startFrames));
+      expect(starts.size, "spawners start at staggered times").toBeGreaterThanOrEqual(3);
+      const hazardIds = new Set(
+        pumpkins.filter((def) => def.role === "hazard").map((def) => def.id),
       );
-      for (const interval of lowest) expect(Number.isFinite(interval)).toBe(true);
-      for (let n = 1; n < lowest.length; n++) {
-        expect(lowest[n], `night ${n} spawns faster than night ${n - 1}`).toBeLessThan(
-          lowest[n - 1] ?? 0,
-        );
-      }
+      const lateHazard = spawners.some(
+        (spawner) => hazardIds.has(spawner.def) && spawner.startFrames >= 1200,
+      );
+      expect(lateHazard, "a hazard spawner joins late (20 s or more in)").toBe(true);
     },
   },
   // R3.5: a flapping ghost. Candles are collectibles, bats are hazards, and every level has

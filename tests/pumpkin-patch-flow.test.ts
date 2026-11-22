@@ -1,6 +1,6 @@
-// pumpkin-patch flow probes: the nights are silent speed gears of one endless run, only the
-// final win rule makes the win sound, and the story lines fit one 20-character screen row.
-// Spec: arcade-shelf, task 5.4b.
+// pumpkin-patch flow probes: one endless level with no level changes, only the win rule makes
+// the win sound, the hint lines fit one 20-character screen row, and they appear as the new
+// spawners join. Spec: arcade-shelf, task 5.4b; one-level rework 2026-11-22 (D-108).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -15,15 +15,20 @@ const FILE = join(
 );
 const TEXT_MAX = 20;
 const SCORE_WIN_MIN = 200;
-const NIGHT_RULE_IDS = ["go_night_2", "go_night_3", "go_night_4", "go_night_5"];
-const STORY_RULE_IDS = ["story_1", "story_2", "story_3", "story_4", "story_5"];
+// The story line, then the timed hints, in the order they appear.
+const STORY_RULE_IDS = ["story_1", "hint_rotten", "hint_golden", "hint_faster"];
 const STORY_TEXTS = [
   "Catch the pumpkins!",
   "Rotten ones hurt!",
   "Golden ones are +5!",
   "Speeding up!",
-  "Max speed! Survive!",
 ];
+// Each timed hint names the spawner whose first pumpkin it announces.
+const HINT_SPAWNERS: Record<string, string> = {
+  hint_rotten: "rotten",
+  hint_golden: "golden",
+  hint_faster: "rotten_fast",
+};
 interface Action {
   readonly type: string;
   readonly slot?: string;
@@ -31,11 +36,18 @@ interface Action {
 }
 interface Rule {
   readonly id: string;
-  readonly trigger: { readonly type: string; readonly counter?: string; readonly value?: number };
+  readonly trigger: {
+    readonly type: string;
+    readonly counter?: string;
+    readonly value?: number;
+    readonly frames?: number;
+    readonly repeat?: boolean;
+  };
   readonly actions: readonly Action[];
 }
 interface Spawner {
   readonly id: string;
+  readonly startFrames: number;
   readonly everyFrames: number;
 }
 interface Level {
@@ -58,15 +70,12 @@ function showTexts(rule: Rule): string[] {
   );
 }
 describe("pumpkin-patch flow (5.4b)", () => {
-  it("no go_night_* rule has a play_sound action", () => {
-    const nightRules = recipe.rules.filter((rule) => rule.id.startsWith("go_night_"));
-    expect(nightRules.map((rule) => rule.id)).toEqual(NIGHT_RULE_IDS);
-    for (const rule of nightRules) {
-      expect(
-        rule.actions.some((action) => action.type === "play_sound"),
-        `${rule.id} is silent`,
-      ).toBe(false);
-    }
+  it("is one level, and no rule changes the level", () => {
+    expect(recipe.levels).toHaveLength(1);
+    const changers = recipe.rules.filter((rule) =>
+      rule.actions.some((action) => action.type === "change_level"),
+    );
+    expect(changers.map((rule) => rule.id)).toEqual([]);
   });
   it("exactly one rule uses win_snd, and it is the rule with the win action", () => {
     const withWinSound = recipe.rules.filter((rule) =>
@@ -95,26 +104,24 @@ describe("pumpkin-patch flow (5.4b)", () => {
       expect(texts[0]?.length ?? 0, `${id} text length`).toBeLessThanOrEqual(TEXT_MAX);
     }
   });
-  it("the story texts are the five speed-gear lines, in order", () => {
+  it("the story line and the hints are the four lines, in order", () => {
     const texts = STORY_RULE_IDS.map((id) => showTexts(ruleById(id))[0]);
     expect(texts).toEqual(STORY_TEXTS);
   });
-  it("the difficulty ramp holds: every spawner interval strictly decreases night by night", () => {
-    expect(recipe.levels).toHaveLength(5);
-    const spawnerIds = recipe.levels[0]?.spawners.map((spawner) => spawner.id) ?? [];
-    expect(spawnerIds.length).toBeGreaterThan(0);
-    for (const spawnerId of spawnerIds) {
-      const intervals = recipe.levels.map((level) => {
-        const spawner = level.spawners.find((item) => item.id === spawnerId);
-        expect(spawner, `${level.id} has spawner ${spawnerId}`).toBeDefined();
-        return spawner?.everyFrames ?? 0;
-      });
-      for (let i = 1; i < intervals.length; i++) {
-        expect(
-          intervals[i] as number,
-          `${spawnerId}: night ${i + 1} is faster than night ${i}`,
-        ).toBeLessThan(intervals[i - 1] as number);
-      }
+  it("each hint is a one-shot timer that fires when its spawner starts, later each time", () => {
+    const spawners = recipe.levels[0]?.spawners ?? [];
+    let previous = 0;
+    for (const [hintId, spawnerId] of Object.entries(HINT_SPAWNERS)) {
+      const rule = ruleById(hintId);
+      const spawner = spawners.find((item) => item.id === spawnerId);
+      expect(spawner, `spawner ${spawnerId} exists`).toBeDefined();
+      expect(rule.trigger.type).toBe("timer");
+      expect(rule.trigger.repeat).toBe(false);
+      expect(rule.trigger.frames).toBe(spawner?.startFrames);
+      expect(rule.trigger.frames ?? 0, `${hintId} comes after the hint before it`).toBeGreaterThan(
+        previous,
+      );
+      previous = rule.trigger.frames ?? 0;
     }
   });
 });
