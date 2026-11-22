@@ -181,6 +181,9 @@ importers:
       '@retrogenie/camera':
         specifier: workspace:*
         version: link:../../packages/camera
+      '@retrogenie/engines':
+        specifier: workspace:*
+        version: link:../../packages/engines
       '@retrogenie/genie':
         specifier: workspace:*
         version: link:../../packages/genie

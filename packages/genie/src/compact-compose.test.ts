@@ -352,12 +352,12 @@ describe("expandCompose errors", () => {
 
   it("returns unknown_asset_id with the id as detail for an unknown sprite", () => {
     const compact = compactOf("cat-pizza-race");
-    compact.art[0].sprite = "no-such.sprite";
+    compact.art[0].sprite = "qqq.zzz";
     const result = expand(compact);
     expect(result.ok).toBe(false);
     if (result.ok) return;
     const miss = result.error.find((e) => e.code === "unknown_asset_id");
-    expect(miss?.detail).toBe("no-such.sprite");
+    expect(miss?.detail).toBe("qqq.zzz");
   });
 
   it("clips the detail of an unknown id to 40 characters", () => {
@@ -374,13 +374,13 @@ describe("expandCompose errors", () => {
 
   it("returns unknown_asset_id for an unknown legend tile", () => {
     const compact = compactOf("cat-pizza-race");
-    compact.levels[0].legend[0].tile = "cat-pizza-race.no_such_tile";
+    compact.levels[0].legend[0].tile = "qqq.zzz";
     expect(codesOf(compact)).toContain("unknown_asset_id");
   });
 
   it("returns unknown_asset_id for an unknown solid tile", () => {
     const compact = compactOf("cat-pizza-race");
-    compact.levels[0].solidTiles = ["cat-pizza-race.no_such_tile"];
+    compact.levels[0].solidTiles = ["qqq.zzz"];
     expect(codesOf(compact)).toContain("unknown_asset_id");
   });
 
@@ -392,9 +392,9 @@ describe("expandCompose errors", () => {
 
   it("collects every bad id in one result so one retry can fix them", () => {
     const compact = compactOf("cat-pizza-race");
-    compact.art[0].sprite = "bad.one";
-    compact.art[1].sprite = "bad.two";
-    compact.levels[0].legend[0].tile = "bad.three";
+    compact.art[0].sprite = "qqq.one";
+    compact.art[1].sprite = "qqq.two";
+    compact.levels[0].legend[0].tile = "qqq.three";
     const result = expand(compact);
     expect(result.ok).toBe(false);
     if (result.ok) return;
@@ -404,7 +404,7 @@ describe("expandCompose errors", () => {
   it("reports a reserved id and an unknown id together", () => {
     const compact = compactOf("cat-pizza-race");
     compact.art[0].id = "t001";
-    compact.art[1].sprite = "bad.one";
+    compact.art[1].sprite = "qqq.one";
     const codes = codesOf(compact);
     expect(codes).toContain("reserved_id");
     expect(codes).toContain("unknown_asset_id");
@@ -442,7 +442,7 @@ describe("expandCompose purity (requirement 3.10)", () => {
   it("returns equal error output for two calls on the same bad input", () => {
     const make = () => {
       const compact = compactOf("cat-pizza-race");
-      compact.art[0].sprite = "bad.one";
+      compact.art[0].sprite = "qqq.one";
       return compact;
     };
     expect(expand(make())).toEqual(expand(make()));
@@ -547,7 +547,12 @@ const variantTypes = (schema: unknown): string[] =>
 
 describe("replyJsonSchema", () => {
   it("offers set, add, and remove at level 1", () => {
-    expect(sorted(variantTypes(replyJsonSchema(1, LIBRARY)))).toEqual(["add", "remove", "set"]);
+    expect(sorted(variantTypes(replyJsonSchema(1, LIBRARY)))).toEqual([
+      "add",
+      "remove",
+      "set",
+      "swap_art",
+    ]);
   });
 
   it("adds switch_template at level 2", () => {
@@ -555,6 +560,7 @@ describe("replyJsonSchema", () => {
       "add",
       "remove",
       "set",
+      "swap_art",
       "switch_template",
     ]);
   });
@@ -565,6 +571,7 @@ describe("replyJsonSchema", () => {
       "compose",
       "remove",
       "set",
+      "swap_art",
       "switch_template",
     ]);
   });

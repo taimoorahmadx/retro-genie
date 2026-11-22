@@ -11,7 +11,14 @@ import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import { describe, expect, it } from "vitest";
 import { createPatternCatalog, type PatternCatalog } from "./pattern-catalog";
 import type { GenieError } from "./types";
-import { BLOCK_LABELS, buildUserPrompt, delimit, toPromptRecipe } from "./user-prompt";
+import {
+  BLOCK_LABELS,
+  buildUserPrompt,
+  delimit,
+  swapSlots,
+  toPromptRecipe,
+  toSlimPromptRecipe,
+} from "./user-prompt";
 
 // Spec: ai-edit-pipeline, task 1.2. Requirements 1.4, 1.5, 1.6, 1.9 (design C1).
 
@@ -203,9 +210,32 @@ describe("buildUserPrompt: blocks and order (R1.4, R1.6)", () => {
 });
 
 describe("buildUserPrompt: recipe block (R1.5)", () => {
-  it("holds the prompt form of the recipe as JSON", () => {
+  it("holds the slim prompt form of the recipe as JSON", () => {
     const content = blockContent(buildUserPrompt(input()), "RECIPE");
-    expect(JSON.parse(content)).toEqual(toPromptRecipe(FOREST));
+    expect(JSON.parse(content)).toEqual(toSlimPromptRecipe(FOREST));
+  });
+  it("hides the level maps but keeps every other level field", () => {
+    const slim = toSlimPromptRecipe(FOREST) as { levels: Record<string, unknown>[] };
+    FOREST.levels.forEach((level, i) => {
+      const out = slim.levels[i] as Record<string, unknown>;
+      expect(out.rows).toBe(`<${level.height} rows of ${level.width} characters, hidden>`);
+      expect(out.placements).toEqual(level.placements);
+      expect(out.legend).toEqual(level.legend);
+      expect(out.start).toEqual(level.start);
+    });
+    expect(JSON.stringify(slim)).not.toContain(FOREST.levels[0]?.rows[0] ?? "\u0000");
+  });
+  it("is much smaller than the full prompt form", () => {
+    expect(JSON.stringify(toSlimPromptRecipe(FOREST)).length).toBeLessThan(
+      JSON.stringify(toPromptRecipe(FOREST), null, 2).length / 2,
+    );
+  });
+  it("lists the art slots a swap can name, with size and users", () => {
+    const slots = swapSlots(FOREST);
+    expect(slots.map((slot) => slot.slot)).toEqual(FOREST.artSlots.map((slot) => slot.id));
+    const player = slots.find((slot) => slot.slot === FOREST.player.artSlot);
+    expect(player?.for).toContain("player");
+    for (const slot of slots) expect([8, 16]).toContain(slot.px);
   });
 
   it("holds the art slot ids and audio slot ids", () => {

@@ -7,14 +7,21 @@ import {
   type GenieResult,
   type LlmAdapter,
   type PatternCatalog,
+  type PlayVerdict,
   runGenie,
 } from "@retrogenie/genie";
 import assetLibraryJson from "@retrogenie/genie/asset-library.json";
 import { SYSTEM_PROMPT } from "@retrogenie/genie/system-prompt";
-import { type EditContext, SCHEMA_LIMITS, validateRecipe } from "@retrogenie/schema";
+import {
+  type EditContext,
+  SCHEMA_LIMITS,
+  type ValidRecipe,
+  validateRecipe,
+} from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import type { GenieEnv } from "./bindings";
 import { type LogEntry, writeLog } from "./log";
+import { checkPlayable } from "./play-check";
 import { createRateLimiter } from "./rate-limit";
 import { seedEditContext, seedPatternCatalog } from "./seeds";
 import { createWorkersAiAdapter } from "./workers-ai-adapter";
@@ -33,6 +40,10 @@ export interface RouteDeps {
   readonly ctx: () => EditContext;
   // The Pattern_Catalog. Absent: TEMPLATES has no Tags and no PATTERNS block (arcade-shelf, C7).
   readonly patterns?: PatternCatalog;
+  // Passed to runGenie: with no usable model reply, a keyword in the wish may pick a shelf game.
+  readonly shelfFallback?: boolean;
+  // Passed to runGenie: runs a composed game headless and rejects one that is not playable.
+  readonly playCheck?: (recipe: ValidRecipe) => PlayVerdict;
   // Optional overrides for local dev, where Workers AI over REST is slower than the binding.
   // Production never sets them, so the spec values apply (R6, 15 s deadline, 8 s per call).
   readonly limits?: GenieLimits;
@@ -185,6 +196,8 @@ async function runGuards(request: Request, deps: RouteDeps, startedAt: number): 
       ctx,
       library: deps.library,
       ...(deps.patterns === undefined ? {} : { patterns: deps.patterns }),
+      ...(deps.shelfFallback === true ? { shelfFallback: true } : {}),
+      ...(deps.playCheck === undefined ? {} : { playCheck: deps.playCheck }),
       ...(deps.limits === undefined ? {} : { limits: deps.limits }),
     },
   );
@@ -231,6 +244,9 @@ export function handleGenieRequest(
     library: LIBRARY,
     ctx: seedEditContext,
     patterns: seedPatternCatalog(),
+    // A wish whose reply the model gets wrong still ends in a playable shelf game (D-109).
+    shelfFallback: true,
+    playCheck: checkPlayable,
     ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);

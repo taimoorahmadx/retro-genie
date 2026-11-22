@@ -2,7 +2,7 @@
 // Spec: arcade-shelf, task 4.3. Requirements 4.1, 4.2, 4.4, 7.6, 8.4.
 import { describe, expect, it } from "vitest";
 import patternIndexText from "../../../templates/patterns/_index.json?raw";
-import { loadPatternCatalog, loadSeedCatalog } from "./seed-catalog";
+import { loadPatternCatalog, loadSeedCatalog, loadShelfTemplates } from "./seed-catalog";
 import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const base = loadLegacySeeds().seeds[0];
@@ -201,5 +201,41 @@ describe("loadPatternCatalog", () => {
       (seed) => seed.id,
     );
     expect(shelfIds.filter((id) => patternIds.has(id))).toEqual([]);
+  });
+});
+
+describe("loadShelfTemplates (D-109)", () => {
+  it("lists every valid shelf file by templateId, shipped or not", () => {
+    const catalog = loadShelfTemplates(shelfModules);
+    expect(catalog.map((entry) => entry.id)).toEqual([
+      "candy-muncher",
+      "ghost-flap",
+      "graveyard-dash",
+      "haunted-forest",
+      "pumpkin-patch",
+    ]);
+  });
+  it("leaves out a file that fails validation", () => {
+    const catalog = loadShelfTemplates({ ...shelfModules, [`${SHELF}broken.json`]: { nope: 1 } });
+    expect(catalog.map((entry) => entry.id)).not.toContain("broken");
+    expect(catalog).toHaveLength(5);
+  });
+  it("loads the six real shelf games", () => {
+    expect(
+      loadShelfTemplates()
+        .map((entry) => entry.id)
+        .sort(),
+    ).toEqual([
+      "candy-muncher",
+      "crypt-crawler",
+      "ghost-flap",
+      "graveyard-dash",
+      "haunted-forest",
+      "pumpkin-patch",
+    ]);
+  });
+  it("shares no id with the pattern catalog", () => {
+    const patternIds = new Set(loadPatternCatalog().map((entry) => entry.id));
+    for (const entry of loadShelfTemplates()) expect(patternIds.has(entry.id)).toBe(false);
   });
 });

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@retrogenie/camera": "workspace:*",
+    "@retrogenie/engines": "workspace:*",
     "@retrogenie/genie": "workspace:*",
     "@retrogenie/schema": "workspace:*"
   },

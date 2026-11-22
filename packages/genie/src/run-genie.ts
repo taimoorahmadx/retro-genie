@@ -1,5 +1,11 @@
-import { applyOps, type EditError, type EditOp, SCHEMA_LIMITS } from "@retrogenie/schema";
-import { type AssetLibrary, libraryMenu } from "./asset-library";
+import {
+  applyOps,
+  type EditError,
+  type EditOp,
+  SCHEMA_LIMITS,
+  type TemplateCatalog,
+} from "@retrogenie/schema";
+import { type AssetLibrary, promptMenu } from "./asset-library";
 import { carryOver } from "./carry-over";
 import { type CheckedReply, checkReply } from "./check-reply";
 import { type ComposeOp, expandCompose } from "./compact-compose";
@@ -8,9 +14,12 @@ import {
   PIPELINE_REFUSAL_OFFER,
   PIPELINE_REFUSAL_REASON,
   SEED_FALLBACK_LINE,
+  SHELF_PICK_LINE,
 } from "./genie-lines";
 import { GenieResponse, replyJsonSchema } from "./genie-response";
 import { selectPatterns } from "./pattern-select";
+import { explainDroppedSwap, reTheme, startBase } from "./retheme";
+import { pickShelfGame, rankShelfGame } from "./shelf-games";
 import {
   DEFAULT_LIMITS,
   type GenieDeps,
@@ -70,6 +79,22 @@ const llmErrorCode = (error: unknown): GenieErrorCode => {
 
 const toGenieError = (error: EditError): GenieError => ({ code: error.code, path: error.path });
 
+// The games the genie may switch to: every catalog entry except the pattern recipes. Patterns are
+// examples for compose. They are small, bare-art mechanic demos and never a game to land a player in.
+// With no pattern catalog, every entry counts (the old behavior).
+interface Templates {
+  readonly catalog: TemplateCatalog;
+  // null: no limit on the template ids a reply may name.
+  readonly ids: ReadonlySet<string> | null;
+}
+
+const switchableTemplates = (deps: GenieDeps): Templates => {
+  if (deps.patterns === undefined) return { catalog: deps.ctx.catalog, ids: null };
+  const patternIds = new Set(deps.patterns.entries.map((entry) => entry.id));
+  const catalog = deps.ctx.catalog.filter((entry) => !patternIds.has(entry.id));
+  return { catalog, ids: new Set(catalog.map((entry) => entry.id)) };
+};
+
 type Expanded =
   | { readonly ok: true; readonly ops: unknown[]; readonly composed: ComposeOp | null }
   | { readonly ok: false; readonly errors: readonly GenieError[] };
@@ -109,6 +134,7 @@ const judge = (
   askedMax: GenieLevel,
   deps: GenieDeps,
   fellBack: boolean,
+  templates: Templates,
 ): Judged => {
   const reply = parseReply(text);
   if (reply === null)
@@ -125,11 +151,37 @@ const judge = (
   const expanded = expandStart(value.ops, deps.library);
   if (!expanded.ok) return { kind: "failed", errors: expanded.errors, declaredLevel: reply.level };
 
-  const startType = (expanded.ops[0] as { readonly type?: unknown } | undefined)?.type;
+  // swap_art and the title of a switched game become plain set ops. A composed recipe has its
+  // own art, so a swap_art after compose has nothing to swap and is dropped.
+  let startOps = expanded.ops;
+  if (expanded.composed === null) {
+    const start = startBase(startOps, input.recipe, deps.ctx.catalog, templates.ids);
+    if (!start.ok) return { kind: "failed", errors: start.errors, declaredLevel: reply.level };
+    const swaps = startOps.filter((op) => (op as { type?: unknown } | null)?.type === "swap_art");
+    startOps = reTheme(
+      startOps,
+      { base: start.base, library: deps.library },
+      { newTitle: start.newTitle },
+    );
+    // Every op was a swap that did not fit. Nothing would change, so the reply must not pass: the
+    // say line would claim a change that never happens.
+    if (startOps.length === 0) {
+      const detail = explainDroppedSwap(swaps[0], { base: start.base, library: deps.library });
+      return {
+        kind: "failed",
+        errors: [{ code: "empty_reply", path: ["ops"], detail }],
+        declaredLevel: reply.level,
+      };
+    }
+  } else {
+    startOps = startOps.filter((op) => (op as { type?: unknown } | null)?.type !== "swap_art");
+  }
+
+  const startType = (startOps[0] as { readonly type?: unknown } | undefined)?.type;
   const finalOps =
     startType === "switch_template" || startType === "compose"
-      ? carryOver(input.recipe, expanded.ops as EditOp[], expanded.composed)
-      : expanded.ops;
+      ? carryOver(input.recipe, startOps as EditOp[], expanded.composed)
+      : startOps;
 
   const applied = applyOps(input.recipe, finalOps, deps.ctx);
   if (!applied.ok) {
@@ -138,6 +190,17 @@ const judge = (
       errors: applied.error.map(toGenieError),
       declaredLevel: reply.level,
     };
+  }
+  // A composed game must also be a game. The reason is the error detail, so the retry can read it.
+  if (expanded.composed !== null && deps.playCheck !== undefined) {
+    const verdict = deps.playCheck(applied.value);
+    if (!verdict.ok) {
+      return {
+        kind: "failed",
+        errors: [{ code: "unplayable", path: [], detail: verdict.reason }],
+        declaredLevel: reply.level,
+      };
+    }
   }
   // applyOps accepted the ops, so they are valid edit ops.
   return {
@@ -164,6 +227,13 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
   const limits = deps.limits ?? DEFAULT_LIMITS;
   // Chosen once per run, so every retry sees the same examples.
   const examples = selectExamples(input.wish, deps);
+  const templates = switchableTemplates(deps);
+  // Two or more keyword hits make a game the clear nearest, and the model is told so.
+  const ranked = rankShelfGame(
+    input.wish,
+    templates.catalog.map((entry) => entry.id),
+  );
+  const nearest = ranked !== null && ranked.score >= 2 ? ranked.id : null;
   const codes: GenieErrorCode[] = [];
   let calls = 0;
   let gotReply = false;
@@ -185,10 +255,12 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
       const timeoutMs = Math.min(limits.callTimeoutMs, remaining);
       const user = buildUserPrompt({
         recipe: input.recipe,
-        catalog: deps.ctx.catalog,
+        catalog: templates.catalog,
         patterns: deps.patterns,
         examples: askedMax === 3 ? examples : [],
-        library: askedMax === 3 ? { menu: libraryMenu(deps.library) } : null,
+        nearestGame: nearest,
+        // Level 3 gets tiles and sprites. Lower levels get the sprites only, for swap_art.
+        library: { menu: promptMenu(deps.library, askedMax === 3) },
         wish: input.wish,
         maxLevel: askedMax,
         previousErrors,
@@ -209,7 +281,7 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
       }
       gotReply = true;
 
-      const judged = judge(text, input, askedMax, deps, fellBack);
+      const judged = judge(text, input, askedMax, deps, fellBack, templates);
       if (judged.kind === "refusal") {
         return {
           kind: "refusal",
@@ -237,6 +309,12 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
     // An unexpected exception ends the loop. The outcome below depends only on whether a reply came back.
   }
 
+  // Nothing usable came back from the model, but a keyword in the wish may still name a shelf game.
+  // Then the player gets a real game instead of a fizzle. A wish with no matching keyword gets the
+  // fizzle as before, so an unsafe wish never turns into anything.
+  const fallback = shelfFallback(input, deps, templates);
+  if (fallback !== null) return { ...fallback, meta: meta() };
+
   if (gotReply) {
     return {
       kind: "refusal",
@@ -247,4 +325,29 @@ export async function runGenie(input: GenieInput, deps: GenieDeps): Promise<Geni
     };
   }
   return { kind: "no_reply", meta: meta() };
+}
+
+// Level 2 without the model: the shelf game whose keywords match the wish, switched to through the
+// same checks as a model reply. Off unless the deployment turns it on (GenieDeps.shelfFallback).
+function shelfFallback(
+  input: GenieInput,
+  deps: GenieDeps,
+  templates: Templates,
+): { kind: "ops"; level: GenieLevel; ops: EditOp[]; say: string } | null {
+  if (deps.shelfFallback !== true) return null;
+  const picked = pickShelfGame(
+    input.wish,
+    templates.catalog.map((entry) => entry.id),
+  );
+  if (picked === null) return null;
+  const text = JSON.stringify({
+    level: 2,
+    ops: [{ type: "switch_template", templateId: picked }],
+    say: SHELF_PICK_LINE,
+    refusal: null,
+  });
+  const judged = judge(text, input, 2, deps, false, templates);
+  return judged.kind === "ops"
+    ? { kind: "ops", level: judged.level, ops: judged.ops, say: judged.say }
+    : null;
 }

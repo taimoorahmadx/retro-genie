@@ -1,7 +1,8 @@
 import { type EditOp, type Recipe, SCHEMA_LIMITS, SFX_PRESET_IDS } from "@retrogenie/schema";
 import { recipeJsonSchema } from "@retrogenie/schema/json-schema";
 import { z } from "zod";
-import type { AssetLibrary } from "./asset-library";
+import { type AssetLibrary, isBlankSprite } from "./asset-library";
+import { closestId, type IdCandidate, repairCompose, type SlotSizes } from "./repair-compose";
 import type { GenieError, Result } from "./types";
 // Spec: ai-edit-pipeline, task 1.4. Requirements 3.5 to 3.7, 3.10, 4.3 (design C4).
 // The model sends a compact recipe: art, sounds, and level tiles are library ids. expandCompose
@@ -121,6 +122,52 @@ function expandUnchecked(
   if (!shell.success) return badCompose();
   const data = shell.data;
 
+  // Snap invented ids to the closest real one, so a near miss costs nothing.
+  const spriteCandidates: IdCandidate[] = [...library.sprites]
+    .filter(([id]) => !isBlankSprite(library, id))
+    .map(([id, sprite]) => ({ id, tags: sprite.tags }));
+  const tileCandidates: IdCandidate[] = library.levelTiles.map((entry) => ({
+    id: entry.id,
+    tags: entry.tags,
+  }));
+  const solidCandidates: IdCandidate[] = library.levelTiles
+    .filter((entry) => entry.solid)
+    .map((entry) => ({ id: entry.id, tags: entry.tags }));
+  for (const slot of data.art) {
+    if (!library.sprites.has(slot.sprite))
+      slot.sprite = closestId(slot.sprite, spriteCandidates) ?? slot.sprite;
+  }
+  for (const level of data.levels) {
+    for (const entry of level.legend) {
+      if (!library.tiles.has(entry.tile))
+        entry.tile = closestId(entry.tile, tileCandidates) ?? entry.tile;
+    }
+    level.solidTiles = level.solidTiles.map((tile) =>
+      library.tiles.has(tile) ? tile : (closestId(tile, solidCandidates) ?? tile),
+    );
+  }
+
+  // Fix what code can fix before the checks below: sprite sizes, role fields, row lengths, ids.
+  const sizes = new Map<string, 8 | 16>();
+  for (const slot of data.art) {
+    const sprite = library.sprites.get(slot.sprite);
+    if (sprite !== undefined) sizes.set(slot.id, sprite.size);
+  }
+  repairCompose(
+    {
+      player: data.player,
+      counters: data.counters,
+      entityDefs: data.entityDefs,
+      rules: data.rules,
+      levels: data.levels as Record<string, unknown>[],
+    },
+    sizes as SlotSizes,
+  );
+  const title =
+    data.title === undefined
+      ? undefined
+      : [...data.title].slice(0, SCHEMA_LIMITS.titleLengthMax).join("");
+
   const errors: GenieError[] = [];
   const order = new Map(library.tileOrder.map((id, index) => [id, index]));
   const recipeTileId = (libraryId: string): string => {
@@ -138,7 +185,8 @@ function expandUnchecked(
       errors.push({ code: "reserved_id", path: ["art", i, "id"] });
     }
     const sprite = library.sprites.get(slot.sprite);
-    if (sprite === undefined) {
+    // A blank sprite counts as unknown: the retry names it and the model picks one that shows.
+    if (sprite === undefined || isBlankSprite(library, slot.sprite)) {
       unknownId(["art", i, "sprite"], slot.sprite);
       return { id: slot.id, frames: [] };
     }
@@ -195,7 +243,7 @@ function expandUnchecked(
     engine: "arcade",
     engineVersion: 1,
     templateId: "composed",
-    ...(data.title === undefined ? {} : { title: data.title }),
+    ...(title === undefined ? {} : { title }),
     world: data.world,
     player: data.player,
     counters: data.counters,

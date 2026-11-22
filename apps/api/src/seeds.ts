@@ -14,6 +14,12 @@ import platformCoins from "../../../templates/patterns/platform-coins.json";
 import powerCandyChase from "../../../templates/patterns/power-candy-chase.json";
 import rivalRace from "../../../templates/patterns/rival-race.json";
 import shootBats from "../../../templates/patterns/shoot-bats.json";
+import candyMuncher from "../../../templates/shelf/candy-muncher.json";
+import cryptCrawler from "../../../templates/shelf/crypt-crawler.json";
+import ghostFlap from "../../../templates/shelf/ghost-flap.json";
+import graveyardDash from "../../../templates/shelf/graveyard-dash.json";
+import hauntedForest from "../../../templates/shelf/haunted-forest.json";
+import pumpkinPatch from "../../../templates/shelf/pumpkin-patch.json";
 
 // Spec: arcade-shelf, task 4.1 (design C7). The genie catalog is the Pattern_Catalog: the 11
 // pattern recipes, in `_index.json` order. The imports are static, so the bundle holds exactly
@@ -33,6 +39,16 @@ const PATTERN_FILES: readonly { readonly id: string; readonly file: unknown }[] 
   { id: "power-candy-chase", file: powerCandyChase },
 ];
 
+// The six Arcade Shelf games, which level 2 of the genie switches to (D-109). The files are never
+// changed: applyOps copies a catalog recipe before it edits it, so a retheme leaves the shelf alone.
+const SHELF_FILES: readonly { readonly id: string; readonly file: unknown }[] = [
+  { id: "haunted-forest", file: hauntedForest },
+  { id: "crypt-crawler", file: cryptCrawler },
+  { id: "pumpkin-patch", file: pumpkinPatch },
+  { id: "ghost-flap", file: ghostFlap },
+  { id: "graveyard-dash", file: graveyardDash },
+  { id: "candy-muncher", file: candyMuncher },
+];
 let cached: EditContext | undefined;
 
 export function seedPatternCatalog(): PatternCatalog {
@@ -56,6 +72,15 @@ export function seedEditContext(): EditContext {
       throw new Error(`bundled pattern ${pattern.id} has a different templateId`);
     }
     catalog.push({ id: pattern.id, recipe: result.value });
+  }
+  // Shelf games come after the patterns, so the pattern entries keep their index order.
+  for (const game of SHELF_FILES) {
+    const result = validateRecipe(game.file, base);
+    if (!result.ok) throw new Error(`bundled shelf game ${game.id} failed validation`);
+    if (result.value.templateId !== game.id) {
+      throw new Error(`bundled shelf game ${game.id} has a different templateId`);
+    }
+    catalog.push({ id: game.id, recipe: result.value });
   }
   cached = { ...base, catalog };
   return cached;

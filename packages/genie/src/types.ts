@@ -44,6 +44,9 @@ export interface GenieInput {
   readonly deadlineAt: number;
 }
 
+// What a headless run of a composed game says about it. The reason goes back to the model.
+export type PlayVerdict = { readonly ok: true } | { readonly ok: false; readonly reason: string };
+
 export interface GenieDeps {
   readonly llm: LlmAdapter;
   readonly now: () => number;
@@ -53,6 +56,12 @@ export interface GenieDeps {
   readonly limits?: GenieLimits;
   // Absent: TEMPLATES carries no Tags and no PATTERNS block is sent (arcade-shelf, C6).
   readonly patterns?: PatternCatalog;
+  // On: when the model gives no usable reply, a shelf game whose keywords match the wish is
+  // switched to, so the player gets a playable game and not a fizzle. Absent: off.
+  readonly shelfFallback?: boolean;
+  // Runs a composed game before the player gets it. A game that ends in a second, or cannot move,
+  // counts as a failed level 3 reply (code "unplayable"). Absent: no check, as in the tests.
+  readonly playCheck?: (recipe: ValidRecipe) => PlayVerdict;
 }
 
 // Codes of the schema package pass through unchanged. The rest are genie pipeline codes (design C4, C6).
@@ -65,6 +74,7 @@ export type GenieErrorCode =
   | "level_ops_mismatch"
   | "bad_compose"
   | "unknown_asset_id"
+  | "unplayable"
   | "llm_failed"
   | "llm_timeout";
 

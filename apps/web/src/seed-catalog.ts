@@ -117,3 +117,17 @@ export function loadPatternCatalog(
   }
   return catalog;
 }
+
+// The shelf games as genie templates (D-109): level 2 switches to one, then rethemes it. Every valid
+// shelf file counts, whether or not it has shipped, because the genie reads a copy and never lists
+// the game on the rack. A copy is made on every switch, so the files stay as they are.
+export function loadShelfTemplates(modules: Record<string, unknown> = shelfFiles): TemplateCatalog {
+  const catalog: { id: string; recipe: ValidRecipe }[] = [];
+  for (const path of Object.keys(modules).sort()) {
+    if (isIndexFile(path)) continue;
+    const result = validateRecipe(modules[path], VALIDATION_CONTEXT);
+    if (!result.ok) continue;
+    catalog.push({ id: result.value.templateId, recipe: result.value });
+  }
+  return catalog;
+}

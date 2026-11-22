@@ -11,6 +11,7 @@ import { seedEditContext, seedPatternCatalog } from "./seeds";
 const fromHere = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url));
 const REPO_ROOT = fromHere("../../../");
 const PATTERNS_DIR = join(REPO_ROOT, "templates/patterns");
+const SHELF_DIR = join(REPO_ROOT, "templates/shelf");
 const SEEDS_SOURCE = readFileSync(fromHere("./seeds.ts"), "utf8");
 
 interface IndexFile {
@@ -20,7 +21,8 @@ interface IndexFile {
 const INDEX: IndexFile = JSON.parse(readFileSync(join(PATTERNS_DIR, "_index.json"), "utf8"));
 const INDEX_IDS: readonly string[] = INDEX.patterns.map((entry) => entry.id);
 
-// The Wave 1 Shelf_Ids (design D-95). They are Shelf_Games, never patterns (R5.5).
+// The Wave 1 Shelf_Ids (design D-95). Since D-109 they are in the genie catalog after the patterns,
+// so level 2 can switch to them. They are still not patterns: the pattern catalog never lists them.
 const WAVE_1_SHELF_IDS: readonly string[] = [
   "haunted-forest",
   "crypt-crawler",
@@ -37,14 +39,15 @@ const LEGACY_SEED_IDS: readonly string[] = [
   "cat-pizza-race",
 ];
 
-describe("seedEditContext catalog (R8.1)", () => {
-  it("holds the pattern ids of _index.json, in index order", () => {
+describe("seedEditContext catalog (R8.1, D-109)", () => {
+  it("starts with the pattern ids of _index.json, in index order", () => {
     const ids = seedEditContext().catalog.map((entry) => entry.id);
-    expect(ids).toEqual(INDEX_IDS);
+    expect(ids.slice(0, INDEX_IDS.length)).toEqual(INDEX_IDS);
   });
-
-  it("holds 11 patterns", () => {
-    expect(seedEditContext().catalog).toHaveLength(11);
+  it("holds the 11 patterns and then the 6 shelf games", () => {
+    const ids = seedEditContext().catalog.map((entry) => entry.id);
+    expect(ids).toHaveLength(17);
+    expect(ids.slice(INDEX_IDS.length)).toEqual(WAVE_1_SHELF_IDS);
   });
 
   it("each catalog recipe carries its own id as templateId", () => {
@@ -65,32 +68,54 @@ describe("seedPatternCatalog (R8.1)", () => {
     expect(patterns.defaultId).toBe(INDEX.defaultId);
   });
 
-  it("matches the ids of the edit context catalog", () => {
+  it("matches the pattern ids at the start of the edit context catalog", () => {
     expect(seedPatternCatalog().entries.map((entry) => entry.id)).toEqual(
-      seedEditContext().catalog.map((entry) => entry.id),
+      seedEditContext()
+        .catalog.slice(0, INDEX_IDS.length)
+        .map((entry) => entry.id),
     );
   });
 });
 
-describe("no Shelf_Game and no legacy seed in the catalog (R5.5, R8.1, R8.4)", () => {
-  it.each(WAVE_1_SHELF_IDS)("the Shelf_Id %s is not a catalog id", (shelfId) => {
-    expect(seedEditContext().catalog.map((entry) => entry.id)).not.toContain(shelfId);
+describe("shelf games in the catalog, no legacy seed (D-109, R8.4)", () => {
+  it.each(WAVE_1_SHELF_IDS)("the Shelf_Id %s is a catalog id but not a pattern", (shelfId) => {
+    expect(seedEditContext().catalog.map((entry) => entry.id)).toContain(shelfId);
     expect(seedPatternCatalog().entries.map((entry) => entry.id)).not.toContain(shelfId);
   });
-
-  it.each(LEGACY_SEED_IDS)("the legacy seed id %s is not a catalog id", (legacyId) => {
-    expect(seedEditContext().catalog.map((entry) => entry.id)).not.toContain(legacyId);
-  });
-
-  it("seeds.ts imports no file from templates/ outside templates/patterns/", () => {
+  it.each(LEGACY_SEED_IDS.filter((id) => !WAVE_1_SHELF_IDS.includes(id)))(
+    "the legacy seed id %s is not a catalog id",
+    (legacyId) => {
+      expect(seedEditContext().catalog.map((entry) => entry.id)).not.toContain(legacyId);
+    },
+  );
+  it("seeds.ts imports files only from templates/patterns/ and templates/shelf/", () => {
     const imports = [...SEEDS_SOURCE.matchAll(/from\s+["']([^"']*templates\/[^"']*)["']/g)].map(
       (match) => match[1] as string,
     );
     expect(imports.length).toBeGreaterThan(0);
-    for (const path of imports) expect(path).toContain("templates/patterns/");
+    for (const path of imports) {
+      expect(path.includes("templates/patterns/") || path.includes("templates/shelf/")).toBe(true);
+    }
   });
 });
-
+describe("the shelf games are served unchanged (D-109)", () => {
+  it.each(WAVE_1_SHELF_IDS)("the catalog recipe of %s is its shelf file", (shelfId) => {
+    const file = JSON.parse(readFileSync(join(SHELF_DIR, `${shelfId}.json`), "utf8"));
+    const entry = seedEditContext().catalog.find((candidate) => candidate.id === shelfId);
+    expect(JSON.parse(JSON.stringify(entry?.recipe))).toEqual(file);
+  });
+  it("the static import list equals the files in templates/shelf/", () => {
+    const imported = [
+      ...SEEDS_SOURCE.matchAll(/from\s+["'][^"']*templates\/shelf\/([^"'/]+\.json)["']/g),
+    ]
+      .map((match) => match[1] as string)
+      .sort();
+    const onDisk = readdirSync(SHELF_DIR)
+      .filter((name) => name.endsWith(".json"))
+      .sort();
+    expect(imported).toEqual(onDisk);
+  });
+});
 describe("the static import list equals the files in templates/patterns/ (R8.1, R10.9)", () => {
   const importedFiles = (): string[] =>
     [...SEEDS_SOURCE.matchAll(/from\s+["'][^"']*templates\/patterns\/([^"'/]+\.json)["']/g)]

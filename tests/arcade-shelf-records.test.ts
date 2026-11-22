@@ -119,12 +119,14 @@ describe("genie rules (.kiro/steering/ai-edit-rules.md)", () => {
     expect(text).toContain("PATTERNS");
   });
 
-  it("has the level 2 wording 'closest pattern'", () => {
-    expect(text).toContain("closest pattern");
+  // D-109: level 2 switches to the shelf games, so the steering says "closest game".
+  it("has the level 2 wording 'closest game'", () => {
+    expect(text).toContain("closest game");
+    expect(text).toContain("swap_art");
   });
 
   it("uses pattern wording for the switch_template line and the fit rule", () => {
-    expect(text).toContain("start from a pattern recipe");
+    expect(text).toContain("start from a ready-made game");
     expect(text).toContain("When a pattern fits the wish");
     expect(text).not.toContain("start from a seed recipe");
     expect(text).not.toContain("When a seed fits the wish");

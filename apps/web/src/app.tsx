@@ -16,7 +16,7 @@ import { LinkSheet } from "./link-sheet";
 import { createLocalStorageShelf } from "./local-storage-shelf";
 import { type OpenLinkDeps, openLink } from "./open-link";
 import { PixelIcon } from "./pixel-icon";
-import { loadPatternCatalog, loadSeedCatalog, type Seed } from "./seed-catalog";
+import { loadPatternCatalog, loadSeedCatalog, loadShelfTemplates, type Seed } from "./seed-catalog";
 import { ShareModal } from "./share-modal";
 import { createSeedMatcher } from "./share-view";
 import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
@@ -60,8 +60,10 @@ const initialLink = openLink(windowLinkDeps());
 // this to true brings the Camera button and the modal back. Nothing else needs to change.
 const CAMERA_ENABLED = false;
 // Shared by the genie and the camera, so both apply edits under the same limits.
+// The catalog is the same list the genie route holds: the patterns, then the six shelf games the
+// genie switches to (D-109). The route chooses the game and the app applies the same ops to it.
 const editCtx: EditContext = {
-  catalog: loadPatternCatalog(),
+  catalog: [...loadPatternCatalog(), ...loadShelfTemplates()],
   limits: SCHEMA_LIMITS,
   sizeFns: cartridgeSizeFns,
 };
@@ -87,7 +89,7 @@ const wishRunner = createWishRunner({
       body,
       signal,
     }),
-  timeoutMs: 65_000,
+  timeoutMs: 90_000,
 });
 
 export function App() {

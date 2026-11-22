@@ -36,10 +36,11 @@ const GENIE_DEV_TUNING = {
   limits: { maxCalls: 1, callTimeoutMs: 35_000, minRetryMs: 1_000 },
   deadlineMs: 60_000,
 };
-// Gemini answers in about 5 s, so retries fit in the same deadline.
+// Gemini answers in 2 to 14 s (a composed game is the slow one), so a run can make 3 calls. The
+// per-call timeout must stay above GEMINI_BUDGET_MS, and the browser timeout in app.tsx above deadlineMs.
 const GENIE_DEV_TUNING_FAST = {
-  ...GENIE_DEV_TUNING,
-  limits: { ...GENIE_DEV_TUNING.limits, maxCalls: 3 },
+  limits: { maxCalls: 3, callTimeoutMs: 50_000, minRetryMs: 1_000 },
+  deadlineMs: 80_000,
 };
 // Headers the browser sets for the proxied request. Node sets or rewrites these itself.
 const SKIPPED_HEADERS = new Set(["host", "connection", "content-length", "transfer-encoding"]);
@@ -87,17 +88,18 @@ function restAi(accountId: string, apiToken: string): AiBinding {
 // 2.5 are not offered on our key (404).
 const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.5-flash-lite"];
 // Per run: keep retrying, alternating models, until this budget is used. It stays under the
-// adapter's per-call timeout (GENIE_DEV_TUNING.callTimeoutMs, 35 s).
-const GEMINI_BUDGET_MS = 30_000;
-// One attempt never takes more than this, so a hanging call cannot use up the whole budget.
-const GEMINI_ATTEMPT_MS = 12_000;
+// adapter's per-call timeout (GENIE_DEV_TUNING_FAST.limits.callTimeoutMs, 50 s).
+const GEMINI_BUDGET_MS = 45_000;
+// One attempt never takes more than this, so a hanging call cannot use up the whole budget. A
+// composed game takes up to 14 s to write, so 12 s aborted good replies (2026-11-22 measurement).
+const GEMINI_ATTEMPT_MS = 25_000;
 // Pause before each retry, so a short 503 burst has time to clear. The last value repeats.
 const GEMINI_BACKOFF_MS = [500, 1_000, 2_000];
 // Busy or slow answers worth retrying. Any other error (400, 401) is about the request or the key.
 const GEMINI_RETRYABLE = new Set([500, 502, 503, 504]);
 const FORMAT_REMINDER = `Reply with one JSON object and nothing else. Every op has a "type" field, always:
 {"level":1,"ops":[{"type":"set","path":["title"],"value":"Ghost Maze"},{"type":"add","path":["entityDefs"],"entry":{}},{"type":"remove","path":["entityDefs"],"id":"x"}],"say":"...","refusal":null}
-Level 2 or 3 may start with {"type":"switch_template","templateId":"<id from TEMPLATES>"}. After it, change the mechanics the wish needs with "set" ops, for example ["player","control"], ["world","gravity"], ["skin","palette"].
+Level 2 or 3 may start with {"type":"switch_template","templateId":"<id from TEMPLATES>"}: pick the game whose "about" line is nearest the wish. TEMPLATES lists only ready-made games; never name any other id. Then change its look with {"type":"swap_art","slot":"<a slot from swapSlots>","sprite":"<sprite id from the menu>"} (the sprite's size 8 or 16 must equal the slot's "px"; at most 4 per reply; hero and main enemies only) and "set" ops such as ["skin","palette"] and ["title"]. Keep the game's controls, levels, rules and goals.
 Level 3 may start with {"type":"compose","recipe":{...}}. The compose recipe is COMPACT and its keys are exactly: "title", "world", "player", "counters", "entityDefs", "rules", "winGoals", "loseGoals", "levels", "art", "sounds", "skin", "startingItems". Never send schemaVersion, engine, engineVersion, templateId, assets, artSlots, audioSlots, or any other key.
 IDS: every sprite and tile id must be copied EXACTLY from the library menu at the end of the TEMPLATES block, including its group prefix, for example "ghost.float" or "crypt.wall". Never invent or shorten an id. A tile marked "solid" in the menu goes in "solidTiles".
 "art" is [{"id":"hero_art","sprite":"<sprite id from the menu>"}]; entities and the player point at your own art id with "artSlot". "sounds" is [{"id":"pop","preset":"<one of the sound presets below>"}]. In "levels", every legend "tile" and every "solidTiles" entry is a tile id from the menu. Seed recipes in the RECIPE block use short tile ids such as "floor_tile"; in a compose recipe that short form is WRONG and always fails. Use the full menu id. Shape world, player, counters, entityDefs, rules, winGoals, loseGoals, and skin like the seed recipes.

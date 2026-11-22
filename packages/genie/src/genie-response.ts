@@ -54,9 +54,9 @@ export const GenieHttpResponse = z.union([
 // Op variants offered at each level (design C3). Level 3 swaps the full-recipe compose for the
 // compact one, so the full recipe is never sent to the model (requirement 4.3).
 const LEVEL_OP_TYPES: Readonly<Record<GenieLevel, readonly string[]>> = {
-  1: ["set", "add", "remove"],
-  2: ["set", "add", "remove", "switch_template"],
-  3: ["set", "add", "remove", "switch_template", "compose"],
+  1: ["set", "add", "remove", "swap_art"],
+  2: ["set", "add", "remove", "switch_template", "swap_art"],
+  3: ["set", "add", "remove", "switch_template", "swap_art", "compose"],
 };
 
 type Json = Record<string, unknown>;
@@ -77,6 +77,20 @@ export function replyJsonSchema(maxLevel: GenieLevel, library: AssetLibrary): Js
   return built;
 }
 
+// swap_art is a genie op, not a schema op: the pipeline turns it into `set` ops (retheme.ts).
+function swapArtJsonSchema(library: AssetLibrary): Json {
+  return {
+    type: "object",
+    additionalProperties: false,
+    required: ["type", "slot", "sprite"],
+    properties: {
+      type: { const: "swap_art" },
+      slot: { type: "string", minLength: 1, maxLength: SCHEMA_LIMITS.idLengthMax },
+      sprite: { type: "string", enum: [...library.sprites.keys()] },
+    },
+  };
+}
+
 function buildReplySchema(maxLevel: GenieLevel, library: AssetLibrary): JsonSchema {
   const envelope = z.toJSONSchema(GenieResponse) as Json;
   const properties = envelope.properties as Json;
@@ -87,6 +101,10 @@ function buildReplySchema(maxLevel: GenieLevel, library: AssetLibrary): JsonSche
   for (const type of allowed) {
     if (type === "compose") {
       variants.push(compactJsonSchema(library));
+      continue;
+    }
+    if (type === "swap_art") {
+      variants.push(swapArtJsonSchema(library));
       continue;
     }
     const variant = opVariants.find((candidate) => {

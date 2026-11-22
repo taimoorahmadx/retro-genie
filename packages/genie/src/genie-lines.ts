@@ -20,6 +20,8 @@ export const GENIE_DONE_LINE = "Wish granted! Take a look.";
 // Shown after the level 3 wish fell back to level 2.
 export const SEED_FALLBACK_LINE = "I built it from a ready-made game.";
 
+// Shown when the model gave no usable reply and a keyword in the wish picked a shelf game instead.
+export const SHELF_PICK_LINE = "The spirits stumbled. Here's the nearest ready-made game.";
 export const OFFLINE_LINE = "The genie is napping. Try a quick wish below!";
 export const FAILED_LINE = "The spirits lost the signal. Try again?";
 export const OPS_REJECTED_LINE = "My magic fizzled. Try wishing another way?";

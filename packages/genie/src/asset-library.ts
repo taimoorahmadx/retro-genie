@@ -70,6 +70,34 @@ export function createAssetLibrary(raw: unknown): AssetLibrary {
     })),
   };
 }
+// A sprite with no visible pixel (shade 0 is transparent) draws nothing. The library holds one on
+// purpose, the blank clock that shelf games use as an invisible timer. A hero or enemy made from it
+// would be invisible, so swap_art and compose never accept one.
+export function isBlankSprite(library: AssetLibrary, id: string): boolean {
+  const sprite = library.sprites.get(id);
+  if (sprite === undefined) return false;
+  return sprite.frames.every((frame) =>
+    frame.every((tile) => (library.tiles.get(tile) ?? []).every((row) => /^0*$/.test(row))),
+  );
+}
+
+// The sprite lines only, for levels 1 and 2. A swap_art op names a sprite, and nothing else in the
+// menu matters to it, so the level tiles stay out of the prompt there.
+export function spriteMenu(library: AssetLibrary): string {
+  return promptMenu(library, false);
+}
+
+// The menu the model reads: the full one, or sprites only, without the sprites that draw nothing.
+export function promptMenu(library: AssetLibrary, withTiles: boolean): string {
+  return libraryMenu(library)
+    .split("\n")
+    .filter((line) => withTiles || line.includes(" sprite "))
+    .filter(
+      (line) => !(line.includes(" sprite ") && isBlankSprite(library, line.split(" ")[0] ?? "")),
+    )
+    .join("\n");
+}
+
 // One line per sprite and per level tile, sprites first, each group sorted by id. Used only at
 // level 3. A line with no Tags ends in "tags=".
 export function libraryMenu(library: AssetLibrary): string {

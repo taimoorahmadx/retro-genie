@@ -75,9 +75,12 @@ describe("arcade shelf wiring: production files of apps/web/src", () => {
     expect(offenders).toEqual([]);
   });
 
-  it("app.tsx feeds the pattern catalog to the edit context only (R7.6)", () => {
-    expect(app).toMatch(/catalog\s*:\s*[\w.]*loadPatternCatalog\(\)/);
+  it("app.tsx feeds the pattern catalog and the shelf templates to the edit context only (R7.6, D-109)", () => {
+    expect(app).toMatch(
+      /catalog\s*:\s*\[\s*\.\.\.\s*loadPatternCatalog\(\)\s*,\s*\.\.\.\s*loadShelfTemplates\(\)\s*\]/,
+    );
     expect(app.match(/loadPatternCatalog/g)?.length).toBeGreaterThanOrEqual(1);
+    expect(app.match(/loadShelfTemplates/g)?.length).toBeGreaterThanOrEqual(1);
   });
 
   it("the rack gets only the shipped seeds and no pattern (R4.1, R7.6)", () => {
