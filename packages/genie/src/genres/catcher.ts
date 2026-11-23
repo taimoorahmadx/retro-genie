@@ -95,6 +95,7 @@ export const CATCHER: GenreDef = {
     },
     bad: { artSlots: ["rotten_art"], size: 8, roles: ["enemy"], fallback: "pumpkin.rotten" },
   },
+  tileRoles: { sky: "sky", grs: "ground", drt: "wall" },
   variants: START_X.length,
   controlsHint: CATCHER_HINT,
   build,

@@ -15,6 +15,7 @@ import {
   runWish,
 } from "@retrogenie/genie";
 import assetLibraryJson from "@retrogenie/genie/asset-library.json";
+import spriteIndexJson from "@retrogenie/genie/sprite-index.json";
 import { SYSTEM_PROMPT } from "@retrogenie/genie/system-prompt";
 import {
   type EditContext,
@@ -58,6 +59,10 @@ export interface RouteDeps {
   readonly director?: LlmAdapter;
   // Matches nouns to art by meaning. Used from phase 3, and only with a director.
   readonly embed?: Embedder;
+  // The sprite index (packages/genie/src/sprite-index.json) and the model that embed uses. The
+  // index is ignored unless its model is this one.
+  readonly spriteIndex?: unknown;
+  readonly embedModel?: string;
 }
 
 interface GenieRequestBody {
@@ -238,6 +243,8 @@ async function runGuards(request: Request, deps: RouteDeps, startedAt: number): 
             ...genieDeps,
             director: deps.director,
             ...(deps.embed === undefined ? {} : { embed: deps.embed }),
+            ...(deps.spriteIndex === undefined ? {} : { spriteIndex: deps.spriteIndex }),
+            ...(deps.embedModel === undefined ? {} : { embedModel: deps.embedModel }),
           },
         );
   return resultOutcome(result);
@@ -293,7 +300,12 @@ export function handleGenieRequest(
     playCheck: checkPlayable,
     ...(gemini === null
       ? {}
-      : { director: createGeminiLlm(gemini), embed: createGeminiEmbedder(gemini) }),
+      : {
+          director: createGeminiLlm(gemini),
+          embed: createGeminiEmbedder(gemini),
+          spriteIndex: spriteIndexJson,
+          embedModel: gemini.embedModel,
+        }),
     ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);

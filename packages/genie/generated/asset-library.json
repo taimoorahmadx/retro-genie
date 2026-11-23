@@ -1,7 +1,202 @@
 {
   "levelTiles": [
     {
+      "id": "candy.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "cake",
+        "candy",
+        "ground",
+        "sugar",
+        "sweet",
+        "wafer"
+      ]
+    },
+    {
+      "id": "candy.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "cake",
+        "candy",
+        "hazard",
+        "sugar",
+        "sweet",
+        "syrup"
+      ]
+    },
+    {
+      "id": "candy.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "cake",
+        "candy",
+        "cookie",
+        "platform",
+        "sugar",
+        "sweet"
+      ]
+    },
+    {
+      "id": "candy.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "cake",
+        "candy",
+        "pink",
+        "sky",
+        "sugar",
+        "sweet"
+      ]
+    },
+    {
+      "id": "candy.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "cake",
+        "candy",
+        "gingerbread",
+        "sugar",
+        "sweet",
+        "wall"
+      ]
+    },
+    {
+      "id": "castle.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "castle",
+        "crypt",
+        "dungeon",
+        "floor",
+        "ground",
+        "stone"
+      ]
+    },
+    {
+      "id": "castle.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "castle",
+        "crypt",
+        "dungeon",
+        "hazard",
+        "spikes",
+        "stone"
+      ]
+    },
+    {
+      "id": "castle.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "castle",
+        "crypt",
+        "dungeon",
+        "platform",
+        "stone"
+      ]
+    },
+    {
+      "id": "castle.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "castle",
+        "crypt",
+        "dark",
+        "dungeon",
+        "sky",
+        "stone"
+      ]
+    },
+    {
+      "id": "castle.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "brick",
+        "castle",
+        "crypt",
+        "dungeon",
+        "stone",
+        "wall"
+      ]
+    },
+    {
+      "id": "city.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "city",
+        "ground",
+        "modern",
+        "sidewalk",
+        "street",
+        "urban"
+      ]
+    },
+    {
+      "id": "city.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "city",
+        "hazard",
+        "modern",
+        "street",
+        "urban",
+        "wire"
+      ]
+    },
+    {
+      "id": "city.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "city",
+        "grate",
+        "modern",
+        "platform",
+        "street",
+        "urban"
+      ]
+    },
+    {
+      "id": "city.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "city",
+        "modern",
+        "sky",
+        "smog",
+        "street",
+        "urban"
+      ]
+    },
+    {
+      "id": "city.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "city",
+        "concrete",
+        "modern",
+        "street",
+        "urban",
+        "wall"
+      ]
+    },
+    {
       "id": "crypt.bones",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -10,6 +205,7 @@
     },
     {
       "id": "crypt.cobweb",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -18,6 +214,7 @@
     },
     {
       "id": "crypt.far_arch_bl",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -26,6 +223,7 @@
     },
     {
       "id": "crypt.far_arch_br",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -34,6 +232,7 @@
     },
     {
       "id": "crypt.far_arch_tl",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -42,6 +241,7 @@
     },
     {
       "id": "crypt.far_arch_tr",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -50,6 +250,7 @@
     },
     {
       "id": "crypt.far_wall",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -58,6 +259,7 @@
     },
     {
       "id": "crypt.floor",
+      "role": "sky",
       "solid": false,
       "tags": [
         "crypt",
@@ -67,6 +269,7 @@
     },
     {
       "id": "crypt.floor_b",
+      "role": "sky",
       "solid": false,
       "tags": [
         "crypt",
@@ -76,6 +279,7 @@
     },
     {
       "id": "crypt.floor_c",
+      "role": "sky",
       "solid": false,
       "tags": [
         "crypt",
@@ -85,6 +289,7 @@
     },
     {
       "id": "crypt.mid_pillar_base",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -93,6 +298,7 @@
     },
     {
       "id": "crypt.mid_pillar_shaft",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -101,6 +307,7 @@
     },
     {
       "id": "crypt.mid_pillar_top",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -109,6 +316,7 @@
     },
     {
       "id": "crypt.rubble",
+      "role": "deco",
       "solid": false,
       "tags": [
         "crypt",
@@ -118,6 +326,7 @@
     },
     {
       "id": "crypt.wall",
+      "role": "wall",
       "solid": true,
       "tags": [
         "crypt",
@@ -128,6 +337,7 @@
     },
     {
       "id": "crypt.wall_dark",
+      "role": "wall",
       "solid": true,
       "tags": [
         "crypt",
@@ -138,6 +348,7 @@
     },
     {
       "id": "crypt.wall_top",
+      "role": "wall",
       "solid": true,
       "tags": [
         "crypt",
@@ -148,6 +359,7 @@
     },
     {
       "id": "crypt.wall_torch",
+      "role": "wall",
       "solid": true,
       "tags": [
         "crypt",
@@ -157,7 +369,71 @@
       ]
     },
     {
+      "id": "desert.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "desert",
+        "dune",
+        "ground",
+        "pyramid",
+        "sand"
+      ]
+    },
+    {
+      "id": "desert.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "cactus",
+        "desert",
+        "dune",
+        "hazard",
+        "pyramid",
+        "sand"
+      ]
+    },
+    {
+      "id": "desert.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "desert",
+        "dune",
+        "platform",
+        "pyramid",
+        "sand",
+        "stone"
+      ]
+    },
+    {
+      "id": "desert.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "desert",
+        "dune",
+        "pyramid",
+        "sand",
+        "sky",
+        "sun"
+      ]
+    },
+    {
+      "id": "desert.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "desert",
+        "dune",
+        "pyramid",
+        "sand",
+        "wall"
+      ]
+    },
+    {
       "id": "forest.deco_mushroom",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest"
@@ -165,6 +441,7 @@
     },
     {
       "id": "forest.far_hill",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest"
@@ -172,6 +449,7 @@
     },
     {
       "id": "forest.far_pine_body",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest"
@@ -179,6 +457,7 @@
     },
     {
       "id": "forest.far_pine_top",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest"
@@ -186,6 +465,7 @@
     },
     {
       "id": "forest.fill_dirt",
+      "role": "wall",
       "solid": true,
       "tags": [
         "forest",
@@ -194,6 +474,7 @@
     },
     {
       "id": "forest.fill_dirt_b",
+      "role": "wall",
       "solid": true,
       "tags": [
         "forest",
@@ -202,6 +483,7 @@
     },
     {
       "id": "forest.mid_bough",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -210,6 +492,7 @@
     },
     {
       "id": "forest.mid_canopy_bl",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -218,6 +501,7 @@
     },
     {
       "id": "forest.mid_canopy_bottom",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -226,6 +510,7 @@
     },
     {
       "id": "forest.mid_canopy_br",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -234,6 +519,7 @@
     },
     {
       "id": "forest.mid_canopy_fill",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -242,6 +528,7 @@
     },
     {
       "id": "forest.mid_canopy_left",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -250,6 +537,7 @@
     },
     {
       "id": "forest.mid_canopy_right",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -258,6 +546,7 @@
     },
     {
       "id": "forest.mid_canopy_top",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -266,6 +555,7 @@
     },
     {
       "id": "forest.mid_root_l",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -274,6 +564,7 @@
     },
     {
       "id": "forest.mid_root_r",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -282,6 +573,7 @@
     },
     {
       "id": "forest.mid_trunk_l",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -290,6 +582,7 @@
     },
     {
       "id": "forest.mid_trunk_r",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -298,6 +591,7 @@
     },
     {
       "id": "forest.mid_vine",
+      "role": "deco",
       "solid": false,
       "tags": [
         "forest",
@@ -306,6 +600,7 @@
     },
     {
       "id": "forest.platform_log",
+      "role": "platform",
       "solid": true,
       "tags": [
         "forest",
@@ -314,6 +609,7 @@
     },
     {
       "id": "forest.sky",
+      "role": "sky",
       "solid": false,
       "tags": [
         "forest",
@@ -322,6 +618,7 @@
     },
     {
       "id": "forest.top_grass",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -332,6 +629,7 @@
     },
     {
       "id": "forest.top_grass_b",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -342,6 +640,7 @@
     },
     {
       "id": "graveyard.deco_bones",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard"
@@ -349,6 +648,7 @@
     },
     {
       "id": "graveyard.deco_pumpkin",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard"
@@ -356,6 +656,7 @@
     },
     {
       "id": "graveyard.far_hill",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard"
@@ -363,6 +664,7 @@
     },
     {
       "id": "graveyard.far_spire_body",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard"
@@ -370,6 +672,7 @@
     },
     {
       "id": "graveyard.far_spire_top",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard"
@@ -377,6 +680,7 @@
     },
     {
       "id": "graveyard.fill_dirt",
+      "role": "wall",
       "solid": true,
       "tags": [
         "graveyard",
@@ -385,6 +689,7 @@
     },
     {
       "id": "graveyard.fill_stones",
+      "role": "wall",
       "solid": true,
       "tags": [
         "graveyard",
@@ -394,6 +699,7 @@
     },
     {
       "id": "graveyard.mid_fence",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -402,6 +708,7 @@
     },
     {
       "id": "graveyard.mid_fence_post",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -410,6 +717,7 @@
     },
     {
       "id": "graveyard.mid_tomb_cross",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -419,6 +727,7 @@
     },
     {
       "id": "graveyard.mid_tomb_round",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -428,6 +737,7 @@
     },
     {
       "id": "graveyard.mid_tomb_slab",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -437,6 +747,7 @@
     },
     {
       "id": "graveyard.mid_tree_base",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -445,6 +756,7 @@
     },
     {
       "id": "graveyard.mid_tree_fork",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -453,6 +765,7 @@
     },
     {
       "id": "graveyard.mid_tree_trunk",
+      "role": "deco",
       "solid": false,
       "tags": [
         "graveyard",
@@ -461,6 +774,7 @@
     },
     {
       "id": "graveyard.sky",
+      "role": "sky",
       "solid": false,
       "tags": [
         "graveyard",
@@ -469,6 +783,7 @@
     },
     {
       "id": "graveyard.top_bare",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -478,6 +793,7 @@
     },
     {
       "id": "graveyard.top_grass",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -488,6 +804,7 @@
     },
     {
       "id": "graveyard.top_roots",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -496,7 +813,72 @@
       ]
     },
     {
+      "id": "lava.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "basalt",
+        "fire",
+        "ground",
+        "lava",
+        "magma",
+        "rock",
+        "volcano"
+      ]
+    },
+    {
+      "id": "lava.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "fire",
+        "hazard",
+        "lava",
+        "magma",
+        "volcano"
+      ]
+    },
+    {
+      "id": "lava.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "fire",
+        "lava",
+        "magma",
+        "platform",
+        "stone",
+        "volcano"
+      ]
+    },
+    {
+      "id": "lava.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "ash",
+        "fire",
+        "lava",
+        "magma",
+        "sky",
+        "volcano"
+      ]
+    },
+    {
+      "id": "lava.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "fire",
+        "lava",
+        "magma",
+        "volcano",
+        "wall"
+      ]
+    },
+    {
       "id": "night_sky.far_cloud_l",
+      "role": "deco",
       "solid": false,
       "tags": [
         "cloud",
@@ -506,6 +888,7 @@
     },
     {
       "id": "night_sky.far_cloud_m",
+      "role": "deco",
       "solid": false,
       "tags": [
         "cloud",
@@ -515,6 +898,7 @@
     },
     {
       "id": "night_sky.far_cloud_r",
+      "role": "deco",
       "solid": false,
       "tags": [
         "cloud",
@@ -524,6 +908,7 @@
     },
     {
       "id": "night_sky.far_hills",
+      "role": "deco",
       "solid": false,
       "tags": [
         "night",
@@ -532,6 +917,7 @@
     },
     {
       "id": "night_sky.far_moon_bl",
+      "role": "deco",
       "solid": false,
       "tags": [
         "moon",
@@ -541,6 +927,7 @@
     },
     {
       "id": "night_sky.far_moon_br",
+      "role": "deco",
       "solid": false,
       "tags": [
         "moon",
@@ -550,6 +937,7 @@
     },
     {
       "id": "night_sky.far_moon_tl",
+      "role": "deco",
       "solid": false,
       "tags": [
         "moon",
@@ -559,6 +947,7 @@
     },
     {
       "id": "night_sky.far_moon_tr",
+      "role": "deco",
       "solid": false,
       "tags": [
         "moon",
@@ -568,6 +957,7 @@
     },
     {
       "id": "night_sky.far_star_a",
+      "role": "deco",
       "solid": false,
       "tags": [
         "night",
@@ -576,6 +966,7 @@
     },
     {
       "id": "night_sky.far_star_b",
+      "role": "deco",
       "solid": false,
       "tags": [
         "night",
@@ -584,6 +975,7 @@
     },
     {
       "id": "night_sky.fill_ground",
+      "role": "wall",
       "solid": true,
       "tags": [
         "ground",
@@ -593,6 +985,7 @@
     },
     {
       "id": "night_sky.sky",
+      "role": "sky",
       "solid": false,
       "tags": [
         "night",
@@ -601,6 +994,7 @@
     },
     {
       "id": "night_sky.sky_dusk",
+      "role": "sky",
       "solid": false,
       "tags": [
         "night",
@@ -609,6 +1003,7 @@
     },
     {
       "id": "night_sky.sky_haze",
+      "role": "sky",
       "solid": false,
       "tags": [
         "night",
@@ -617,6 +1012,7 @@
     },
     {
       "id": "night_sky.top_ground",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -627,6 +1023,7 @@
     },
     {
       "id": "night_sky.top_ground_b",
+      "role": "ground",
       "solid": true,
       "tags": [
         "floor",
@@ -637,6 +1034,7 @@
     },
     {
       "id": "night_sky.tower_body",
+      "role": "wall",
       "solid": true,
       "tags": [
         "night",
@@ -647,6 +1045,7 @@
     },
     {
       "id": "night_sky.tower_down",
+      "role": "wall",
       "solid": true,
       "tags": [
         "night",
@@ -657,6 +1056,7 @@
     },
     {
       "id": "night_sky.tower_up",
+      "role": "wall",
       "solid": true,
       "tags": [
         "night",
@@ -667,12 +1067,273 @@
     },
     {
       "id": "night_sky.tower_window",
+      "role": "wall",
       "solid": true,
       "tags": [
         "night",
         "sky",
         "stone",
         "wall"
+      ]
+    },
+    {
+      "id": "ocean.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "beach",
+        "ground",
+        "ocean",
+        "sand",
+        "sea",
+        "water"
+      ]
+    },
+    {
+      "id": "ocean.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "abyss",
+        "beach",
+        "hazard",
+        "ocean",
+        "sea",
+        "water"
+      ]
+    },
+    {
+      "id": "ocean.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "beach",
+        "ocean",
+        "platform",
+        "sea",
+        "water",
+        "wood"
+      ]
+    },
+    {
+      "id": "ocean.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "beach",
+        "blue",
+        "ocean",
+        "sea",
+        "sky",
+        "water"
+      ]
+    },
+    {
+      "id": "ocean.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "beach",
+        "coral",
+        "ocean",
+        "sea",
+        "wall",
+        "water"
+      ]
+    },
+    {
+      "id": "snow.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "drift",
+        "frozen",
+        "ground",
+        "ice",
+        "snow",
+        "winter"
+      ]
+    },
+    {
+      "id": "snow.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "frozen",
+        "hazard",
+        "ice",
+        "snow",
+        "spikes",
+        "water",
+        "winter"
+      ]
+    },
+    {
+      "id": "snow.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "frozen",
+        "ice",
+        "platform",
+        "snow",
+        "winter"
+      ]
+    },
+    {
+      "id": "snow.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "blizzard",
+        "frozen",
+        "ice",
+        "sky",
+        "snow",
+        "winter"
+      ]
+    },
+    {
+      "id": "snow.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "frozen",
+        "glacier",
+        "ice",
+        "snow",
+        "wall",
+        "winter"
+      ]
+    },
+    {
+      "id": "space.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "cosmos",
+        "ground",
+        "hull",
+        "metal",
+        "space",
+        "stars",
+        "tech"
+      ]
+    },
+    {
+      "id": "space.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "cosmos",
+        "hazard",
+        "laser",
+        "space",
+        "stars",
+        "tech",
+        "void"
+      ]
+    },
+    {
+      "id": "space.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "cosmos",
+        "girder",
+        "platform",
+        "space",
+        "stars",
+        "tech"
+      ]
+    },
+    {
+      "id": "space.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "cosmos",
+        "sky",
+        "space",
+        "stars",
+        "tech"
+      ]
+    },
+    {
+      "id": "space.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "bulkhead",
+        "cosmos",
+        "space",
+        "stars",
+        "tech",
+        "wall"
+      ]
+    },
+    {
+      "id": "swamp.ground",
+      "role": "ground",
+      "solid": true,
+      "tags": [
+        "ground",
+        "marsh",
+        "mud",
+        "swamp",
+        "water"
+      ]
+    },
+    {
+      "id": "swamp.hazard",
+      "role": "hazard",
+      "solid": false,
+      "tags": [
+        "hazard",
+        "marsh",
+        "mud",
+        "slime",
+        "swamp",
+        "water"
+      ]
+    },
+    {
+      "id": "swamp.platform",
+      "role": "platform",
+      "solid": true,
+      "tags": [
+        "marsh",
+        "mud",
+        "platform",
+        "swamp",
+        "water",
+        "wood"
+      ]
+    },
+    {
+      "id": "swamp.sky",
+      "role": "sky",
+      "solid": false,
+      "tags": [
+        "fog",
+        "marsh",
+        "mud",
+        "sky",
+        "swamp",
+        "water"
+      ]
+    },
+    {
+      "id": "swamp.wall",
+      "role": "wall",
+      "solid": true,
+      "tags": [
+        "marsh",
+        "mud",
+        "root",
+        "swamp",
+        "wall",
+        "water"
       ]
     }
   ],
@@ -692,6 +1353,10 @@
           "bat.flap.f1t3"
         ]
       ],
+      "label": "bat",
+      "roles": [
+        "enemy"
+      ],
       "size": 16,
       "tags": [
         "bat",
@@ -710,6 +1375,11 @@
           "candle.flame.f1t0"
         ]
       ],
+      "label": "candle",
+      "roles": [
+        "pickup",
+        "projectile"
+      ],
       "size": 8,
       "tags": [
         "candle",
@@ -724,6 +1394,10 @@
         [
           "candy.pellet.f0t0"
         ]
+      ],
+      "label": "candy",
+      "roles": [
+        "pickup"
       ],
       "size": 8,
       "tags": [
@@ -743,6 +1417,10 @@
           "candy.power.f1t0"
         ]
       ],
+      "label": "power candy",
+      "roles": [
+        "pickup"
+      ],
       "size": 8,
       "tags": [
         "candy",
@@ -759,6 +1437,10 @@
         [
           "cat.hero.f1t0"
         ]
+      ],
+      "label": "cat",
+      "roles": [
+        "hero"
       ],
       "size": 8,
       "tags": [
@@ -778,6 +1460,10 @@
           "cat.rival.f1t0"
         ]
       ],
+      "label": "rival cat",
+      "roles": [
+        "enemy"
+      ],
       "size": 8,
       "tags": [
         "cat",
@@ -792,6 +1478,10 @@
         [
           "clock.blank.f0t0"
         ]
+      ],
+      "label": "clock",
+      "roles": [
+        "prop"
       ],
       "size": 8,
       "tags": [
@@ -813,6 +1503,10 @@
           "coin.spin.f3t0"
         ]
       ],
+      "label": "coin",
+      "roles": [
+        "pickup"
+      ],
       "size": 8,
       "tags": [
         "coin",
@@ -827,6 +1521,10 @@
           "door.exit.f0t0"
         ]
       ],
+      "label": "exit door",
+      "roles": [
+        "prop"
+      ],
       "size": 8,
       "tags": [
         "door",
@@ -839,6 +1537,10 @@
           "door.locked.f0t0"
         ]
       ],
+      "label": "locked door",
+      "roles": [
+        "prop"
+      ],
       "size": 8,
       "tags": [
         "crypt",
@@ -847,11 +1549,921 @@
         "wall"
       ]
     },
+    "enemy.alien": {
+      "frames": [
+        [
+          "enemy.alien.f0t0",
+          "enemy.alien.f0t1",
+          "enemy.alien.f0t2",
+          "enemy.alien.f0t3"
+        ],
+        [
+          "enemy.alien.f1t0",
+          "enemy.alien.f1t1",
+          "enemy.alien.f1t2",
+          "enemy.alien.f1t3"
+        ]
+      ],
+      "label": "alien",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "alien",
+        "invader",
+        "ship",
+        "space"
+      ]
+    },
+    "enemy.alien_8": {
+      "frames": [
+        [
+          "enemy.alien_8.f0t0"
+        ],
+        [
+          "enemy.alien_8.f1t0"
+        ]
+      ],
+      "label": "alien",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "alien",
+        "invader",
+        "ship",
+        "space"
+      ]
+    },
+    "enemy.bat": {
+      "frames": [
+        [
+          "enemy.bat.f0t0",
+          "enemy.bat.f0t1",
+          "enemy.bat.f0t2",
+          "enemy.bat.f0t3"
+        ],
+        [
+          "enemy.bat.f1t0",
+          "enemy.bat.f1t1",
+          "enemy.bat.f1t2",
+          "enemy.bat.f1t3"
+        ]
+      ],
+      "label": "bat",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "bat",
+        "cave",
+        "flying",
+        "spooky",
+        "vampire"
+      ]
+    },
+    "enemy.bat_8": {
+      "frames": [
+        [
+          "enemy.bat_8.f0t0"
+        ],
+        [
+          "enemy.bat_8.f1t0"
+        ]
+      ],
+      "label": "bat",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "bat",
+        "cave",
+        "flying",
+        "spooky",
+        "vampire"
+      ]
+    },
+    "enemy.dragon": {
+      "frames": [
+        [
+          "enemy.dragon.f0t0",
+          "enemy.dragon.f0t1",
+          "enemy.dragon.f0t2",
+          "enemy.dragon.f0t3"
+        ],
+        [
+          "enemy.dragon.f1t0",
+          "enemy.dragon.f1t1",
+          "enemy.dragon.f1t2",
+          "enemy.dragon.f1t3"
+        ]
+      ],
+      "label": "dragon",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "boss",
+        "dragon",
+        "drake",
+        "fire",
+        "flying"
+      ]
+    },
+    "enemy.dragon_8": {
+      "frames": [
+        [
+          "enemy.dragon_8.f0t0"
+        ],
+        [
+          "enemy.dragon_8.f1t0"
+        ]
+      ],
+      "label": "dragon",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "boss",
+        "dragon",
+        "drake",
+        "fire",
+        "flying"
+      ]
+    },
+    "enemy.eyeball": {
+      "frames": [
+        [
+          "enemy.eyeball.f0t0",
+          "enemy.eyeball.f0t1",
+          "enemy.eyeball.f0t2",
+          "enemy.eyeball.f0t3"
+        ],
+        [
+          "enemy.eyeball.f1t0",
+          "enemy.eyeball.f1t1",
+          "enemy.eyeball.f1t2",
+          "enemy.eyeball.f1t3"
+        ]
+      ],
+      "label": "eyeball",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "beholder",
+        "eye",
+        "eyeball",
+        "monster",
+        "stare"
+      ]
+    },
+    "enemy.eyeball_8": {
+      "frames": [
+        [
+          "enemy.eyeball_8.f0t0"
+        ],
+        [
+          "enemy.eyeball_8.f1t0"
+        ]
+      ],
+      "label": "eyeball",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "beholder",
+        "eye",
+        "eyeball",
+        "monster",
+        "stare"
+      ]
+    },
+    "enemy.fire_demon": {
+      "frames": [
+        [
+          "enemy.fire_demon.f0t0",
+          "enemy.fire_demon.f0t1",
+          "enemy.fire_demon.f0t2",
+          "enemy.fire_demon.f0t3"
+        ],
+        [
+          "enemy.fire_demon.f1t0",
+          "enemy.fire_demon.f1t1",
+          "enemy.fire_demon.f1t2",
+          "enemy.fire_demon.f1t3"
+        ]
+      ],
+      "label": "demon",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "demon",
+        "devil",
+        "fire",
+        "hell",
+        "lava"
+      ]
+    },
+    "enemy.fire_demon_8": {
+      "frames": [
+        [
+          "enemy.fire_demon_8.f0t0"
+        ],
+        [
+          "enemy.fire_demon_8.f1t0"
+        ]
+      ],
+      "label": "demon",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "demon",
+        "devil",
+        "fire",
+        "hell",
+        "lava"
+      ]
+    },
+    "enemy.ghost": {
+      "frames": [
+        [
+          "enemy.ghost.f0t0",
+          "enemy.ghost.f0t1",
+          "enemy.ghost.f0t2",
+          "enemy.ghost.f0t3"
+        ],
+        [
+          "enemy.ghost.f1t0",
+          "enemy.ghost.f1t1",
+          "enemy.ghost.f1t2",
+          "enemy.ghost.f1t3"
+        ]
+      ],
+      "label": "ghost",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "ghost",
+        "haunted",
+        "phantom",
+        "specter",
+        "spooky"
+      ]
+    },
+    "enemy.ghost_8": {
+      "frames": [
+        [
+          "enemy.ghost_8.f0t0"
+        ],
+        [
+          "enemy.ghost_8.f1t0"
+        ]
+      ],
+      "label": "ghost",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "ghost",
+        "haunted",
+        "phantom",
+        "specter",
+        "spooky"
+      ]
+    },
+    "enemy.goblin": {
+      "frames": [
+        [
+          "enemy.goblin.f0t0",
+          "enemy.goblin.f0t1",
+          "enemy.goblin.f0t2",
+          "enemy.goblin.f0t3"
+        ],
+        [
+          "enemy.goblin.f1t0",
+          "enemy.goblin.f1t1",
+          "enemy.goblin.f1t2",
+          "enemy.goblin.f1t3"
+        ]
+      ],
+      "label": "goblin",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "cave",
+        "dungeon",
+        "goblin",
+        "monster",
+        "orc"
+      ]
+    },
+    "enemy.goblin_8": {
+      "frames": [
+        [
+          "enemy.goblin_8.f0t0"
+        ],
+        [
+          "enemy.goblin_8.f1t0"
+        ]
+      ],
+      "label": "goblin",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "cave",
+        "dungeon",
+        "goblin",
+        "monster",
+        "orc"
+      ]
+    },
+    "enemy.guard": {
+      "frames": [
+        [
+          "enemy.guard.f0t0",
+          "enemy.guard.f0t1",
+          "enemy.guard.f0t2",
+          "enemy.guard.f0t3"
+        ],
+        [
+          "enemy.guard.f1t0",
+          "enemy.guard.f1t1",
+          "enemy.guard.f1t2",
+          "enemy.guard.f1t3"
+        ]
+      ],
+      "label": "guard",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "castle",
+        "guard",
+        "sentry",
+        "soldier"
+      ]
+    },
+    "enemy.guard_8": {
+      "frames": [
+        [
+          "enemy.guard_8.f0t0"
+        ],
+        [
+          "enemy.guard_8.f1t0"
+        ]
+      ],
+      "label": "guard",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "armor",
+        "castle",
+        "guard",
+        "sentry",
+        "soldier"
+      ]
+    },
+    "enemy.mouse": {
+      "frames": [
+        [
+          "enemy.mouse.f0t0",
+          "enemy.mouse.f0t1",
+          "enemy.mouse.f0t2",
+          "enemy.mouse.f0t3"
+        ],
+        [
+          "enemy.mouse.f1t0",
+          "enemy.mouse.f1t1",
+          "enemy.mouse.f1t2",
+          "enemy.mouse.f1t3"
+        ]
+      ],
+      "label": "mouse",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "mouse",
+        "rat",
+        "rival",
+        "rodent",
+        "small"
+      ]
+    },
+    "enemy.mouse_8": {
+      "frames": [
+        [
+          "enemy.mouse_8.f0t0"
+        ],
+        [
+          "enemy.mouse_8.f1t0"
+        ]
+      ],
+      "label": "mouse",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "mouse",
+        "rat",
+        "rival",
+        "rodent",
+        "small"
+      ]
+    },
+    "enemy.mummy": {
+      "frames": [
+        [
+          "enemy.mummy.f0t0",
+          "enemy.mummy.f0t1",
+          "enemy.mummy.f0t2",
+          "enemy.mummy.f0t3"
+        ],
+        [
+          "enemy.mummy.f1t0",
+          "enemy.mummy.f1t1",
+          "enemy.mummy.f1t2",
+          "enemy.mummy.f1t3"
+        ]
+      ],
+      "label": "mummy",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "ancient",
+        "desert",
+        "mummy",
+        "pyramid",
+        "undead"
+      ]
+    },
+    "enemy.mummy_8": {
+      "frames": [
+        [
+          "enemy.mummy_8.f0t0"
+        ],
+        [
+          "enemy.mummy_8.f1t0"
+        ]
+      ],
+      "label": "mummy",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "ancient",
+        "desert",
+        "mummy",
+        "pyramid",
+        "undead"
+      ]
+    },
+    "enemy.scarab": {
+      "frames": [
+        [
+          "enemy.scarab.f0t0",
+          "enemy.scarab.f0t1",
+          "enemy.scarab.f0t2",
+          "enemy.scarab.f0t3"
+        ],
+        [
+          "enemy.scarab.f1t0",
+          "enemy.scarab.f1t1",
+          "enemy.scarab.f1t2",
+          "enemy.scarab.f1t3"
+        ]
+      ],
+      "label": "scarab",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "beetle",
+        "bug",
+        "desert",
+        "egypt",
+        "scarab"
+      ]
+    },
+    "enemy.scarab_8": {
+      "frames": [
+        [
+          "enemy.scarab_8.f0t0"
+        ],
+        [
+          "enemy.scarab_8.f1t0"
+        ]
+      ],
+      "label": "scarab",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "beetle",
+        "bug",
+        "desert",
+        "egypt",
+        "scarab"
+      ]
+    },
+    "enemy.shark": {
+      "frames": [
+        [
+          "enemy.shark.f0t0",
+          "enemy.shark.f0t1",
+          "enemy.shark.f0t2",
+          "enemy.shark.f0t3"
+        ],
+        [
+          "enemy.shark.f1t0",
+          "enemy.shark.f1t1",
+          "enemy.shark.f1t2",
+          "enemy.shark.f1t3"
+        ]
+      ],
+      "label": "shark",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "fish",
+        "ocean",
+        "predator",
+        "sea",
+        "shark",
+        "water"
+      ]
+    },
+    "enemy.shark_8": {
+      "frames": [
+        [
+          "enemy.shark_8.f0t0"
+        ],
+        [
+          "enemy.shark_8.f1t0"
+        ]
+      ],
+      "label": "shark",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "fish",
+        "ocean",
+        "predator",
+        "sea",
+        "shark",
+        "water"
+      ]
+    },
+    "enemy.skeleton": {
+      "frames": [
+        [
+          "enemy.skeleton.f0t0",
+          "enemy.skeleton.f0t1",
+          "enemy.skeleton.f0t2",
+          "enemy.skeleton.f0t3"
+        ],
+        [
+          "enemy.skeleton.f1t0",
+          "enemy.skeleton.f1t1",
+          "enemy.skeleton.f1t2",
+          "enemy.skeleton.f1t3"
+        ]
+      ],
+      "label": "skeleton",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "bones",
+        "crypt",
+        "skeleton",
+        "skull",
+        "undead"
+      ]
+    },
+    "enemy.skeleton_8": {
+      "frames": [
+        [
+          "enemy.skeleton_8.f0t0"
+        ],
+        [
+          "enemy.skeleton_8.f1t0"
+        ]
+      ],
+      "label": "skeleton",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "bones",
+        "crypt",
+        "skeleton",
+        "skull",
+        "undead"
+      ]
+    },
+    "enemy.slime": {
+      "frames": [
+        [
+          "enemy.slime.f0t0",
+          "enemy.slime.f0t1",
+          "enemy.slime.f0t2",
+          "enemy.slime.f0t3"
+        ],
+        [
+          "enemy.slime.f1t0",
+          "enemy.slime.f1t1",
+          "enemy.slime.f1t2",
+          "enemy.slime.f1t3"
+        ]
+      ],
+      "label": "slime",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "blob",
+        "dungeon",
+        "green",
+        "jelly",
+        "ooze",
+        "slime"
+      ]
+    },
+    "enemy.slime_8": {
+      "frames": [
+        [
+          "enemy.slime_8.f0t0"
+        ],
+        [
+          "enemy.slime_8.f1t0"
+        ]
+      ],
+      "label": "slime",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "blob",
+        "dungeon",
+        "green",
+        "jelly",
+        "ooze",
+        "slime"
+      ]
+    },
+    "enemy.snowman_evil": {
+      "frames": [
+        [
+          "enemy.snowman_evil.f0t0",
+          "enemy.snowman_evil.f0t1",
+          "enemy.snowman_evil.f0t2",
+          "enemy.snowman_evil.f0t3"
+        ],
+        [
+          "enemy.snowman_evil.f1t0",
+          "enemy.snowman_evil.f1t1",
+          "enemy.snowman_evil.f1t2",
+          "enemy.snowman_evil.f1t3"
+        ]
+      ],
+      "label": "snowman",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "frost",
+        "ice",
+        "snow",
+        "snowman",
+        "winter"
+      ]
+    },
+    "enemy.snowman_evil_8": {
+      "frames": [
+        [
+          "enemy.snowman_evil_8.f0t0"
+        ],
+        [
+          "enemy.snowman_evil_8.f1t0"
+        ]
+      ],
+      "label": "snowman",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "frost",
+        "ice",
+        "snow",
+        "snowman",
+        "winter"
+      ]
+    },
+    "enemy.spider": {
+      "frames": [
+        [
+          "enemy.spider.f0t0",
+          "enemy.spider.f0t1",
+          "enemy.spider.f0t2",
+          "enemy.spider.f0t3"
+        ],
+        [
+          "enemy.spider.f1t0",
+          "enemy.spider.f1t1",
+          "enemy.spider.f1t2",
+          "enemy.spider.f1t3"
+        ]
+      ],
+      "label": "spider",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "arachnid",
+        "bug",
+        "cave",
+        "spider",
+        "web"
+      ]
+    },
+    "enemy.spider_8": {
+      "frames": [
+        [
+          "enemy.spider_8.f0t0"
+        ],
+        [
+          "enemy.spider_8.f1t0"
+        ]
+      ],
+      "label": "spider",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "arachnid",
+        "bug",
+        "cave",
+        "spider",
+        "web"
+      ]
+    },
+    "enemy.wasp": {
+      "frames": [
+        [
+          "enemy.wasp.f0t0",
+          "enemy.wasp.f0t1",
+          "enemy.wasp.f0t2",
+          "enemy.wasp.f0t3"
+        ],
+        [
+          "enemy.wasp.f1t0",
+          "enemy.wasp.f1t1",
+          "enemy.wasp.f1t2",
+          "enemy.wasp.f1t3"
+        ]
+      ],
+      "label": "wasp",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "bee",
+        "bug",
+        "fly",
+        "hornet",
+        "insect",
+        "sting",
+        "wasp"
+      ]
+    },
+    "enemy.wasp_8": {
+      "frames": [
+        [
+          "enemy.wasp_8.f0t0"
+        ],
+        [
+          "enemy.wasp_8.f1t0"
+        ]
+      ],
+      "label": "wasp",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "bee",
+        "bug",
+        "fly",
+        "hornet",
+        "insect",
+        "sting",
+        "wasp"
+      ]
+    },
+    "enemy.wolf": {
+      "frames": [
+        [
+          "enemy.wolf.f0t0",
+          "enemy.wolf.f0t1",
+          "enemy.wolf.f0t2",
+          "enemy.wolf.f0t3"
+        ],
+        [
+          "enemy.wolf.f1t0",
+          "enemy.wolf.f1t1",
+          "enemy.wolf.f1t2",
+          "enemy.wolf.f1t3"
+        ]
+      ],
+      "label": "wolf",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "forest",
+        "hound",
+        "wild",
+        "wolf"
+      ]
+    },
+    "enemy.wolf_8": {
+      "frames": [
+        [
+          "enemy.wolf_8.f0t0"
+        ],
+        [
+          "enemy.wolf_8.f1t0"
+        ]
+      ],
+      "label": "wolf",
+      "roles": [
+        "enemy"
+      ],
+      "size": 8,
+      "tags": [
+        "beast",
+        "forest",
+        "hound",
+        "wild",
+        "wolf"
+      ]
+    },
     "feather.double": {
       "frames": [
         [
           "feather.double.f0t0"
         ]
+      ],
+      "label": "feather",
+      "roles": [
+        "pickup"
       ],
       "size": 8,
       "tags": [
@@ -877,6 +2489,10 @@
           "ghost.chaser.f1t3"
         ]
       ],
+      "label": "chaser ghost",
+      "roles": [
+        "enemy"
+      ],
       "size": 16,
       "tags": [
         "chase",
@@ -901,6 +2517,10 @@
           "ghost.float.f1t3"
         ]
       ],
+      "label": "ghost",
+      "roles": [
+        "enemy"
+      ],
       "size": 16,
       "tags": [
         "enemy",
@@ -918,12 +2538,266 @@
           "ghost.scared.f1t0"
         ]
       ],
+      "label": "scared ghost",
+      "roles": [
+        "enemy"
+      ],
       "size": 8,
       "tags": [
         "candy",
         "eat",
         "ghost",
         "power"
+      ]
+    },
+    "hero.archer": {
+      "frames": [
+        [
+          "hero.archer.f0t0",
+          "hero.archer.f0t1",
+          "hero.archer.f0t2",
+          "hero.archer.f0t3"
+        ],
+        [
+          "hero.archer.f1t0",
+          "hero.archer.f1t1",
+          "hero.archer.f1t2",
+          "hero.archer.f1t3"
+        ]
+      ],
+      "label": "archer",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "archer",
+        "arrow",
+        "bow",
+        "hunter",
+        "ranger"
+      ]
+    },
+    "hero.archer_8": {
+      "frames": [
+        [
+          "hero.archer_8.f0t0"
+        ],
+        [
+          "hero.archer_8.f1t0"
+        ]
+      ],
+      "label": "archer",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "archer",
+        "arrow",
+        "bow",
+        "hunter",
+        "ranger"
+      ]
+    },
+    "hero.astronaut": {
+      "frames": [
+        [
+          "hero.astronaut.f0t0",
+          "hero.astronaut.f0t1",
+          "hero.astronaut.f0t2",
+          "hero.astronaut.f0t3"
+        ],
+        [
+          "hero.astronaut.f1t0",
+          "hero.astronaut.f1t1",
+          "hero.astronaut.f1t2",
+          "hero.astronaut.f1t3"
+        ]
+      ],
+      "label": "astronaut",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "astronaut",
+        "cosmonaut",
+        "space",
+        "spaceman",
+        "suit"
+      ]
+    },
+    "hero.astronaut_8": {
+      "frames": [
+        [
+          "hero.astronaut_8.f0t0"
+        ],
+        [
+          "hero.astronaut_8.f1t0"
+        ]
+      ],
+      "label": "astronaut",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "astronaut",
+        "cosmonaut",
+        "space",
+        "spaceman",
+        "suit"
+      ]
+    },
+    "hero.bunny": {
+      "frames": [
+        [
+          "hero.bunny.f0t0",
+          "hero.bunny.f0t1",
+          "hero.bunny.f0t2",
+          "hero.bunny.f0t3"
+        ],
+        [
+          "hero.bunny.f1t0",
+          "hero.bunny.f1t1",
+          "hero.bunny.f1t2",
+          "hero.bunny.f1t3"
+        ]
+      ],
+      "label": "bunny",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "bunny",
+        "carrot",
+        "cute",
+        "fast",
+        "hare",
+        "rabbit"
+      ]
+    },
+    "hero.bunny_8": {
+      "frames": [
+        [
+          "hero.bunny_8.f0t0"
+        ],
+        [
+          "hero.bunny_8.f1t0"
+        ]
+      ],
+      "label": "bunny",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "bunny",
+        "carrot",
+        "cute",
+        "fast",
+        "hare",
+        "rabbit"
+      ]
+    },
+    "hero.cat": {
+      "frames": [
+        [
+          "hero.cat.f0t0",
+          "hero.cat.f0t1",
+          "hero.cat.f0t2",
+          "hero.cat.f0t3"
+        ],
+        [
+          "hero.cat.f1t0",
+          "hero.cat.f1t1",
+          "hero.cat.f1t2",
+          "hero.cat.f1t3"
+        ]
+      ],
+      "label": "cat",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "cat",
+        "cute",
+        "feline",
+        "kitty",
+        "pet"
+      ]
+    },
+    "hero.cat_8": {
+      "frames": [
+        [
+          "hero.cat_8.f0t0"
+        ],
+        [
+          "hero.cat_8.f1t0"
+        ]
+      ],
+      "label": "cat",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "cat",
+        "cute",
+        "feline",
+        "kitty",
+        "pet"
+      ]
+    },
+    "hero.cleric": {
+      "frames": [
+        [
+          "hero.cleric.f0t0",
+          "hero.cleric.f0t1",
+          "hero.cleric.f0t2",
+          "hero.cleric.f0t3"
+        ],
+        [
+          "hero.cleric.f1t0",
+          "hero.cleric.f1t1",
+          "hero.cleric.f1t2",
+          "hero.cleric.f1t3"
+        ]
+      ],
+      "label": "cleric",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "cleric",
+        "healer",
+        "holy",
+        "priest"
+      ]
+    },
+    "hero.cleric_8": {
+      "frames": [
+        [
+          "hero.cleric_8.f0t0"
+        ],
+        [
+          "hero.cleric_8.f1t0"
+        ]
+      ],
+      "label": "cleric",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "cleric",
+        "healer",
+        "holy",
+        "priest"
       ]
     },
     "hero.crypt_explorer": {
@@ -940,6 +2814,10 @@
           "hero.crypt_explorer.f1t2",
           "hero.crypt_explorer.f1t3"
         ]
+      ],
+      "label": "crypt explorer",
+      "roles": [
+        "hero"
       ],
       "size": 16,
       "tags": [
@@ -965,6 +2843,10 @@
           "hero.dash_runner.f1t3"
         ]
       ],
+      "label": "runner",
+      "roles": [
+        "hero"
+      ],
       "size": 16,
       "tags": [
         "graveyard",
@@ -972,6 +2854,56 @@
         "jump",
         "run",
         "runner"
+      ]
+    },
+    "hero.explorer": {
+      "frames": [
+        [
+          "hero.explorer.f0t0",
+          "hero.explorer.f0t1",
+          "hero.explorer.f0t2",
+          "hero.explorer.f0t3"
+        ],
+        [
+          "hero.explorer.f1t0",
+          "hero.explorer.f1t1",
+          "hero.explorer.f1t2",
+          "hero.explorer.f1t3"
+        ]
+      ],
+      "label": "explorer",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "adventurer",
+        "explorer",
+        "hat",
+        "hero",
+        "kid"
+      ]
+    },
+    "hero.explorer_8": {
+      "frames": [
+        [
+          "hero.explorer_8.f0t0"
+        ],
+        [
+          "hero.explorer_8.f1t0"
+        ]
+      ],
+      "label": "explorer",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "adventurer",
+        "explorer",
+        "hat",
+        "hero",
+        "kid"
       ]
     },
     "hero.flap_ghost": {
@@ -988,6 +2920,10 @@
           "hero.flap_ghost.f1t2",
           "hero.flap_ghost.f1t3"
         ]
+      ],
+      "label": "ghost",
+      "roles": [
+        "hero"
       ],
       "size": 16,
       "tags": [
@@ -1014,6 +2950,10 @@
           "hero.forest_kid.f1t3"
         ]
       ],
+      "label": "forest kid",
+      "roles": [
+        "hero"
+      ],
       "size": 16,
       "tags": [
         "forest",
@@ -1021,6 +2961,137 @@
         "jump",
         "kid",
         "platform"
+      ]
+    },
+    "hero.frog": {
+      "frames": [
+        [
+          "hero.frog.f0t0",
+          "hero.frog.f0t1",
+          "hero.frog.f0t2",
+          "hero.frog.f0t3"
+        ],
+        [
+          "hero.frog.f1t0",
+          "hero.frog.f1t1",
+          "hero.frog.f1t2",
+          "hero.frog.f1t3"
+        ]
+      ],
+      "label": "frog",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "amphibian",
+        "frog",
+        "green",
+        "jump",
+        "swamp",
+        "toad"
+      ]
+    },
+    "hero.king": {
+      "frames": [
+        [
+          "hero.king.f0t0",
+          "hero.king.f0t1",
+          "hero.king.f0t2",
+          "hero.king.f0t3"
+        ],
+        [
+          "hero.king.f1t0",
+          "hero.king.f1t1",
+          "hero.king.f1t2",
+          "hero.king.f1t3"
+        ]
+      ],
+      "label": "king",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "crown",
+        "king",
+        "queen",
+        "royalty",
+        "ruler"
+      ]
+    },
+    "hero.king_8": {
+      "frames": [
+        [
+          "hero.king_8.f0t0"
+        ],
+        [
+          "hero.king_8.f1t0"
+        ]
+      ],
+      "label": "king",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "crown",
+        "king",
+        "queen",
+        "royalty",
+        "ruler"
+      ]
+    },
+    "hero.knight": {
+      "frames": [
+        [
+          "hero.knight.f0t0",
+          "hero.knight.f0t1",
+          "hero.knight.f0t2",
+          "hero.knight.f0t3"
+        ],
+        [
+          "hero.knight.f1t0",
+          "hero.knight.f1t1",
+          "hero.knight.f1t2",
+          "hero.knight.f1t3"
+        ]
+      ],
+      "label": "knight",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "castle",
+        "knight",
+        "paladin",
+        "shield",
+        "sword"
+      ]
+    },
+    "hero.knight_8": {
+      "frames": [
+        [
+          "hero.knight_8.f0t0"
+        ],
+        [
+          "hero.knight_8.f1t0"
+        ]
+      ],
+      "label": "knight",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "armor",
+        "castle",
+        "knight",
+        "paladin",
+        "shield",
+        "sword"
       ]
     },
     "hero.muncher": {
@@ -1038,6 +3109,10 @@
           "hero.muncher.f1t3"
         ]
       ],
+      "label": "muncher",
+      "roles": [
+        "hero"
+      ],
       "size": 16,
       "tags": [
         "candy",
@@ -1045,6 +3120,106 @@
         "eat",
         "hero",
         "maze"
+      ]
+    },
+    "hero.ninja": {
+      "frames": [
+        [
+          "hero.ninja.f0t0",
+          "hero.ninja.f0t1",
+          "hero.ninja.f0t2",
+          "hero.ninja.f0t3"
+        ],
+        [
+          "hero.ninja.f1t0",
+          "hero.ninja.f1t1",
+          "hero.ninja.f1t2",
+          "hero.ninja.f1t3"
+        ]
+      ],
+      "label": "ninja",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "castle",
+        "ninja",
+        "shadow",
+        "shinobi",
+        "stealth"
+      ]
+    },
+    "hero.ninja_8": {
+      "frames": [
+        [
+          "hero.ninja_8.f0t0"
+        ],
+        [
+          "hero.ninja_8.f1t0"
+        ]
+      ],
+      "label": "ninja",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "castle",
+        "ninja",
+        "shadow",
+        "shinobi",
+        "stealth"
+      ]
+    },
+    "hero.penguin": {
+      "frames": [
+        [
+          "hero.penguin.f0t0",
+          "hero.penguin.f0t1",
+          "hero.penguin.f0t2",
+          "hero.penguin.f0t3"
+        ],
+        [
+          "hero.penguin.f1t0",
+          "hero.penguin.f1t1",
+          "hero.penguin.f1t2",
+          "hero.penguin.f1t3"
+        ]
+      ],
+      "label": "penguin",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "bird",
+        "ice",
+        "penguin",
+        "snow",
+        "winter"
+      ]
+    },
+    "hero.penguin_8": {
+      "frames": [
+        [
+          "hero.penguin_8.f0t0"
+        ],
+        [
+          "hero.penguin_8.f1t0"
+        ]
+      ],
+      "label": "penguin",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "bird",
+        "ice",
+        "penguin",
+        "snow",
+        "winter"
       ]
     },
     "hero.pumpkin_kid": {
@@ -1062,6 +3237,10 @@
           "hero.pumpkin_kid.f1t3"
         ]
       ],
+      "label": "pumpkin kid",
+      "roles": [
+        "hero"
+      ],
       "size": 16,
       "tags": [
         "catch",
@@ -1071,11 +3250,291 @@
         "pumpkin"
       ]
     },
+    "hero.puppy": {
+      "frames": [
+        [
+          "hero.puppy.f0t0",
+          "hero.puppy.f0t1",
+          "hero.puppy.f0t2",
+          "hero.puppy.f0t3"
+        ],
+        [
+          "hero.puppy.f1t0",
+          "hero.puppy.f1t1",
+          "hero.puppy.f1t2",
+          "hero.puppy.f1t3"
+        ]
+      ],
+      "label": "puppy",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "canine",
+        "cute",
+        "dog",
+        "pet",
+        "puppy",
+        "snow"
+      ]
+    },
+    "hero.puppy_8": {
+      "frames": [
+        [
+          "hero.puppy_8.f0t0"
+        ],
+        [
+          "hero.puppy_8.f1t0"
+        ]
+      ],
+      "label": "puppy",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "canine",
+        "cute",
+        "dog",
+        "pet",
+        "puppy",
+        "snow"
+      ]
+    },
+    "hero.robot": {
+      "frames": [
+        [
+          "hero.robot.f0t0",
+          "hero.robot.f0t1",
+          "hero.robot.f0t2",
+          "hero.robot.f0t3"
+        ],
+        [
+          "hero.robot.f1t0",
+          "hero.robot.f1t1",
+          "hero.robot.f1t2",
+          "hero.robot.f1t3"
+        ]
+      ],
+      "label": "robot",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "city",
+        "cyborg",
+        "droid",
+        "future",
+        "metal",
+        "robot"
+      ]
+    },
+    "hero.robot_8": {
+      "frames": [
+        [
+          "hero.robot_8.f0t0"
+        ],
+        [
+          "hero.robot_8.f1t0"
+        ]
+      ],
+      "label": "robot",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "city",
+        "cyborg",
+        "droid",
+        "future",
+        "metal",
+        "robot"
+      ]
+    },
+    "hero.tiny_frog": {
+      "frames": [
+        [
+          "hero.tiny_frog.f0t0"
+        ],
+        [
+          "hero.tiny_frog.f1t0"
+        ]
+      ],
+      "label": "frog",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "amphibian",
+        "frog",
+        "green",
+        "tiny",
+        "toad"
+      ]
+    },
+    "hero.tiny_ufo": {
+      "frames": [
+        [
+          "hero.tiny_ufo.f0t0"
+        ],
+        [
+          "hero.tiny_ufo.f1t0"
+        ]
+      ],
+      "label": "ufo",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "fly",
+        "saucer",
+        "space",
+        "tiny",
+        "ufo"
+      ]
+    },
+    "hero.tiny_wizard": {
+      "frames": [
+        [
+          "hero.tiny_wizard.f0t0"
+        ],
+        [
+          "hero.tiny_wizard.f1t0"
+        ]
+      ],
+      "label": "wizard",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "caster",
+        "mage",
+        "magic",
+        "tiny",
+        "wizard"
+      ]
+    },
+    "hero.ufo": {
+      "frames": [
+        [
+          "hero.ufo.f0t0",
+          "hero.ufo.f0t1",
+          "hero.ufo.f0t2",
+          "hero.ufo.f0t3"
+        ],
+        [
+          "hero.ufo.f1t0",
+          "hero.ufo.f1t1",
+          "hero.ufo.f1t2",
+          "hero.ufo.f1t3"
+        ]
+      ],
+      "label": "ufo",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "alien",
+        "fly",
+        "saucer",
+        "space",
+        "spaceship",
+        "ufo"
+      ]
+    },
+    "hero.warrior": {
+      "frames": [
+        [
+          "hero.warrior.f0t0",
+          "hero.warrior.f0t1",
+          "hero.warrior.f0t2",
+          "hero.warrior.f0t3"
+        ],
+        [
+          "hero.warrior.f1t0",
+          "hero.warrior.f1t1",
+          "hero.warrior.f1t2",
+          "hero.warrior.f1t3"
+        ]
+      ],
+      "label": "warrior",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "brawler",
+        "combat",
+        "fighter",
+        "warrior"
+      ]
+    },
+    "hero.warrior_8": {
+      "frames": [
+        [
+          "hero.warrior_8.f0t0"
+        ],
+        [
+          "hero.warrior_8.f1t0"
+        ]
+      ],
+      "label": "warrior",
+      "roles": [
+        "hero"
+      ],
+      "size": 8,
+      "tags": [
+        "brawler",
+        "combat",
+        "fighter",
+        "warrior"
+      ]
+    },
+    "hero.wizard": {
+      "frames": [
+        [
+          "hero.wizard.f0t0",
+          "hero.wizard.f0t1",
+          "hero.wizard.f0t2",
+          "hero.wizard.f0t3"
+        ],
+        [
+          "hero.wizard.f1t0",
+          "hero.wizard.f1t1",
+          "hero.wizard.f1t2",
+          "hero.wizard.f1t3"
+        ]
+      ],
+      "label": "wizard",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "castle",
+        "mage",
+        "magic",
+        "sorcerer",
+        "spell",
+        "wizard"
+      ]
+    },
     "key.brass": {
       "frames": [
         [
           "key.brass.f0t0"
         ]
+      ],
+      "label": "key",
+      "roles": [
+        "pickup"
       ],
       "size": 8,
       "tags": [
@@ -1085,11 +3544,619 @@
         "key"
       ]
     },
+    "pickup.bone": {
+      "frames": [
+        [
+          "pickup.bone.f0t0",
+          "pickup.bone.f0t1",
+          "pickup.bone.f0t2",
+          "pickup.bone.f0t3"
+        ]
+      ],
+      "label": "bone",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bone",
+        "dog",
+        "skeleton",
+        "treat",
+        "white"
+      ]
+    },
+    "pickup.bone_8": {
+      "frames": [
+        [
+          "pickup.bone_8.f0t0"
+        ]
+      ],
+      "label": "bone",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bone",
+        "dog",
+        "skeleton",
+        "treat",
+        "white"
+      ]
+    },
+    "pickup.candlestick": {
+      "frames": [
+        [
+          "pickup.candlestick.f0t0",
+          "pickup.candlestick.f0t1",
+          "pickup.candlestick.f0t2",
+          "pickup.candlestick.f0t3"
+        ]
+      ],
+      "label": "candlestick",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "candle",
+        "candlestick",
+        "crypt",
+        "fire",
+        "light"
+      ]
+    },
+    "pickup.candlestick_8": {
+      "frames": [
+        [
+          "pickup.candlestick_8.f0t0"
+        ]
+      ],
+      "label": "candlestick",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "candle",
+        "candlestick",
+        "crypt",
+        "fire",
+        "light"
+      ]
+    },
+    "pickup.carrot": {
+      "frames": [
+        [
+          "pickup.carrot.f0t0",
+          "pickup.carrot.f0t1",
+          "pickup.carrot.f0t2",
+          "pickup.carrot.f0t3"
+        ]
+      ],
+      "label": "carrot",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bunny",
+        "carrot",
+        "food",
+        "orange",
+        "vegetable"
+      ]
+    },
+    "pickup.carrot_8": {
+      "frames": [
+        [
+          "pickup.carrot_8.f0t0"
+        ]
+      ],
+      "label": "carrot",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bunny",
+        "carrot",
+        "food",
+        "orange",
+        "vegetable"
+      ]
+    },
+    "pickup.cheese": {
+      "frames": [
+        [
+          "pickup.cheese.f0t0",
+          "pickup.cheese.f0t1",
+          "pickup.cheese.f0t2",
+          "pickup.cheese.f0t3"
+        ]
+      ],
+      "label": "cheese",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "cheese",
+        "food",
+        "mouse",
+        "snack",
+        "yellow"
+      ]
+    },
+    "pickup.cheese_8": {
+      "frames": [
+        [
+          "pickup.cheese_8.f0t0"
+        ]
+      ],
+      "label": "cheese",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "cheese",
+        "food",
+        "mouse",
+        "snack",
+        "yellow"
+      ]
+    },
+    "pickup.coin": {
+      "frames": [
+        [
+          "pickup.coin.f0t0",
+          "pickup.coin.f0t1",
+          "pickup.coin.f0t2",
+          "pickup.coin.f0t3"
+        ]
+      ],
+      "label": "coin",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "coin",
+        "gold",
+        "money",
+        "score",
+        "treasure"
+      ]
+    },
+    "pickup.coin_8": {
+      "frames": [
+        [
+          "pickup.coin_8.f0t0"
+        ]
+      ],
+      "label": "coin",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "coin",
+        "gold",
+        "money",
+        "score",
+        "treasure"
+      ]
+    },
+    "pickup.fish": {
+      "frames": [
+        [
+          "pickup.fish.f0t0",
+          "pickup.fish.f0t1",
+          "pickup.fish.f0t2",
+          "pickup.fish.f0t3"
+        ]
+      ],
+      "label": "fish",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "fish",
+        "food",
+        "ocean",
+        "river",
+        "seafood"
+      ]
+    },
+    "pickup.fish_8": {
+      "frames": [
+        [
+          "pickup.fish_8.f0t0"
+        ]
+      ],
+      "label": "fish",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "fish",
+        "food",
+        "ocean",
+        "river",
+        "seafood"
+      ]
+    },
+    "pickup.flower": {
+      "frames": [
+        [
+          "pickup.flower.f0t0",
+          "pickup.flower.f0t1",
+          "pickup.flower.f0t2",
+          "pickup.flower.f0t3"
+        ]
+      ],
+      "label": "flower",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blossom",
+        "flower",
+        "garden",
+        "nature",
+        "plant"
+      ]
+    },
+    "pickup.flower_8": {
+      "frames": [
+        [
+          "pickup.flower_8.f0t0"
+        ]
+      ],
+      "label": "flower",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "blossom",
+        "flower",
+        "garden",
+        "nature",
+        "plant"
+      ]
+    },
+    "pickup.fly": {
+      "frames": [
+        [
+          "pickup.fly.f0t0"
+        ],
+        [
+          "pickup.fly.f1t0"
+        ]
+      ],
+      "label": "fly",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bug",
+        "fly",
+        "food",
+        "insect",
+        "small"
+      ]
+    },
+    "pickup.gem": {
+      "frames": [
+        [
+          "pickup.gem.f0t0",
+          "pickup.gem.f0t1",
+          "pickup.gem.f0t2",
+          "pickup.gem.f0t3"
+        ]
+      ],
+      "label": "gem",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "crystal",
+        "diamond",
+        "gem",
+        "jewel",
+        "shiny",
+        "treasure"
+      ]
+    },
+    "pickup.gem_8": {
+      "frames": [
+        [
+          "pickup.gem_8.f0t0"
+        ]
+      ],
+      "label": "gem",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "crystal",
+        "diamond",
+        "gem",
+        "jewel",
+        "shiny",
+        "treasure"
+      ]
+    },
+    "pickup.heart": {
+      "frames": [
+        [
+          "pickup.heart.f0t0",
+          "pickup.heart.f0t1",
+          "pickup.heart.f0t2",
+          "pickup.heart.f0t3"
+        ]
+      ],
+      "label": "heart",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "health",
+        "heart",
+        "life",
+        "love",
+        "vitality"
+      ]
+    },
+    "pickup.heart_8": {
+      "frames": [
+        [
+          "pickup.heart_8.f0t0"
+        ]
+      ],
+      "label": "heart",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "health",
+        "heart",
+        "life",
+        "love",
+        "vitality"
+      ]
+    },
+    "pickup.key": {
+      "frames": [
+        [
+          "pickup.key.f0t0",
+          "pickup.key.f0t1",
+          "pickup.key.f0t2",
+          "pickup.key.f0t3"
+        ]
+      ],
+      "label": "key",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "door",
+        "dungeon",
+        "gold",
+        "key",
+        "lock"
+      ]
+    },
+    "pickup.key_8": {
+      "frames": [
+        [
+          "pickup.key_8.f0t0"
+        ]
+      ],
+      "label": "key",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "door",
+        "dungeon",
+        "gold",
+        "key",
+        "lock"
+      ]
+    },
+    "pickup.meat": {
+      "frames": [
+        [
+          "pickup.meat.f0t0",
+          "pickup.meat.f0t1",
+          "pickup.meat.f0t2",
+          "pickup.meat.f0t3"
+        ]
+      ],
+      "label": "meat",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bone",
+        "drumstick",
+        "food",
+        "ham",
+        "meat"
+      ]
+    },
+    "pickup.meat_8": {
+      "frames": [
+        [
+          "pickup.meat_8.f0t0"
+        ]
+      ],
+      "label": "meat",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bone",
+        "drumstick",
+        "food",
+        "ham",
+        "meat"
+      ]
+    },
+    "pickup.potion": {
+      "frames": [
+        [
+          "pickup.potion.f0t0",
+          "pickup.potion.f0t1",
+          "pickup.potion.f0t2",
+          "pickup.potion.f0t3"
+        ]
+      ],
+      "label": "potion",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bottle",
+        "flask",
+        "heal",
+        "health",
+        "magic",
+        "potion"
+      ]
+    },
+    "pickup.potion_8": {
+      "frames": [
+        [
+          "pickup.potion_8.f0t0"
+        ]
+      ],
+      "label": "potion",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bottle",
+        "flask",
+        "heal",
+        "health",
+        "magic",
+        "potion"
+      ]
+    },
+    "pickup.ruby": {
+      "frames": [
+        [
+          "pickup.ruby.f0t0",
+          "pickup.ruby.f0t1",
+          "pickup.ruby.f0t2",
+          "pickup.ruby.f0t3"
+        ]
+      ],
+      "label": "ruby",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "crystal",
+        "gem",
+        "jewel",
+        "red",
+        "ruby",
+        "treasure"
+      ]
+    },
+    "pickup.ruby_8": {
+      "frames": [
+        [
+          "pickup.ruby_8.f0t0"
+        ]
+      ],
+      "label": "ruby",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "crystal",
+        "gem",
+        "jewel",
+        "red",
+        "ruby",
+        "treasure"
+      ]
+    },
+    "pickup.star": {
+      "frames": [
+        [
+          "pickup.star.f0t0",
+          "pickup.star.f0t1",
+          "pickup.star.f0t2",
+          "pickup.star.f0t3"
+        ]
+      ],
+      "label": "star",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "gold",
+        "score",
+        "space",
+        "sparkle",
+        "star"
+      ]
+    },
+    "pickup.star_8": {
+      "frames": [
+        [
+          "pickup.star_8.f0t0"
+        ]
+      ],
+      "label": "star",
+      "roles": [
+        "pickup"
+      ],
+      "size": 8,
+      "tags": [
+        "bonus",
+        "gold",
+        "score",
+        "space",
+        "sparkle",
+        "star"
+      ]
+    },
     "pizza.slice": {
       "frames": [
         [
           "pizza.slice.f0t0"
         ]
+      ],
+      "label": "pizza",
+      "roles": [
+        "pickup"
       ],
       "size": 8,
       "tags": [
@@ -1105,12 +4172,271 @@
           "potion.phase.f0t0"
         ]
       ],
+      "label": "potion",
+      "roles": [
+        "pickup"
+      ],
       "size": 8,
       "tags": [
         "crypt",
         "phase",
         "potion",
         "power"
+      ]
+    },
+    "projectile.arrow": {
+      "frames": [
+        [
+          "projectile.arrow.f0t0"
+        ]
+      ],
+      "label": "arrow",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "arrow",
+        "dart",
+        "flying",
+        "projectile",
+        "shot"
+      ]
+    },
+    "projectile.fireball": {
+      "frames": [
+        [
+          "projectile.fireball.f0t0"
+        ],
+        [
+          "projectile.fireball.f1t0"
+        ]
+      ],
+      "label": "fireball",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "burn",
+        "fire",
+        "fireball",
+        "flame",
+        "magic",
+        "shot"
+      ]
+    },
+    "projectile.laser": {
+      "frames": [
+        [
+          "projectile.laser.f0t0"
+        ],
+        [
+          "projectile.laser.f1t0"
+        ]
+      ],
+      "label": "laser",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "beam",
+        "blaster",
+        "energy",
+        "laser",
+        "shot",
+        "space"
+      ]
+    },
+    "projectile.magic_missile": {
+      "frames": [
+        [
+          "projectile.magic_missile.f0t0"
+        ],
+        [
+          "projectile.magic_missile.f1t0"
+        ]
+      ],
+      "label": "magic missile",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "magic",
+        "missile",
+        "orb",
+        "shot",
+        "spark"
+      ]
+    },
+    "prop.asteroid": {
+      "frames": [
+        [
+          "prop.asteroid.f0t0",
+          "prop.asteroid.f0t1",
+          "prop.asteroid.f0t2",
+          "prop.asteroid.f0t3"
+        ]
+      ],
+      "label": "asteroid",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "asteroid",
+        "meteor",
+        "rock",
+        "space",
+        "stone"
+      ]
+    },
+    "prop.asteroid_8": {
+      "frames": [
+        [
+          "prop.asteroid_8.f0t0"
+        ]
+      ],
+      "label": "asteroid",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 8,
+      "tags": [
+        "asteroid",
+        "meteor",
+        "rock",
+        "space",
+        "stone"
+      ]
+    },
+    "prop.chest": {
+      "frames": [
+        [
+          "prop.chest.f0t0",
+          "prop.chest.f0t1",
+          "prop.chest.f0t2",
+          "prop.chest.f0t3"
+        ]
+      ],
+      "label": "chest",
+      "roles": [
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "box",
+        "chest",
+        "gold",
+        "loot",
+        "treasure"
+      ]
+    },
+    "prop.chest_8": {
+      "frames": [
+        [
+          "prop.chest_8.f0t0"
+        ]
+      ],
+      "label": "chest",
+      "roles": [
+        "prop"
+      ],
+      "size": 8,
+      "tags": [
+        "box",
+        "chest",
+        "gold",
+        "loot",
+        "treasure"
+      ]
+    },
+    "prop.snowman": {
+      "frames": [
+        [
+          "prop.snowman.f0t0",
+          "prop.snowman.f0t1",
+          "prop.snowman.f0t2",
+          "prop.snowman.f0t3"
+        ]
+      ],
+      "label": "snowman",
+      "roles": [
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "cute",
+        "frost",
+        "snow",
+        "snowman",
+        "winter"
+      ]
+    },
+    "prop.snowman_8": {
+      "frames": [
+        [
+          "prop.snowman_8.f0t0"
+        ]
+      ],
+      "label": "snowman",
+      "roles": [
+        "prop"
+      ],
+      "size": 8,
+      "tags": [
+        "cute",
+        "frost",
+        "snow",
+        "snowman",
+        "winter"
+      ]
+    },
+    "prop.spikes": {
+      "frames": [
+        [
+          "prop.spikes.f0t0",
+          "prop.spikes.f0t1",
+          "prop.spikes.f0t2",
+          "prop.spikes.f0t3"
+        ]
+      ],
+      "label": "spikes",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "danger",
+        "hazard",
+        "sharp",
+        "spikes",
+        "trap"
+      ]
+    },
+    "prop.spikes_8": {
+      "frames": [
+        [
+          "prop.spikes_8.f0t0"
+        ]
+      ],
+      "label": "spikes",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 8,
+      "tags": [
+        "danger",
+        "hazard",
+        "sharp",
+        "spikes",
+        "trap"
       ]
     },
     "pumpkin.golden": {
@@ -1121,6 +4447,10 @@
         [
           "pumpkin.golden.f1t0"
         ]
+      ],
+      "label": "golden pumpkin",
+      "roles": [
+        "pickup"
       ],
       "size": 8,
       "tags": [
@@ -1138,6 +4468,10 @@
           "pumpkin.good.f0t0"
         ]
       ],
+      "label": "pumpkin",
+      "roles": [
+        "pickup"
+      ],
       "size": 8,
       "tags": [
         "catch",
@@ -1152,6 +4486,10 @@
         [
           "pumpkin.rotten.f0t0"
         ]
+      ],
+      "label": "rotten pumpkin",
+      "roles": [
+        "enemy"
       ],
       "size": 8,
       "tags": [
@@ -1168,6 +4506,11 @@
           "spikes.floor.f0t0"
         ]
       ],
+      "label": "spikes",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
       "size": 8,
       "tags": [
         "dodge",
@@ -1183,6 +4526,10 @@
           "tombstone.cross.f0t0"
         ]
       ],
+      "label": "cross tombstone",
+      "roles": [
+        "prop"
+      ],
       "size": 8,
       "tags": [
         "graveyard",
@@ -1195,6 +4542,10 @@
         [
           "tombstone.small.f0t0"
         ]
+      ],
+      "label": "tombstone",
+      "roles": [
+        "prop"
       ],
       "size": 8,
       "tags": [
@@ -1212,6 +4563,10 @@
         [
           "wisp.glow.f1t0"
         ]
+      ],
+      "label": "wisp",
+      "roles": [
+        "enemy"
       ],
       "size": 8,
       "tags": [
@@ -1233,13 +4588,28 @@
     "bat.flap.f1t3",
     "candle.flame.f0t0",
     "candle.flame.f1t0",
+    "candy.ground",
+    "candy.hazard",
     "candy.pellet.f0t0",
+    "candy.platform",
     "candy.power.f0t0",
     "candy.power.f1t0",
+    "candy.sky",
+    "candy.wall",
+    "castle.ground",
+    "castle.hazard",
+    "castle.platform",
+    "castle.sky",
+    "castle.wall",
     "cat.hero.f0t0",
     "cat.hero.f1t0",
     "cat.rival.f0t0",
     "cat.rival.f1t0",
+    "city.ground",
+    "city.hazard",
+    "city.platform",
+    "city.sky",
+    "city.wall",
     "clock.blank.f0t0",
     "coin.spin.f0t0",
     "coin.spin.f1t0",
@@ -1263,8 +4633,193 @@
     "crypt.wall_dark",
     "crypt.wall_top",
     "crypt.wall_torch",
+    "desert.ground",
+    "desert.hazard",
+    "desert.platform",
+    "desert.sky",
+    "desert.wall",
     "door.exit.f0t0",
     "door.locked.f0t0",
+    "enemy.alien.f0t0",
+    "enemy.alien.f0t1",
+    "enemy.alien.f0t2",
+    "enemy.alien.f0t3",
+    "enemy.alien.f1t0",
+    "enemy.alien.f1t1",
+    "enemy.alien.f1t2",
+    "enemy.alien.f1t3",
+    "enemy.alien_8.f0t0",
+    "enemy.alien_8.f1t0",
+    "enemy.bat.f0t0",
+    "enemy.bat.f0t1",
+    "enemy.bat.f0t2",
+    "enemy.bat.f0t3",
+    "enemy.bat.f1t0",
+    "enemy.bat.f1t1",
+    "enemy.bat.f1t2",
+    "enemy.bat.f1t3",
+    "enemy.bat_8.f0t0",
+    "enemy.bat_8.f1t0",
+    "enemy.dragon.f0t0",
+    "enemy.dragon.f0t1",
+    "enemy.dragon.f0t2",
+    "enemy.dragon.f0t3",
+    "enemy.dragon.f1t0",
+    "enemy.dragon.f1t1",
+    "enemy.dragon.f1t2",
+    "enemy.dragon.f1t3",
+    "enemy.dragon_8.f0t0",
+    "enemy.dragon_8.f1t0",
+    "enemy.eyeball.f0t0",
+    "enemy.eyeball.f0t1",
+    "enemy.eyeball.f0t2",
+    "enemy.eyeball.f0t3",
+    "enemy.eyeball.f1t0",
+    "enemy.eyeball.f1t1",
+    "enemy.eyeball.f1t2",
+    "enemy.eyeball.f1t3",
+    "enemy.eyeball_8.f0t0",
+    "enemy.eyeball_8.f1t0",
+    "enemy.fire_demon.f0t0",
+    "enemy.fire_demon.f0t1",
+    "enemy.fire_demon.f0t2",
+    "enemy.fire_demon.f0t3",
+    "enemy.fire_demon.f1t0",
+    "enemy.fire_demon.f1t1",
+    "enemy.fire_demon.f1t2",
+    "enemy.fire_demon.f1t3",
+    "enemy.fire_demon_8.f0t0",
+    "enemy.fire_demon_8.f1t0",
+    "enemy.ghost.f0t0",
+    "enemy.ghost.f0t1",
+    "enemy.ghost.f0t2",
+    "enemy.ghost.f0t3",
+    "enemy.ghost.f1t0",
+    "enemy.ghost.f1t1",
+    "enemy.ghost.f1t2",
+    "enemy.ghost.f1t3",
+    "enemy.ghost_8.f0t0",
+    "enemy.ghost_8.f1t0",
+    "enemy.goblin.f0t0",
+    "enemy.goblin.f0t1",
+    "enemy.goblin.f0t2",
+    "enemy.goblin.f0t3",
+    "enemy.goblin.f1t0",
+    "enemy.goblin.f1t1",
+    "enemy.goblin.f1t2",
+    "enemy.goblin.f1t3",
+    "enemy.goblin_8.f0t0",
+    "enemy.goblin_8.f1t0",
+    "enemy.guard.f0t0",
+    "enemy.guard.f0t1",
+    "enemy.guard.f0t2",
+    "enemy.guard.f0t3",
+    "enemy.guard.f1t0",
+    "enemy.guard.f1t1",
+    "enemy.guard.f1t2",
+    "enemy.guard.f1t3",
+    "enemy.guard_8.f0t0",
+    "enemy.guard_8.f1t0",
+    "enemy.mouse.f0t0",
+    "enemy.mouse.f0t1",
+    "enemy.mouse.f0t2",
+    "enemy.mouse.f0t3",
+    "enemy.mouse.f1t0",
+    "enemy.mouse.f1t1",
+    "enemy.mouse.f1t2",
+    "enemy.mouse.f1t3",
+    "enemy.mouse_8.f0t0",
+    "enemy.mouse_8.f1t0",
+    "enemy.mummy.f0t0",
+    "enemy.mummy.f0t1",
+    "enemy.mummy.f0t2",
+    "enemy.mummy.f0t3",
+    "enemy.mummy.f1t0",
+    "enemy.mummy.f1t1",
+    "enemy.mummy.f1t2",
+    "enemy.mummy.f1t3",
+    "enemy.mummy_8.f0t0",
+    "enemy.mummy_8.f1t0",
+    "enemy.scarab.f0t0",
+    "enemy.scarab.f0t1",
+    "enemy.scarab.f0t2",
+    "enemy.scarab.f0t3",
+    "enemy.scarab.f1t0",
+    "enemy.scarab.f1t1",
+    "enemy.scarab.f1t2",
+    "enemy.scarab.f1t3",
+    "enemy.scarab_8.f0t0",
+    "enemy.scarab_8.f1t0",
+    "enemy.shark.f0t0",
+    "enemy.shark.f0t1",
+    "enemy.shark.f0t2",
+    "enemy.shark.f0t3",
+    "enemy.shark.f1t0",
+    "enemy.shark.f1t1",
+    "enemy.shark.f1t2",
+    "enemy.shark.f1t3",
+    "enemy.shark_8.f0t0",
+    "enemy.shark_8.f1t0",
+    "enemy.skeleton.f0t0",
+    "enemy.skeleton.f0t1",
+    "enemy.skeleton.f0t2",
+    "enemy.skeleton.f0t3",
+    "enemy.skeleton.f1t0",
+    "enemy.skeleton.f1t1",
+    "enemy.skeleton.f1t2",
+    "enemy.skeleton.f1t3",
+    "enemy.skeleton_8.f0t0",
+    "enemy.skeleton_8.f1t0",
+    "enemy.slime.f0t0",
+    "enemy.slime.f0t1",
+    "enemy.slime.f0t2",
+    "enemy.slime.f0t3",
+    "enemy.slime.f1t0",
+    "enemy.slime.f1t1",
+    "enemy.slime.f1t2",
+    "enemy.slime.f1t3",
+    "enemy.slime_8.f0t0",
+    "enemy.slime_8.f1t0",
+    "enemy.snowman_evil.f0t0",
+    "enemy.snowman_evil.f0t1",
+    "enemy.snowman_evil.f0t2",
+    "enemy.snowman_evil.f0t3",
+    "enemy.snowman_evil.f1t0",
+    "enemy.snowman_evil.f1t1",
+    "enemy.snowman_evil.f1t2",
+    "enemy.snowman_evil.f1t3",
+    "enemy.snowman_evil_8.f0t0",
+    "enemy.snowman_evil_8.f1t0",
+    "enemy.spider.f0t0",
+    "enemy.spider.f0t1",
+    "enemy.spider.f0t2",
+    "enemy.spider.f0t3",
+    "enemy.spider.f1t0",
+    "enemy.spider.f1t1",
+    "enemy.spider.f1t2",
+    "enemy.spider.f1t3",
+    "enemy.spider_8.f0t0",
+    "enemy.spider_8.f1t0",
+    "enemy.wasp.f0t0",
+    "enemy.wasp.f0t1",
+    "enemy.wasp.f0t2",
+    "enemy.wasp.f0t3",
+    "enemy.wasp.f1t0",
+    "enemy.wasp.f1t1",
+    "enemy.wasp.f1t2",
+    "enemy.wasp.f1t3",
+    "enemy.wasp_8.f0t0",
+    "enemy.wasp_8.f1t0",
+    "enemy.wolf.f0t0",
+    "enemy.wolf.f0t1",
+    "enemy.wolf.f0t2",
+    "enemy.wolf.f0t3",
+    "enemy.wolf.f1t0",
+    "enemy.wolf.f1t1",
+    "enemy.wolf.f1t2",
+    "enemy.wolf.f1t3",
+    "enemy.wolf_8.f0t0",
+    "enemy.wolf_8.f1t0",
     "feather.double.f0t0",
     "forest.deco_mushroom",
     "forest.far_hill",
@@ -1326,6 +4881,56 @@
     "graveyard.top_bare",
     "graveyard.top_grass",
     "graveyard.top_roots",
+    "hero.archer.f0t0",
+    "hero.archer.f0t1",
+    "hero.archer.f0t2",
+    "hero.archer.f0t3",
+    "hero.archer.f1t0",
+    "hero.archer.f1t1",
+    "hero.archer.f1t2",
+    "hero.archer.f1t3",
+    "hero.archer_8.f0t0",
+    "hero.archer_8.f1t0",
+    "hero.astronaut.f0t0",
+    "hero.astronaut.f0t1",
+    "hero.astronaut.f0t2",
+    "hero.astronaut.f0t3",
+    "hero.astronaut.f1t0",
+    "hero.astronaut.f1t1",
+    "hero.astronaut.f1t2",
+    "hero.astronaut.f1t3",
+    "hero.astronaut_8.f0t0",
+    "hero.astronaut_8.f1t0",
+    "hero.bunny.f0t0",
+    "hero.bunny.f0t1",
+    "hero.bunny.f0t2",
+    "hero.bunny.f0t3",
+    "hero.bunny.f1t0",
+    "hero.bunny.f1t1",
+    "hero.bunny.f1t2",
+    "hero.bunny.f1t3",
+    "hero.bunny_8.f0t0",
+    "hero.bunny_8.f1t0",
+    "hero.cat.f0t0",
+    "hero.cat.f0t1",
+    "hero.cat.f0t2",
+    "hero.cat.f0t3",
+    "hero.cat.f1t0",
+    "hero.cat.f1t1",
+    "hero.cat.f1t2",
+    "hero.cat.f1t3",
+    "hero.cat_8.f0t0",
+    "hero.cat_8.f1t0",
+    "hero.cleric.f0t0",
+    "hero.cleric.f0t1",
+    "hero.cleric.f0t2",
+    "hero.cleric.f0t3",
+    "hero.cleric.f1t0",
+    "hero.cleric.f1t1",
+    "hero.cleric.f1t2",
+    "hero.cleric.f1t3",
+    "hero.cleric_8.f0t0",
+    "hero.cleric_8.f1t0",
     "hero.crypt_explorer.f0t0",
     "hero.crypt_explorer.f0t1",
     "hero.crypt_explorer.f0t2",
@@ -1342,6 +4947,16 @@
     "hero.dash_runner.f1t1",
     "hero.dash_runner.f1t2",
     "hero.dash_runner.f1t3",
+    "hero.explorer.f0t0",
+    "hero.explorer.f0t1",
+    "hero.explorer.f0t2",
+    "hero.explorer.f0t3",
+    "hero.explorer.f1t0",
+    "hero.explorer.f1t1",
+    "hero.explorer.f1t2",
+    "hero.explorer.f1t3",
+    "hero.explorer_8.f0t0",
+    "hero.explorer_8.f1t0",
     "hero.flap_ghost.f0t0",
     "hero.flap_ghost.f0t1",
     "hero.flap_ghost.f0t2",
@@ -1358,6 +4973,34 @@
     "hero.forest_kid.f1t1",
     "hero.forest_kid.f1t2",
     "hero.forest_kid.f1t3",
+    "hero.frog.f0t0",
+    "hero.frog.f0t1",
+    "hero.frog.f0t2",
+    "hero.frog.f0t3",
+    "hero.frog.f1t0",
+    "hero.frog.f1t1",
+    "hero.frog.f1t2",
+    "hero.frog.f1t3",
+    "hero.king.f0t0",
+    "hero.king.f0t1",
+    "hero.king.f0t2",
+    "hero.king.f0t3",
+    "hero.king.f1t0",
+    "hero.king.f1t1",
+    "hero.king.f1t2",
+    "hero.king.f1t3",
+    "hero.king_8.f0t0",
+    "hero.king_8.f1t0",
+    "hero.knight.f0t0",
+    "hero.knight.f0t1",
+    "hero.knight.f0t2",
+    "hero.knight.f0t3",
+    "hero.knight.f1t0",
+    "hero.knight.f1t1",
+    "hero.knight.f1t2",
+    "hero.knight.f1t3",
+    "hero.knight_8.f0t0",
+    "hero.knight_8.f1t0",
     "hero.muncher.f0t0",
     "hero.muncher.f0t1",
     "hero.muncher.f0t2",
@@ -1366,6 +5009,26 @@
     "hero.muncher.f1t1",
     "hero.muncher.f1t2",
     "hero.muncher.f1t3",
+    "hero.ninja.f0t0",
+    "hero.ninja.f0t1",
+    "hero.ninja.f0t2",
+    "hero.ninja.f0t3",
+    "hero.ninja.f1t0",
+    "hero.ninja.f1t1",
+    "hero.ninja.f1t2",
+    "hero.ninja.f1t3",
+    "hero.ninja_8.f0t0",
+    "hero.ninja_8.f1t0",
+    "hero.penguin.f0t0",
+    "hero.penguin.f0t1",
+    "hero.penguin.f0t2",
+    "hero.penguin.f0t3",
+    "hero.penguin.f1t0",
+    "hero.penguin.f1t1",
+    "hero.penguin.f1t2",
+    "hero.penguin.f1t3",
+    "hero.penguin_8.f0t0",
+    "hero.penguin_8.f1t0",
     "hero.pumpkin_kid.f0t0",
     "hero.pumpkin_kid.f0t1",
     "hero.pumpkin_kid.f0t2",
@@ -1374,7 +5037,64 @@
     "hero.pumpkin_kid.f1t1",
     "hero.pumpkin_kid.f1t2",
     "hero.pumpkin_kid.f1t3",
+    "hero.puppy.f0t0",
+    "hero.puppy.f0t1",
+    "hero.puppy.f0t2",
+    "hero.puppy.f0t3",
+    "hero.puppy.f1t0",
+    "hero.puppy.f1t1",
+    "hero.puppy.f1t2",
+    "hero.puppy.f1t3",
+    "hero.puppy_8.f0t0",
+    "hero.puppy_8.f1t0",
+    "hero.robot.f0t0",
+    "hero.robot.f0t1",
+    "hero.robot.f0t2",
+    "hero.robot.f0t3",
+    "hero.robot.f1t0",
+    "hero.robot.f1t1",
+    "hero.robot.f1t2",
+    "hero.robot.f1t3",
+    "hero.robot_8.f0t0",
+    "hero.robot_8.f1t0",
+    "hero.tiny_frog.f0t0",
+    "hero.tiny_frog.f1t0",
+    "hero.tiny_ufo.f0t0",
+    "hero.tiny_ufo.f1t0",
+    "hero.tiny_wizard.f0t0",
+    "hero.tiny_wizard.f1t0",
+    "hero.ufo.f0t0",
+    "hero.ufo.f0t1",
+    "hero.ufo.f0t2",
+    "hero.ufo.f0t3",
+    "hero.ufo.f1t0",
+    "hero.ufo.f1t1",
+    "hero.ufo.f1t2",
+    "hero.ufo.f1t3",
+    "hero.warrior.f0t0",
+    "hero.warrior.f0t1",
+    "hero.warrior.f0t2",
+    "hero.warrior.f0t3",
+    "hero.warrior.f1t0",
+    "hero.warrior.f1t1",
+    "hero.warrior.f1t2",
+    "hero.warrior.f1t3",
+    "hero.warrior_8.f0t0",
+    "hero.warrior_8.f1t0",
+    "hero.wizard.f0t0",
+    "hero.wizard.f0t1",
+    "hero.wizard.f0t2",
+    "hero.wizard.f0t3",
+    "hero.wizard.f1t0",
+    "hero.wizard.f1t1",
+    "hero.wizard.f1t2",
+    "hero.wizard.f1t3",
     "key.brass.f0t0",
+    "lava.ground",
+    "lava.hazard",
+    "lava.platform",
+    "lava.sky",
+    "lava.wall",
     "night_sky.far_cloud_l",
     "night_sky.far_cloud_m",
     "night_sky.far_cloud_r",
@@ -1395,13 +5115,132 @@
     "night_sky.tower_down",
     "night_sky.tower_up",
     "night_sky.tower_window",
+    "ocean.ground",
+    "ocean.hazard",
+    "ocean.platform",
+    "ocean.sky",
+    "ocean.wall",
+    "pickup.bone.f0t0",
+    "pickup.bone.f0t1",
+    "pickup.bone.f0t2",
+    "pickup.bone.f0t3",
+    "pickup.bone_8.f0t0",
+    "pickup.candlestick.f0t0",
+    "pickup.candlestick.f0t1",
+    "pickup.candlestick.f0t2",
+    "pickup.candlestick.f0t3",
+    "pickup.candlestick_8.f0t0",
+    "pickup.carrot.f0t0",
+    "pickup.carrot.f0t1",
+    "pickup.carrot.f0t2",
+    "pickup.carrot.f0t3",
+    "pickup.carrot_8.f0t0",
+    "pickup.cheese.f0t0",
+    "pickup.cheese.f0t1",
+    "pickup.cheese.f0t2",
+    "pickup.cheese.f0t3",
+    "pickup.cheese_8.f0t0",
+    "pickup.coin.f0t0",
+    "pickup.coin.f0t1",
+    "pickup.coin.f0t2",
+    "pickup.coin.f0t3",
+    "pickup.coin_8.f0t0",
+    "pickup.fish.f0t0",
+    "pickup.fish.f0t1",
+    "pickup.fish.f0t2",
+    "pickup.fish.f0t3",
+    "pickup.fish_8.f0t0",
+    "pickup.flower.f0t0",
+    "pickup.flower.f0t1",
+    "pickup.flower.f0t2",
+    "pickup.flower.f0t3",
+    "pickup.flower_8.f0t0",
+    "pickup.fly.f0t0",
+    "pickup.fly.f1t0",
+    "pickup.gem.f0t0",
+    "pickup.gem.f0t1",
+    "pickup.gem.f0t2",
+    "pickup.gem.f0t3",
+    "pickup.gem_8.f0t0",
+    "pickup.heart.f0t0",
+    "pickup.heart.f0t1",
+    "pickup.heart.f0t2",
+    "pickup.heart.f0t3",
+    "pickup.heart_8.f0t0",
+    "pickup.key.f0t0",
+    "pickup.key.f0t1",
+    "pickup.key.f0t2",
+    "pickup.key.f0t3",
+    "pickup.key_8.f0t0",
+    "pickup.meat.f0t0",
+    "pickup.meat.f0t1",
+    "pickup.meat.f0t2",
+    "pickup.meat.f0t3",
+    "pickup.meat_8.f0t0",
+    "pickup.potion.f0t0",
+    "pickup.potion.f0t1",
+    "pickup.potion.f0t2",
+    "pickup.potion.f0t3",
+    "pickup.potion_8.f0t0",
+    "pickup.ruby.f0t0",
+    "pickup.ruby.f0t1",
+    "pickup.ruby.f0t2",
+    "pickup.ruby.f0t3",
+    "pickup.ruby_8.f0t0",
+    "pickup.star.f0t0",
+    "pickup.star.f0t1",
+    "pickup.star.f0t2",
+    "pickup.star.f0t3",
+    "pickup.star_8.f0t0",
     "pizza.slice.f0t0",
     "potion.phase.f0t0",
+    "projectile.arrow.f0t0",
+    "projectile.fireball.f0t0",
+    "projectile.fireball.f1t0",
+    "projectile.laser.f0t0",
+    "projectile.laser.f1t0",
+    "projectile.magic_missile.f0t0",
+    "projectile.magic_missile.f1t0",
+    "prop.asteroid.f0t0",
+    "prop.asteroid.f0t1",
+    "prop.asteroid.f0t2",
+    "prop.asteroid.f0t3",
+    "prop.asteroid_8.f0t0",
+    "prop.chest.f0t0",
+    "prop.chest.f0t1",
+    "prop.chest.f0t2",
+    "prop.chest.f0t3",
+    "prop.chest_8.f0t0",
+    "prop.snowman.f0t0",
+    "prop.snowman.f0t1",
+    "prop.snowman.f0t2",
+    "prop.snowman.f0t3",
+    "prop.snowman_8.f0t0",
+    "prop.spikes.f0t0",
+    "prop.spikes.f0t1",
+    "prop.spikes.f0t2",
+    "prop.spikes.f0t3",
+    "prop.spikes_8.f0t0",
     "pumpkin.golden.f0t0",
     "pumpkin.golden.f1t0",
     "pumpkin.good.f0t0",
     "pumpkin.rotten.f0t0",
+    "snow.ground",
+    "snow.hazard",
+    "snow.platform",
+    "snow.sky",
+    "snow.wall",
+    "space.ground",
+    "space.hazard",
+    "space.platform",
+    "space.sky",
+    "space.wall",
     "spikes.floor.f0t0",
+    "swamp.ground",
+    "swamp.hazard",
+    "swamp.platform",
+    "swamp.sky",
+    "swamp.wall",
     "tombstone.cross.f0t0",
     "tombstone.small.f0t0",
     "wisp.glow.f0t0",
@@ -1508,6 +5347,26 @@
       "00312300",
       "03333330"
     ],
+    "candy.ground": [
+      "00000000",
+      "03003000",
+      "00330000",
+      "00330003",
+      "00330330",
+      "00330330",
+      "00333330",
+      "00033330"
+    ],
+    "candy.hazard": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
     "candy.pellet.f0t0": [
       "00000000",
       "00000000",
@@ -1517,6 +5376,16 @@
       "30333303",
       "00000000",
       "00000000"
+    ],
+    "candy.platform": [
+      "30000333",
+      "30003333",
+      "33003333",
+      "33033333",
+      "33303333",
+      "33303333",
+      "33330333",
+      "33330333"
     ],
     "candy.power.f0t0": [
       "00333300",
@@ -1537,6 +5406,76 @@
       "31222213",
       "03111130",
       "00333300"
+    ],
+    "candy.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "candy.wall": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00330333",
+      "00330333"
+    ],
+    "castle.ground": [
+      "00000000",
+      "03300003",
+      "03303303",
+      "03303303",
+      "03303303",
+      "03303303",
+      "03333333",
+      "03333333"
+    ],
+    "castle.hazard": [
+      "30000003",
+      "30000003",
+      "30000003",
+      "30000003",
+      "30000003",
+      "30000003",
+      "30000003",
+      "30000003"
+    ],
+    "castle.platform": [
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "00000000"
+    ],
+    "castle.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "castle.wall": [
+      "00000000",
+      "00030030",
+      "00030030",
+      "03333333",
+      "00000000",
+      "00030030",
+      "00030000",
+      "00000000"
     ],
     "cat.hero.f0t0": [
       "03000030",
@@ -1577,6 +5516,56 @@
       "03232320",
       "00333300",
       "03300330"
+    ],
+    "city.ground": [
+      "00000000",
+      "03333333",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000"
+    ],
+    "city.hazard": [
+      "30333303",
+      "30000003",
+      "03000033",
+      "00000000",
+      "00000000",
+      "33000033",
+      "33333333",
+      "00333300"
+    ],
+    "city.platform": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333333",
+      "33333333",
+      "00000000"
+    ],
+    "city.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "city.wall": [
+      "00000000",
+      "00033000",
+      "00033000",
+      "00033000",
+      "00033333",
+      "00033033",
+      "00033033",
+      "00033033"
     ],
     "clock.blank.f0t0": [
       "00000000",
@@ -1808,6 +5797,56 @@
       "22223222",
       "33333333"
     ],
+    "desert.ground": [
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00000333",
+      "00000033",
+      "00000300"
+    ],
+    "desert.hazard": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "03333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "desert.platform": [
+      "30000333",
+      "33003333",
+      "33303333",
+      "33303333",
+      "33330333",
+      "33330333",
+      "33330333",
+      "33330333"
+    ],
+    "desert.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "desert.wall": [
+      "00000000",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00333333",
+      "00333333",
+      "00333333",
+      "00333333"
+    ],
     "door.exit.f0t0": [
       "00333300",
       "03222230",
@@ -1827,6 +5866,1806 @@
       "32222223",
       "32222223",
       "33333333"
+    ],
+    "enemy.alien.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033300",
+      "00330030",
+      "00303303",
+      "00303330"
+    ],
+    "enemy.alien.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333000",
+      "03003300",
+      "30330300",
+      "03330300"
+    ],
+    "enemy.alien.f0t2": [
+      "00030333",
+      "00003033",
+      "00000303",
+      "00000030",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.alien.f0t3": [
+      "33303000",
+      "33030000",
+      "30300000",
+      "03000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.alien.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033300",
+      "00330030",
+      "00303303",
+      "00303330",
+      "00030333"
+    ],
+    "enemy.alien.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333000",
+      "03003300",
+      "30330300",
+      "03330300",
+      "33303000"
+    ],
+    "enemy.alien.f1t2": [
+      "00003033",
+      "00000303",
+      "00000030",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.alien.f1t3": [
+      "33030000",
+      "30300000",
+      "03000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.alien_8.f0t0": [
+      "00000000",
+      "00000000",
+      "03300330",
+      "03333330",
+      "00333300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.alien_8.f1t0": [
+      "00000000",
+      "00300300",
+      "03333330",
+      "03333330",
+      "00333300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.bat.f0t0": [
+      "00000000",
+      "00000000",
+      "00300333",
+      "03033330",
+      "00003333",
+      "00303333",
+      "03030000",
+      "00003333"
+    ],
+    "enemy.bat.f0t1": [
+      "00000000",
+      "00000000",
+      "33300300",
+      "03333030",
+      "33330000",
+      "33330300",
+      "00003030",
+      "33330000"
+    ],
+    "enemy.bat.f0t2": [
+      "00033303",
+      "03000333",
+      "03330000",
+      "03333000",
+      "03330030",
+      "00333300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.bat.f0t3": [
+      "30333000",
+      "33300030",
+      "00003330",
+      "00033330",
+      "03003330",
+      "00333300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.bat.f1t0": [
+      "00000000",
+      "00300333",
+      "03033330",
+      "00003333",
+      "00303333",
+      "03030000",
+      "00003333",
+      "00033303"
+    ],
+    "enemy.bat.f1t1": [
+      "00000000",
+      "33300300",
+      "03333030",
+      "33330000",
+      "33330300",
+      "00003030",
+      "33330000",
+      "30333000"
+    ],
+    "enemy.bat.f1t2": [
+      "03000333",
+      "03330000",
+      "03333000",
+      "03330030",
+      "00333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.bat.f1t3": [
+      "33300030",
+      "00003330",
+      "00033330",
+      "03003330",
+      "00333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.bat_8.f0t0": [
+      "00000000",
+      "03333330",
+      "00333300",
+      "00333300",
+      "00333300",
+      "33000033",
+      "03300330",
+      "00000000"
+    ],
+    "enemy.bat_8.f1t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "00333300",
+      "33033033",
+      "33000033",
+      "03300330",
+      "00000000"
+    ],
+    "enemy.dragon.f0t0": [
+      "00000000",
+      "00333333",
+      "03333003",
+      "03030003",
+      "03000033",
+      "00000300",
+      "00000333",
+      "00033000"
+    ],
+    "enemy.dragon.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "30330000",
+      "33003000",
+      "00300000",
+      "33300000",
+      "00033000"
+    ],
+    "enemy.dragon.f0t2": [
+      "00300333",
+      "00000303",
+      "00333033",
+      "03333000",
+      "03333000",
+      "03003000",
+      "00303000",
+      "00000000"
+    ],
+    "enemy.dragon.f0t3": [
+      "33300300",
+      "30300000",
+      "33033300",
+      "00033330",
+      "00033330",
+      "00030030",
+      "00030300",
+      "00000000"
+    ],
+    "enemy.dragon.f1t0": [
+      "00333333",
+      "03333003",
+      "03030003",
+      "03000033",
+      "00000300",
+      "00000333",
+      "00033000",
+      "00300333"
+    ],
+    "enemy.dragon.f1t1": [
+      "00000000",
+      "30000000",
+      "30330000",
+      "33003000",
+      "00300000",
+      "33300000",
+      "00033000",
+      "33300300"
+    ],
+    "enemy.dragon.f1t2": [
+      "00000303",
+      "00333033",
+      "03333000",
+      "03333000",
+      "03003000",
+      "00303000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.dragon.f1t3": [
+      "30300000",
+      "33033300",
+      "00033330",
+      "00033330",
+      "00030030",
+      "00030300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.dragon_8.f0t0": [
+      "03330000",
+      "33033300",
+      "00033000",
+      "00333300",
+      "00333300",
+      "03333330",
+      "33300333",
+      "00000000"
+    ],
+    "enemy.dragon_8.f1t0": [
+      "03330000",
+      "30033300",
+      "00333300",
+      "03333330",
+      "03333330",
+      "33300333",
+      "00300300",
+      "00000000"
+    ],
+    "enemy.eyeball.f0t0": [
+      "00000000",
+      "00000000",
+      "00330003",
+      "03003033",
+      "03000300",
+      "03000333",
+      "03000300",
+      "00300033"
+    ],
+    "enemy.eyeball.f0t1": [
+      "00000000",
+      "00000000",
+      "30003300",
+      "33030030",
+      "00300030",
+      "33300030",
+      "00300030",
+      "33000300"
+    ],
+    "enemy.eyeball.f0t2": [
+      "00033300",
+      "00330033",
+      "03030003",
+      "00030333",
+      "00300300",
+      "00000030",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.eyeball.f0t3": [
+      "00333000",
+      "33003300",
+      "30003030",
+      "33303000",
+      "00300300",
+      "03000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.eyeball.f1t0": [
+      "00000000",
+      "00330003",
+      "03003033",
+      "03000300",
+      "03000333",
+      "03000300",
+      "00300033",
+      "00033300"
+    ],
+    "enemy.eyeball.f1t1": [
+      "00000000",
+      "30003300",
+      "33030030",
+      "00300030",
+      "33300030",
+      "00300030",
+      "33000300",
+      "00333000"
+    ],
+    "enemy.eyeball.f1t2": [
+      "00330033",
+      "03030003",
+      "00030333",
+      "00300300",
+      "00000030",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.eyeball.f1t3": [
+      "33003300",
+      "30003030",
+      "33303000",
+      "00300300",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.eyeball_8.f0t0": [
+      "00000000",
+      "03033030",
+      "30333303",
+      "00033000",
+      "03333330",
+      "03033030",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.eyeball_8.f1t0": [
+      "03000030",
+      "30333303",
+      "30333303",
+      "03333330",
+      "03033030",
+      "03333330",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.fire_demon.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00033333",
+      "00333303",
+      "00300333",
+      "00000033",
+      "00003000"
+    ],
+    "enemy.fire_demon.f0t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33333000",
+      "30333300",
+      "33300300",
+      "33000000",
+      "00030000"
+    ],
+    "enemy.fire_demon.f0t2": [
+      "00033333",
+      "00330333",
+      "00330303",
+      "00330333",
+      "00300330",
+      "00330300",
+      "00000330",
+      "00000000"
+    ],
+    "enemy.fire_demon.f0t3": [
+      "33333000",
+      "33303300",
+      "30303300",
+      "33303300",
+      "03300300",
+      "00303300",
+      "03300000",
+      "00000000"
+    ],
+    "enemy.fire_demon.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00033333",
+      "00333303",
+      "00300333",
+      "00000033",
+      "00003000"
+    ],
+    "enemy.fire_demon.f1t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33333000",
+      "30333300",
+      "33300300",
+      "33000000",
+      "00030000"
+    ],
+    "enemy.fire_demon.f1t2": [
+      "00033333",
+      "00330333",
+      "00330303",
+      "00033033",
+      "00030033",
+      "00033030",
+      "00000033",
+      "00000000"
+    ],
+    "enemy.fire_demon.f1t3": [
+      "33333000",
+      "33303300",
+      "30303300",
+      "33330330",
+      "00330030",
+      "00030330",
+      "00330000",
+      "00000000"
+    ],
+    "enemy.fire_demon_8.f0t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "00033000",
+      "03333330",
+      "03333330",
+      "03300330",
+      "00000000"
+    ],
+    "enemy.fire_demon_8.f1t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "00033000",
+      "03333330",
+      "03333330",
+      "03030303",
+      "00030300"
+    ],
+    "enemy.ghost.f0t0": [
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00330003",
+      "00330000",
+      "00330000"
+    ],
+    "enemy.ghost.f0t1": [
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "30003300",
+      "00003300",
+      "00003300"
+    ],
+    "enemy.ghost.f0t2": [
+      "03030300",
+      "03030300",
+      "03000003",
+      "00330000",
+      "00030003",
+      "00030000",
+      "00003333",
+      "00000000"
+    ],
+    "enemy.ghost.f0t3": [
+      "00303030",
+      "00303030",
+      "30000030",
+      "00003300",
+      "30003000",
+      "00003000",
+      "33330000",
+      "00000000"
+    ],
+    "enemy.ghost.f1t0": [
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00330003",
+      "00330000",
+      "00330000",
+      "03030300"
+    ],
+    "enemy.ghost.f1t1": [
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "30003300",
+      "00003300",
+      "00003300",
+      "00303030"
+    ],
+    "enemy.ghost.f1t2": [
+      "03030300",
+      "03000003",
+      "00330000",
+      "00030003",
+      "00030000",
+      "00003333",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.ghost.f1t3": [
+      "00303030",
+      "30000030",
+      "00003300",
+      "30003000",
+      "00003000",
+      "33330000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.ghost_8.f0t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "03000030",
+      "33300333",
+      "03000030",
+      "03000030",
+      "00333300"
+    ],
+    "enemy.ghost_8.f1t0": [
+      "00333300",
+      "03333330",
+      "03000030",
+      "03000030",
+      "30000003",
+      "03000030",
+      "00333300",
+      "00000000"
+    ],
+    "enemy.goblin.f0t0": [
+      "00000000",
+      "03000333",
+      "03303330",
+      "03003333",
+      "00003330",
+      "03303333",
+      "03000300",
+      "03030033"
+    ],
+    "enemy.goblin.f0t1": [
+      "00000000",
+      "33300030",
+      "33330330",
+      "03330030",
+      "33330000",
+      "33330330",
+      "00300030",
+      "33003030"
+    ],
+    "enemy.goblin.f0t2": [
+      "03030333",
+      "03030333",
+      "03030303",
+      "00030300",
+      "00030030",
+      "00030000",
+      "00003000",
+      "00000000"
+    ],
+    "enemy.goblin.f0t3": [
+      "33303030",
+      "33303030",
+      "30303030",
+      "00303000",
+      "03003000",
+      "00003000",
+      "00030000",
+      "00000000"
+    ],
+    "enemy.goblin.f1t0": [
+      "00000000",
+      "03000333",
+      "03303330",
+      "03003333",
+      "00003330",
+      "03303333",
+      "03000300",
+      "03030033"
+    ],
+    "enemy.goblin.f1t1": [
+      "00000000",
+      "33300030",
+      "33330330",
+      "03330030",
+      "33330000",
+      "33330330",
+      "00300030",
+      "33003030"
+    ],
+    "enemy.goblin.f1t2": [
+      "03030333",
+      "03030333",
+      "03030303",
+      "00003030",
+      "00003003",
+      "00003000",
+      "00000300",
+      "00000000"
+    ],
+    "enemy.goblin.f1t3": [
+      "33303030",
+      "33303030",
+      "30303030",
+      "00030300",
+      "00300300",
+      "00000300",
+      "00003000",
+      "00000000"
+    ],
+    "enemy.goblin_8.f0t0": [
+      "00033000",
+      "30333303",
+      "00333300",
+      "30033003",
+      "33333333",
+      "03300330",
+      "03000030",
+      "00000000"
+    ],
+    "enemy.goblin_8.f1t0": [
+      "00033000",
+      "30333303",
+      "00333300",
+      "30033003",
+      "33333333",
+      "00330330",
+      "00300030",
+      "00000000"
+    ],
+    "enemy.guard.f0t0": [
+      "00000000",
+      "00033333",
+      "00303333",
+      "00003000",
+      "00003033",
+      "00003003",
+      "00003030",
+      "00033000"
+    ],
+    "enemy.guard.f0t1": [
+      "00000000",
+      "33300300",
+      "33330330",
+      "00030300",
+      "33030330",
+      "30030030",
+      "03030030",
+      "00033030"
+    ],
+    "enemy.guard.f0t2": [
+      "00333300",
+      "00333330",
+      "00333333",
+      "00000330",
+      "00030330",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "enemy.guard.f0t3": [
+      "00333030",
+      "03330000",
+      "33300330",
+      "03300330",
+      "03300000",
+      "03300030",
+      "03300030",
+      "00000000"
+    ],
+    "enemy.guard.f1t0": [
+      "00000000",
+      "00033333",
+      "00303333",
+      "00003000",
+      "00003033",
+      "00003003",
+      "00003030",
+      "00033000"
+    ],
+    "enemy.guard.f1t1": [
+      "00000000",
+      "33300300",
+      "33330330",
+      "00030300",
+      "33030330",
+      "30030030",
+      "03030030",
+      "00033030"
+    ],
+    "enemy.guard.f1t2": [
+      "00333300",
+      "00333330",
+      "00333333",
+      "00000033",
+      "00003033",
+      "00000033",
+      "00000033",
+      "00000000"
+    ],
+    "enemy.guard.f1t3": [
+      "00333030",
+      "03330000",
+      "33300330",
+      "00330033",
+      "00330000",
+      "00330003",
+      "00330003",
+      "00000000"
+    ],
+    "enemy.guard_8.f0t0": [
+      "00333000",
+      "00333330",
+      "00333303",
+      "00300303",
+      "03300300",
+      "03333333",
+      "00333300",
+      "00000000"
+    ],
+    "enemy.guard_8.f1t0": [
+      "00333000",
+      "00333330",
+      "00333303",
+      "00300303",
+      "03300300",
+      "03333303",
+      "00030300",
+      "00030300"
+    ],
+    "enemy.mouse.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033000",
+      "00300000",
+      "03000333",
+      "03033333",
+      "03333333"
+    ],
+    "enemy.mouse.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "00030000",
+      "00000000",
+      "33300000",
+      "33333000",
+      "33333300"
+    ],
+    "enemy.mouse.f0t2": [
+      "03333333",
+      "03333333",
+      "00300003",
+      "03030030",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.mouse.f0t3": [
+      "30033000",
+      "03300330",
+      "03333330",
+      "03030300",
+      "03333300",
+      "33330000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.mouse.f1t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033000",
+      "00300000",
+      "03000333",
+      "03033333",
+      "03333333"
+    ],
+    "enemy.mouse.f1t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "00030000",
+      "00000000",
+      "33300000",
+      "33333000",
+      "33333300"
+    ],
+    "enemy.mouse.f1t2": [
+      "03333333",
+      "03333333",
+      "00300003",
+      "00303003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.mouse.f1t3": [
+      "30033000",
+      "03300330",
+      "03333330",
+      "00303030",
+      "00333330",
+      "03333000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.mouse_8.f0t0": [
+      "00000000",
+      "00333300",
+      "00033000",
+      "33333330",
+      "33333330",
+      "03033330",
+      "00003330",
+      "00000000"
+    ],
+    "enemy.mouse_8.f1t0": [
+      "00000000",
+      "00333300",
+      "00033000",
+      "33333330",
+      "33333330",
+      "03030333",
+      "00000330",
+      "00000000"
+    ],
+    "enemy.mummy.f0t0": [
+      "00000000",
+      "00000033",
+      "00000300",
+      "00000033",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "enemy.mummy.f0t1": [
+      "00000000",
+      "33000000",
+      "00300000",
+      "33000000",
+      "30300000",
+      "33300000",
+      "33000000",
+      "00033000"
+    ],
+    "enemy.mummy.f0t2": [
+      "00333330",
+      "00330330",
+      "00000330",
+      "00330000",
+      "00330333",
+      "00000300",
+      "00000300",
+      "00000000"
+    ],
+    "enemy.mummy.f0t3": [
+      "03333300",
+      "03303300",
+      "03300000",
+      "00003300",
+      "33303300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "enemy.mummy.f1t0": [
+      "00000000",
+      "00000033",
+      "00000300",
+      "00000033",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "enemy.mummy.f1t1": [
+      "00000000",
+      "33000000",
+      "00300000",
+      "33000000",
+      "30300000",
+      "33300000",
+      "33000000",
+      "00033000"
+    ],
+    "enemy.mummy.f1t2": [
+      "00333330",
+      "00330330",
+      "00000330",
+      "00033000",
+      "00033033",
+      "00000030",
+      "00000030",
+      "00000000"
+    ],
+    "enemy.mummy.f1t3": [
+      "03333300",
+      "03303300",
+      "03300000",
+      "00000330",
+      "33330330",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
+    "enemy.mummy_8.f0t0": [
+      "00033000",
+      "00033000",
+      "00333300",
+      "00033000",
+      "03333330",
+      "03000030",
+      "03333330",
+      "00000000"
+    ],
+    "enemy.mummy_8.f1t0": [
+      "00033000",
+      "00033000",
+      "00333300",
+      "00033000",
+      "03333330",
+      "00300000",
+      "00033300",
+      "00000000"
+    ],
+    "enemy.scarab.f0t0": [
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00330333",
+      "00330000"
+    ],
+    "enemy.scarab.f0t1": [
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "33303300",
+      "00003300"
+    ],
+    "enemy.scarab.f0t2": [
+      "03300300",
+      "03300300",
+      "03300003",
+      "00330000",
+      "00333003",
+      "03333000",
+      "03300333",
+      "00000000"
+    ],
+    "enemy.scarab.f0t3": [
+      "00300330",
+      "00300330",
+      "30000330",
+      "00003300",
+      "30033300",
+      "00033330",
+      "33300330",
+      "00000000"
+    ],
+    "enemy.scarab.f1t0": [
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00330333",
+      "00330000"
+    ],
+    "enemy.scarab.f1t1": [
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "33303300",
+      "00003300"
+    ],
+    "enemy.scarab.f1t2": [
+      "03300300",
+      "03300300",
+      "03300003",
+      "00033000",
+      "00033300",
+      "00333300",
+      "00330033",
+      "00000000"
+    ],
+    "enemy.scarab.f1t3": [
+      "00300330",
+      "00300330",
+      "30000330",
+      "00000330",
+      "33003330",
+      "00003333",
+      "33330033",
+      "00000000"
+    ],
+    "enemy.scarab_8.f0t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "03033030",
+      "33300333",
+      "03000030",
+      "03300330",
+      "00033000"
+    ],
+    "enemy.scarab_8.f1t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "03033030",
+      "33300333",
+      "03000033",
+      "03303033",
+      "03033303"
+    ],
+    "enemy.shark.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00300330"
+    ],
+    "enemy.shark.f0t1": [
+      "00000000",
+      "03000000",
+      "30330000",
+      "03333000",
+      "03303300",
+      "33333000",
+      "33333000",
+      "00003300"
+    ],
+    "enemy.shark.f0t2": [
+      "00333333",
+      "00333330",
+      "00333330",
+      "00033333",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.shark.f0t3": [
+      "33330000",
+      "33033000",
+      "33033000",
+      "00333000",
+      "33330000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.shark.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00300330",
+      "00333333"
+    ],
+    "enemy.shark.f1t1": [
+      "03000000",
+      "30330000",
+      "03333000",
+      "03303300",
+      "33333000",
+      "33333000",
+      "00003300",
+      "33330000"
+    ],
+    "enemy.shark.f1t2": [
+      "00333330",
+      "00333330",
+      "00033333",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.shark.f1t3": [
+      "33033000",
+      "33033000",
+      "00333000",
+      "33330000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.shark_8.f0t0": [
+      "00000000",
+      "00003300",
+      "00003330",
+      "00033330",
+      "03333300",
+      "03333330",
+      "00033300",
+      "00000000"
+    ],
+    "enemy.shark_8.f1t0": [
+      "00003300",
+      "00003330",
+      "00003330",
+      "03333330",
+      "03333330",
+      "00333300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.skeleton.f0t0": [
+      "00000000",
+      "00000000",
+      "00330033",
+      "00333300",
+      "00030003",
+      "00303330",
+      "00303303",
+      "00300033"
+    ],
+    "enemy.skeleton.f0t1": [
+      "00000000",
+      "00000000",
+      "33003300",
+      "00333300",
+      "30003000",
+      "03330300",
+      "30330300",
+      "33000300"
+    ],
+    "enemy.skeleton.f0t2": [
+      "00303303",
+      "00303000",
+      "00300033",
+      "03330333",
+      "03300303",
+      "00330030",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.skeleton.f0t3": [
+      "30330300",
+      "00030300",
+      "33000300",
+      "33303330",
+      "30300330",
+      "03003300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.skeleton.f1t0": [
+      "00000000",
+      "00000000",
+      "00330033",
+      "00333300",
+      "00030003",
+      "00303330",
+      "00303303",
+      "00300033"
+    ],
+    "enemy.skeleton.f1t1": [
+      "00000000",
+      "00000000",
+      "33003300",
+      "00333300",
+      "30003000",
+      "03330300",
+      "30330300",
+      "33000300"
+    ],
+    "enemy.skeleton.f1t2": [
+      "00303303",
+      "00303000",
+      "00300033",
+      "00333033",
+      "00330030",
+      "00033003",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.skeleton.f1t3": [
+      "30330300",
+      "00030300",
+      "33000300",
+      "33330333",
+      "33030033",
+      "00300330",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.skeleton_8.f0t0": [
+      "00000000",
+      "03333330",
+      "03333330",
+      "03333330",
+      "03300330",
+      "03033030",
+      "03033030",
+      "00000000"
+    ],
+    "enemy.skeleton_8.f1t0": [
+      "00000000",
+      "03333330",
+      "03333330",
+      "03333330",
+      "03300330",
+      "03033333",
+      "03033303",
+      "00000000"
+    ],
+    "enemy.slime.f0t0": [
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00330003",
+      "00330000"
+    ],
+    "enemy.slime.f0t1": [
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "30003300",
+      "00003300"
+    ],
+    "enemy.slime.f0t2": [
+      "03300300",
+      "03300300",
+      "03300003",
+      "00330000",
+      "00030003",
+      "00003000",
+      "00000333",
+      "00000000"
+    ],
+    "enemy.slime.f0t3": [
+      "00300330",
+      "00300330",
+      "30000330",
+      "00003300",
+      "30003000",
+      "00030000",
+      "33300000",
+      "00000000"
+    ],
+    "enemy.slime.f1t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00330003"
+    ],
+    "enemy.slime.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333300",
+      "33333300",
+      "30003300"
+    ],
+    "enemy.slime.f1t2": [
+      "00330000",
+      "03300300",
+      "03300300",
+      "03300003",
+      "00330000",
+      "00030003",
+      "00003000",
+      "00000333"
+    ],
+    "enemy.slime.f1t3": [
+      "00003300",
+      "00300330",
+      "00300330",
+      "30000330",
+      "00003300",
+      "30003000",
+      "00030000",
+      "33300000"
+    ],
+    "enemy.slime_8.f0t0": [
+      "00033000",
+      "00333300",
+      "03333330",
+      "03000030",
+      "33300333",
+      "03000030",
+      "00000000",
+      "00033000"
+    ],
+    "enemy.slime_8.f1t0": [
+      "00000000",
+      "00333300",
+      "03333330",
+      "03333330",
+      "03000030",
+      "33000033",
+      "03000030",
+      "00333300"
+    ],
+    "enemy.snowman_evil.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000330",
+      "00003333",
+      "00000000",
+      "00000033",
+      "00033000"
+    ],
+    "enemy.snowman_evil.f0t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "03300000",
+      "33330000",
+      "00000000",
+      "33000000",
+      "00033000"
+    ],
+    "enemy.snowman_evil.f0t2": [
+      "00333303",
+      "00330330",
+      "00330000",
+      "00000333",
+      "00030300",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "enemy.snowman_evil.f0t3": [
+      "33333300",
+      "33303300",
+      "00003300",
+      "33300000",
+      "00303000",
+      "03300000",
+      "03300000",
+      "00000000"
+    ],
+    "enemy.snowman_evil.f1t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000330",
+      "00003333",
+      "00000000",
+      "00000033"
+    ],
+    "enemy.snowman_evil.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "33300000",
+      "03300000",
+      "33330000",
+      "00000000",
+      "33000000"
+    ],
+    "enemy.snowman_evil.f1t2": [
+      "00033000",
+      "00333303",
+      "00330330",
+      "00330000",
+      "00000333",
+      "00030300",
+      "00000330",
+      "00000330"
+    ],
+    "enemy.snowman_evil.f1t3": [
+      "00033000",
+      "33333300",
+      "33303300",
+      "00003300",
+      "33300000",
+      "00303000",
+      "03300000",
+      "03300000"
+    ],
+    "enemy.snowman_evil_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00033000",
+      "03333330",
+      "03033030",
+      "00300300",
+      "00000000"
+    ],
+    "enemy.snowman_evil_8.f1t0": [
+      "00000000",
+      "00033000",
+      "00333300",
+      "00033000",
+      "03303330",
+      "03003030",
+      "00333300",
+      "00333300"
+    ],
+    "enemy.spider.f0t0": [
+      "00000000",
+      "00033033",
+      "00030333",
+      "00003333",
+      "00003303",
+      "00003333",
+      "00303300",
+      "03330330"
+    ],
+    "enemy.spider.f0t1": [
+      "00000000",
+      "33033000",
+      "33303000",
+      "33330000",
+      "30330000",
+      "33330000",
+      "00330300",
+      "03303330"
+    ],
+    "enemy.spider.f0t2": [
+      "03333003",
+      "03333300",
+      "03333333",
+      "03303333",
+      "03300333",
+      "03330333",
+      "00330300",
+      "00000000"
+    ],
+    "enemy.spider.f0t3": [
+      "30033330",
+      "00333330",
+      "33333330",
+      "33330330",
+      "33300330",
+      "33303330",
+      "00303300",
+      "00000000"
+    ],
+    "enemy.spider.f1t0": [
+      "00000000",
+      "00033033",
+      "00030333",
+      "00003333",
+      "00003303",
+      "00003333",
+      "00303300",
+      "03330330"
+    ],
+    "enemy.spider.f1t1": [
+      "00000000",
+      "33033000",
+      "33303000",
+      "33330000",
+      "30330000",
+      "33330000",
+      "00330300",
+      "03303330"
+    ],
+    "enemy.spider.f1t2": [
+      "03333003",
+      "03333300",
+      "03333333",
+      "00330333",
+      "00330033",
+      "00333033",
+      "00033030",
+      "00000000"
+    ],
+    "enemy.spider.f1t3": [
+      "30033330",
+      "00333330",
+      "33333330",
+      "33333033",
+      "33330033",
+      "33330333",
+      "00030330",
+      "00000000"
+    ],
+    "enemy.spider_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "03300330",
+      "33300333",
+      "33333333",
+      "33333333",
+      "03000030"
+    ],
+    "enemy.spider_8.f1t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "03300330",
+      "33300333",
+      "03333333",
+      "03033303",
+      "00000000"
+    ],
+    "enemy.wasp.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003000",
+      "00030000",
+      "00033000",
+      "00033303",
+      "00003303"
+    ],
+    "enemy.wasp.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00030000",
+      "00003000",
+      "00033000",
+      "30333000",
+      "30330000"
+    ],
+    "enemy.wasp.f0t2": [
+      "00000033",
+      "00000303",
+      "00003003",
+      "00000030",
+      "00000030",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wasp.f0t3": [
+      "33000000",
+      "30300000",
+      "30030000",
+      "03000000",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wasp.f1t0": [
+      "00000000",
+      "00000000",
+      "00003000",
+      "00030000",
+      "00033000",
+      "00033303",
+      "00003303",
+      "00000033"
+    ],
+    "enemy.wasp.f1t1": [
+      "00000000",
+      "00000000",
+      "00030000",
+      "00003000",
+      "00033000",
+      "30333000",
+      "30330000",
+      "33000000"
+    ],
+    "enemy.wasp.f1t2": [
+      "00000303",
+      "00003003",
+      "00000030",
+      "00000030",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wasp.f1t3": [
+      "30300000",
+      "30030000",
+      "03000000",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wasp_8.f0t0": [
+      "00000000",
+      "00000000",
+      "03000030",
+      "00333300",
+      "00033000",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wasp_8.f1t0": [
+      "00000000",
+      "00000000",
+      "03300330",
+      "00333300",
+      "00333300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.wolf.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000030",
+      "00000030",
+      "00000030",
+      "00303333"
+    ],
+    "enemy.wolf.f0t1": [
+      "00000000",
+      "03030000",
+      "03330000",
+      "03333000",
+      "33030300",
+      "33333330",
+      "33333330",
+      "33303300"
+    ],
+    "enemy.wolf.f0t2": [
+      "03033333",
+      "03033333",
+      "03033333",
+      "03033333",
+      "03030003",
+      "00030303",
+      "00030303",
+      "00000000"
+    ],
+    "enemy.wolf.f0t3": [
+      "33300000",
+      "33300000",
+      "33300000",
+      "30300000",
+      "00300000",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "enemy.wolf.f1t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000030",
+      "00000030",
+      "00000030",
+      "00303333"
+    ],
+    "enemy.wolf.f1t1": [
+      "00000000",
+      "03030000",
+      "03330000",
+      "03333000",
+      "33030300",
+      "33333330",
+      "33333330",
+      "33303300"
+    ],
+    "enemy.wolf.f1t2": [
+      "03033333",
+      "03033333",
+      "03033333",
+      "00303333",
+      "00303000",
+      "00003030",
+      "00003030",
+      "00000000"
+    ],
+    "enemy.wolf.f1t3": [
+      "33300000",
+      "33300000",
+      "33300000",
+      "33030000",
+      "30030000",
+      "30030000",
+      "30030000",
+      "00000000"
+    ],
+    "enemy.wolf_8.f0t0": [
+      "00000000",
+      "00033300",
+      "00033330",
+      "00333330",
+      "33333300",
+      "33333300",
+      "03030300",
+      "00000000"
+    ],
+    "enemy.wolf_8.f1t0": [
+      "00000000",
+      "00033300",
+      "00033330",
+      "00333330",
+      "33333300",
+      "03333300",
+      "00303300",
+      "00000000"
     ],
     "feather.double.f0t0": [
       "00003330",
@@ -2438,6 +8277,506 @@
       "22222222",
       "22222222"
     ],
+    "hero.archer.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00000000"
+    ],
+    "hero.archer.f0t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33300300",
+      "30300300",
+      "33300300",
+      "33000300",
+      "00000300"
+    ],
+    "hero.archer.f0t2": [
+      "00333303",
+      "03000030",
+      "03033030",
+      "03033030",
+      "03000030",
+      "00333300",
+      "00003000",
+      "00000000"
+    ],
+    "hero.archer.f0t3": [
+      "33330300",
+      "33300000",
+      "33303330",
+      "33300300",
+      "00330300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "hero.archer.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00000000"
+    ],
+    "hero.archer.f1t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33300300",
+      "30300300",
+      "33300300",
+      "33000300",
+      "00000300"
+    ],
+    "hero.archer.f1t2": [
+      "00333303",
+      "03000030",
+      "03033030",
+      "00303303",
+      "00300003",
+      "00033330",
+      "00000300",
+      "00000000"
+    ],
+    "hero.archer.f1t3": [
+      "33330300",
+      "33300000",
+      "33303330",
+      "03330030",
+      "00033030",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
+    "hero.archer_8.f0t0": [
+      "00033000",
+      "00333330",
+      "00333330",
+      "00033030",
+      "03333300",
+      "33333330",
+      "03300300",
+      "00000000"
+    ],
+    "hero.archer_8.f1t0": [
+      "00033000",
+      "00333330",
+      "00333330",
+      "00033030",
+      "03333300",
+      "03333333",
+      "03330300",
+      "00000000"
+    ],
+    "hero.astronaut.f0t0": [
+      "00000000",
+      "00000333",
+      "00003300",
+      "00003030",
+      "00003033",
+      "00003303",
+      "00033033",
+      "00030000"
+    ],
+    "hero.astronaut.f0t1": [
+      "00000000",
+      "33300000",
+      "00330000",
+      "00030000",
+      "00030000",
+      "30330000",
+      "33033000",
+      "00003000"
+    ],
+    "hero.astronaut.f0t2": [
+      "00000033",
+      "00030333",
+      "00030333",
+      "00030000",
+      "00030330",
+      "00000333",
+      "00000333",
+      "00000000"
+    ],
+    "hero.astronaut.f0t3": [
+      "33000000",
+      "33303000",
+      "33303000",
+      "00003000",
+      "03303000",
+      "33300000",
+      "33300000",
+      "00000000"
+    ],
+    "hero.astronaut.f1t0": [
+      "00000000",
+      "00000333",
+      "00003300",
+      "00003030",
+      "00003033",
+      "00003303",
+      "00033033",
+      "00030000"
+    ],
+    "hero.astronaut.f1t1": [
+      "00000000",
+      "33300000",
+      "00330000",
+      "00030000",
+      "00030000",
+      "30330000",
+      "33033000",
+      "00003000"
+    ],
+    "hero.astronaut.f1t2": [
+      "00000033",
+      "00030333",
+      "00030333",
+      "00003000",
+      "00003033",
+      "00000033",
+      "00000033",
+      "00000000"
+    ],
+    "hero.astronaut.f1t3": [
+      "33000000",
+      "33303000",
+      "33303000",
+      "00000300",
+      "00330300",
+      "33330000",
+      "33330000",
+      "00000000"
+    ],
+    "hero.astronaut_8.f0t0": [
+      "00033000",
+      "00300300",
+      "00330300",
+      "03033030",
+      "00033000",
+      "03033030",
+      "00333300",
+      "00033000"
+    ],
+    "hero.astronaut_8.f1t0": [
+      "00033000",
+      "00300300",
+      "00330300",
+      "03033030",
+      "00033000",
+      "00333030",
+      "00033300",
+      "00033300"
+    ],
+    "hero.bunny.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "03330000",
+      "03300003"
+    ],
+    "hero.bunny.f0t1": [
+      "00000000",
+      "00000000",
+      "33033000",
+      "03000000",
+      "03333000",
+      "03030330",
+      "33333330",
+      "33333300"
+    ],
+    "hero.bunny.f0t2": [
+      "03000333",
+      "03003333",
+      "00333333",
+      "00033333",
+      "00033000",
+      "00003330",
+      "00000000",
+      "00000000"
+    ],
+    "hero.bunny.f0t3": [
+      "33330000",
+      "33330000",
+      "33330000",
+      "03030000",
+      "03030000",
+      "03030000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.bunny.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "03330000"
+    ],
+    "hero.bunny.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33033000",
+      "03000000",
+      "03333000",
+      "03030330",
+      "33333330"
+    ],
+    "hero.bunny.f1t2": [
+      "03300003",
+      "03000333",
+      "03003333",
+      "00333333",
+      "00033333",
+      "00033000",
+      "00003330",
+      "00000000"
+    ],
+    "hero.bunny.f1t3": [
+      "33333300",
+      "33330000",
+      "33330000",
+      "33330000",
+      "03030000",
+      "03030000",
+      "03030000",
+      "00000000"
+    ],
+    "hero.bunny_8.f0t0": [
+      "00000000",
+      "00003000",
+      "03003330",
+      "33003330",
+      "30333300",
+      "03333300",
+      "00303300",
+      "00000000"
+    ],
+    "hero.bunny_8.f1t0": [
+      "00000000",
+      "00003000",
+      "00003300",
+      "03003333",
+      "30033330",
+      "03333300",
+      "03333300",
+      "00300000"
+    ],
+    "hero.cat.f0t0": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "00300000",
+      "03000000",
+      "00033330",
+      "03333330",
+      "03333303"
+    ],
+    "hero.cat.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000300",
+      "33333300",
+      "33333300",
+      "03333030"
+    ],
+    "hero.cat.f0t2": [
+      "03333303",
+      "03333303",
+      "03333330",
+      "03333333",
+      "00333333",
+      "00300300",
+      "00000000",
+      "00000000"
+    ],
+    "hero.cat.f0t3": [
+      "33003330",
+      "30330330",
+      "30330300",
+      "00000000",
+      "33333000",
+      "30003000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.cat.f1t0": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "00300000",
+      "03000000",
+      "00033330",
+      "03333330",
+      "03333303"
+    ],
+    "hero.cat.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000300",
+      "33333300",
+      "33333300",
+      "03333030"
+    ],
+    "hero.cat.f1t2": [
+      "03333303",
+      "03333303",
+      "03333330",
+      "00333333",
+      "00033333",
+      "00030030",
+      "00000000",
+      "00000000"
+    ],
+    "hero.cat.f1t3": [
+      "33003330",
+      "30330330",
+      "30330300",
+      "30000000",
+      "33333300",
+      "03000300",
+      "00000000",
+      "00000000"
+    ],
+    "hero.cat_8.f0t0": [
+      "00000000",
+      "00000000",
+      "00303330",
+      "33333330",
+      "33333333",
+      "33330300",
+      "03333330",
+      "00000000"
+    ],
+    "hero.cat_8.f1t0": [
+      "00000000",
+      "00000000",
+      "00303330",
+      "33333330",
+      "33333333",
+      "03333300",
+      "03333330",
+      "00000000"
+    ],
+    "hero.cleric.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "hero.cleric.f0t1": [
+      "00000000",
+      "33000300",
+      "33300300",
+      "33300300",
+      "00303030",
+      "03300000",
+      "03300300",
+      "00000300"
+    ],
+    "hero.cleric.f0t2": [
+      "03333330",
+      "03000030",
+      "03033030",
+      "03033030",
+      "03033030",
+      "03000030",
+      "00333300",
+      "00000000"
+    ],
+    "hero.cleric.f0t3": [
+      "33330300",
+      "33330000",
+      "00000330",
+      "33330330",
+      "00300000",
+      "00300300",
+      "00300300",
+      "00000000"
+    ],
+    "hero.cleric.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "hero.cleric.f1t1": [
+      "00000000",
+      "33000300",
+      "33300300",
+      "33300300",
+      "00303030",
+      "03300000",
+      "03300300",
+      "00000300"
+    ],
+    "hero.cleric.f1t2": [
+      "03333330",
+      "03000030",
+      "03033030",
+      "00303303",
+      "00303303",
+      "00300003",
+      "00033330",
+      "00000000"
+    ],
+    "hero.cleric.f1t3": [
+      "33330300",
+      "33330000",
+      "00000330",
+      "03333033",
+      "00030000",
+      "00030030",
+      "00030030",
+      "00000000"
+    ],
+    "hero.cleric_8.f0t0": [
+      "00033000",
+      "00333330",
+      "00300300",
+      "00000030",
+      "33333300",
+      "33333333",
+      "30030300",
+      "03300000"
+    ],
+    "hero.cleric_8.f1t0": [
+      "00033000",
+      "00333330",
+      "00300300",
+      "00000030",
+      "33333300",
+      "03330333",
+      "03330300",
+      "00300000"
+    ],
     "hero.crypt_explorer.f0t0": [
       "00000000",
       "00000333",
@@ -2597,6 +8936,106 @@
       "33333000",
       "03300000",
       "03300000"
+    ],
+    "hero.explorer.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "hero.explorer.f0t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33300000",
+      "30300000",
+      "33300000",
+      "33000000",
+      "00033000"
+    ],
+    "hero.explorer.f0t2": [
+      "00333333",
+      "00300333",
+      "00300333",
+      "00330333",
+      "00330300",
+      "00000300",
+      "00000300",
+      "00000000"
+    ],
+    "hero.explorer.f0t3": [
+      "33333300",
+      "33300300",
+      "33300300",
+      "33303300",
+      "00303300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "hero.explorer.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "hero.explorer.f1t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33300000",
+      "30300000",
+      "33300000",
+      "33000000",
+      "00033000"
+    ],
+    "hero.explorer.f1t2": [
+      "00333333",
+      "00300333",
+      "00300333",
+      "00033033",
+      "00033030",
+      "00000030",
+      "00000030",
+      "00000000"
+    ],
+    "hero.explorer.f1t3": [
+      "33333300",
+      "33300300",
+      "33300300",
+      "33330330",
+      "00030330",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
+    "hero.explorer_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00033000",
+      "03333330",
+      "03333330",
+      "03300330",
+      "00000000"
+    ],
+    "hero.explorer_8.f1t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00033000",
+      "03333330",
+      "03333330",
+      "00030300",
+      "00000000"
     ],
     "hero.flap_ghost.f0t0": [
       "00000333",
@@ -2758,6 +9197,286 @@
       "00323000",
       "00333300"
     ],
+    "hero.frog.f0t0": [
+      "00000033",
+      "00000300",
+      "00003000",
+      "00003000",
+      "00003030",
+      "00003000",
+      "00333300",
+      "03000033"
+    ],
+    "hero.frog.f0t1": [
+      "33000000",
+      "00300000",
+      "00030000",
+      "00030000",
+      "03030000",
+      "00030000",
+      "00333300",
+      "33000030"
+    ],
+    "hero.frog.f0t2": [
+      "03000000",
+      "03033000",
+      "03033000",
+      "03003000",
+      "03003033",
+      "00333030",
+      "00003030",
+      "00003330"
+    ],
+    "hero.frog.f0t3": [
+      "00000030",
+      "00033030",
+      "00033030",
+      "00030030",
+      "33030030",
+      "03033300",
+      "03030000",
+      "03330000"
+    ],
+    "hero.frog.f1t0": [
+      "00000000",
+      "00000033",
+      "00000300",
+      "00003000",
+      "00003000",
+      "00003030",
+      "00003000",
+      "00333300"
+    ],
+    "hero.frog.f1t1": [
+      "00000000",
+      "33000000",
+      "00300000",
+      "00030000",
+      "00030000",
+      "03030000",
+      "00030000",
+      "00333300"
+    ],
+    "hero.frog.f1t2": [
+      "03000033",
+      "03000000",
+      "03033000",
+      "03033000",
+      "03003000",
+      "03003033",
+      "00333030",
+      "00003030"
+    ],
+    "hero.frog.f1t3": [
+      "33000030",
+      "00000030",
+      "00033030",
+      "00033030",
+      "00030030",
+      "33030030",
+      "03033300",
+      "03030000"
+    ],
+    "hero.king.f0t0": [
+      "00000000",
+      "00000033",
+      "00300333",
+      "00033333",
+      "00000300",
+      "00000330",
+      "00000030",
+      "00033000"
+    ],
+    "hero.king.f0t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33333000",
+      "00300300",
+      "03300300",
+      "03000300",
+      "00030300"
+    ],
+    "hero.king.f0t2": [
+      "00000003",
+      "03333330",
+      "03000030",
+      "03033030",
+      "03033030",
+      "03300330",
+      "00333300",
+      "00000000"
+    ],
+    "hero.king.f0t3": [
+      "33330300",
+      "33300300",
+      "03303330",
+      "00000000",
+      "33300300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "hero.king.f1t0": [
+      "00000000",
+      "00000033",
+      "00300333",
+      "00033333",
+      "00000300",
+      "00000330",
+      "00000030",
+      "00033000"
+    ],
+    "hero.king.f1t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33333000",
+      "00300300",
+      "03300300",
+      "03000300",
+      "00030300"
+    ],
+    "hero.king.f1t2": [
+      "00000003",
+      "03333330",
+      "03000030",
+      "00303303",
+      "00303303",
+      "00330033",
+      "00033330",
+      "00000000"
+    ],
+    "hero.king.f1t3": [
+      "33330300",
+      "33300300",
+      "03303330",
+      "00000000",
+      "03330030",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
+    "hero.king_8.f0t0": [
+      "00033000",
+      "03333330",
+      "00300330",
+      "00000030",
+      "03333330",
+      "30030030",
+      "33333300",
+      "03300000"
+    ],
+    "hero.king_8.f1t0": [
+      "00033000",
+      "03333330",
+      "00300330",
+      "00000030",
+      "03333330",
+      "00330030",
+      "03330300",
+      "00300000"
+    ],
+    "hero.knight.f0t0": [
+      "00000000",
+      "00000333",
+      "00003333",
+      "00003000",
+      "00003033",
+      "00003003",
+      "00003033",
+      "00033030"
+    ],
+    "hero.knight.f0t1": [
+      "00000000",
+      "33300000",
+      "33330000",
+      "00030000",
+      "33030000",
+      "30030000",
+      "33030000",
+      "03033000"
+    ],
+    "hero.knight.f0t2": [
+      "00333300",
+      "00333330",
+      "00330330",
+      "00330300",
+      "00000330",
+      "00030330",
+      "00000330",
+      "00000000"
+    ],
+    "hero.knight.f0t3": [
+      "00333300",
+      "03333300",
+      "03303300",
+      "00303300",
+      "03300000",
+      "03303000",
+      "03300000",
+      "00000000"
+    ],
+    "hero.knight.f1t0": [
+      "00000000",
+      "00000333",
+      "00003333",
+      "00003000",
+      "00003033",
+      "00003003",
+      "00003033",
+      "00033030"
+    ],
+    "hero.knight.f1t1": [
+      "00000000",
+      "33300000",
+      "33330000",
+      "00030000",
+      "33030000",
+      "30030000",
+      "33030000",
+      "03033000"
+    ],
+    "hero.knight.f1t2": [
+      "00333300",
+      "00333330",
+      "00330330",
+      "00033030",
+      "00000033",
+      "00003033",
+      "00000033",
+      "00000000"
+    ],
+    "hero.knight.f1t3": [
+      "00333300",
+      "03333300",
+      "03303300",
+      "00030330",
+      "00330000",
+      "00330300",
+      "00330000",
+      "00000000"
+    ],
+    "hero.knight_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00333300",
+      "03300330",
+      "03300330",
+      "00333300",
+      "00000000"
+    ],
+    "hero.knight_8.f1t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00333300",
+      "03300330",
+      "03330330",
+      "00030300",
+      "00030300"
+    ],
     "hero.muncher.f0t0": [
       "00003003",
       "00033333",
@@ -2837,6 +9556,206 @@
       "22222300",
       "33223000",
       "03333000"
+    ],
+    "hero.ninja.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00330030",
+      "00333000"
+    ],
+    "hero.ninja.f0t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33300000",
+      "00300000",
+      "03300000",
+      "03003300",
+      "00033300"
+    ],
+    "hero.ninja.f0t2": [
+      "00003333",
+      "00300003",
+      "00300333",
+      "00330333",
+      "00330000",
+      "00000300",
+      "00000300",
+      "00000000"
+    ],
+    "hero.ninja.f0t3": [
+      "33330000",
+      "30000300",
+      "33300300",
+      "33303300",
+      "00003300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "hero.ninja.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00330030",
+      "00333000"
+    ],
+    "hero.ninja.f1t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33300000",
+      "00300000",
+      "03300000",
+      "03003300",
+      "00033300"
+    ],
+    "hero.ninja.f1t2": [
+      "00003333",
+      "00300003",
+      "00300333",
+      "00033033",
+      "00033000",
+      "00000030",
+      "00000030",
+      "00000000"
+    ],
+    "hero.ninja.f1t3": [
+      "33330000",
+      "30000300",
+      "33300300",
+      "33330330",
+      "00000330",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
+    "hero.ninja_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00300300",
+      "03000030",
+      "00333300",
+      "03333330",
+      "03000030",
+      "00000000"
+    ],
+    "hero.ninja_8.f1t0": [
+      "00033000",
+      "00333300",
+      "00300300",
+      "03000030",
+      "00333300",
+      "03333330",
+      "00000000",
+      "00000000"
+    ],
+    "hero.penguin.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00300330"
+    ],
+    "hero.penguin.f0t1": [
+      "00000000",
+      "00000000",
+      "03330000",
+      "33333000",
+      "33033330",
+      "33330000",
+      "33333300",
+      "00003000"
+    ],
+    "hero.penguin.f0t2": [
+      "00333333",
+      "00333330",
+      "00333303",
+      "00033330",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.penguin.f0t3": [
+      "33330000",
+      "33033000",
+      "33033000",
+      "00333000",
+      "33330000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.penguin.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00300330"
+    ],
+    "hero.penguin.f1t1": [
+      "00000000",
+      "00000000",
+      "03330000",
+      "33333000",
+      "33033330",
+      "33330000",
+      "33333300",
+      "00003000"
+    ],
+    "hero.penguin.f1t2": [
+      "00333333",
+      "00333330",
+      "00333303",
+      "00003333",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.penguin.f1t3": [
+      "33330000",
+      "33033000",
+      "33033000",
+      "00033300",
+      "33333000",
+      "03000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.penguin_8.f0t0": [
+      "00000000",
+      "00003300",
+      "00003330",
+      "00033330",
+      "03333300",
+      "03333330",
+      "00033300",
+      "00000000"
+    ],
+    "hero.penguin_8.f1t0": [
+      "00000000",
+      "00003300",
+      "00003330",
+      "00033330",
+      "03333300",
+      "03333330",
+      "00033300",
+      "00000000"
     ],
     "hero.pumpkin_kid.f0t0": [
       "00000003",
@@ -2918,6 +9837,526 @@
       "33230000",
       "03300000"
     ],
+    "hero.puppy.f0t0": [
+      "00000000",
+      "00000000",
+      "00000030",
+      "00000033",
+      "00000030",
+      "00030033",
+      "00330003",
+      "00300030"
+    ],
+    "hero.puppy.f0t1": [
+      "00000000",
+      "00000000",
+      "00300000",
+      "33300000",
+      "30300000",
+      "03300000",
+      "33000000",
+      "00300000"
+    ],
+    "hero.puppy.f0t2": [
+      "00300033",
+      "00330333",
+      "00030333",
+      "00030330",
+      "00000330",
+      "00000030",
+      "00000000",
+      "00000000"
+    ],
+    "hero.puppy.f0t3": [
+      "33300000",
+      "33330000",
+      "33330000",
+      "30330000",
+      "30330000",
+      "30300000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.puppy.f1t0": [
+      "00000000",
+      "00000000",
+      "00000030",
+      "00000033",
+      "00000030",
+      "00030033",
+      "00330003",
+      "00300030"
+    ],
+    "hero.puppy.f1t1": [
+      "00000000",
+      "00000000",
+      "00300000",
+      "33300000",
+      "30300000",
+      "03300000",
+      "33000000",
+      "00300000"
+    ],
+    "hero.puppy.f1t2": [
+      "00300033",
+      "00330333",
+      "00030333",
+      "00003033",
+      "00000033",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "hero.puppy.f1t3": [
+      "33300000",
+      "33330000",
+      "33330000",
+      "03033000",
+      "03033000",
+      "03030000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.puppy_8.f0t0": [
+      "00000000",
+      "00033300",
+      "00033300",
+      "03033000",
+      "03033300",
+      "03333300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.puppy_8.f1t0": [
+      "00000000",
+      "00033300",
+      "00033300",
+      "03033000",
+      "03033300",
+      "00333300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.robot.f0t0": [
+      "00000000",
+      "00003333",
+      "00003000",
+      "00003033",
+      "00003033",
+      "00003033",
+      "00333033",
+      "00300033"
+    ],
+    "hero.robot.f0t1": [
+      "00000000",
+      "33330000",
+      "00030000",
+      "33030000",
+      "33030000",
+      "33030000",
+      "33033300",
+      "33000300"
+    ],
+    "hero.robot.f0t2": [
+      "00303333",
+      "00303333",
+      "00030333",
+      "00003033",
+      "00000303",
+      "00000030",
+      "00000003",
+      "00000000"
+    ],
+    "hero.robot.f0t3": [
+      "33330300",
+      "33330300",
+      "33303000",
+      "33030000",
+      "30300000",
+      "03000000",
+      "30000000",
+      "00000000"
+    ],
+    "hero.robot.f1t0": [
+      "00000000",
+      "00003333",
+      "00003000",
+      "00003033",
+      "00003033",
+      "00003033",
+      "00333033",
+      "00300033"
+    ],
+    "hero.robot.f1t1": [
+      "00000000",
+      "33330000",
+      "00030000",
+      "33030000",
+      "33030000",
+      "33030000",
+      "33033300",
+      "33000300"
+    ],
+    "hero.robot.f1t2": [
+      "00303333",
+      "00303333",
+      "00030333",
+      "00000303",
+      "00000030",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "hero.robot.f1t3": [
+      "33330300",
+      "33330300",
+      "33303000",
+      "33303000",
+      "33030000",
+      "00300000",
+      "33000000",
+      "00000000"
+    ],
+    "hero.robot_8.f0t0": [
+      "00333300",
+      "00333300",
+      "00333300",
+      "03033030",
+      "03333330",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.robot_8.f1t0": [
+      "00333300",
+      "00333300",
+      "00333300",
+      "03033030",
+      "03333330",
+      "00333330",
+      "00033300",
+      "00003000"
+    ],
+    "hero.tiny_frog.f0t0": [
+      "30300303",
+      "30000003",
+      "33000033",
+      "00333300",
+      "00000000",
+      "30000003",
+      "30000003",
+      "30000003"
+    ],
+    "hero.tiny_frog.f1t0": [
+      "00000000",
+      "30300303",
+      "30000003",
+      "33000033",
+      "00333300",
+      "00000000",
+      "30000003",
+      "30000003"
+    ],
+    "hero.tiny_ufo.f0t0": [
+      "30000003",
+      "30000003",
+      "33300333",
+      "33333333",
+      "30333303",
+      "30033003",
+      "00033000",
+      "00033000"
+    ],
+    "hero.tiny_ufo.f1t0": [
+      "30000003",
+      "33300333",
+      "33333333",
+      "30333303",
+      "30033003",
+      "00033000",
+      "00033000",
+      "00000000"
+    ],
+    "hero.tiny_wizard.f0t0": [
+      "03000030",
+      "03300330",
+      "03300330",
+      "00000000",
+      "33303333",
+      "00303330",
+      "30300000",
+      "30303330"
+    ],
+    "hero.tiny_wizard.f1t0": [
+      "00000000",
+      "03000030",
+      "03300330",
+      "03300330",
+      "00000000",
+      "33303333",
+      "00303330",
+      "30300000"
+    ],
+    "hero.ufo.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033000",
+      "00333000",
+      "03333330",
+      "03333333"
+    ],
+    "hero.ufo.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033000",
+      "00033300",
+      "03333330",
+      "33333330"
+    ],
+    "hero.ufo.f0t2": [
+      "00333033",
+      "00033003",
+      "00000003",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.ufo.f0t3": [
+      "33033300",
+      "30033000",
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.ufo.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033000",
+      "00333000",
+      "03333330",
+      "03333333",
+      "00333033"
+    ],
+    "hero.ufo.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033000",
+      "00033300",
+      "03333330",
+      "33333330",
+      "33033300"
+    ],
+    "hero.ufo.f1t2": [
+      "00033003",
+      "00000003",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.ufo.f1t3": [
+      "30033000",
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.warrior.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "hero.warrior.f0t1": [
+      "00000000",
+      "33000030",
+      "33300030",
+      "33300330",
+      "30300000",
+      "33300030",
+      "33000030",
+      "00033030"
+    ],
+    "hero.warrior.f0t2": [
+      "00333300",
+      "00300330",
+      "00300333",
+      "00330333",
+      "00330300",
+      "00000300",
+      "00000300",
+      "00000000"
+    ],
+    "hero.warrior.f0t3": [
+      "33330000",
+      "03300330",
+      "00300330",
+      "30000000",
+      "00300030",
+      "00300030",
+      "00300030",
+      "00000000"
+    ],
+    "hero.warrior.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000303",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "hero.warrior.f1t1": [
+      "00000000",
+      "33000030",
+      "33300030",
+      "33300330",
+      "30300000",
+      "33300030",
+      "33000030",
+      "00033030"
+    ],
+    "hero.warrior.f1t2": [
+      "00333300",
+      "00300330",
+      "00300333",
+      "00033033",
+      "00033030",
+      "00000030",
+      "00000030",
+      "00000000"
+    ],
+    "hero.warrior.f1t3": [
+      "33330000",
+      "03300330",
+      "00300330",
+      "33000000",
+      "00030003",
+      "00030003",
+      "00030003",
+      "00000000"
+    ],
+    "hero.warrior_8.f0t0": [
+      "00033000",
+      "00333303",
+      "00333300",
+      "00033003",
+      "03303300",
+      "03330000",
+      "03300303",
+      "00000000"
+    ],
+    "hero.warrior_8.f1t0": [
+      "00033000",
+      "00333303",
+      "00333300",
+      "00033003",
+      "03303300",
+      "03333000",
+      "00030303",
+      "00000000"
+    ],
+    "hero.wizard.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "hero.wizard.f0t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33300300",
+      "00300300",
+      "03300300",
+      "03300300",
+      "00000300"
+    ],
+    "hero.wizard.f0t2": [
+      "03333330",
+      "03000030",
+      "03033030",
+      "03033030",
+      "03033030",
+      "03000030",
+      "00333300",
+      "00000000"
+    ],
+    "hero.wizard.f0t3": [
+      "33330300",
+      "33300000",
+      "00003330",
+      "33300000",
+      "00330300",
+      "00300000",
+      "00300000",
+      "00000000"
+    ],
+    "hero.wizard.f1t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00000300",
+      "00000330",
+      "00000330",
+      "00000000"
+    ],
+    "hero.wizard.f1t1": [
+      "00000000",
+      "33000000",
+      "33300300",
+      "33300300",
+      "00300300",
+      "03300300",
+      "03300300",
+      "00000300"
+    ],
+    "hero.wizard.f1t2": [
+      "03333330",
+      "03000030",
+      "03033030",
+      "00303303",
+      "00303303",
+      "00300003",
+      "00033330",
+      "00000000"
+    ],
+    "hero.wizard.f1t3": [
+      "33330300",
+      "33300000",
+      "00003330",
+      "03330000",
+      "00033030",
+      "00030000",
+      "00030000",
+      "00000000"
+    ],
     "key.brass.f0t0": [
       "03300000",
       "31130000",
@@ -2927,6 +10366,56 @@
       "03300303",
       "00000303",
       "00000000"
+    ],
+    "lava.ground": [
+      "00000000",
+      "03000000",
+      "03333333",
+      "00000000",
+      "03030030",
+      "03000300",
+      "03003000",
+      "03030000"
+    ],
+    "lava.hazard": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "lava.platform": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "00000000"
+    ],
+    "lava.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "lava.wall": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "03300300",
+      "00033333",
+      "03300000",
+      "00003303",
+      "03303303"
     ],
     "night_sky.far_cloud_l": [
       "00000000",
@@ -3128,6 +10617,776 @@
       "32222223",
       "33333333"
     ],
+    "ocean.ground": [
+      "00000000",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00000333",
+      "00000333",
+      "00003333",
+      "00003333"
+    ],
+    "ocean.hazard": [
+      "03033330",
+      "00033330",
+      "00333300",
+      "00333303",
+      "00333303",
+      "00333300",
+      "00033330",
+      "03033330"
+    ],
+    "ocean.platform": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "ocean.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "ocean.wall": [
+      "00000000",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00000033",
+      "00000033",
+      "00000033",
+      "00033033"
+    ],
+    "pickup.bone.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00003333",
+      "00033333",
+      "00033003",
+      "00030003",
+      "00030003"
+    ],
+    "pickup.bone.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "30033000",
+      "30003000",
+      "30003000"
+    ],
+    "pickup.bone.f0t2": [
+      "00003333",
+      "00000033",
+      "00003030",
+      "00003003",
+      "00003333",
+      "00000333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.bone.f0t3": [
+      "33330000",
+      "33000000",
+      "03030000",
+      "30030000",
+      "33330000",
+      "33300000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.bone_8.f0t0": [
+      "00000000",
+      "00333300",
+      "03333330",
+      "03033030",
+      "00333300",
+      "00333300",
+      "00333300",
+      "00000000"
+    ],
+    "pickup.candlestick.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00000333",
+      "00000033",
+      "00000033",
+      "00000033"
+    ],
+    "pickup.candlestick.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "33300000",
+      "33000000",
+      "33000000",
+      "33000000"
+    ],
+    "pickup.candlestick.f0t2": [
+      "00000333",
+      "00003333",
+      "00003333",
+      "00003333",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.candlestick.f0t3": [
+      "33300000",
+      "33330000",
+      "33330000",
+      "33330000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.candlestick_8.f0t0": [
+      "00000000",
+      "00033000",
+      "00033000",
+      "00033000",
+      "00333300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "pickup.carrot.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00000333",
+      "00003003",
+      "00030033"
+    ],
+    "pickup.carrot.f0t1": [
+      "00000000",
+      "00000000",
+      "03330000",
+      "30003000",
+      "03000000",
+      "30003030",
+      "33000300",
+      "33303030"
+    ],
+    "pickup.carrot.f0t2": [
+      "00030033",
+      "00033333",
+      "00033333",
+      "00003333",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.carrot.f0t3": [
+      "33300000",
+      "33300000",
+      "33300000",
+      "33000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.carrot_8.f0t0": [
+      "00000000",
+      "00003300",
+      "00033000",
+      "00033030",
+      "03333300",
+      "00333000",
+      "00030000",
+      "00000000"
+    ],
+    "pickup.cheese.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033333",
+      "00333333",
+      "00333333",
+      "00333300",
+      "00333300"
+    ],
+    "pickup.cheese.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "33330000",
+      "33333000",
+      "33333000",
+      "33003000",
+      "33003000"
+    ],
+    "pickup.cheese.f0t2": [
+      "00033333",
+      "00000003",
+      "00003303",
+      "00003300",
+      "00003333",
+      "00000333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.cheese.f0t3": [
+      "33333000",
+      "33330000",
+      "03030000",
+      "30300000",
+      "33330000",
+      "33300000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.cheese_8.f0t0": [
+      "00000000",
+      "00333300",
+      "03333330",
+      "03303030",
+      "00333300",
+      "00303300",
+      "00333300",
+      "00000000"
+    ],
+    "pickup.coin.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000333",
+      "00003333",
+      "00033333",
+      "00333333",
+      "00333333"
+    ],
+    "pickup.coin.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "30300000",
+      "03030000",
+      "30303000",
+      "03030300",
+      "30303300"
+    ],
+    "pickup.coin.f0t2": [
+      "00330303",
+      "00303030",
+      "00030303",
+      "00003030",
+      "00000303",
+      "00000033",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.coin.f0t3": [
+      "00000300",
+      "00000300",
+      "00003000",
+      "00030000",
+      "00300000",
+      "33000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.coin_8.f0t0": [
+      "00000000",
+      "00033000",
+      "00333300",
+      "03333330",
+      "03330030",
+      "00330000",
+      "00033000",
+      "00000000"
+    ],
+    "pickup.fish.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033333",
+      "00333003",
+      "00333000",
+      "00333300",
+      "00033333"
+    ],
+    "pickup.fish.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "33000000",
+      "33333000",
+      "33303300",
+      "33333300"
+    ],
+    "pickup.fish.f0t2": [
+      "00300003",
+      "00033303",
+      "00033300",
+      "00003333",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fish.f0t3": [
+      "33333300",
+      "03030300",
+      "30303000",
+      "33333300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fish_8.f0t0": [
+      "00000000",
+      "00330000",
+      "03303300",
+      "03333330",
+      "03333330",
+      "00333330",
+      "00033300",
+      "00000000"
+    ],
+    "pickup.flower.f0t0": [
+      "00000000",
+      "00000000",
+      "00000030",
+      "00000000",
+      "00003003",
+      "00000303",
+      "00300030",
+      "00003300"
+    ],
+    "pickup.flower.f0t1": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "00000000",
+      "30030000",
+      "30300000",
+      "03000300",
+      "00330000"
+    ],
+    "pickup.flower.f0t2": [
+      "00003300",
+      "00300030",
+      "00000303",
+      "00003003",
+      "00000000",
+      "00000030",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.flower.f0t3": [
+      "00330000",
+      "03000300",
+      "30300000",
+      "30030000",
+      "00000000",
+      "03000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.flower_8.f0t0": [
+      "00000000",
+      "00000000",
+      "00333300",
+      "00300300",
+      "00300300",
+      "00333300",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fly.f0t0": [
+      "00000000",
+      "30000003",
+      "33033033",
+      "33033033",
+      "00333300",
+      "03033030",
+      "30033003",
+      "00300300"
+    ],
+    "pickup.fly.f1t0": [
+      "30000003",
+      "33033033",
+      "33033033",
+      "00333300",
+      "03033030",
+      "30033003",
+      "00300300",
+      "00000000"
+    ],
+    "pickup.gem.f0t0": [
+      "00000000",
+      "00000000",
+      "00003300",
+      "00033330",
+      "00330033",
+      "03303303",
+      "03303330",
+      "03303333"
+    ],
+    "pickup.gem.f0t1": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "03333000",
+      "33003300",
+      "30000330",
+      "00000330",
+      "00000330"
+    ],
+    "pickup.gem.f0t2": [
+      "00330333",
+      "00033033",
+      "00003303",
+      "00000330",
+      "00000033",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gem.f0t3": [
+      "00003300",
+      "00033000",
+      "00330000",
+      "03300000",
+      "33000000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gem_8.f0t0": [
+      "00000000",
+      "00300300",
+      "03333030",
+      "33330033",
+      "03330030",
+      "00330300",
+      "00033000",
+      "00000000"
+    ],
+    "pickup.heart.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003300",
+      "00033330",
+      "00033333",
+      "00033333"
+    ],
+    "pickup.heart.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "03333000",
+      "33333000",
+      "33333000"
+    ],
+    "pickup.heart.f0t2": [
+      "00003333",
+      "00000333",
+      "00000033",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.heart.f0t3": [
+      "33330000",
+      "33300000",
+      "33000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.heart_8.f0t0": [
+      "00000000",
+      "00000000",
+      "00300300",
+      "03333330",
+      "00333300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.key.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00003033"
+    ],
+    "pickup.key.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "33000000",
+      "33000000",
+      "33030000"
+    ],
+    "pickup.key.f0t2": [
+      "00000333",
+      "00003333",
+      "00003303",
+      "00003300",
+      "00000330",
+      "00000033",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.key.f0t3": [
+      "33300000",
+      "33330000",
+      "30330000",
+      "00330000",
+      "03300000",
+      "33000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.key_8.f0t0": [
+      "00000000",
+      "00000000",
+      "00033000",
+      "00033000",
+      "00333300",
+      "00300300",
+      "00033000",
+      "00000000"
+    ],
+    "pickup.meat.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00003303",
+      "00003303",
+      "00003300",
+      "00003003"
+    ],
+    "pickup.meat.f0t1": [
+      "00000000",
+      "33030000",
+      "00300000",
+      "00000000",
+      "30330000",
+      "30330000",
+      "00330000",
+      "30030000"
+    ],
+    "pickup.meat.f0t2": [
+      "00000030",
+      "00000030",
+      "00003003",
+      "00003300",
+      "00003303",
+      "00003303",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.meat.f0t3": [
+      "03000000",
+      "03000000",
+      "30030000",
+      "00330000",
+      "30330000",
+      "30330000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.meat_8.f0t0": [
+      "00003000",
+      "00000000",
+      "00333300",
+      "00300300",
+      "00033000",
+      "00300300",
+      "00333300",
+      "00000000"
+    ],
+    "pickup.potion.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000033",
+      "00000333",
+      "00000300",
+      "00000033",
+      "00000033"
+    ],
+    "pickup.potion.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "33300000",
+      "33030000",
+      "00030000",
+      "03030000",
+      "00030000"
+    ],
+    "pickup.potion.f0t2": [
+      "00000033",
+      "00000033",
+      "00000033",
+      "00000033",
+      "00000300",
+      "00000333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.potion.f0t3": [
+      "33030000",
+      "33030000",
+      "33000000",
+      "33000000",
+      "00300000",
+      "33300000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.potion_8.f0t0": [
+      "00000000",
+      "00033000",
+      "00333300",
+      "00030300",
+      "00033300",
+      "00033000",
+      "00333300",
+      "00000000"
+    ],
+    "pickup.ruby.f0t0": [
+      "00000000",
+      "00000000",
+      "00003300",
+      "00033330",
+      "00330033",
+      "03300003",
+      "03300000",
+      "03300000"
+    ],
+    "pickup.ruby.f0t1": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "03333000",
+      "33003300",
+      "30000330",
+      "00000330",
+      "00000330"
+    ],
+    "pickup.ruby.f0t2": [
+      "00330000",
+      "00033000",
+      "00003300",
+      "00000330",
+      "00000033",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.ruby.f0t3": [
+      "00003300",
+      "00033000",
+      "00330000",
+      "03300000",
+      "33000000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.ruby_8.f0t0": [
+      "00000000",
+      "00300300",
+      "03033030",
+      "33000033",
+      "03000030",
+      "00300300",
+      "00033000",
+      "00000000"
+    ],
+    "pickup.star.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003030",
+      "00000300",
+      "00003030",
+      "00000000"
+    ],
+    "pickup.star.f0t1": [
+      "00000000",
+      "00000000",
+      "30030030",
+      "03030300",
+      "00333000",
+      "33303330",
+      "00333000",
+      "03030300"
+    ],
+    "pickup.star.f0t2": [
+      "00000000",
+      "03030300",
+      "00030000",
+      "03303300",
+      "00030000",
+      "03030300",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.star.f0t3": [
+      "30030030",
+      "00000000",
+      "00303000",
+      "00030000",
+      "00303000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.star_8.f0t0": [
+      "00000000",
+      "00003300",
+      "00303330",
+      "00000330",
+      "00000000",
+      "03300300",
+      "03000000",
+      "00000000"
+    ],
     "pizza.slice.f0t0": [
       "33333333",
       "32222223",
@@ -3147,6 +11406,276 @@
       "32212223",
       "03222230",
       "00333300"
+    ],
+    "projectile.arrow.f0t0": [
+      "30000000",
+      "33333333",
+      "33333333",
+      "33333333",
+      "00000000",
+      "33330000",
+      "33000000",
+      "33000000"
+    ],
+    "projectile.fireball.f0t0": [
+      "00030000",
+      "00333300",
+      "00303300",
+      "03330330",
+      "03303330",
+      "03300330",
+      "03300330",
+      "00333300"
+    ],
+    "projectile.fireball.f1t0": [
+      "00333300",
+      "00303300",
+      "03330330",
+      "03303330",
+      "03300330",
+      "03300330",
+      "00333300",
+      "00000000"
+    ],
+    "projectile.laser.f0t0": [
+      "30300033",
+      "03003330",
+      "30300033",
+      "00000303",
+      "00003003",
+      "03000000",
+      "00000030",
+      "33000003"
+    ],
+    "projectile.laser.f1t0": [
+      "03003330",
+      "30300033",
+      "00000303",
+      "00003003",
+      "03000000",
+      "00000030",
+      "33000003",
+      "00000000"
+    ],
+    "projectile.magic_missile.f0t0": [
+      "00333300",
+      "30333303",
+      "30033003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "projectile.magic_missile.f1t0": [
+      "30333303",
+      "30033003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "prop.asteroid.f0t0": [
+      "00000000",
+      "00000300",
+      "00000003",
+      "00033003",
+      "00033303",
+      "03003300",
+      "00000030",
+      "00333003"
+    ],
+    "prop.asteroid.f0t1": [
+      "00000000",
+      "00300000",
+      "30000000",
+      "30033000",
+      "30333000",
+      "00330030",
+      "03000000",
+      "30033300"
+    ],
+    "prop.asteroid.f0t2": [
+      "00333003",
+      "00000030",
+      "03003300",
+      "00033303",
+      "00033003",
+      "00000003",
+      "00000300",
+      "00000000"
+    ],
+    "prop.asteroid.f0t3": [
+      "30033300",
+      "03000000",
+      "00330030",
+      "30333000",
+      "30033000",
+      "30000000",
+      "00300000",
+      "00000000"
+    ],
+    "prop.asteroid_8.f0t0": [
+      "00000000",
+      "00033000",
+      "00300300",
+      "03033030",
+      "03033030",
+      "00300300",
+      "00033000",
+      "00000000"
+    ],
+    "prop.chest.f0t0": [
+      "00000000",
+      "00333333",
+      "03000000",
+      "03033333",
+      "03033333",
+      "03033333",
+      "03033333",
+      "03033333"
+    ],
+    "prop.chest.f0t1": [
+      "00000000",
+      "33333300",
+      "00000030",
+      "33333030",
+      "33333030",
+      "33333030",
+      "33333030",
+      "33333030"
+    ],
+    "prop.chest.f0t2": [
+      "03033333",
+      "03033333",
+      "03033333",
+      "03033333",
+      "03000000",
+      "03000000",
+      "00333333",
+      "00000000"
+    ],
+    "prop.chest.f0t3": [
+      "33333030",
+      "33333030",
+      "33333030",
+      "33333030",
+      "00000030",
+      "00000030",
+      "33333300",
+      "00000000"
+    ],
+    "prop.chest_8.f0t0": [
+      "03333330",
+      "30333303",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "30000003",
+      "03333330"
+    ],
+    "prop.snowman.f0t0": [
+      "00000000",
+      "00000033",
+      "00000333",
+      "00030333",
+      "00000300",
+      "00000333",
+      "00000033",
+      "00033000"
+    ],
+    "prop.snowman.f0t1": [
+      "00000000",
+      "33000000",
+      "33300000",
+      "33303000",
+      "00300000",
+      "33300000",
+      "33000000",
+      "00033000"
+    ],
+    "prop.snowman.f0t2": [
+      "00333333",
+      "00300033",
+      "00300333",
+      "00330000",
+      "00330333",
+      "00000300",
+      "00003330",
+      "00000000"
+    ],
+    "prop.snowman.f0t3": [
+      "33333300",
+      "33000300",
+      "33300300",
+      "00003300",
+      "33303300",
+      "00300000",
+      "03330000",
+      "00000000"
+    ],
+    "prop.snowman_8.f0t0": [
+      "00033000",
+      "00333300",
+      "00333300",
+      "00033000",
+      "03333330",
+      "03033030",
+      "03333330",
+      "00300300"
+    ],
+    "prop.spikes.f0t0": [
+      "00000000",
+      "00000000",
+      "00300000",
+      "00033000",
+      "00033300",
+      "00003333",
+      "00000333",
+      "00000333"
+    ],
+    "prop.spikes.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "33000000"
+    ],
+    "prop.spikes.f0t2": [
+      "00000033",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "prop.spikes.f0t3": [
+      "33300000",
+      "33300000",
+      "33330000",
+      "00333000",
+      "00033000",
+      "00000300",
+      "00000000",
+      "00000000"
+    ],
+    "prop.spikes_8.f0t0": [
+      "00000000",
+      "03000000",
+      "00330000",
+      "00333000",
+      "00033300",
+      "00003300",
+      "00000030",
+      "00000000"
     ],
     "pumpkin.golden.f0t0": [
       "00033000",
@@ -3188,6 +11717,106 @@
       "03122130",
       "00333300"
     ],
+    "snow.ground": [
+      "00000000",
+      "00000303",
+      "00000003",
+      "00003303",
+      "00033300",
+      "00030000",
+      "00000000",
+      "00000300"
+    ],
+    "snow.hazard": [
+      "33333333",
+      "33333333",
+      "33300333",
+      "33300333",
+      "33300333",
+      "33300333",
+      "33333333",
+      "33333333"
+    ],
+    "snow.platform": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "30033003",
+      "30300303",
+      "33033033",
+      "33033033",
+      "00033000"
+    ],
+    "snow.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "snow.wall": [
+      "00000000",
+      "00300000",
+      "00300030",
+      "03330300",
+      "00333000",
+      "00033303",
+      "00303330",
+      "03000333"
+    ],
+    "space.ground": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00000003",
+      "00000033",
+      "00000033",
+      "00000333"
+    ],
+    "space.hazard": [
+      "33333333",
+      "33333333",
+      "03000030",
+      "33333333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333333"
+    ],
+    "space.platform": [
+      "00003333",
+      "00000333",
+      "00033003",
+      "03300330",
+      "30033003",
+      "03333330",
+      "30000003",
+      "30030303"
+    ],
+    "space.sky": [
+      "30300033",
+      "03003330",
+      "30300033",
+      "00000303",
+      "00003003",
+      "03000000",
+      "00000030",
+      "33000003"
+    ],
+    "space.wall": [
+      "00000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000",
+      "03000000"
+    ],
     "spikes.floor.f0t0": [
       "00000000",
       "03000300",
@@ -3197,6 +11826,56 @@
       "31133113",
       "33333333",
       "33333333"
+    ],
+    "swamp.ground": [
+      "00000000",
+      "03000003",
+      "00003300",
+      "00303300",
+      "00000000",
+      "00003033",
+      "03300033",
+      "03300000"
+    ],
+    "swamp.hazard": [
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333",
+      "33333333"
+    ],
+    "swamp.platform": [
+      "30000000",
+      "30000003",
+      "30000003",
+      "30333303",
+      "30333303",
+      "30000003",
+      "30000003",
+      "30000000"
+    ],
+    "swamp.sky": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "swamp.wall": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00030030",
+      "00030030",
+      "00030030",
+      "03333333",
+      "00000000"
     ],
     "tombstone.cross.f0t0": [
       "00033000",

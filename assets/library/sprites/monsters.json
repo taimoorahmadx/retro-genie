@@ -4,6 +4,8 @@
       "id": "ghost.float",
       "kind": "sprite",
       "size": 16,
+      "label": "ghost",
+      "roles": ["enemy"],
       "tags": ["ghost", "ghosts", "enemy", "fly"],
       "frames": [
         [
@@ -96,6 +98,8 @@
       "id": "ghost.chaser",
       "kind": "sprite",
       "size": 16,
+      "label": "chaser ghost",
+      "roles": ["enemy"],
       "tags": ["ghost", "enemy", "chase", "crypt", "maze"],
       "frames": [
         [
@@ -188,6 +192,8 @@
       "id": "ghost.scared",
       "kind": "sprite",
       "size": 8,
+      "label": "scared ghost",
+      "roles": ["enemy"],
       "tags": ["ghost", "eat", "candy", "power"],
       "frames": [
         [
@@ -220,6 +226,8 @@
       "id": "bat.flap",
       "kind": "sprite",
       "size": 16,
+      "label": "bat",
+      "roles": ["enemy"],
       "tags": ["bat", "bats", "enemy", "fly", "night"],
       "frames": [
         [
@@ -312,6 +320,8 @@
       "id": "wisp.glow",
       "kind": "sprite",
       "size": 8,
+      "label": "wisp",
+      "roles": ["enemy"],
       "tags": ["wisp", "ghost", "night", "fly"],
       "frames": [
         [

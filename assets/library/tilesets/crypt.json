@@ -6,6 +6,7 @@
     {
       "name": "floor",
       "solid": false,
+      "role": "sky",
       "rows": [
         "00000001",
         "00000000",
@@ -21,6 +22,7 @@
     {
       "name": "floor_b",
       "solid": false,
+      "role": "sky",
       "rows": [
         "00000001",
         "00100000",
@@ -36,6 +38,7 @@
     {
       "name": "floor_c",
       "solid": false,
+      "role": "sky",
       "rows": [
         "00000001",
         "00000000",
@@ -51,6 +54,7 @@
     {
       "name": "wall",
       "solid": true,
+      "role": "wall",
       "rows": [
         "22222322",
         "21222322",
@@ -66,6 +70,7 @@
     {
       "name": "wall_top",
       "solid": true,
+      "role": "wall",
       "rows": [
         "11111111",
         "11111111",
@@ -81,6 +86,7 @@
     {
       "name": "wall_dark",
       "solid": true,
+      "role": "wall",
       "rows": [
         "33333233",
         "33333233",
@@ -96,6 +102,7 @@
     {
       "name": "wall_torch",
       "solid": true,
+      "role": "wall",
       "rows": [
         "22222322",
         "22221222",
@@ -111,6 +118,7 @@
     {
       "name": "mid_pillar_top",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "02222220",
@@ -126,6 +134,7 @@
     {
       "name": "mid_pillar_shaft",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00211200",
         "00211200",
@@ -141,6 +150,7 @@
     {
       "name": "mid_pillar_base",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00211200",
         "00211200",
@@ -156,6 +166,7 @@
     {
       "name": "far_arch_tl",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000011",
         "00000111",
@@ -170,6 +181,7 @@
     {
       "name": "far_arch_tr",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11000000",
         "11100000",
@@ -184,6 +196,7 @@
     {
       "name": "far_arch_bl",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00011100",
         "00011100",
@@ -198,6 +211,7 @@
     {
       "name": "far_arch_br",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00111000",
         "00111000",
@@ -212,6 +226,7 @@
     {
       "name": "far_wall",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11101111",
         "11101111",
@@ -226,6 +241,7 @@
     {
       "name": "bones",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00333300",
@@ -240,6 +256,7 @@
     {
       "name": "cobweb",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22222220",
         "22010100",
@@ -254,6 +271,7 @@
     {
       "name": "rubble",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00000000",

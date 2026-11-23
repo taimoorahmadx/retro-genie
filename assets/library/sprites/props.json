@@ -4,6 +4,8 @@
       "id": "door.locked",
       "kind": "sprite",
       "size": 8,
+      "label": "locked door",
+      "roles": ["prop"],
       "tags": ["door", "crypt", "key", "wall"],
       "frames": [
         [
@@ -24,6 +26,8 @@
       "id": "door.exit",
       "kind": "sprite",
       "size": 8,
+      "label": "exit door",
+      "roles": ["prop"],
       "tags": ["door", "exit"],
       "frames": [
         [
@@ -44,6 +48,8 @@
       "id": "spikes.floor",
       "kind": "sprite",
       "size": 8,
+      "label": "spikes",
+      "roles": ["enemy", "prop"],
       "tags": ["spike", "spikes", "dodge", "graveyard", "run"],
       "frames": [
         [
@@ -64,6 +70,8 @@
       "id": "tombstone.small",
       "kind": "sprite",
       "size": 8,
+      "label": "tombstone",
+      "roles": ["prop"],
       "tags": ["tombstone", "graveyard", "wall", "stone"],
       "frames": [
         [
@@ -84,6 +92,8 @@
       "id": "tombstone.cross",
       "kind": "sprite",
       "size": 8,
+      "label": "cross tombstone",
+      "roles": ["prop"],
       "tags": ["tombstone", "graveyard", "stone"],
       "frames": [
         [
@@ -104,6 +114,8 @@
       "id": "clock.blank",
       "kind": "sprite",
       "size": 8,
+      "label": "clock",
+      "roles": ["prop"],
       "tags": ["timer"],
       "frames": [
         [

@@ -4,6 +4,8 @@
       "id": "cat.hero",
       "kind": "sprite",
       "size": 8,
+      "label": "cat",
+      "roles": ["hero"],
       "tags": ["cat", "cats", "hero", "race", "pizza"],
       "frames": [
         [
@@ -36,6 +38,8 @@
       "id": "cat.rival",
       "kind": "sprite",
       "size": 8,
+      "label": "rival cat",
+      "roles": ["enemy"],
       "tags": ["cat", "cats", "rival", "race", "versus"],
       "frames": [
         [

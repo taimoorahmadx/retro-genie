@@ -355,6 +355,35 @@ importers:
         specifier: 4.23.15
         version: 4.23.15
 
+  tools/embed-library:
+    dependencies:
+      '@retrogenie/genie':
+        specifier: workspace:*
+        version: link:../../packages/genie
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  tools/import-sprites:
+    dependencies:
+      '@retrogenie/camera':
+        specifier: workspace:*
+        version: link:../../packages/camera
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
+    devDependencies:
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
 packages:
 
   '@biomejs/biome@2.6.7':

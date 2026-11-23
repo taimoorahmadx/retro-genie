@@ -579,16 +579,28 @@ const entriesOf = (path: string): Json[] => {
   return (JSON.parse(source.text) as { entries: Json[] }).entries;
 };
 
+const ALL_SETS = [
+  "candy",
+  "castle",
+  "city",
+  "crypt",
+  "desert",
+  "forest",
+  "graveyard",
+  "lava",
+  "night_sky",
+  "ocean",
+  "snow",
+  "space",
+  "swamp",
+];
 describe("the real Asset_Library in assets/library", () => {
-  it("has sprite files, the four tile set files, and the two sound files", () => {
+  it("has sprite files, the thirteen tile set files, and the two sound files", () => {
     const paths = REAL.map((s) => s.path);
     expect(paths.filter((p) => p.startsWith("sprites/")).length).toBeGreaterThanOrEqual(1);
-    expect(paths.filter((p) => p.startsWith("tilesets/")).sort()).toEqual([
-      "tilesets/crypt.json",
-      "tilesets/forest.json",
-      "tilesets/graveyard.json",
-      "tilesets/night_sky.json",
-    ]);
+    expect(paths.filter((p) => p.startsWith("tilesets/")).sort()).toEqual(
+      ALL_SETS.map((id) => `tilesets/${id}.json`),
+    );
     expect(paths).toContain("sounds/sfx.json");
     expect(paths).toContain("sounds/music.json");
   });
@@ -617,17 +629,17 @@ describe("the real Asset_Library in assets/library", () => {
     if (a.ok && b.ok) expect(b.value).toBe(a.value);
   });
 
-  it("holds 24 to 36 sprites and exactly 4 tile sets (R10.2)", () => {
+  it("holds 24 to 160 sprites and exactly 13 tile sets (R10.2, phase 3)", () => {
     const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
     const spriteCount = Object.keys(committed.sprites).length;
     expect(spriteCount).toBeGreaterThanOrEqual(24);
-    expect(spriteCount).toBeLessThanOrEqual(36);
+    expect(spriteCount).toBeLessThanOrEqual(160);
     const tileSetIds = REAL.filter((s) => s.path.startsWith("tilesets/")).map(
       (s) => (JSON.parse(s.text) as { id: string }).id,
     );
-    expect([...tileSetIds].sort()).toEqual(["crypt", "forest", "graveyard", "night_sky"]);
+    expect([...tileSetIds].sort()).toEqual(ALL_SETS);
     const setPrefixes = new Set(committed.levelTiles.map((entry) => entry.id.split(".")[0]));
-    expect([...setPrefixes].sort()).toEqual(["crypt", "forest", "graveyard", "night_sky"]);
+    expect([...setPrefixes].sort()).toEqual(ALL_SETS);
   });
 
   it("gives every sprite and every level tile 1 to 8 Tags (R10.1)", () => {

@@ -47,6 +47,13 @@ export const FLAPPER: GenreDef = {
     good: { artSlots: ["candle_art"], size: 8, roles: ["pickup"], fallback: "candle.flame" },
     bad: { artSlots: ["bat_art"], size: 16, roles: ["enemy"], fallback: "bat.flap" },
   },
+  tileRoles: {
+    sky: "sky",
+    ground_a: "ground",
+    ground_b: "ground",
+    ground_fill: "wall",
+    ceiling: "wall",
+  },
   variants: STARTS.length,
   controlsHint: HINT,
   build,

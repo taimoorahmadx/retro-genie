@@ -1,12 +1,12 @@
 import type { Recipe, ValidRecipe } from "@retrogenie/schema";
-import type { AssetLibrary } from "../asset-library";
+import type { AssetLibrary, SpriteRole, TileRole } from "../asset-library";
 import type { Archetype, DirectorForm } from "../director";
 import type { SettingDef } from "../settings";
 
 // Genre Functions (D-111): a genre takes the sanitized Director form and the resolved art, and
 // builds the edit ops that turn one tuned base template into the player's game.
 
-export type SpriteRole = "hero" | "enemy" | "pickup" | "projectile" | "prop";
+export type { SpriteRole, TileRole };
 
 export type SlotName = "hero" | "good" | "bad" | "shot";
 
@@ -49,6 +49,9 @@ export interface GenreDef {
     readonly bad: SlotSpec;
     readonly shot?: SlotSpec;
   };
+  // Base template tile asset id to the role of that tile. The assembler swaps the rows of each
+  // for the setting's tile of that role, keeping the id, so levels and solidTiles stay as they are.
+  readonly tileRoles: Readonly<Record<string, TileRole>>;
   readonly variants: number; // >= 1; a variant may change spawner timing or start position, never level geometry
   readonly controlsHint: string; // at most 20 chars, e.g. "B to shoot!"
   // A copy of the catalog template with whatever the genre needs before art is swapped in, for

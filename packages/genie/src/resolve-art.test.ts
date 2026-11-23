@@ -1,8 +1,16 @@
 import { describe, expect, it } from "vitest";
+import { createAssetLibrary } from "./asset-library";
 import { GENRES } from "./genres/index";
 import type { GenreDef } from "./genres/types";
-import { findNounFor, normalizeNoun, resolveArtByTags, spriteWord } from "./resolve-art";
+import {
+  findNounFor,
+  normalizeNoun,
+  resolveArt,
+  resolveArtByTags,
+  spriteWord,
+} from "./resolve-art";
 import { makeForm, realLibrary } from "./test-helpers/genre-kit";
+import type { Embedder } from "./types";
 
 const genre = (id: "catcher" | "flapper" | "shooter" | "platformer"): GenreDef =>
   GENRES[id] as GenreDef;
@@ -23,10 +31,13 @@ describe("resolveArtByTags", () => {
     expect(art.hero).toBe("hero.pumpkin_kid");
   });
 
-  it('gives "frog" the fallback and an honest note', () => {
-    const { art, notes } = resolveArtByTags(makeForm({ hero: "frog" }), genre("catcher"), library);
+  it('gives "frog" its own sprite and "zebra" the fallback with an honest note', () => {
+    const frog = resolveArtByTags(makeForm({ hero: "frog" }), genre("catcher"), library);
+    expect(frog.art.hero).toBe("hero.frog");
+    expect(frog.notes).toEqual([]);
+    const { art, notes } = resolveArtByTags(makeForm({ hero: "zebra" }), genre("catcher"), library);
     expect(art.hero).toBe("hero.pumpkin_kid");
-    expect(notes).toEqual([{ slot: "hero", noun: "frog", used: "pumpkin kid" }]);
+    expect(notes).toEqual([{ slot: "hero", noun: "zebra", used: "pumpkin kid" }]);
   });
 
   it("gives an empty noun the fallback with no note", () => {
@@ -41,11 +52,11 @@ describe("resolveArtByTags", () => {
   });
 
   it("only matches a sprite of the slot's size", () => {
-    // bat.flap is 16 px, and the catcher's bad slot is 8 px.
+    // The catcher's bad slot is 8 px, so the 16 px bat is not offered but its 8 px twin is.
     const { art, notes } = resolveArtByTags(makeForm({ bad: "bat" }), genre("catcher"), library);
     expect(library.sprites.get(art.bad)?.size).toBe(8);
-    expect(art.bad).not.toBe("bat.flap");
-    expect(notes.map((note) => note.slot)).toEqual(["bad"]);
+    expect(art.bad).toBe("enemy.bat_8");
+    expect(notes).toEqual([]);
   });
 
   it("uses no sprite twice, and never a blank one", () => {
@@ -77,8 +88,11 @@ describe("resolveArtByTags", () => {
       resolveArtByTags(makeForm({ shot: "fireball" }), genre("catcher"), library).art.shot,
     ).toBeNull();
     const shooter = resolveArtByTags(makeForm({ shot: "fireball" }), genre("shooter"), library);
-    expect(shooter.art.shot).toBe("candle.flame");
-    expect(shooter.notes).toEqual([{ slot: "shot", noun: "fireball", used: "candle" }]);
+    expect(shooter.art.shot).toBe("projectile.fireball");
+    expect(shooter.notes).toEqual([]);
+    const missing = resolveArtByTags(makeForm({ shot: "zzz" }), genre("shooter"), library);
+    expect(missing.art.shot).toBe("candle.flame");
+    expect(missing.notes).toEqual([{ slot: "shot", noun: "zzz", used: "candle" }]);
   });
 
   it("is the same on every call", () => {
@@ -99,7 +113,134 @@ describe("helpers", () => {
 
   it("finds the first wish word that the library has a sprite of this size for", () => {
     const library = realLibrary();
-    expect(findNounFor(["a", "wild", "bats"], 16, library)).toBe("bats");
-    expect(findNounFor(["a", "wild", "bats"], 8, library)).toBeNull();
+    expect(findNounFor(["a", "zzz", "bats"], 16, library)).toBe("bats");
+    expect(findNounFor(["a", "zzz", "qqq"], 8, library)).toBeNull();
+  });
+});
+
+describe("resolveArt: by meaning (phase 3)", () => {
+  const tile = Array.from({ length: 8 }, () => "33333333");
+  const fake = createAssetLibrary({
+    tiles: { t: tile },
+    tileOrder: ["t"],
+    sprites: {
+      "a.sparrow": { size: 8, label: "sparrow", roles: ["enemy"], tags: ["bird"], frames: [["t"]] },
+      "a.owl": { size: 8, label: "owl", roles: ["enemy"], tags: ["night"], frames: [["t"]] },
+      "a.acorn": { size: 8, label: "acorn", roles: ["pickup"], tags: ["nut"], frames: [["t"]] },
+      "a.kid": {
+        size: 16,
+        label: "kid",
+        roles: ["hero"],
+        tags: ["child"],
+        frames: [["t", "t", "t", "t"]],
+      },
+    },
+    levelTiles: [],
+  } as unknown as Record<string, unknown>);
+  const unit = (v: number[]): Float32Array => {
+    const length = Math.hypot(...v);
+    return Float32Array.from(v.map((x) => x / length));
+  };
+  const index = new Map<string, Float32Array>([
+    ["a.sparrow", unit([1, 0, 0])],
+    ["a.owl", unit([0.6, 0.8, 0])],
+    ["a.acorn", unit([0, 0, 1])],
+    ["a.kid", unit([0, 1, 0])],
+  ]);
+  const catcher = genre("catcher");
+  const embedding = (vectors: Record<string, number[]>) => {
+    const calls: string[][] = [];
+    const embed = async (texts: readonly string[]) => {
+      calls.push([...texts]);
+      return texts.map((text) => vectors[text] ?? [0, 0, 0]);
+    };
+    return { embed, calls };
+  };
+  const deps = (embed: Embedder, withIndex = true) => ({
+    embed,
+    ...(withIndex ? { index } : {}),
+    timeoutMs: 200,
+  });
+
+  it("takes the best match at or above the threshold and says so", async () => {
+    const { embed, calls } = embedding({ bat: [1, 0.1, 0] });
+    const { art, notes } = await resolveArt(makeForm({ bad: "bat" }), catcher, fake, deps(embed));
+    expect(art.bad).toBe("a.sparrow");
+    expect(notes).toEqual([{ slot: "bad", noun: "bat", used: "sparrow" }]);
+    expect(calls).toEqual([["bat"]]);
+  });
+  it("sends one batched call for every noun without a name match", async () => {
+    const { embed, calls } = embedding({ bat: [1, 0, 0], squirrel: [0, 0.1, 1] });
+    const { art } = await resolveArt(
+      makeForm({ bad: "bat", good: "squirrel" }),
+      catcher,
+      fake,
+      deps(embed),
+    );
+    expect(calls).toHaveLength(1);
+    expect(art.good).toBe("a.acorn");
+    expect(art.bad).toBe("a.sparrow");
+  });
+  it("falls back, with a note, when every score is below the threshold", async () => {
+    const { embed } = embedding({ spaceship: [0, 0, 1] });
+    const { art, notes } = await resolveArt(
+      makeForm({ bad: "spaceship" }),
+      catcher,
+      fake,
+      deps(embed),
+    );
+    expect(art.bad).toBe(catcher.slots.bad.fallback);
+    expect(notes).toHaveLength(1);
+    expect(notes[0]).toMatchObject({ slot: "bad", noun: "spaceship" });
+  });
+  it("never lets a pickup slot take an enemy sprite, however close it is", async () => {
+    const { embed } = embedding({ bird: [1, 0, 0] });
+    const { art } = await resolveArt(makeForm({ good: "bird" }), catcher, fake, deps(embed));
+    expect(art.good).not.toBe("a.sparrow");
+    expect(art.good).toBe(catcher.slots.good.fallback);
+  });
+  it("matches by name without calling the embedder", async () => {
+    const { embed, calls } = embedding({});
+    const { art, notes } = await resolveArt(makeForm({ bad: "owl" }), catcher, fake, deps(embed));
+    expect(art.bad).toBe("a.owl");
+    expect(notes).toEqual([]);
+    expect(calls).toEqual([]);
+  });
+  it("gives an empty noun the fallback with no note and no call", async () => {
+    const { embed, calls } = embedding({});
+    const { art, notes } = await resolveArt(makeForm(), catcher, fake, deps(embed));
+    expect(art.bad).toBe(catcher.slots.bad.fallback);
+    expect(notes).toEqual([]);
+    expect(calls).toEqual([]);
+  });
+  it("uses the tag path when the embedder throws, and never throws itself", async () => {
+    const embed = async (): Promise<never> => {
+      throw new Error("down");
+    };
+    // "sparrow" is an enemy, so only the unfiltered tag path gives it to the pickup slot.
+    const result = await resolveArt(makeForm({ good: "sparrow" }), catcher, fake, deps(embed));
+    expect(result.art.good).toBe("a.sparrow");
+  });
+  it("falls back to tags when the embedder is too slow", async () => {
+    const slow = () => new Promise<never>(() => {});
+    const result = await resolveArt(makeForm({ bad: "zzz" }), catcher, fake, {
+      embed: slow,
+      index,
+      timeoutMs: 20,
+    });
+    expect(result.art.bad).toBe(catcher.slots.bad.fallback);
+  });
+  it("does not embed without an index", async () => {
+    const { embed, calls } = embedding({ bat: [1, 0, 0] });
+    const { art } = await resolveArt(makeForm({ bad: "bat" }), catcher, fake, deps(embed, false));
+    expect(calls).toEqual([]);
+    expect(art.bad).toBe(catcher.slots.bad.fallback);
+  });
+  it("uses no sprite twice", async () => {
+    const { embed } = embedding({ crow: [1, 0, 0] });
+    const form = makeForm({ bad: "crow", hero: "owl" });
+    const { art } = await resolveArt(form, catcher, fake, deps(embed));
+    const ids = [art.hero, art.good, art.bad];
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

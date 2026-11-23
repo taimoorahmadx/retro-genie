@@ -1,7 +1,7 @@
 import { applyOps, type EditContext, type Recipe, type ValidRecipe } from "@retrogenie/schema";
 import type { AssetLibrary } from "./asset-library";
 import type { DirectorForm } from "./director";
-import { skinOps, titleOp } from "./genres/common";
+import { reskinTiles, skinOps, titleOp } from "./genres/common";
 import { genreFor } from "./genres/index";
 import type { GenreDef, ResolvedArt } from "./genres/types";
 import { fallbackArt } from "./resolve-art";
@@ -102,7 +102,15 @@ export function assemble(input: AssembleInput): AssembleResult {
   const template = input.ctx.catalog.find((entry) => entry.id === genre.baseTemplateId);
   if (template === undefined)
     return { ok: false, reason: `no base template ${genre.baseTemplateId}` };
-  const work = genre.prepare === undefined ? template.recipe : genre.prepare(template.recipe);
+  const prepared = genre.prepare === undefined ? template.recipe : genre.prepare(template.recipe);
+  // The setting's ground, walls and floor, before any op is built or checked.
+  const work = reskinTiles(
+    prepared,
+    SETTING_TABLE[input.form.setting],
+    input.library,
+    genre.tileRoles,
+    input.seed,
+  );
 
   const first = tryAll(genre, work, input, input.form, input.art);
   if (first.ok) {

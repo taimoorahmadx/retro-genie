@@ -4,7 +4,16 @@ export {
   type AssembleResult,
   assemble,
 } from "./assemble";
-export { type AssetLibrary, createAssetLibrary, libraryMenu, spriteMenu } from "./asset-library";
+export {
+  type AssetLibrary,
+  createAssetLibrary,
+  isBlankSprite,
+  type LibrarySprite,
+  libraryMenu,
+  spriteMenu,
+  type TileRole,
+  tilesForRole,
+} from "./asset-library";
 export { type CheckedReply, checkReply } from "./check-reply";
 export {
   ARCHETYPES,
@@ -65,7 +74,12 @@ export {
 } from "./pattern-catalog";
 export { selectPatterns, wishWords } from "./pattern-select";
 export { matchPreset } from "./preset-matcher";
-export { type ResolveResult, resolveArtByTags } from "./resolve-art";
+export {
+  type ResolveDeps,
+  type ResolveResult,
+  resolveArt,
+  resolveArtByTags,
+} from "./resolve-art";
 export { runGenie } from "./run-genie";
 export {
   type GenieMeta,
@@ -78,6 +92,15 @@ export {
 export { buildSay } from "./say-line";
 export { SETTING_TABLE, type SettingDef } from "./settings";
 export { archetypeFromWish, pickShelfGame, rankShelfGame, SHELF_GAMES } from "./shelf-games";
+export {
+  ART_MATCH_MIN,
+  cosine,
+  decodeSpriteIndex,
+  encodeVector,
+  type SpriteIndex,
+  type SpriteIndexEntry,
+  spriteEmbedText,
+} from "./sprite-index";
 export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
 export {
   DEFAULT_LIMITS,

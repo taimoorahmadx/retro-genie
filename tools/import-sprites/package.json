@@ -1,0 +1,20 @@
+{
+  "name": "@retrogenie/import-sprites",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Turns assets/source/manifest.json (decoded CC0 pixel art) into asset library JSON.",
+  "scripts": {
+    "import-sprites": "tsx src/cli.ts",
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/camera": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15"
+  }
+}

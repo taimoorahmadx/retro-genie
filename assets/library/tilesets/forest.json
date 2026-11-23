@@ -6,6 +6,7 @@
     {
       "name": "sky",
       "solid": false,
+      "role": "sky",
       "rows": [
         "00000000",
         "00000000",
@@ -21,6 +22,7 @@
     {
       "name": "far_pine_top",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00011000",
         "00011000",
@@ -35,6 +37,7 @@
     {
       "name": "far_pine_body",
       "solid": false,
+      "role": "deco",
       "rows": [
         "01111110",
         "01111110",
@@ -49,6 +52,7 @@
     {
       "name": "far_hill",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00000000",
@@ -63,6 +67,7 @@
     {
       "name": "mid_canopy_fill",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122212",
         "21222122",
@@ -78,6 +83,7 @@
     {
       "name": "mid_canopy_top",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00111100",
@@ -93,6 +99,7 @@
     {
       "name": "mid_canopy_bottom",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122212",
         "21222122",
@@ -108,6 +115,7 @@
     {
       "name": "mid_canopy_left",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00122222",
         "01222122",
@@ -123,6 +131,7 @@
     {
       "name": "mid_canopy_right",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22222100",
         "22122210",
@@ -138,6 +147,7 @@
     {
       "name": "mid_canopy_bl",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122212",
         "21222122",
@@ -153,6 +163,7 @@
     {
       "name": "mid_canopy_br",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122212",
         "21222122",
@@ -168,6 +179,7 @@
     {
       "name": "mid_trunk_l",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00221222",
         "02212222",
@@ -183,6 +195,7 @@
     {
       "name": "mid_trunk_r",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122220",
         "22212200",
@@ -198,6 +211,7 @@
     {
       "name": "mid_root_l",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00221222",
         "02212222",
@@ -213,6 +227,7 @@
     {
       "name": "mid_root_r",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22122220",
         "22222220",
@@ -228,6 +243,7 @@
     {
       "name": "mid_bough",
       "solid": false,
+      "role": "deco",
       "rows": [
         "22200000",
         "12222000",
@@ -243,6 +259,7 @@
     {
       "name": "mid_vine",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00220000",
         "00220000",
@@ -258,6 +275,7 @@
     {
       "name": "top_grass",
       "solid": true,
+      "role": "ground",
       "rows": [
         "01010010",
         "11111111",
@@ -273,6 +291,7 @@
     {
       "name": "top_grass_b",
       "solid": true,
+      "role": "ground",
       "rows": [
         "10010100",
         "11111111",
@@ -288,6 +307,7 @@
     {
       "name": "fill_dirt",
       "solid": true,
+      "role": "wall",
       "rows": [
         "21212121",
         "22222222",
@@ -303,6 +323,7 @@
     {
       "name": "fill_dirt_b",
       "solid": true,
+      "role": "wall",
       "rows": [
         "21212121",
         "22222222",
@@ -318,6 +339,7 @@
     {
       "name": "platform_log",
       "solid": true,
+      "role": "platform",
       "rows": [
         "33333333",
         "32222223",
@@ -333,6 +355,7 @@
     {
       "name": "deco_mushroom",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "02222000",

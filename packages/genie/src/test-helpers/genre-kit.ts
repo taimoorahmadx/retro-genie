@@ -25,6 +25,8 @@ const TEMPLATE_PATHS: readonly (readonly [string, string])[] = [
   ["candy-muncher", "shelf"],
   ["crypt-crawler", "shelf"],
   ["shoot-bats", "patterns"],
+  ["dash-escape", "patterns"],
+  ["rival-race", "patterns"],
 ];
 
 export const templateJson = (id: string): unknown => {

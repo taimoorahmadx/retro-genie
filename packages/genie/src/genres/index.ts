@@ -1,7 +1,11 @@
 import type { Archetype } from "../director";
 import { CATCHER } from "./catcher";
+import { DODGER } from "./dodger";
 import { FLAPPER } from "./flapper";
+import { KEY_HUNT } from "./key-hunt";
+import { MAZE_CHASE } from "./maze-chase";
 import { PLATFORMER } from "./platformer";
+import { RACE } from "./race";
 import { RUNNER } from "./runner";
 import { SHOOTER } from "./shooter";
 import type { GenreDef } from "./types";
@@ -12,22 +16,13 @@ export const GENRES: Readonly<Partial<Record<Archetype, GenreDef>>> = Object.fre
   platformer: PLATFORMER,
   runner: RUNNER,
   flapper: FLAPPER,
+  maze_chase: MAZE_CHASE,
+  key_hunt: KEY_HUNT,
+  dodger: DODGER,
+  race: RACE,
 });
 
-// Phase 2 only: maze_chase and key_hunt use platformer, dodger uses flapper, race uses runner.
-// Phase 3 removes these.
-const PHASE_2_STAND_INS: Readonly<Partial<Record<Archetype, Archetype>>> = {
-  maze_chase: "platformer",
-  key_hunt: "platformer",
-  dodger: "flapper",
-  race: "runner",
-};
-
 export function genreFor(archetype: Archetype): GenreDef {
-  const own = GENRES[archetype];
-  if (own !== undefined) return own;
-  const standIn = PHASE_2_STAND_INS[archetype];
-  const genre = standIn === undefined ? undefined : GENRES[standIn];
-  // Every archetype has a genre or a stand-in, so this only guards a future archetype.
-  return genre ?? CATCHER;
+  // Every archetype has a genre. The catcher only guards an archetype added without one.
+  return GENRES[archetype] ?? CATCHER;
 }

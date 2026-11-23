@@ -1,4 +1,5 @@
 import { CONTROL_ABILITIES, FIXED_RANGES, type Recipe, SCHEMA_LIMITS } from "@retrogenie/schema";
+import { type AssetLibrary, type TileRole, tilesForRole } from "../asset-library";
 import { COUNTED_ARCHETYPES, type DirectorForm, type Extra, type Pace } from "../director";
 import type { SettingDef } from "../settings";
 import type { GenreDef, ResolvedArt, SlotName } from "./types";
@@ -260,3 +261,31 @@ export function hasSpookyWord(text: string): boolean {
 // "frog" to "Frog". For texts built from the player's nouns.
 export const capitalize = (noun: string): string =>
   noun === "" ? noun : `${noun.charAt(0).toUpperCase()}${noun.slice(1)}`;
+
+// ----- tile reskin -----
+// Gives the base's ground, walls and floor the look of the setting. Each tile asset that has a role
+// takes the rows of a tile of that role from the setting's tileset (the seed picks among several).
+// The asset id stays, so levels, legends and solidTiles are untouched. A role the tileset lacks
+// keeps the old rows.
+export function reskinTiles(
+  recipe: Recipe,
+  setting: SettingDef,
+  library: AssetLibrary,
+  tileRoles: Readonly<Record<string, TileRole>>,
+  seed: number,
+): Recipe {
+  const next = structuredClone(recipe);
+  const taken = new Map<TileRole, number>();
+  for (const asset of next.assets) {
+    if (asset.kind !== "tile") continue;
+    const role = tileRoles[asset.id];
+    if (role === undefined) continue;
+    const choices = tilesForRole(library, setting.tileset, role);
+    if (choices.length === 0) continue;
+    const nth = taken.get(role) ?? 0;
+    taken.set(role, nth + 1);
+    const rows = library.tiles.get(choices[(seed + nth) % choices.length] ?? "");
+    if (rows !== undefined) asset.rows = [...rows];
+  }
+  return next;
+}

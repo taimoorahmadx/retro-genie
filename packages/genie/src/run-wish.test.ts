@@ -156,12 +156,13 @@ describe("runWish with a Director", () => {
   }
 
   it("gives a wizard a shot and tells the player what art was missing", async () => {
-    const wish = "A wizard shooting slime";
-    const result = await run(harness([SIX[5]?.[1] as DirectorForm]), wish);
+    const wish = "A unicorn shooting slime";
+    const form = { ...(SIX[5]?.[1] as DirectorForm), hero: "unicorn" };
+    const result = await run(harness([form]), wish);
     const recipe = composedRecipe(result);
     expect(recipe.player.abilities).toContain("shoot");
     expect(recipe.player.projectileDef).not.toBeNull();
-    expect(result.kind === "ops" && result.say).toContain("No wizard");
+    expect(result.kind === "ops" && result.say).toContain("No unicorn");
   });
 
   it("applies the same wish to the same game", async () => {

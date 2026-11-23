@@ -6,6 +6,7 @@
     {
       "name": "sky",
       "solid": false,
+      "role": "sky",
       "rows": [
         "00000000",
         "00000000",
@@ -21,6 +22,7 @@
     {
       "name": "sky_dusk",
       "solid": false,
+      "role": "sky",
       "rows": [
         "11111111",
         "11111111",
@@ -36,6 +38,7 @@
     {
       "name": "sky_haze",
       "solid": false,
+      "role": "sky",
       "rows": [
         "10101010",
         "01010101",
@@ -51,6 +54,7 @@
     {
       "name": "far_star_a",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11111111",
         "11111111",
@@ -66,6 +70,7 @@
     {
       "name": "far_star_b",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11111111",
         "11110111",
@@ -81,6 +86,7 @@
     {
       "name": "far_moon_tl",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11111111",
         "11111111",
@@ -96,6 +102,7 @@
     {
       "name": "far_moon_tr",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11111111",
         "11111111",
@@ -111,6 +118,7 @@
     {
       "name": "far_moon_bl",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11000001",
         "11000001",
@@ -126,6 +134,7 @@
     {
       "name": "far_moon_br",
       "solid": false,
+      "role": "deco",
       "rows": [
         "11111111",
         "11111111",
@@ -141,6 +150,7 @@
     {
       "name": "far_cloud_l",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00000011",
@@ -156,6 +166,7 @@
     {
       "name": "far_cloud_m",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "11001100",
@@ -171,6 +182,7 @@
     {
       "name": "far_cloud_r",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "10000000",
@@ -186,6 +198,7 @@
     {
       "name": "far_hills",
       "solid": false,
+      "role": "deco",
       "rows": [
         "00000000",
         "00000000",
@@ -200,6 +213,7 @@
     {
       "name": "tower_body",
       "solid": true,
+      "role": "wall",
       "rows": [
         "32222223",
         "32122223",
@@ -215,6 +229,7 @@
     {
       "name": "tower_window",
       "solid": true,
+      "role": "wall",
       "rows": [
         "32222223",
         "32211223",
@@ -230,6 +245,7 @@
     {
       "name": "tower_up",
       "solid": true,
+      "role": "wall",
       "rows": [
         "00033000",
         "00322300",
@@ -245,6 +261,7 @@
     {
       "name": "tower_down",
       "solid": true,
+      "role": "wall",
       "rows": [
         "32222223",
         "33333333",
@@ -260,6 +277,7 @@
     {
       "name": "top_ground",
       "solid": true,
+      "role": "ground",
       "rows": [
         "00010000",
         "11111111",
@@ -275,6 +293,7 @@
     {
       "name": "top_ground_b",
       "solid": true,
+      "role": "ground",
       "rows": [
         "00000100",
         "11111111",
@@ -290,6 +309,7 @@
     {
       "name": "fill_ground",
       "solid": true,
+      "role": "wall",
       "rows": [
         "22222222",
         "21122222",

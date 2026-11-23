@@ -14,7 +14,8 @@
       "types": "./generated/system-prompt.ts",
       "default": "./generated/system-prompt.ts"
     },
-    "./asset-library.json": "./generated/asset-library.json"
+    "./asset-library.json": "./generated/asset-library.json",
+    "./sprite-index.json": "./src/sprite-index.json"
   },
   "scripts": {
     "test": "vitest run",

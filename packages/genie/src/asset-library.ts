@@ -4,14 +4,25 @@ import { z } from "zod";
 // level tiles, and the menu line format that carries them.
 // The library holds the tiles and sprites of the seed games, so the model can name ids instead of
 // writing pixel rows. The raw JSON is built by scripts/build-generated.ts and committed.
+// What a sprite is good for. An empty list means "any role" (the sprites drawn before roles existed).
+export const SPRITE_ROLES = ["hero", "enemy", "pickup", "projectile", "prop"] as const;
+export type SpriteRole = (typeof SPRITE_ROLES)[number];
+// What a tile of a tileset does in a level (D-111, phase 3). A genre finds a setting's tile for a
+// role to reskin its base level.
+export const TILE_ROLES = ["sky", "ground", "platform", "wall", "deco", "hazard"] as const;
+export type TileRole = (typeof TILE_ROLES)[number];
 export interface LibrarySprite {
   readonly size: 8 | 16;
+  // What the sprite shows, for the genie's lines: "frog". Defaults to the id after the dot.
+  readonly label: string;
+  readonly roles: readonly SpriteRole[];
   readonly tags: readonly string[];
   // Each frame lists library tile ids, one per 8 x 8 tile of the frame.
   readonly frames: readonly (readonly string[])[];
 }
 export interface LevelTileEntry {
   readonly id: string;
+  readonly role?: TileRole;
   readonly solid: boolean;
   readonly tags: readonly string[];
 }
@@ -41,14 +52,41 @@ const rawLibrarySchema = z.strictObject({
         z.string(),
         z.strictObject({
           size: z.union([z.literal(8), z.literal(16)]),
+          label: z.string().optional(),
+          roles: z.array(z.enum(SPRITE_ROLES)).default([]),
           tags: rawTags,
           frames: z.array(z.array(z.string())),
         }),
       ]),
     ),
   ),
-  levelTiles: z.array(z.strictObject({ id: z.string(), solid: z.boolean(), tags: rawTags })),
+  levelTiles: z.array(
+    z.strictObject({
+      id: z.string(),
+      role: z.enum(TILE_ROLES).optional(),
+      solid: z.boolean(),
+      tags: rawTags,
+    }),
+  ),
 });
+// "hero.pumpkin_kid" is "pumpkin kid".
+export function defaultLabel(id: string): string {
+  const dot = id.indexOf(".");
+  return (dot < 0 ? id : id.slice(dot + 1)).replace(/_/g, " ");
+}
+// The ids of a tileset's tiles that have the role, sorted. A tileset is the part of a tile id
+// before the dot ("lava.ground" is in "lava").
+export function tilesForRole(
+  library: AssetLibrary,
+  tilesetId: string,
+  role: TileRole,
+): readonly string[] {
+  const prefix = `${tilesetId}.`;
+  return library.levelTiles
+    .filter((entry) => entry.role === role && entry.id.startsWith(prefix))
+    .map((entry) => entry.id)
+    .sort(compareText);
+}
 const compareText = (a: string, b: string): number => (a < b ? -1 : a > b ? 1 : 0);
 // Maps, not plain objects, so a hostile "__proto__" key stays an ordinary entry.
 export function createAssetLibrary(raw: unknown): AssetLibrary {
@@ -57,7 +95,13 @@ export function createAssetLibrary(raw: unknown): AssetLibrary {
   for (const [id, rows] of parsed.tiles) tiles.set(id, rows);
   const sprites = new Map<string, LibrarySprite>();
   for (const [id, sprite] of parsed.sprites) {
-    sprites.set(id, { size: sprite.size, tags: sprite.tags, frames: sprite.frames });
+    sprites.set(id, {
+      size: sprite.size,
+      label: sprite.label ?? defaultLabel(id),
+      roles: sprite.roles,
+      tags: sprite.tags,
+      frames: sprite.frames,
+    });
   }
   return {
     tiles,
@@ -65,6 +109,7 @@ export function createAssetLibrary(raw: unknown): AssetLibrary {
     sprites,
     levelTiles: parsed.levelTiles.map((entry) => ({
       id: entry.id,
+      ...(entry.role === undefined ? {} : { role: entry.role }),
       solid: entry.solid,
       tags: entry.tags,
     })),

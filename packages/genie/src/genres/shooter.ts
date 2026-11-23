@@ -297,6 +297,7 @@ export const SHOOTER: GenreDef = {
       fallback: "candle.flame",
     },
   },
+  tileRoles: { floor_tile: "sky", wall_tile: "wall" },
   variants: FIRST_WAVE.length,
   controlsHint: HINT,
   prepare,

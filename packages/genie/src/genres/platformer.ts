@@ -61,6 +61,7 @@ export const PLATFORMER: GenreDef = {
       fallback: "wisp.glow",
     },
   },
+  tileRoles: { sky: "sky", grs: "ground", dirt: "wall", log: "platform" },
   variants: STARTS.length,
   controlsHint: HINT,
   build,

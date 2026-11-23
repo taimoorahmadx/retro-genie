@@ -46,6 +46,7 @@ export const RUNNER: GenreDef = {
     good: { artSlots: ["coin_art"], size: 8, roles: ["pickup"], fallback: "coin.spin" },
     bad: { artSlots: ["spike_art"], size: 8, roles: ["enemy"], fallback: "spikes.floor" },
   },
+  tileRoles: { sky: "sky", grs: "ground", drt: "wall", stn: "wall" },
   variants: STARTS.length,
   controlsHint: HINT,
   build,

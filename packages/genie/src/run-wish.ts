@@ -1,5 +1,6 @@
 import { applyOps, type EditOp } from "@retrogenie/schema";
 import { assemble } from "./assemble";
+import type { AssetLibrary } from "./asset-library";
 import { carryOver } from "./carry-over";
 import {
   type Archetype,
@@ -18,10 +19,11 @@ import { PIPELINE_REFUSAL_OFFER, PIPELINE_REFUSAL_REASON } from "./genie-lines";
 import { genreFor } from "./genres/index";
 import type { ArtNote, GenreDef, SlotName } from "./genres/types";
 import { wishWords } from "./pattern-select";
-import { findNounFor, resolveArtByTags, spriteWord } from "./resolve-art";
+import { findNounFor, labelOf, resolveArt } from "./resolve-art";
 import { runGenie } from "./run-genie";
 import { buildSay } from "./say-line";
 import { archetypeFromWish } from "./shelf-games";
+import { decodeSpriteIndex } from "./sprite-index";
 import {
   DEFAULT_LIMITS,
   type Embedder,
@@ -49,13 +51,18 @@ export interface WishInput extends GenieInput {
 
 export interface WishDeps extends GenieDeps {
   readonly director: LlmAdapter;
-  // Used from phase 3, to match nouns to art by meaning. Absent: tag match only.
+  // Matches nouns to art by meaning. Absent: names and tags only.
   readonly embed?: Embedder;
+  // The raw sprite-index.json, and the name of the model that embed uses. The index is used only
+  // when its model is this one: vectors of two models cannot be compared.
+  readonly spriteIndex?: unknown;
+  readonly embedModel?: string;
 }
 
 export type WishResult = GenieResult & { readonly genie?: GenieMeta };
 
 const DIRECTOR_CALL_MS = 10_000;
+const EMBED_CALL_MS = 2_500;
 const DIRECTOR_CALLS_MAX = 2;
 const OFFLINE_SAY = "Quick spell cast! Try this game.";
 const UNSAFE_REASON = "That wish is not for my lamp.";
@@ -72,6 +79,15 @@ export function wishSeed(wish: string): number {
   return hash >>> 0;
 }
 
+// The index is decoded once per raw object and model, not once per wish.
+const decoded = new WeakMap<object, Map<string, ReadonlyMap<string, Float32Array> | null>>();
+function indexFor(raw: unknown, model: string | undefined) {
+  if (typeof raw !== "object" || raw === null || model === undefined) return undefined;
+  const byModel = decoded.get(raw) ?? new Map();
+  decoded.set(raw, byModel);
+  if (!byModel.has(model)) byModel.set(model, decodeSpriteIndex(raw, model));
+  return byModel.get(model) ?? undefined;
+}
 const errorCode = (error: unknown): GenieErrorCode => {
   const kind =
     typeof error === "object" && error !== null ? (error as { kind?: unknown }).kind : undefined;
@@ -120,10 +136,23 @@ interface Build {
   readonly level: GenieLevel;
 }
 
-function buildGame(input: WishInput, deps: WishDeps, build: Build, meta: RunMeta): WishResult {
+async function buildGame(
+  input: WishInput,
+  deps: WishDeps,
+  build: Build,
+  meta: RunMeta,
+): Promise<WishResult> {
   const { form, droppedExtras } = build.sanitized;
   const genre = genreFor(form.archetype);
-  const resolved = resolveArtByTags(form, genre, deps.library);
+  const index = indexFor(deps.spriteIndex, deps.embedModel);
+  const embedMs = Math.min(EMBED_CALL_MS, input.deadlineAt - deps.now());
+  const useEmbed = deps.embed !== undefined && index !== undefined && embedMs > 0;
+  const resolved = await resolveArt(form, genre, deps.library, {
+    ...(useEmbed && deps.embed !== undefined && index !== undefined
+      ? { embed: deps.embed, index }
+      : {}),
+    timeoutMs: Math.max(0, embedMs),
+  });
   const assembled = assemble({
     form,
     art: resolved.art,
@@ -136,7 +165,7 @@ function buildGame(input: WishInput, deps: WishDeps, build: Build, meta: RunMeta
 
   // A game built from the fallbacks has none of the art and none of the extras that were asked for.
   // The line must say so.
-  const notes = assembled.usedFallback ? fallbackNotes(form, genre) : resolved.notes;
+  const notes = assembled.usedFallback ? fallbackNotes(form, genre, deps.library) : resolved.notes;
   const dropped: readonly Extra[] = assembled.usedFallback
     ? [...droppedExtras, ...form.extras]
     : droppedExtras;
@@ -168,13 +197,13 @@ const NOUN_OF: Readonly<Record<SlotName, (form: DirectorForm) => string>> = {
   shot: (form) => form.shot,
 };
 
-function fallbackNotes(form: DirectorForm, genre: GenreDef): ArtNote[] {
+function fallbackNotes(form: DirectorForm, genre: GenreDef, library: AssetLibrary): ArtNote[] {
   const notes: ArtNote[] = [];
   for (const slot of ["hero", "good", "bad", "shot"] as const) {
     const spec = genre.slots[slot];
     const noun = NOUN_OF[slot](form);
     if (spec !== undefined && noun !== "") {
-      notes.push({ slot, noun, used: spriteWord(spec.fallback) });
+      notes.push({ slot, noun, used: labelOf(library, spec.fallback) });
     }
   }
   return notes;
@@ -283,7 +312,7 @@ export async function runWish(input: WishInput, deps: WishDeps): Promise<WishRes
       );
     }
     const seed = input.previous?.seed ?? wishSeed(input.wish);
-    return buildGame(input, deps, { sanitized, seed, level: isEdit ? 1 : 3 }, meta());
+    return await buildGame(input, deps, { sanitized, seed, level: isEdit ? 1 : 3 }, meta());
   } catch {
     return { kind: "no_reply", meta: meta() };
   }
@@ -300,5 +329,5 @@ async function offline(input: WishInput, deps: WishDeps, meta: RunMeta): Promise
   }
   const sanitized = sanitizeForm(formFromWish(input.wish, archetype, deps));
   const seed = input.previous?.seed ?? wishSeed(input.wish);
-  return buildGame(input, deps, { sanitized, seed, level: 3 }, meta);
+  return await buildGame(input, deps, { sanitized, seed, level: 3 }, meta);
 }

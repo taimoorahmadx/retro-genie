@@ -1,5 +1,6 @@
 import { SCHEMA_LIMITS } from "@retrogenie/schema";
 import { z } from "zod";
+import { SPRITE_ROLES, TILE_ROLES } from "./asset-library";
 import { isTag } from "./tags";
 
 // Pure core of the Library_Builder (ai-edit-pipeline C4, arcade-shelf C4). It reads only the
@@ -17,6 +18,7 @@ export type LibraryBuildErrorCode =
   | "duplicate_id"
   | "bad_tag"
   | "tag_count"
+  | "bad_label"
   | "bad_row"
   | "too_many_frames"
   | "bad_frame_size"
@@ -38,6 +40,8 @@ const TILE_NAME = /^[a-z][a-z0-9_]*$/;
 const SHADE_ROW = /^[0-3]{8}$/;
 const TAGS_PER_ENTRY_MAX = 8;
 const TILE_ROWS = 8;
+const LABEL_MAX = 24;
+const LABEL = /^[a-z][a-z0-9 ]*$/;
 // Compact compose names tiles t000 to t999, so the library holds at most 999 tiles.
 const TILE_ORDER_MAX = 999;
 
@@ -45,6 +49,8 @@ const spriteEntrySchema = z.strictObject({
   id: z.string(),
   kind: z.literal("sprite"),
   size: z.union([z.literal(8), z.literal(16)]),
+  label: z.string().optional(),
+  roles: z.array(z.enum(SPRITE_ROLES)).optional(),
   tags: z.array(z.string()),
   frames: z.array(z.array(z.array(z.string()))),
 });
@@ -52,6 +58,7 @@ const spriteEntrySchema = z.strictObject({
 const tileSetTileSchema = z.strictObject({
   name: z.string(),
   solid: z.boolean(),
+  role: z.enum(TILE_ROLES).optional(),
   tags: z.array(z.string()).optional(),
   rows: z.array(z.string()),
 });
@@ -102,8 +109,17 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
   // Entry ids and tile ids share one namespace, so no two things get the same id.
   const claimed = new Set<string>();
   const tiles = new Map<string, string[]>();
-  const sprites = new Map<string, { size: 8 | 16; tags: string[]; frames: string[][] }>();
-  const levelTiles: { id: string; solid: boolean; tags: string[] }[] = [];
+  const sprites = new Map<
+    string,
+    {
+      size: 8 | 16;
+      label: string | undefined;
+      roles: string[] | undefined;
+      tags: string[];
+      frames: string[][];
+    }
+  >();
+  const levelTiles: { id: string; role?: string; solid: boolean; tags: string[] }[] = [];
   let overflowReported = false;
 
   // Returns false and reports duplicate_id when the id is already taken.
@@ -133,7 +149,7 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
       errors.push({ path, entryId: idOf(raw), code: "bad_entry" });
       return;
     }
-    const { id, size, tags, frames } = parsed.data;
+    const { id, size, tags, frames, label, roles } = parsed.data;
     const report = reporterFor(errors, path, id);
     if (!SPRITE_ID.test(id)) {
       report("bad_entry");
@@ -144,6 +160,9 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
     const start = errors.length;
     const spriteTags = checkTags(tags, report);
     checkTagCount(spriteTags.length, report);
+    if (label !== undefined && (label.length > LABEL_MAX || !LABEL.test(label))) {
+      report("bad_label");
+    }
     if (frames.length === 0) report("bad_entry");
     if (frames.length > SCHEMA_LIMITS.artFramesMax) report("too_many_frames");
     const tilesPerFrame = size === 8 ? 1 : 4;
@@ -160,7 +179,13 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
         return tileId;
       }),
     );
-    sprites.set(id, { size, tags: spriteTags, frames: frameIds });
+    sprites.set(id, {
+      size,
+      label,
+      roles: roles === undefined ? undefined : [...new Set(roles)].sort(compareText),
+      tags: spriteTags,
+      frames: frameIds,
+    });
   };
 
   const addTileSet = (path: string, raw: unknown): void => {
@@ -181,7 +206,13 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
     const setTags = checkTags(tags, report);
     checkTagCount(setTags.length, report);
 
-    const pending: { id: string; solid: boolean; tags: string[]; rows: readonly string[] }[] = [];
+    const pending: {
+      id: string;
+      role: string | undefined;
+      solid: boolean;
+      tags: string[];
+      rows: readonly string[];
+    }[] = [];
     for (const tile of tileList) {
       if (!TILE_NAME.test(tile.name)) {
         report("bad_entry");
@@ -194,7 +225,13 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
       const unionTags = [...new Set([...setTags, ...ownTags])].sort(compareText);
       checkTagCount(unionTags.length, tileReport);
       if (!rowsAreValid(tile.rows)) tileReport("bad_row");
-      pending.push({ id: tileId, solid: tile.solid, tags: unionTags, rows: tile.rows });
+      pending.push({
+        id: tileId,
+        role: tile.role,
+        solid: tile.solid,
+        tags: unionTags,
+        rows: tile.rows,
+      });
     }
 
     // Claim every tile id, so a duplicate tile name is reported before anything is inserted.
@@ -203,7 +240,12 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
 
     for (const tile of pending) {
       insertTile(path, tile.id, tile.id, tile.rows);
-      levelTiles.push({ id: tile.id, solid: tile.solid, tags: tile.tags });
+      levelTiles.push({
+        id: tile.id,
+        ...(tile.role === undefined ? {} : { role: tile.role }),
+        solid: tile.solid,
+        tags: tile.tags,
+      });
     }
   };
 
@@ -242,13 +284,24 @@ export function buildAssetLibrary(sources: readonly LibrarySource[]): LibraryBui
   const output = {
     levelTiles: [...levelTiles]
       .sort((a, b) => compareText(a.id, b.id))
-      .map((entry) => ({ id: entry.id, solid: entry.solid, tags: entry.tags })),
+      .map((entry) => ({
+        id: entry.id,
+        ...(entry.role === undefined ? {} : { role: entry.role }),
+        solid: entry.solid,
+        tags: entry.tags,
+      })),
     sprites: Object.fromEntries(
       [...sprites.keys()].sort(compareText).map((id) => {
         const sprite = sprites.get(id);
         return [
           id,
-          { frames: sprite?.frames ?? [], size: sprite?.size ?? 8, tags: sprite?.tags ?? [] },
+          {
+            frames: sprite?.frames ?? [],
+            ...(sprite?.label === undefined ? {} : { label: sprite.label }),
+            ...(sprite?.roles === undefined ? {} : { roles: sprite.roles }),
+            size: sprite?.size ?? 8,
+            tags: sprite?.tags ?? [],
+          },
         ];
       }),
     ),

@@ -4,6 +4,8 @@
       "id": "hero.forest_kid",
       "kind": "sprite",
       "size": 16,
+      "label": "forest kid",
+      "roles": ["hero"],
       "tags": ["hero", "kid", "forest", "jump", "platform"],
       "frames": [
         [
@@ -96,6 +98,8 @@
       "id": "hero.crypt_explorer",
       "kind": "sprite",
       "size": 16,
+      "label": "crypt explorer",
+      "roles": ["hero"],
       "tags": ["hero", "kid", "crypt", "dash", "maze"],
       "frames": [
         [
@@ -188,6 +192,8 @@
       "id": "hero.pumpkin_kid",
       "kind": "sprite",
       "size": 16,
+      "label": "pumpkin kid",
+      "roles": ["hero"],
       "tags": ["hero", "kid", "pumpkin", "catch", "fall"],
       "frames": [
         [
@@ -280,6 +286,8 @@
       "id": "hero.flap_ghost",
       "kind": "sprite",
       "size": 16,
+      "label": "ghost",
+      "roles": ["hero"],
       "tags": ["hero", "ghost", "flap", "flappy", "fly", "night"],
       "frames": [
         [
@@ -372,6 +380,8 @@
       "id": "hero.dash_runner",
       "kind": "sprite",
       "size": 16,
+      "label": "runner",
+      "roles": ["hero"],
       "tags": ["hero", "runner", "run", "jump", "graveyard"],
       "frames": [
         [
@@ -464,6 +474,8 @@
       "id": "hero.muncher",
       "kind": "sprite",
       "size": 16,
+      "label": "muncher",
+      "roles": ["hero"],
       "tags": ["hero", "eat", "maze", "candy", "chase"],
       "frames": [
         [

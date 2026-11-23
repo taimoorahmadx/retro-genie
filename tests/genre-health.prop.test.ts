@@ -1,10 +1,11 @@
-// DIR-P1: whatever the Director asks for, the game that the assembler returns is a valid recipe,
+// DIR-P1: all nine archetypes, art drawn per slot by size and role. Whatever the Director asks for, the game that the assembler returns is a valid recipe,
 // meets its genre's invariants, and passes the same headless play check that the route uses.
 // Spec: none. Vibe-coded in the Director rework (D-111), phase 2.
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { cartridgeSizeFns } from "@retrogenie/cartridge";
+import { createGame, type GameState, stepGame } from "@retrogenie/engines";
 import {
   ARCHETYPES,
   type AssetLibrary,
@@ -16,6 +17,7 @@ import {
   PACES,
   type ResolvedArt,
   SETTINGS,
+  type SlotSpec,
 } from "@retrogenie/genie";
 import {
   type EditContext,
@@ -35,8 +37,8 @@ const BASE_CTX = { catalog: [], limits: SCHEMA_LIMITS, sizeFns: cartridgeSizeFns
 function loadCtx(): EditContext {
   const files = [
     ...readRecipeDir(join(ROOT, "templates", "shelf")),
-    ...readRecipeDir(join(ROOT, "templates", "patterns")).filter(
-      (file) => file.id === "shoot-bats",
+    ...readRecipeDir(join(ROOT, "templates", "patterns")).filter((file) =>
+      ["shoot-bats", "dash-escape", "rival-race"].includes(file.id),
     ),
   ];
   const catalog: { id: string; recipe: ValidRecipe }[] = [];
@@ -55,21 +57,26 @@ const LIBRARY: AssetLibrary = createAssetLibrary(
   ),
 );
 
-// Every library sprite that draws something, by size. A blank sprite is never offered as art.
-const SPRITES: Readonly<Record<8 | 16, readonly string[]>> = (() => {
-  const bySize: Record<8 | 16, string[]> = { 8: [], 16: [] };
-  for (const [id, sprite] of [...LIBRARY.sprites].sort(([a], [b]) => (a < b ? -1 : 1))) {
-    const visible = sprite.frames.some((frame) =>
+// Every library sprite that draws something, in id order. A blank sprite is never offered as art.
+const VISIBLE: readonly string[] = [...LIBRARY.sprites]
+  .sort(([a], [b]) => (a < b ? -1 : 1))
+  .filter(([, sprite]) =>
+    sprite.frames.some((frame) =>
       frame.some((tile) => (LIBRARY.tiles.get(tile) ?? []).some((row) => /[1-3]/.test(row))),
+    ),
+  )
+  .map(([id]) => id);
+// A sprite for a slot: the slot's size, and a role the slot wants (a sprite with no role fits any).
+const pick = (spec: SlotSpec, index: number): string => {
+  const fits = VISIBLE.filter((id) => {
+    const sprite = LIBRARY.sprites.get(id);
+    return (
+      sprite !== undefined &&
+      sprite.size === spec.size &&
+      (sprite.roles.length === 0 || sprite.roles.some((role) => spec.roles.includes(role)))
     );
-    if (visible) bySize[sprite.size].push(id);
-  }
-  return bySize;
-})();
-
-const pick = (size: 8 | 16, index: number): string => {
-  const ids = SPRITES[size];
-  return ids[index % ids.length] ?? "";
+  });
+  return fits[index % fits.length] ?? spec.fallback;
 };
 
 const caseArb = fc.constantFrom(...ARCHETYPES).chain((archetype) =>
@@ -92,11 +99,13 @@ describe("genre health", () => {
       fc.property(caseArb, (sample) => {
         const genre = genreFor(sample.archetype);
         const [heroPick = 0, goodPick = 0, badPick = 0, shotPick = 0] = sample.picks;
+        // Two slots may draw the same sprite here. The resolver never does that, and the game
+        // must still be valid if it happens.
         const art: ResolvedArt = {
-          hero: pick(genre.slots.hero.size, heroPick),
-          good: pick(genre.slots.good.size, goodPick),
-          bad: pick(genre.slots.bad.size, badPick),
-          shot: genre.slots.shot === undefined ? null : pick(genre.slots.shot.size, shotPick),
+          hero: pick(genre.slots.hero, heroPick),
+          good: pick(genre.slots.good, goodPick),
+          bad: pick(genre.slots.bad, badPick),
+          shot: genre.slots.shot === undefined ? null : pick(genre.slots.shot, shotPick),
         };
         const form: DirectorForm = {
           intent: "new_game",
@@ -133,5 +142,109 @@ describe("genre health", () => {
       }),
       { numRuns: 60 },
     );
+  });
+});
+
+// The feel of the two room genres, measured with the engine (D-111, phase 3). The numbers in
+// genres/dodger.ts and genres/race.ts come from the same runs.
+const BUTTONS = { right: 1, left: 2, up: 4, down: 8 } as const;
+const DODGER_FORM = (pace: "calm" | "normal" | "wild"): DirectorForm => ({
+  intent: "new_game",
+  archetype: "dodger",
+  setting: "space",
+  title: "Dodge Test",
+  hero: "",
+  good: "",
+  bad: "",
+  shot: "",
+  counterLabel: "score",
+  extras: [],
+  pace,
+  goalCount: 15,
+  say: "",
+  refusalReason: "",
+  refusalOffer: "",
+});
+const built = (form: DirectorForm, seed: number): ValidRecipe => {
+  const genre = genreFor(form.archetype);
+  const result = assemble({
+    form,
+    art: {
+      hero: genre.slots.hero.fallback,
+      good: genre.slots.good.fallback,
+      bad: genre.slots.bad.fallback,
+      shot: null,
+    },
+    seed,
+    ctx: CTX,
+    library: LIBRARY,
+    playCheck: checkPlayable,
+  });
+  if (!result.ok || result.usedFallback) throw new Error(`${form.archetype}: not built as asked`);
+  return result.recipe;
+};
+const play = (recipe: ValidRecipe, seed: number, pick: (s: GameState) => number, max: number) => {
+  let state = createGame(recipe, seed);
+  for (let frame = 0; frame < max && state.outcome === 0; frame += 1) {
+    state = stepGame(state, pick(state)).state;
+  }
+  return state;
+};
+
+describe("dodger and race feel", () => {
+  it("DODGER a hero who stands still loses, and one who keeps walking can win at 10 s", () => {
+    // Six simple walks: a square of three sizes, both ways round. One of them has to survive.
+    const walks = [30, 45, 70].flatMap((side) => [
+      (s: GameState) =>
+        [BUTTONS.right, BUTTONS.down, BUTTONS.left, BUTTONS.up][Math.floor(s.frame / side) % 4] ??
+        0,
+      (s: GameState) =>
+        [BUTTONS.down, BUTTONS.right, BUTTONS.up, BUTTONS.left][Math.floor(s.frame / side) % 4] ??
+        0,
+    ]);
+    for (const pace of ["calm", "normal", "wild"] as const) {
+      for (let seed = 0; seed < 3; seed += 1) {
+        const recipe = built(DODGER_FORM(pace), seed);
+        expect(play(recipe, 1, () => 0, 3000).outcome, `${pace} ${seed} idle`).toBe(2);
+        const winner = walks
+          .map((walk) => play(recipe, 1, walk, 3000))
+          .find((state) => state.outcome === 1);
+        expect(winner, `${pace} ${seed} walking`).toBeDefined();
+        expect(winner?.frame).toBe(600);
+      }
+    }
+  });
+  it("RACE a hero who stands still loses, and one who runs to the nearest pickup mostly wins", () => {
+    const form: DirectorForm = { ...DODGER_FORM("normal"), archetype: "race", title: "Race Test" };
+    const recipe = built(form, 0);
+    const coins = new Set(
+      recipe.entityDefs.flatMap((def, index) => (def.kind === "coin" ? [index] : [])),
+    );
+    const toNearest = (s: GameState): number => {
+      let best: { x: number; y: number } | null = null;
+      let bestDistance = Number.POSITIVE_INFINITY;
+      for (const entity of s.entities) {
+        if (!coins.has(entity.def)) continue;
+        const distance = Math.hypot(entity.x - s.player.x, entity.y - s.player.y);
+        if (distance < bestDistance) {
+          bestDistance = distance;
+          best = entity;
+        }
+      }
+      if (best === null) return 0;
+      const dx = best.x - s.player.x;
+      const dy = best.y - s.player.y;
+      return (
+        (dx > 64 ? BUTTONS.right : dx < -64 ? BUTTONS.left : 0) |
+        (dy > 64 ? BUTTONS.down : dy < -64 ? BUTTONS.up : 0)
+      );
+    };
+    expect(play(recipe, 1, () => 0, 6000).outcome).toBe(2);
+    let wins = 0;
+    for (let seed = 1; seed <= 12; seed += 1) {
+      if (play(recipe, seed, toNearest, 6000).outcome === 1) wins += 1;
+    }
+    expect(wins).toBeGreaterThanOrEqual(8);
+    expect(wins).toBeLessThan(13);
   });
 });
