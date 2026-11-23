@@ -8,9 +8,9 @@ import type { Embedder, JsonSchema, LlmAdapter, LlmPrompt } from "@retrogenie/ge
 // import from apps/web). The last one is tried only after the others fail; a model that the key
 // does not offer answers 404 and is dropped for that run.
 export const DEFAULT_GEMINI_MODELS: readonly string[] = [
+  "gemini-3.8-flash",
   "gemini-flash-lite-latest",
   "gemini-3.5-flash-lite",
-  "gemini-3.8-flash",
 ];
 export const DEFAULT_EMBED_MODEL = "gemini-embedding-001";
 export const DEFAULT_EMBED_DIMS = 256;
@@ -175,16 +175,23 @@ export function createGeminiLlm(config: GeminiConfig): LlmAdapter {
       }
       if (outcome.status === 400) {
         const message = errorMessage(outcome.json);
-        if (/thinking/i.test(message) && !noThinking.has(model)) {
+        if (
+          (/thinking/i.test(message) || /invalid argument/i.test(message)) &&
+          !noThinking.has(model)
+        ) {
           noThinking.add(model);
           sameModelRetry = true;
           continue;
         }
-        if (/responseJsonSchema/i.test(message) && !oldSchemaKey.has(model)) {
+        if (
+          (/responseJsonSchema/i.test(message) || /invalid argument/i.test(message)) &&
+          !oldSchemaKey.has(model)
+        ) {
           oldSchemaKey.add(model);
           sameModelRetry = true;
           continue;
         }
+        console.error(`[Gemini Error 400] ${model}:`, JSON.stringify(outcome.json));
         break;
       }
       if (outcome.status === 429) {
