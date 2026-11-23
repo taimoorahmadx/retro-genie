@@ -28,6 +28,12 @@ export type LlmAdapter = (
   timeoutMs: number,
 ) => Promise<string>;
 
+// Returns one unit-length vector per text, in order. Rejects with { kind: "timeout" } on timeout.
+export type Embedder = (
+  texts: readonly string[],
+  timeoutMs: number,
+) => Promise<readonly (readonly number[])[]>;
+
 export interface GenieLimits {
   readonly maxCalls: number;
   readonly callTimeoutMs: number;

@@ -26,6 +26,46 @@ const EXPECTED = [
     name: "Bone White",
     colors: [0xecece4, 0xa8a8a0, 0x58584f, 0x181818],
   },
+  {
+    id: "swamp_green",
+    name: "Swamp Green",
+    colors: [0xe0f0c0, 0x98c070, 0x4a7a3a, 0x1a2e14],
+  },
+  {
+    id: "lava_red",
+    name: "Lava Red",
+    colors: [0xffe0a0, 0xf08030, 0xa02818, 0x300808],
+  },
+  {
+    id: "snow_white",
+    name: "Snow White",
+    colors: [0xffffff, 0xc8dcf0, 0x7890b0, 0x283048],
+  },
+  {
+    id: "deep_space",
+    name: "Deep Space",
+    colors: [0xe8e8ff, 0x8080c8, 0x383870, 0x08081c],
+  },
+  {
+    id: "ocean_blue",
+    name: "Ocean Blue",
+    colors: [0xd8f4ff, 0x60b8e0, 0x206090, 0x082038],
+  },
+  {
+    id: "candy_pink",
+    name: "Candy Pink",
+    colors: [0xfff0f8, 0xf8a0c8, 0xb04880, 0x401028],
+  },
+  {
+    id: "desert_gold",
+    name: "Desert Gold",
+    colors: [0xfff4d0, 0xe8c070, 0xa07030, 0x402810],
+  },
+  {
+    id: "mystic_purple",
+    name: "Mystic Purple",
+    colors: [0xf0e0ff, 0xb088e0, 0x604098, 0x200c38],
+  },
 ];
 // Integer luma weights (BT.601 x 1000) keep this free of float rounding.
 function luma(rgb: number): number {
@@ -36,16 +76,24 @@ function luma(rgb: number): number {
 }
 
 describe("PALETTES", () => {
-  it("has exactly 4 palettes", () => {
-    expect(PALETTES.length).toBe(4);
+  it("has exactly 12 palettes", () => {
+    expect(PALETTES.length).toBe(12);
   });
 
-  it("lists graveyard_green, haunted_purple, pumpkin_dusk, bone_white in that order", () => {
+  it("lists the 4 Halloween palettes, then the 8 setting palettes (D-110), in that order", () => {
     expect(PALETTES.map((p) => p.id)).toEqual([
       "graveyard_green",
       "haunted_purple",
       "pumpkin_dusk",
       "bone_white",
+      "swamp_green",
+      "lava_red",
+      "snow_white",
+      "deep_space",
+      "ocean_blue",
+      "candy_pink",
+      "desert_gold",
+      "mystic_purple",
     ]);
   });
 

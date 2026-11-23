@@ -2734,7 +2734,15 @@
                         "graveyard_green",
                         "haunted_purple",
                         "pumpkin_dusk",
-                        "bone_white"
+                        "bone_white",
+                        "swamp_green",
+                        "lava_red",
+                        "snow_white",
+                        "deep_space",
+                        "ocean_blue",
+                        "candy_pink",
+                        "desert_gold",
+                        "mystic_purple"
                       ],
                       "type": "string"
                     }
@@ -5519,7 +5527,15 @@
               "graveyard_green",
               "haunted_purple",
               "pumpkin_dusk",
-              "bone_white"
+              "bone_white",
+              "swamp_green",
+              "lava_red",
+              "snow_white",
+              "deep_space",
+              "ocean_blue",
+              "candy_pink",
+              "desert_gold",
+              "mystic_purple"
             ],
             "type": "string"
           }

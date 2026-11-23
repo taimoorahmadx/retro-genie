@@ -268,6 +268,14 @@ describe("PALETTE_IDS and SFX_PRESET_IDS (read from the console)", () => {
       "haunted_purple",
       "pumpkin_dusk",
       "bone_white",
+      "swamp_green",
+      "lava_red",
+      "snow_white",
+      "deep_space",
+      "ocean_blue",
+      "candy_pink",
+      "desert_gold",
+      "mystic_purple",
     ]);
   });
 

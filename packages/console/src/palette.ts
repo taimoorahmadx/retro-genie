@@ -14,7 +14,9 @@ export interface PaletteDef {
 }
 
 // Frozen so no caller can change a built-in palette at runtime.
-export const PALETTES: readonly [PaletteDef, PaletteDef, PaletteDef, PaletteDef] = Object.freeze([
+type P = PaletteDef;
+// A fixed-length tuple keeps PALETTES[0] typed as a definition under noUncheckedIndexedAccess.
+export const PALETTES: readonly [P, P, P, P, P, P, P, P, P, P, P, P] = Object.freeze([
   Object.freeze({
     id: "graveyard_green",
     name: "Graveyard Green",
@@ -34,6 +36,46 @@ export const PALETTES: readonly [PaletteDef, PaletteDef, PaletteDef, PaletteDef]
     id: "bone_white",
     name: "Bone White",
     colors: Object.freeze([0xecece4, 0xa8a8a0, 0x58584f, 0x181818] as const),
+  }),
+  Object.freeze({
+    id: "swamp_green",
+    name: "Swamp Green",
+    colors: Object.freeze([0xe0f0c0, 0x98c070, 0x4a7a3a, 0x1a2e14] as const),
+  }),
+  Object.freeze({
+    id: "lava_red",
+    name: "Lava Red",
+    colors: Object.freeze([0xffe0a0, 0xf08030, 0xa02818, 0x300808] as const),
+  }),
+  Object.freeze({
+    id: "snow_white",
+    name: "Snow White",
+    colors: Object.freeze([0xffffff, 0xc8dcf0, 0x7890b0, 0x283048] as const),
+  }),
+  Object.freeze({
+    id: "deep_space",
+    name: "Deep Space",
+    colors: Object.freeze([0xe8e8ff, 0x8080c8, 0x383870, 0x08081c] as const),
+  }),
+  Object.freeze({
+    id: "ocean_blue",
+    name: "Ocean Blue",
+    colors: Object.freeze([0xd8f4ff, 0x60b8e0, 0x206090, 0x082038] as const),
+  }),
+  Object.freeze({
+    id: "candy_pink",
+    name: "Candy Pink",
+    colors: Object.freeze([0xfff0f8, 0xf8a0c8, 0xb04880, 0x401028] as const),
+  }),
+  Object.freeze({
+    id: "desert_gold",
+    name: "Desert Gold",
+    colors: Object.freeze([0xfff4d0, 0xe8c070, 0xa07030, 0x402810] as const),
+  }),
+  Object.freeze({
+    id: "mystic_purple",
+    name: "Mystic Purple",
+    colors: Object.freeze([0xf0e0ff, 0xb088e0, 0x604098, 0x200c38] as const),
   }),
 ]);
 

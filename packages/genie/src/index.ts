@@ -2,6 +2,33 @@
 export { type AssetLibrary, createAssetLibrary, libraryMenu, spriteMenu } from "./asset-library";
 export { type CheckedReply, checkReply } from "./check-reply";
 export {
+  ARCHETYPES,
+  type Archetype,
+  COUNTED_ARCHETYPES,
+  type DirectorForm,
+  DirectorFormSchema,
+  directorJsonSchema,
+  EXTRAS,
+  EXTRAS_BY_ARCHETYPE,
+  type Extra,
+  INTENTS,
+  type Intent,
+  NOUN_BLOCKLIST,
+  PACES,
+  type Pace,
+  parseDirectorReply,
+  type SanitizedForm,
+  SETTINGS,
+  type Setting,
+  sanitizeForm,
+} from "./director";
+export {
+  buildDirectorUser,
+  DIRECTOR_EXAMPLES,
+  DIRECTOR_SYSTEM_PROMPT,
+  type DirectorExample,
+} from "./director-prompt";
+export {
   GENIE_DONE_LINE,
   PIPELINE_REFUSAL_OFFER,
   PIPELINE_REFUSAL_REASON,
@@ -23,10 +50,12 @@ export {
 export { selectPatterns, wishWords } from "./pattern-select";
 export { matchPreset } from "./preset-matcher";
 export { runGenie } from "./run-genie";
+export { SETTING_TABLE, type SettingDef } from "./settings";
 export { pickShelfGame, rankShelfGame, SHELF_GAMES } from "./shelf-games";
 export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
 export {
   DEFAULT_LIMITS,
+  type Embedder,
   type GenieDeps,
   type GenieError,
   type GenieErrorCode,

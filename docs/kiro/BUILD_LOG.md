@@ -1336,3 +1336,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** the first auto-repair made 4 old tests pass that expected an unknown-id error, because `bad.one` snapped to `falling-pumpkins.bad_art` on the shared word "bad"; those tests now use ids with no shared word. A "Make the hero a cat" reply got every swap dropped (the cat is 8 px, the forest hero 16 px) and returned an empty op list with a say line that claimed a change, so an all-dropped reply is now an error with the size in its detail. The model's say line can still describe a swap that was not made when only some swaps drop. Still open: `ghost.float` and `hero.flap_ghost` are mostly shade 1, so they are faint on light floors (art task); production hosting has no `/api/genie` (the human is handling Vercel).
 - **Evidence:** `packages/genie/src/{repair-compose,retheme,shelf-games}.ts` and tests, `apps/api/src/{play-check,seeds}.ts`, `docs/decisions.md` D-109, local-only run data in `.agents/tasks/genie-diag/` (reports, recipes, `v2-sheet.png`, `v3c-sheet.png`). Screenshot needed: the six wishes' games on a phone.
 - **Judge questions:** Q4, Q5, Q7
+
+### #125 · 2026-11-23 · Director pivot, phase 1: form, adapter, palettes
+- **Surface:** Kiro IDE · vibe (human-approved, outside the spec pipeline) · Sonnet 5.5
+- **Features:** [vibe] [steering]
+- **Goal:** Foundations for Gemini-as-Director: 8 palettes, DirectorForm with JSON Schema and sanitizer, Director prompt, setting table, native Gemini adapter (generate + embed).
+- **What happened:** Added `packages/genie/src/{director,director-prompt,settings}.ts`, `apps/api/src/gemini-adapter.ts`, a live try script, 8 console palettes (12 total), and D-110 to D-112. Tests: palette 11, schema vocabulary/json-schema 391, genie director+settings 25, gemini adapter 18, all passing with a fake fetch. No Gemini call was made.
+- **Went wrong / surprised us:** Changing PALETTES to a plain array broke `PALETTES[0]` typing in 3 test files (noUncheckedIndexedAccess), so it became a 12-tuple. The schema's generated `json-schema.json` had to be rebuilt for the new palette enum.
+- **Evidence:** commit `feat(genie): director form, gemini adapter and 8 palettes`; `docs/decisions.md` D-110 to D-112.
+- **Judge questions:** Q4, Q5
