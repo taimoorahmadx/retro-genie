@@ -8,7 +8,7 @@ import type { ValidRecipe } from "@retrogenie/schema";
 // cheap and repeatable way to reject them. Each reason is sent back to the model on a retry.
 // Spec: ai-edit-pipeline follow-up (genie fixes of 2026-11-22). Never throws.
 
-const BUTTON = { right: 0x01, left: 0x02, up: 0x04, down: 0x08, a: 0x10 } as const;
+const BUTTON = { right: 0x01, left: 0x02, up: 0x04, down: 0x08, a: 0x10, b: 0x20 } as const;
 const SEED = 1;
 // A player needs a few seconds with the game before it ends, at 60 frames a second.
 const LOSE_TOO_SOON = 60;
@@ -25,6 +25,8 @@ const SCENARIOS: readonly Scenario[] = [
   { name: "left", mask: (f) => BUTTON.left | pulse(f) },
   { name: "up", mask: (f) => BUTTON.up | BUTTON.right | pulse(f) },
   { name: "down", mask: (f) => BUTTON.down | BUTTON.left | pulse(f) },
+  // B is pressed in pulses too, because a shot is fired once per press, not once per frame held.
+  { name: "shoot", mask: (f) => BUTTON.right | (f % 20 < 10 ? BUTTON.b : 0) },
 ];
 
 interface Run {

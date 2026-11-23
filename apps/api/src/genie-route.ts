@@ -1,14 +1,18 @@
 import {
   type AssetLibrary,
   createAssetLibrary,
+  type Embedder,
   type GenieLevel,
   type GenieLimits,
+  type GenieMeta,
+  GenieMetaSchema,
   GenieRequest,
   type GenieResult,
   type LlmAdapter,
   type PatternCatalog,
   type PlayVerdict,
   runGenie,
+  runWish,
 } from "@retrogenie/genie";
 import assetLibraryJson from "@retrogenie/genie/asset-library.json";
 import { SYSTEM_PROMPT } from "@retrogenie/genie/system-prompt";
@@ -20,6 +24,7 @@ import {
 } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import type { GenieEnv } from "./bindings";
+import { createGeminiEmbedder, createGeminiLlm, geminiConfigFromEnv } from "./gemini-adapter";
 import { type LogEntry, writeLog } from "./log";
 import { checkPlayable } from "./play-check";
 import { createRateLimiter } from "./rate-limit";
@@ -48,12 +53,19 @@ export interface RouteDeps {
   // Production never sets them, so the spec values apply (R6, 15 s deadline, 8 s per call).
   readonly limits?: GenieLimits;
   readonly deadlineMs?: number;
+  // The Director (D-111). Set: the route runs the wish pipeline, which builds the game in code
+  // from a small form. Absent: the route runs the model pipeline as before.
+  readonly director?: LlmAdapter;
+  // Matches nouns to art by meaning. Used from phase 3, and only with a director.
+  readonly embed?: Embedder;
 }
 
 interface GenieRequestBody {
   readonly wish: string;
   readonly recipe: Record<string, unknown>;
   readonly maxLevel: GenieLevel;
+  // The form and seed of the game the player is editing. Absent when missing or invalid.
+  readonly genie?: GenieMeta;
 }
 
 const BODY_LIMIT_BYTES = 98_304;
@@ -117,15 +129,27 @@ const parseRequest = (text: string): GenieRequestBody | null => {
   } catch {
     return null;
   }
+  // `genie` is optional and never a reason to refuse the request: it is read apart from the strict
+  // request, and an invalid one counts as absent.
+  let genie: GenieMeta | undefined;
+  let rest: unknown = raw;
+  if (typeof raw === "object" && raw !== null && !Array.isArray(raw) && "genie" in raw) {
+    const { genie: rawGenie, ...others } = raw;
+    rest = others;
+    const meta = GenieMetaSchema.safeParse(rawGenie);
+    if (meta.success) genie = meta.data;
+  }
   const candidate =
-    typeof raw === "object" && raw !== null && !Array.isArray(raw) && "wish" in raw
-      ? { ...raw, wish: typeof raw.wish === "string" ? raw.wish.trim() : raw.wish }
-      : raw;
+    typeof rest === "object" && rest !== null && !Array.isArray(rest) && "wish" in rest
+      ? { ...rest, wish: typeof rest.wish === "string" ? rest.wish.trim() : rest.wish }
+      : rest;
   const parsed = GenieRequest.safeParse(candidate);
-  return parsed.success ? parsed.data : null;
+  if (!parsed.success) return null;
+  return genie === undefined ? parsed.data : { ...parsed.data, genie };
 };
 
-const resultOutcome = (result: GenieResult): Outcome => {
+// A WishResult is a GenieResult that may carry the meta of the game it built.
+const resultOutcome = (result: GenieResult & { readonly genie?: GenieMeta }): Outcome => {
   if (result.kind === "no_reply") {
     return {
       status: 504,
@@ -150,7 +174,13 @@ const resultOutcome = (result: GenieResult): Outcome => {
   }
   return {
     status: 200,
-    body: { level: result.level, ops: result.ops, say: result.say, refusal: null },
+    body: {
+      level: result.level,
+      ops: result.ops,
+      say: result.say,
+      refusal: null,
+      ...(result.genie === undefined ? {} : { genie: result.genie }),
+    },
     headers: {},
     meta: { level: result.level, ops: result.ops.length, retries },
   };
@@ -182,25 +212,34 @@ async function runGuards(request: Request, deps: RouteDeps, startedAt: number): 
   });
   if (!recipe.ok) return failure(400, "bad_recipe");
 
-  const result = await runGenie(
-    {
-      wish: body.wish,
-      recipe: recipe.value,
-      maxLevel: body.maxLevel,
-      deadlineAt: startedAt + (deps.deadlineMs ?? DEFAULT_DEADLINE_MS),
-    },
-    {
-      llm: deps.llm,
-      now: deps.now,
-      systemPrompt: deps.systemPrompt,
-      ctx,
-      library: deps.library,
-      ...(deps.patterns === undefined ? {} : { patterns: deps.patterns }),
-      ...(deps.shelfFallback === true ? { shelfFallback: true } : {}),
-      ...(deps.playCheck === undefined ? {} : { playCheck: deps.playCheck }),
-      ...(deps.limits === undefined ? {} : { limits: deps.limits }),
-    },
-  );
+  const input = {
+    wish: body.wish,
+    recipe: recipe.value,
+    maxLevel: body.maxLevel,
+    deadlineAt: startedAt + (deps.deadlineMs ?? DEFAULT_DEADLINE_MS),
+  };
+  const genieDeps = {
+    llm: deps.llm,
+    now: deps.now,
+    systemPrompt: deps.systemPrompt,
+    ctx,
+    library: deps.library,
+    ...(deps.patterns === undefined ? {} : { patterns: deps.patterns }),
+    ...(deps.shelfFallback === true ? { shelfFallback: true } : {}),
+    ...(deps.playCheck === undefined ? {} : { playCheck: deps.playCheck }),
+    ...(deps.limits === undefined ? {} : { limits: deps.limits }),
+  };
+  const result =
+    deps.director === undefined
+      ? await runGenie(input, genieDeps)
+      : await runWish(
+          { ...input, ...(body.genie === undefined ? {} : { previous: body.genie }) },
+          {
+            ...genieDeps,
+            director: deps.director,
+            ...(deps.embed === undefined ? {} : { embed: deps.embed }),
+          },
+        );
   return resultOutcome(result);
 }
 
@@ -235,6 +274,11 @@ export function handleGenieRequest(
   env: GenieEnv,
   deps?: RouteDeps,
 ): Promise<Response> {
+  // With GEMINI_API_KEY set, Gemini is the Director (D-111). Without it the route is unchanged.
+  const gemini = geminiConfigFromEnv({
+    GEMINI_API_KEY: env.GEMINI_API_KEY,
+    GEMINI_EMBED_MODEL: env.GEMINI_EMBED_MODEL,
+  });
   const wired: RouteDeps = deps ?? {
     llm: createWorkersAiAdapter(env.AI),
     limiter: createRateLimiter(env.GENIE_LIMITER),
@@ -247,6 +291,9 @@ export function handleGenieRequest(
     // A wish whose reply the model gets wrong still ends in a playable shelf game (D-109).
     shelfFallback: true,
     playCheck: checkPlayable,
+    ...(gemini === null
+      ? {}
+      : { director: createGeminiLlm(gemini), embed: createGeminiEmbedder(gemini) }),
     ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);

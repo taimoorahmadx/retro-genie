@@ -12,6 +12,10 @@ export interface RateLimitBinding {
 export interface GenieEnv {
   readonly AI: AiBinding;
   readonly GENIE_LIMITER: RateLimitBinding;
+  // A server secret, never in client code. When set, Gemini is the Director and the route builds
+  // games from a form (D-111). A comma separates several keys. Absent: the route is unchanged.
+  readonly GEMINI_API_KEY?: string;
+  readonly GEMINI_EMBED_MODEL?: string;
   // Set only by the local dev proxy. Not declared in wrangler.toml, so it is absent in production.
   readonly GENIE_TUNING?: {
     readonly limits: {

@@ -1,3 +1,4 @@
+import type { Archetype } from "./director";
 import { wishWords } from "./pattern-select";
 
 // What the genie knows about the six Arcade Shelf games it may switch to (level 2). `about` goes
@@ -63,7 +64,6 @@ export const SHELF_GAMES: readonly ShelfGameInfo[] = [
       "flappy",
       "fly",
       "flying",
-      "flies",
       "bird",
       "wings",
       "sky",
@@ -180,4 +180,53 @@ export function rankShelfGame(
 
 export function pickShelfGame(wish: string, ids: readonly string[]): string | null {
   return rankShelfGame(wish, ids)?.id ?? null;
+}
+
+// The archetype that each shelf game stands for (D-111). The Arcade Shelf has no shooter, so the
+// shooter has keywords of its own and no game.
+const ARCHETYPE_OF: Readonly<Record<string, Archetype>> = {
+  "pumpkin-patch": "catcher",
+  "graveyard-dash": "runner",
+  "ghost-flap": "flapper",
+  "haunted-forest": "platformer",
+  "candy-muncher": "maze_chase",
+  "crypt-crawler": "key_hunt",
+};
+
+const SHOOTER_KEYWORDS: readonly string[] = [
+  "shoot",
+  "shooting",
+  "shooter",
+  "blast",
+  "blaster",
+  "fire",
+  "fireball",
+  "laser",
+  "zap",
+  "wizard",
+  "spell",
+];
+
+const keywordScore = (words: readonly string[], keywords: readonly string[]): number =>
+  keywords.filter((keyword) => words.some((word) => matches(word, keyword))).length;
+
+// The archetype whose keywords the wish hits most, or null when none matches. A tie keeps the
+// shelf game that comes first, except that the shooter wins a tie: "shoot the bats" is a shooter. This is the offline fallback: it never
+// reads anything but the wish.
+export function archetypeFromWish(wish: string): Archetype | null {
+  const words = [...wishWords(wish)];
+  let best: Archetype | null = null;
+  let bestScore = 0;
+  for (const game of SHELF_GAMES) {
+    const archetype = ARCHETYPE_OF[game.id];
+    if (archetype === undefined) continue;
+    const score = keywordScore(words, game.keywords);
+    if (score > bestScore) {
+      best = archetype;
+      bestScore = score;
+    }
+  }
+  const shooterScore = keywordScore(words, SHOOTER_KEYWORDS);
+  if (shooterScore > 0 && shooterScore >= bestScore) best = "shooter";
+  return best;
 }

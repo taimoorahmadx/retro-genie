@@ -1,4 +1,9 @@
 // Public entry point of @retrogenie/genie. Named re-exports only, so every export is listed here on purpose.
+export {
+  type AssembleInput,
+  type AssembleResult,
+  assemble,
+} from "./assemble";
 export { type AssetLibrary, createAssetLibrary, libraryMenu, spriteMenu } from "./asset-library";
 export { type CheckedReply, checkReply } from "./check-reply";
 export {
@@ -38,9 +43,20 @@ export {
 export {
   GENIE_HTTP_ERROR_CODES,
   GenieHttpResponse,
+  GenieMetaSchema,
   GenieRequest,
   GenieResponse,
 } from "./genie-response";
+export { GENRES, genreFor } from "./genres/index";
+export type {
+  ArtNote,
+  GenreDef,
+  GenreInput,
+  ResolvedArt,
+  SlotName,
+  SlotSpec,
+  SpriteRole,
+} from "./genres/types";
 export {
   createPatternCatalog,
   PATTERN_BYTES_MAX,
@@ -49,9 +65,19 @@ export {
 } from "./pattern-catalog";
 export { selectPatterns, wishWords } from "./pattern-select";
 export { matchPreset } from "./preset-matcher";
+export { type ResolveResult, resolveArtByTags } from "./resolve-art";
 export { runGenie } from "./run-genie";
+export {
+  type GenieMeta,
+  runWish,
+  type WishDeps,
+  type WishInput,
+  type WishResult,
+  wishSeed,
+} from "./run-wish";
+export { buildSay } from "./say-line";
 export { SETTING_TABLE, type SettingDef } from "./settings";
-export { pickShelfGame, rankShelfGame, SHELF_GAMES } from "./shelf-games";
+export { archetypeFromWish, pickShelfGame, rankShelfGame, SHELF_GAMES } from "./shelf-games";
 export { isTag, TAG_VOCABULARY, type Tag } from "./tags";
 export {
   DEFAULT_LIMITS,

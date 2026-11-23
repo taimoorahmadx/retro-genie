@@ -4,10 +4,13 @@ import type { Embedder, JsonSchema, LlmAdapter, LlmPrompt } from "@retrogenie/ge
 // one apps/web/vite-api-proxy.ts uses for the old OpenAI-compatible path: alternate models, rotate
 // keys on 429, back off on 5xx, stop at an overall budget.
 
-// Same list as GEMINI_MODELS in apps/web/vite-api-proxy.ts. apps/api may not import from apps/web.
+// The first two are the list in GEMINI_MODELS of apps/web/vite-api-proxy.ts (apps/api may not
+// import from apps/web). The last one is tried only after the others fail; a model that the key
+// does not offer answers 404 and is dropped for that run.
 export const DEFAULT_GEMINI_MODELS: readonly string[] = [
   "gemini-flash-lite-latest",
   "gemini-3.5-flash-lite",
+  "gemini-3.8-flash",
 ];
 export const DEFAULT_EMBED_MODEL = "gemini-embedding-001";
 export const DEFAULT_EMBED_DIMS = 256;

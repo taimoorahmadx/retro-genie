@@ -318,6 +318,10 @@ export function apiProxy(options: ApiProxyOptions): Plugin {
             GENIE_LIMITER: windowLimiter(GENIE_LIMIT),
             AVATAR_LIMITER: windowLimiter(AVATAR_LIMIT),
             GENIE_TUNING: hasGemini ? GENIE_DEV_TUNING_FAST : GENIE_DEV_TUNING,
+            // With a Gemini key the route also uses Gemini as the Director (D-111), through the
+            // native adapter in apps/api. The old OpenAI-compatible path above stays for the
+            // fallback pipeline until phase 4 removes it.
+            ...(hasGemini ? { GEMINI_API_KEY: geminiApiKeys.join(",") } : {}),
           };
           const method = req.method ?? "GET";
           const body = method === "GET" || method === "HEAD" ? undefined : await readBody(req);

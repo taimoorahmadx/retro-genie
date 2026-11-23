@@ -3,6 +3,7 @@ import { opListJsonSchema } from "@retrogenie/schema/json-schema";
 import { z } from "zod";
 import type { AssetLibrary } from "./asset-library";
 import { compactJsonSchema } from "./compact-compose";
+import { DirectorFormSchema } from "./director";
 import type { GenieLevel, JsonSchema } from "./types";
 
 // The wish is a player's short sentence. This cap is a genie input rule, not a recipe limit,
@@ -43,9 +44,18 @@ export const GENIE_HTTP_ERROR_CODES = [
   "internal_error",
 ] as const;
 
+// What the browser keeps from a game the Director made, and sends back with the next wish so an
+// edit keeps the same seed (D-111). An invalid one is dropped by the route, never an error.
+export const GenieMetaSchema = z.strictObject({
+  form: DirectorFormSchema,
+  seed: z.number().int().min(0).max(0xffffffff),
+});
+
 // Wire body of POST /api/genie: a reply envelope (ops or refusal) or an error body (design C8).
+// An ops reply built by the Director pipeline also carries `genie`. The model's own reply
+// (GenieResponse) never does.
 export const GenieHttpResponse = z.union([
-  GenieResponse,
+  GenieResponse.extend({ genie: GenieMetaSchema.optional() }),
   z.strictObject({
     error: z.strictObject({ code: z.enum(GENIE_HTTP_ERROR_CODES) }),
   }),

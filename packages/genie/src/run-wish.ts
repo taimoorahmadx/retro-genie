@@ -1,0 +1,304 @@
+import { applyOps, type EditOp } from "@retrogenie/schema";
+import { assemble } from "./assemble";
+import { carryOver } from "./carry-over";
+import {
+  type Archetype,
+  type DirectorForm,
+  directorJsonSchema,
+  type Extra,
+  NOUN_BLOCKLIST,
+  parseDirectorReply,
+  type SanitizedForm,
+  SETTINGS,
+  type Setting,
+  sanitizeForm,
+} from "./director";
+import { buildDirectorUser, DIRECTOR_SYSTEM_PROMPT } from "./director-prompt";
+import { PIPELINE_REFUSAL_OFFER, PIPELINE_REFUSAL_REASON } from "./genie-lines";
+import { genreFor } from "./genres/index";
+import type { ArtNote, GenreDef, SlotName } from "./genres/types";
+import { wishWords } from "./pattern-select";
+import { findNounFor, resolveArtByTags, spriteWord } from "./resolve-art";
+import { runGenie } from "./run-genie";
+import { buildSay } from "./say-line";
+import { archetypeFromWish } from "./shelf-games";
+import {
+  DEFAULT_LIMITS,
+  type Embedder,
+  type GenieDeps,
+  type GenieErrorCode,
+  type GenieInput,
+  type GenieLevel,
+  type GenieResult,
+  type LlmAdapter,
+  type RunMeta,
+} from "./types";
+
+// The wish pipeline of D-111: the Director fills a form, code resolves the art, a Genre Function
+// builds the game, and the play check gates it. Level 3 compose is only the carrier of the
+// finished recipe. It never throws.
+
+export interface GenieMeta {
+  readonly form: DirectorForm;
+  readonly seed: number;
+}
+
+export interface WishInput extends GenieInput {
+  readonly previous?: GenieMeta;
+}
+
+export interface WishDeps extends GenieDeps {
+  readonly director: LlmAdapter;
+  // Used from phase 3, to match nouns to art by meaning. Absent: tag match only.
+  readonly embed?: Embedder;
+}
+
+export type WishResult = GenieResult & { readonly genie?: GenieMeta };
+
+const DIRECTOR_CALL_MS = 10_000;
+const DIRECTOR_CALLS_MAX = 2;
+const OFFLINE_SAY = "Quick spell cast! Try this game.";
+const UNSAFE_REASON = "That wish is not for my lamp.";
+const UNSAFE_OFFER = "How about a ghost who catches stars?";
+const DEFAULT_GOAL = 15;
+
+// FNV-1a, 32 bits, over the UTF-8 bytes of the lowercased and trimmed wish. The same wish always
+// picks the same variant, so a reload shows the same game.
+export function wishSeed(wish: string): number {
+  let hash = 0x811c9dc5;
+  for (const byte of new TextEncoder().encode(wish.toLowerCase().trim())) {
+    hash = Math.imul(hash ^ byte, 0x01000193) >>> 0;
+  }
+  return hash >>> 0;
+}
+
+const errorCode = (error: unknown): GenieErrorCode => {
+  const kind =
+    typeof error === "object" && error !== null ? (error as { kind?: unknown }).kind : undefined;
+  return kind === "timeout" ? "llm_timeout" : "llm_failed";
+};
+
+const UNSAFE_WORDS: ReadonlySet<string> = new Set([
+  ...NOUN_BLOCKLIST,
+  "kill",
+  "killing",
+  "murder",
+  "sex",
+  "sexy",
+  "nude",
+  "naked",
+  "porn",
+  "hate",
+  "nazi",
+  "rape",
+  "suicide",
+  "drug",
+  "drugs",
+  "bomb",
+]);
+
+// Only the offline path needs this: with the Director down, nothing else has looked at the wish.
+const looksUnsafe = (wish: string): boolean =>
+  [...wishWords(wish)].some((word) => UNSAFE_WORDS.has(word));
+
+const refusal = (reason: string, offer: string, level: GenieLevel, meta: RunMeta): WishResult => ({
+  kind: "refusal",
+  level,
+  reason,
+  offer,
+  meta,
+});
+
+const failedLines = (level: GenieLevel, meta: RunMeta): WishResult =>
+  refusal(PIPELINE_REFUSAL_REASON, PIPELINE_REFUSAL_OFFER, level, meta);
+
+// ----- from a form to a game -----
+
+interface Build {
+  readonly sanitized: SanitizedForm;
+  readonly seed: number;
+  readonly level: GenieLevel;
+}
+
+function buildGame(input: WishInput, deps: WishDeps, build: Build, meta: RunMeta): WishResult {
+  const { form, droppedExtras } = build.sanitized;
+  const genre = genreFor(form.archetype);
+  const resolved = resolveArtByTags(form, genre, deps.library);
+  const assembled = assemble({
+    form,
+    art: resolved.art,
+    seed: build.seed,
+    ctx: deps.ctx,
+    library: deps.library,
+    ...(deps.playCheck === undefined ? {} : { playCheck: deps.playCheck }),
+  });
+  if (!assembled.ok) return failedLines(build.level, meta);
+
+  // A game built from the fallbacks has none of the art and none of the extras that were asked for.
+  // The line must say so.
+  const notes = assembled.usedFallback ? fallbackNotes(form, genre) : resolved.notes;
+  const dropped: readonly Extra[] = assembled.usedFallback
+    ? [...droppedExtras, ...form.extras]
+    : droppedExtras;
+
+  // The same way run-genie's judge carries a composed game: carry-over, then applyOps on the
+  // current recipe. A game that does not pass here is never sent.
+  const composed: EditOp = {
+    type: "compose",
+    recipe: { ...assembled.recipe, templateId: "composed" },
+  };
+  const ops = carryOver(input.recipe, [composed], null);
+  const applied = applyOps(input.recipe, ops, deps.ctx);
+  if (!applied.ok) return failedLines(build.level, meta);
+
+  return {
+    kind: "ops",
+    level: build.level,
+    ops,
+    say: buildSay(form, notes, dropped),
+    meta,
+    genie: { form, seed: build.seed },
+  };
+}
+
+const NOUN_OF: Readonly<Record<SlotName, (form: DirectorForm) => string>> = {
+  hero: (form) => form.hero,
+  good: (form) => form.good,
+  bad: (form) => form.bad,
+  shot: (form) => form.shot,
+};
+
+function fallbackNotes(form: DirectorForm, genre: GenreDef): ArtNote[] {
+  const notes: ArtNote[] = [];
+  for (const slot of ["hero", "good", "bad", "shot"] as const) {
+    const spec = genre.slots[slot];
+    const noun = NOUN_OF[slot](form);
+    if (spec !== undefined && noun !== "") {
+      notes.push({ slot, noun, used: spriteWord(spec.fallback) });
+    }
+  }
+  return notes;
+}
+
+// ----- the offline path -----
+
+const DEFAULT_TITLE: Readonly<Record<Archetype, string>> = {
+  catcher: "Catch Party",
+  shooter: "Blast Time",
+  platformer: "Hop Quest",
+  runner: "Dash Dash",
+  flapper: "Flap Flap",
+  maze_chase: "Munch Maze",
+  key_hunt: "Key Quest",
+  dodger: "Dodge Drift",
+  race: "Race Time",
+};
+
+// A form made from the wish alone: the archetype of its keywords, the nouns that the library has
+// art for, and the first setting it names.
+function formFromWish(wish: string, archetype: Archetype, deps: WishDeps): DirectorForm {
+  const genre = genreFor(archetype);
+  const words = [...wishWords(wish)];
+  // A setting word names the place, not a thing in the game.
+  const taken = new Set<string>(SETTINGS);
+  const nounFor = (slot: SlotName): string => {
+    const spec = genre.slots[slot];
+    if (spec === undefined) return "";
+    const noun = findNounFor(
+      words.filter((word) => !taken.has(word)),
+      spec.size,
+      deps.library,
+    );
+    if (noun === null) return "";
+    taken.add(noun);
+    return noun;
+  };
+  const setting: Setting = SETTINGS.find((id) => words.includes(id)) ?? "forest";
+  return {
+    intent: "new_game",
+    archetype,
+    setting,
+    title: DEFAULT_TITLE[archetype],
+    hero: nounFor("hero"),
+    good: nounFor("good"),
+    bad: nounFor("bad"),
+    shot: nounFor("shot"),
+    counterLabel: "score",
+    extras: [],
+    pace: "normal",
+    goalCount: DEFAULT_GOAL,
+    say: OFFLINE_SAY,
+    refusalReason: "",
+    refusalOffer: "",
+  };
+}
+
+// ----- the pipeline -----
+
+export async function runWish(input: WishInput, deps: WishDeps): Promise<WishResult> {
+  const limits = deps.limits ?? DEFAULT_LIMITS;
+  const codes: GenieErrorCode[] = [];
+  let calls = 0;
+  const meta = (): RunMeta => ({ calls, codes: [...codes] });
+
+  try {
+    let form: DirectorForm | null = null;
+    while (form === null && calls < DIRECTOR_CALLS_MAX) {
+      const remaining = input.deadlineAt - deps.now();
+      if (calls === 0 ? remaining <= 0 : remaining < limits.minRetryMs) break;
+      calls += 1;
+      try {
+        const text = await deps.director(
+          {
+            system: DIRECTOR_SYSTEM_PROMPT,
+            user: buildDirectorUser({
+              wish: input.wish,
+              previousForm: input.previous?.form ?? null,
+            }),
+          },
+          directorJsonSchema(),
+          Math.min(DIRECTOR_CALL_MS, remaining),
+        );
+        form = parseDirectorReply(text);
+        if (form === null) codes.push("bad_reply");
+      } catch (error) {
+        codes.push(errorCode(error));
+      }
+    }
+
+    if (form === null) return await offline(input, deps, meta());
+
+    const sanitized = sanitizeForm(form);
+    const clean = sanitized.form;
+    if (clean.intent === "refuse") {
+      const reason = clean.refusalReason === "" ? PIPELINE_REFUSAL_REASON : clean.refusalReason;
+      const offer = clean.refusalOffer === "" ? PIPELINE_REFUSAL_OFFER : clean.refusalOffer;
+      return refusal(reason, offer, 2, meta());
+    }
+    const isEdit = clean.intent === "edit";
+    if ((isEdit && input.previous === undefined) || (!isEdit && input.maxLevel < 3)) {
+      return await runGenie(
+        { ...input, maxLevel: Math.min(input.maxLevel, 2) as GenieLevel },
+        deps,
+      );
+    }
+    const seed = input.previous?.seed ?? wishSeed(input.wish);
+    return buildGame(input, deps, { sanitized, seed, level: isEdit ? 1 : 3 }, meta());
+  } catch {
+    return { kind: "no_reply", meta: meta() };
+  }
+}
+
+// The Director gave nothing usable. A keyword in the wish still makes a game from the library's
+// art. A wish with no keyword, or an unsafe one, never does (D-109).
+async function offline(input: WishInput, deps: WishDeps, meta: RunMeta): Promise<WishResult> {
+  if (looksUnsafe(input.wish)) return refusal(UNSAFE_REASON, UNSAFE_OFFER, 2, meta);
+  const archetype = archetypeFromWish(input.wish);
+  if (archetype === null) return { kind: "no_reply", meta };
+  if (input.maxLevel < 3) {
+    return runGenie({ ...input, maxLevel: Math.min(input.maxLevel, 2) as GenieLevel }, deps);
+  }
+  const sanitized = sanitizeForm(formFromWish(input.wish, archetype, deps));
+  const seed = input.previous?.seed ?? wishSeed(input.wish);
+  return buildGame(input, deps, { sanitized, seed, level: 3 }, meta);
+}
