@@ -63,9 +63,8 @@ const windowLinkDeps = (): OpenLinkDeps => ({
 // Runs once at import, so React Strict Mode cannot read the fragment twice.
 const initialLink = openLink(windowLinkDeps());
 
-// The hero maker is deferred (D-89, docs/deferred.md). The code is kept, built, and tested. Setting
-// this to true brings the Camera button and the modal back. Nothing else needs to change.
-const CAMERA_ENABLED = false;
+// The hero maker is enabled for testing doodle capture with photoToSprite.
+const CAMERA_ENABLED = true;
 // Shared by the genie and the camera, so both apply edits under the same limits.
 // The catalog is the same list the genie route holds: the patterns, then the six shelf games the
 // genie switches to (D-109). The route chooses the game and the app applies the same ops to it.

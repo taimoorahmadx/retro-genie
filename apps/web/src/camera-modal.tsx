@@ -4,16 +4,23 @@
 // all still ends in a good hero. The app owns the recipe and the host. This owns capture state.
 // Vibe-coded (docs/deferred.md row 7). The pure steps are tested in camera-ops.test.ts,
 // avatar-client.test.ts, and avatar-fields.test.ts.
-import { type AvatarTraits, avatarFrames, cleanTraits, DEFAULT_TRAITS } from "@retrogenie/camera";
+import {
+  type AvatarTraits,
+  avatarFrames,
+  cleanTraits,
+  DEFAULT_TRAITS,
+  type PixelBuffer,
+  photoToSprite,
+  type SpriteTiles,
+} from "@retrogenie/camera";
 import { DEFAULT_PALETTE_ID, PALETTES } from "@retrogenie/console";
 import type { EditContext, ValidRecipe } from "@retrogenie/schema";
 import { type ChangeEvent, type KeyboardEvent, useEffect, useMemo, useRef, useState } from "react";
-import { type AvatarDeps, describePhoto } from "./avatar-client";
 import { fieldsFor } from "./avatar-fields";
 import {
-  dataUrlFromFile,
-  dataUrlFromVideo,
   liveCameraAvailable,
+  pixelBufferFromFile,
+  pixelBufferFromVideo,
   stopStream,
 } from "./camera-capture";
 import { applyAvatar, privacyLine, spriteToRgba } from "./camera-ops";
@@ -26,26 +33,13 @@ interface CameraModalProps {
   readonly onClose: () => void;
 }
 
-const INTRO_LINE = "Snap a photo and I'll draw your hero. Or build one below!";
+const INTRO_LINE = "Snap a doodle or pick a photo to turn it into your 8-bit hero!";
 const SHY_LINE = "The camera is shy. Pick a photo instead?";
 const SNAP_FAILED_LINE = "The camera isn't ready yet. Try again in a moment.";
-const READING_LINE = "Summoning…";
-const READ_LINE = "Here you are! Fix anything that's off.";
+const READING_LINE = "Dithering…";
 const COULD_NOT_READ_LINE = "I couldn't read that photo. Try another one?";
 // The same pace the engine uses for art frames: one frame every 8 game frames at 60 Hz.
 const PREVIEW_FRAME_MS = 133;
-
-const avatarDeps: AvatarDeps = {
-  online: () => navigator.onLine,
-  post: (body, signal) =>
-    fetch("/api/avatar", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body,
-      signal,
-    }),
-  timeoutMs: 15_000,
-};
 
 const prefersReducedMotion = (): boolean =>
   typeof window.matchMedia === "function" &&
@@ -53,6 +47,7 @@ const prefersReducedMotion = (): boolean =>
 
 export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModalProps) {
   const [traits, setTraits] = useState<AvatarTraits>(DEFAULT_TRAITS);
+  const [ditheredSprite, setDitheredSprite] = useState<SpriteTiles | null>(null);
   const [live, setLive] = useState(false);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState("");
@@ -85,6 +80,7 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     streamRef.current = null;
     setLive(false);
     setTraits(DEFAULT_TRAITS);
+    setDitheredSprite(null);
     setNote("");
     setBusy(false);
   }, [open]);
@@ -116,7 +112,10 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
   }, [open]);
 
   const size = recipe.player.size;
-  const frames = useMemo(() => avatarFrames(traits, size), [traits, size]);
+  const frames = useMemo(
+    () => (ditheredSprite ? [ditheredSprite, ditheredSprite] : avatarFrames(traits, size)),
+    [ditheredSprite, traits, size],
+  );
 
   const colors = useMemo(
     () =>
@@ -137,20 +136,20 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     ctx2d.putImageData(new ImageData(spriteToRgba(frames[frame], colors), size, size), 0, 0);
   }, [frames, frame, colors, size]);
 
-  // One path for a picked file and a live snapshot: shrink, send, then fill in the look.
-  const read = async (makeDataUrl: () => Promise<string> | string) => {
+  // One path for a picked file and a live snapshot: dither directly to a 16x16 Game Boy sprite.
+  const read = async (makePixelBuffer: () => Promise<PixelBuffer> | PixelBuffer) => {
     const token = ++readToken.current;
     setNote("");
     setBusy(true);
     try {
-      const dataUrl = await makeDataUrl();
-      const outcome = await describePhoto(dataUrl, avatarDeps);
+      const buffer = await makePixelBuffer();
       if (token !== readToken.current) return;
+      const outcome = photoToSprite(buffer, { size });
       if (outcome.ok) {
-        setTraits(outcome.traits);
-        setNote(READ_LINE);
+        setDitheredSprite(outcome.value);
+        setNote("Doodle captured! Hit 'Drop into Game'.");
       } else {
-        setNote(outcome.say);
+        setNote(`Couldn't dither photo (${outcome.error.code}). Try another!`);
       }
     } catch {
       if (token === readToken.current) setNote(COULD_NOT_READ_LINE);
@@ -166,7 +165,7 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     input.value = "";
     if (!file) return;
     stopLive();
-    void read(() => dataUrlFromFile(file));
+    void read(() => pixelBufferFromFile(file));
   };
 
   const startLive = async () => {
@@ -174,7 +173,7 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
     const token = ++liveToken.current;
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: "user" },
+        video: { facingMode: { ideal: "environment" } },
         audio: false,
       });
       if (token !== liveToken.current) {
@@ -194,16 +193,9 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
       setNote(SNAP_FAILED_LINE);
       return;
     }
-    const dataUrl = (() => {
-      try {
-        return dataUrlFromVideo(video);
-      } catch {
-        return null;
-      }
-    })();
+    const buffer = pixelBufferFromVideo(video);
     stopLive();
-    if (dataUrl === null) setNote(SNAP_FAILED_LINE);
-    else void read(() => dataUrl);
+    void read(() => buffer);
   };
 
   const drop = () => {
@@ -298,40 +290,46 @@ export function CameraModal({ open, recipe, ctx, onApply, onClose }: CameraModal
         ) : null}
       </div>
 
-      <div className="cam-fields">
-        {fieldsFor(traits.subject).map((field) =>
-          field.kind === "toggle" ? (
-            <button
-              key={field.key}
-              type="button"
-              className="cam-btn cam-toggle"
-              aria-pressed={traits[field.key]}
-              onClick={() => change(field.key, !traits[field.key])}
-            >
-              {field.label}
-            </button>
-          ) : (
-            <label key={field.key} className="cam-field">
-              <span>{field.label}</span>
-              <select
-                value={String(traits[field.key])}
-                onChange={(event) => change(field.key, event.target.value)}
+      {!ditheredSprite ? (
+        <div className="cam-fields">
+          {fieldsFor(traits.subject).map((field) =>
+            field.kind === "toggle" ? (
+              <button
+                key={field.key}
+                type="button"
+                className="cam-btn cam-toggle"
+                aria-pressed={traits[field.key]}
+                onClick={() => change(field.key, !traits[field.key])}
               >
-                {field.options.map((option) => (
-                  <option key={String(option.value)} value={String(option.value)}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ),
-        )}
-      </div>
+                {field.label}
+              </button>
+            ) : (
+              <label key={field.key} className="cam-field">
+                <span>{field.label}</span>
+                <select
+                  value={String(traits[field.key])}
+                  onChange={(event) => change(field.key, event.target.value)}
+                >
+                  {field.options.map((option) => (
+                    <option key={String(option.value)} value={String(option.value)}>
+                      {option.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ),
+          )}
+        </div>
+      ) : null}
 
       <p className="cam-line" role="status" aria-live="polite">
         {line}
       </p>
-      <p className="cam-privacy">{privacyLine(size)}</p>
+      <p className="cam-privacy">
+        {ditheredSprite
+          ? "Dithered locally on device. Your photo never leaves your browser."
+          : privacyLine(size)}
+      </p>
 
       <button type="button" className="cam-btn cam-primary cam-drop" onClick={drop} disabled={busy}>
         Drop into Game
