@@ -19,6 +19,7 @@ const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "../../..");
 const CHUNK = 50;
 const CALL_MS = 30_000;
+const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 const config = geminiConfigFromEnv(process.env);
 if (config === null) {
@@ -32,12 +33,31 @@ const embed = createGeminiEmbedder(config);
 const ids = [...library.sprites.keys()].filter((id) => !isBlankSprite(library, id)).sort();
 const entries: { id: string; vector: string }[] = [];
 for (let start = 0; start < ids.length; start += CHUNK) {
+  if (start > 0) {
+    process.stdout.write("Waiting 5s to stay under rate limit...\n");
+    await sleep(5_000);
+  }
   const chunk = ids.slice(start, start + CHUNK);
   const texts = chunk.map((id) => {
     const sprite = library.sprites.get(id);
     return sprite === undefined ? id : spriteEmbedText(sprite);
   });
-  const vectors = await embed(texts, CALL_MS);
+  let vectors: readonly (readonly number[])[] | undefined;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      vectors = await embed(texts, CALL_MS);
+      break;
+    } catch (err: unknown) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (msg.includes("429") && attempt < 2) {
+        process.stdout.write("Hit 429 rate limit, waiting 10s before retry...\n");
+        await sleep(10_000);
+        continue;
+      }
+      throw err;
+    }
+  }
+  if (!vectors) throw new Error("Failed to obtain embeddings");
   chunk.forEach((id, i) => {
     entries.push({ id, vector: encodeVector(vectors[i] ?? []) });
   });
