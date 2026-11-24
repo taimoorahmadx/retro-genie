@@ -15,7 +15,6 @@ import {
   runWish,
 } from "@retrogenie/genie";
 import assetLibraryJson from "@retrogenie/genie/asset-library.json";
-import spriteIndexJson from "@retrogenie/genie/sprite-index.json";
 import { SYSTEM_PROMPT } from "@retrogenie/genie/system-prompt";
 import {
   type EditContext,
@@ -25,12 +24,11 @@ import {
 } from "@retrogenie/schema";
 import { standInSizeFns } from "@retrogenie/schema/stand-in";
 import type { GenieEnv } from "./bindings";
-import { createGeminiEmbedder, createGeminiLlm, geminiConfigFromEnv } from "./gemini-adapter";
+import { genieDepsFromEnv } from "./genie-deps";
 import { type LogEntry, writeLog } from "./log";
 import { checkPlayable } from "./play-check";
 import { createRateLimiter } from "./rate-limit";
 import { seedEditContext, seedPatternCatalog } from "./seeds";
-import { createWorkersAiAdapter } from "./workers-ai-adapter";
 
 export type { LogEntry } from "./log";
 
@@ -282,12 +280,8 @@ export function handleGenieRequest(
   deps?: RouteDeps,
 ): Promise<Response> {
   // With GEMINI_API_KEY set, Gemini is the Director (D-111). Without it the route is unchanged.
-  const gemini = geminiConfigFromEnv({
-    GEMINI_API_KEY: env.GEMINI_API_KEY,
-    GEMINI_EMBED_MODEL: env.GEMINI_EMBED_MODEL,
-  });
   const wired: RouteDeps = deps ?? {
-    llm: createWorkersAiAdapter(env.AI),
+    ...genieDepsFromEnv(env),
     limiter: createRateLimiter(env.GENIE_LIMITER),
     now: () => Date.now(),
     log: writeLog,
@@ -298,14 +292,6 @@ export function handleGenieRequest(
     // A wish whose reply the model gets wrong still ends in a playable shelf game (D-109).
     shelfFallback: true,
     playCheck: checkPlayable,
-    ...(gemini === null
-      ? {}
-      : {
-          director: createGeminiLlm(gemini),
-          embed: createGeminiEmbedder(gemini),
-          spriteIndex: spriteIndexJson,
-          embedModel: gemini.embedModel,
-        }),
     ...(env.GENIE_TUNING === undefined ? {} : env.GENIE_TUNING),
   };
   return createGenieHandler(wired)(request);

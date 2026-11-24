@@ -14,9 +14,20 @@ export interface Lineage {
   readonly generation: number;
 }
 
+// D-112: marks a cartridge the genie made, and keeps what it needs to rebuild the game for a
+// follow-up wish. `form` is opaque here: this package imports only schema, so the genie
+// re-validates it with its own DirectorFormSchema before use.
+export interface CartridgeGenieMeta {
+  readonly origin: "genie";
+  // Integer 0..2^32-1.
+  readonly seed: number;
+  // A JSON object of at most GENIE_FORM_MAX_BYTES bytes, canonical form.
+  readonly form?: Readonly<Record<string, unknown>>;
+}
 export interface Cartridge<R extends Recipe = Recipe> {
   readonly recipe: R;
   readonly lineage?: Lineage;
+  readonly genie?: CartridgeGenieMeta;
 }
 
 export interface CanonicalError {
@@ -53,6 +64,7 @@ export interface DecodedCartridge {
   readonly id: CartridgeId;
 }
 
+export const GENIE_FORM_MAX_BYTES = 1024;
 export const FORMAT_VERSION = 1;
 export const MAGIC = [0x52, 0x47, 0x43] as const; // "RGC"
 export const HEADER_BYTES = 5; // magic, formatVersion, flags

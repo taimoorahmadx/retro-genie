@@ -2,7 +2,14 @@ import { applyOps, type EditOp } from "@retrogenie/schema";
 import { describe, expect, it } from "vitest";
 import type { DirectorForm } from "./director";
 import { PIPELINE_REFUSAL_REASON } from "./genie-lines";
-import { runWish, type WishDeps, type WishInput, type WishResult, wishSeed } from "./run-wish";
+import {
+  type GenieMeta,
+  runWish,
+  type WishDeps,
+  type WishInput,
+  type WishResult,
+  wishSeed,
+} from "./run-wish";
 import { baseRecipe, genreCtx, makeForm, realLibrary } from "./test-helpers/genre-kit";
 import type { GenieLevel, LlmPrompt } from "./types";
 
@@ -279,6 +286,39 @@ describe("runWish edits", () => {
   });
 });
 
+describe("runWish with an invalid previous form", () => {
+  const editForm = makeForm({ intent: "edit", archetype: "catcher", title: "Swamp Snacks" });
+  const LEVEL1_REPLY = JSON.stringify({
+    level: 1,
+    ops: [{ type: "set", path: ["title"], value: "Retitled" }],
+    say: "Retitled!",
+    refusal: null,
+  });
+  it("takes the old edit path and never sends the bad form to the Director", async () => {
+    const h = harness([editForm], LEVEL1_REPLY);
+    const bad = { form: { archetype: "not_a_game" }, seed: 4242 } as unknown as GenieMeta;
+    const result = await run(h, "make it faster", { previous: bad });
+    expect(h.directorCalls[0]?.prompt.user).not.toContain("PREVIOUS_FORM");
+    expect(h.llmCalls).toHaveLength(1);
+    expect(result.kind).toBe("ops");
+    if (result.kind !== "ops") return;
+    expect(result.genie).toBeUndefined();
+    expect(result.ops).toEqual([{ type: "set", path: ["title"], value: "Retitled" }]);
+  });
+  it("takes the old path for a seed that is not a 32-bit integer", async () => {
+    const h = harness([editForm], LEVEL1_REPLY);
+    const bad = { form: SIX[0]?.[1], seed: -5 } as unknown as GenieMeta;
+    const result = await run(h, "make it faster", { previous: bad });
+    expect(result.genie).toBeUndefined();
+    expect(h.llmCalls).toHaveLength(1);
+  });
+  it("does not repeat art notes the player already had", async () => {
+    const previousForm = SIX[0]?.[1] as DirectorForm;
+    const h = harness([makeForm({ ...previousForm, intent: "edit", say: "Faster flies!" })]);
+    const result = await run(h, "faster flies", { previous: { form: previousForm, seed: 7 } });
+    expect(result.kind === "ops" && result.say).toBe("Faster flies!");
+  });
+});
 describe("runWish without a Director reply", () => {
   const down = (): Harness => harness([new Error("down"), new Error("down")]);
 

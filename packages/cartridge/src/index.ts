@@ -5,6 +5,7 @@ export { canonicalize } from "./canonicalize";
 export { cartridgeId, makeLineage } from "./cartridge-id";
 export { decodeCartridge } from "./decode";
 export { encodeCartridge } from "./encode";
+export { readGenieMeta } from "./genie-meta";
 export {
   buildFragmentLink,
   buildSeedLink,
@@ -22,6 +23,7 @@ export {
   CANONICAL_MAX_NODES,
   type CanonicalError,
   type Cartridge,
+  type CartridgeGenieMeta,
   type CartridgeId,
   DEFLATE_LEVEL,
   type DecodedCartridge,
@@ -31,6 +33,7 @@ export {
   type EncodeError,
   type EncodeErrorCode,
   FORMAT_VERSION,
+  GENIE_FORM_MAX_BYTES,
   HEADER_BYTES,
   INFLATE_SLICE_BYTES,
   type Lineage,

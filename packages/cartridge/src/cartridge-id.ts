@@ -9,7 +9,14 @@ import type { CanonicalError, Cartridge, CartridgeId, Lineage, Result } from "./
 const ID_BYTES = 16;
 
 export function cartridgeId(cartridge: Cartridge): Result<CartridgeId, CanonicalError> {
-  const bytes = canonicalize(cartridge);
+  // D-112: the genie meta is about how the cartridge was made, not what it is, so the id never
+  // covers it. A remix, a share and a shelf copy of one game keep one id.
+  const identity: unknown = Object.hasOwn(cartridge, "genie")
+    ? cartridge.lineage === undefined
+      ? { recipe: cartridge.recipe }
+      : { recipe: cartridge.recipe, lineage: cartridge.lineage }
+    : cartridge;
+  const bytes = canonicalize(identity);
   if (!bytes.ok) {
     return bytes;
   }

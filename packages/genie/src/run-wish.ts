@@ -5,6 +5,7 @@ import { carryOver } from "./carry-over";
 import {
   type Archetype,
   type DirectorForm,
+  DirectorFormSchema,
   directorJsonSchema,
   type Extra,
   NOUN_BLOCKLIST,
@@ -131,6 +132,8 @@ const failedLines = (level: GenieLevel, meta: RunMeta): WishResult =>
 // ----- from a form to a game -----
 
 interface Build {
+  // The form of the game being edited. Set only for an edit.
+  readonly previousForm?: DirectorForm | undefined;
   readonly sanitized: SanitizedForm;
   readonly seed: number;
   readonly level: GenieLevel;
@@ -165,10 +168,21 @@ async function buildGame(
 
   // A game built from the fallbacks has none of the art and none of the extras that were asked for.
   // The line must say so.
-  const notes = assembled.usedFallback ? fallbackNotes(form, genre, deps.library) : resolved.notes;
-  const dropped: readonly Extra[] = assembled.usedFallback
+  const allNotes = assembled.usedFallback
+    ? fallbackNotes(form, genre, deps.library)
+    : resolved.notes;
+  const allDropped: readonly Extra[] = assembled.usedFallback
     ? [...droppedExtras, ...form.extras]
     : droppedExtras;
+  // An edit says what the edit did. Art and extras the player already had were reported when the
+  // game was made, so they are not repeated on every follow-up.
+  const before = build.previousForm;
+  const notes =
+    before === undefined
+      ? allNotes
+      : allNotes.filter((note) => NOUN_OF[note.slot](before) !== note.noun);
+  const dropped =
+    before === undefined ? allDropped : allDropped.filter((e) => !before.extras.includes(e));
 
   // The same way run-genie's judge carries a composed game: carry-over, then applyOps on the
   // current recipe. A game that does not pass here is never sent.
@@ -264,7 +278,22 @@ function formFromWish(wish: string, archetype: Archetype, deps: WishDeps): Direc
 
 // ----- the pipeline -----
 
-export async function runWish(input: WishInput, deps: WishDeps): Promise<WishResult> {
+// The previous game comes from the browser, so its form is checked again here. A form that does
+// not pass counts as no previous game, and the edit takes the old path.
+function checkedPrevious(previous: unknown): GenieMeta | undefined {
+  if (typeof previous !== "object" || previous === null) return undefined;
+  const { form, seed } = previous as { form?: unknown; seed?: unknown };
+  const parsed = DirectorFormSchema.safeParse(form);
+  if (!parsed.success) return undefined;
+  if (typeof seed !== "number" || !Number.isInteger(seed) || seed < 0 || seed > 0xffffffff) {
+    return undefined;
+  }
+  return { form: parsed.data, seed };
+}
+export async function runWish(rawInput: WishInput, deps: WishDeps): Promise<WishResult> {
+  const { previous: _unchecked, ...rest } = rawInput;
+  const previous = checkedPrevious(rawInput.previous);
+  const input: WishInput = previous === undefined ? rest : { ...rest, previous };
   const limits = deps.limits ?? DEFAULT_LIMITS;
   const codes: GenieErrorCode[] = [];
   let calls = 0;
@@ -312,7 +341,17 @@ export async function runWish(input: WishInput, deps: WishDeps): Promise<WishRes
       );
     }
     const seed = input.previous?.seed ?? wishSeed(input.wish);
-    return await buildGame(input, deps, { sanitized, seed, level: isEdit ? 1 : 3 }, meta());
+    return await buildGame(
+      input,
+      deps,
+      {
+        sanitized,
+        seed,
+        level: isEdit ? 1 : 3,
+        previousForm: isEdit ? input.previous?.form : undefined,
+      },
+      meta(),
+    );
   } catch {
     return { kind: "no_reply", meta: meta() };
   }

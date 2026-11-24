@@ -10,10 +10,12 @@ import {
 } from "@retrogenie/schema";
 import { fromShareText } from "./base64url";
 import { cartridgeId, isPlainObject, readLineage } from "./cartridge-id";
+import { readGenieMeta } from "./genie-meta";
 import { inflateCapped } from "./inflate-capped";
 import { cartridgeSizeFns } from "./size-fns";
 import {
   type Cartridge,
+  type CartridgeGenieMeta,
   type DecodedCartridge,
   type DecodeError,
   type DecodeErrorCode,
@@ -27,7 +29,7 @@ import {
 
 const COMPRESSED_MAX = SCHEMA_LIMITS.cartridgeCompressedMax;
 const DECOMPRESSED_MAX = SCHEMA_LIMITS.cartridgeDecompressedMax;
-const CARTRIDGE_KEYS: ReadonlySet<string> = new Set(["recipe", "lineage"]);
+const CARTRIDGE_KEYS: ReadonlySet<string> = new Set(["recipe", "lineage", "genie"]);
 const NEWER_CODES: ReadonlySet<string> = new Set(["newer_schema_version", "newer_engine_version"]);
 
 // The version probe only reads the version fields, so the schema reports the version verdict
@@ -44,9 +46,12 @@ function fail(code: Exclude<DecodeErrorCode, "invalid">): Result<never, DecodeEr
 }
 
 // Guard 6: only own data properties, and only the keys recipe and lineage.
-function readCartridgeShape(
-  value: unknown,
-): { readonly recipe: unknown; readonly lineage?: Lineage } | null {
+interface CartridgeShape {
+  readonly recipe: unknown;
+  readonly lineage?: Lineage;
+  readonly genie?: CartridgeGenieMeta;
+}
+function readCartridgeShape(value: unknown): CartridgeShape | null {
   if (!isPlainObject(value)) {
     return null;
   }
@@ -58,11 +63,15 @@ function readCartridgeShape(
   if (!Object.hasOwn(value, "recipe")) {
     return null;
   }
+  // Invalid genie meta is dropped and the cartridge still loads: the meta only adds a badge and
+  // follow-up edits, and the genie re-validates the form before it trusts it.
+  const genie = Object.hasOwn(value, "genie") ? readGenieMeta(value.genie) : null;
+  const extra = genie === null ? {} : { genie };
   if (!Object.hasOwn(value, "lineage")) {
-    return { recipe: value.recipe };
+    return { recipe: value.recipe, ...extra };
   }
   const lineage = readLineage(value.lineage);
-  return lineage === null ? null : { recipe: value.recipe, lineage };
+  return lineage === null ? null : { recipe: value.recipe, lineage, ...extra };
 }
 
 // Guard 7. Only the first failing version is reported, so this reads only the two version fields.
@@ -161,10 +170,11 @@ export function decodeCartridge(input: string | Uint8Array): Result<DecodedCartr
     if (!checked.ok) {
       return { ok: false, error: { code: "invalid", errors: checked.error } };
     }
-    const cartridge: Cartridge<ValidRecipe> =
-      shape.lineage === undefined
-        ? { recipe: checked.value }
-        : { recipe: checked.value, lineage: shape.lineage };
+    const cartridge: Cartridge<ValidRecipe> = {
+      recipe: checked.value,
+      ...(shape.lineage === undefined ? {} : { lineage: shape.lineage }),
+      ...(shape.genie === undefined ? {} : { genie: shape.genie }),
+    };
     // Guard 9. Cannot fail after guard 8, but a failure is still a bad_data, never a throw.
     const id = cartridgeId(cartridge);
     if (!id.ok) {

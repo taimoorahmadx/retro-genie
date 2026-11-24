@@ -5,6 +5,7 @@ import { SCHEMA_LIMITS, validateRecipe } from "@retrogenie/schema";
 import { canonicalize } from "./canonicalize";
 import { cartridgeId, isPlainObject, readLineage } from "./cartridge-id";
 import { buildEnvelope } from "./envelope";
+import { readGenieMeta } from "./genie-meta";
 import { cartridgeSizeFns } from "./size-fns";
 import type { Cartridge, EncodedCartridge, EncodeError, Result } from "./types";
 
@@ -14,13 +15,13 @@ const SIZE_CODES: ReadonlySet<string> = new Set([
   "encoded_too_large",
   "size_function_failed",
 ]);
-const CARTRIDGE_KEYS: ReadonlySet<string> = new Set(["recipe", "lineage"]);
+const CARTRIDGE_KEYS: ReadonlySet<string> = new Set(["recipe", "lineage", "genie"]);
 
 function fail(code: EncodeError["code"]): Result<never, EncodeError> {
   return { ok: false, error: { code } };
 }
 
-// Step 1: a plain object with only the keys recipe and lineage, and a lineage that reads cleanly.
+// Step 1: a plain object with only the keys recipe, lineage and genie, and a lineage that reads cleanly.
 // Reads only own data properties, so a getter or a symbol key fails the check.
 function hasCartridgeShape(input: unknown): input is Record<string, unknown> {
   if (!isPlainObject(input)) {
@@ -48,7 +49,13 @@ export function encodeCartridge(input: unknown): Result<EncodedCartridge, Encode
       return fail("invalid");
     }
     // Step 2. After this the value is acyclic, shallow enough, and JSON-like, which the validator needs.
-    const canonical = canonicalize(input);
+    // The genie meta is optional and never a reason to refuse a cartridge: a bad one is left out
+    // (the genie re-validates the form anyway), so only a good one reaches the bytes.
+    const genie = Object.hasOwn(input, "genie") ? readGenieMeta(input.genie) : null;
+    const body: Record<string, unknown> = { recipe: input.recipe };
+    if (Object.hasOwn(input, "lineage")) body.lineage = input.lineage;
+    if (genie !== null) body.genie = genie;
+    const canonical = canonicalize(body);
     if (!canonical.ok) {
       return fail("not_canonical_value");
     }
@@ -72,7 +79,7 @@ export function encodeCartridge(input: unknown): Result<EncodedCartridge, Encode
       return fail("too_large");
     }
     // Step 6.
-    const id = cartridgeId(input as unknown as Cartridge);
+    const id = cartridgeId(body as unknown as Cartridge);
     if (!id.ok) {
       return fail("not_canonical_value");
     }
