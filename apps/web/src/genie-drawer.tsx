@@ -3,7 +3,7 @@
 // It only runs wishes through the runner and reports applied recipes. The app owns the host.
 import type { ValidRecipe } from "@retrogenie/schema";
 import { type FormEvent, useState } from "react";
-import { canSend, type WishRunner } from "./genie-client";
+import { canSend, type GenieReplyMeta, type WishOutcome, type WishRunner } from "./genie-client";
 
 // Each chip sends its label as the wish, so every label must work offline (see genie-chips.test.ts).
 export const PRESET_CHIPS = [
@@ -33,7 +33,9 @@ interface GenieDrawerProps {
   readonly recipe: ValidRecipe;
   readonly mode?: "edit" | "compose";
   readonly runner: WishRunner;
-  readonly onApply: (recipe: ValidRecipe) => void;
+  // What the next wish sends so the Director can rebuild the game. Absent: the old edit path.
+  readonly genie?: GenieReplyMeta | undefined;
+  readonly onApply: (recipe: ValidRecipe, outcome: Extract<WishOutcome, { changed: true }>) => void;
   readonly onClose: () => void;
 }
 
@@ -47,6 +49,7 @@ export function GenieDrawer({
   recipe,
   mode = "edit",
   runner,
+  genie,
   onApply,
   onClose,
 }: GenieDrawerProps) {
@@ -62,9 +65,9 @@ export function GenieDrawer({
     if (!canSend(wish, runner.isPending())) return;
     setPending(true);
     try {
-      const outcome = await runner.run(wish, recipe);
+      const outcome = await runner.run(wish, recipe, genie);
       if (outcome === null) return;
-      if (outcome.changed) onApply(outcome.recipe);
+      if (outcome.changed) onApply(outcome.recipe, outcome);
       setReply({ say: outcome.say, offer: outcome.changed ? undefined : outcome.offer });
     } finally {
       setPending(false);

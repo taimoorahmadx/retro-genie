@@ -7,6 +7,7 @@ import type { ValidRecipe } from "@retrogenie/schema";
 import { useEffect, useRef, useState } from "react";
 import { ARCADE_ASLEEP, NOT_PLAYTESTED } from "./cartridge-lines";
 import { createGameHost, FRAME_MS } from "./game-host";
+import { GenieBadge } from "./genie-badge";
 import { GenieMascot, PixelIcon, PixelWordmark, SparklesIcon } from "./pixel-icon";
 import type { Seed } from "./seed-catalog";
 import type { ShelfEntry } from "./shelf";
@@ -76,12 +77,14 @@ function Tile({
   recipe,
   title,
   badge,
+  genie,
   no,
   onPlay,
 }: {
   recipe: ValidRecipe;
   title: string;
   badge: string;
+  genie?: Cartridge["genie"];
   no: number;
   onPlay: () => void;
 }) {
@@ -95,6 +98,7 @@ function Tile({
       <span className="tile-screen">
         <CoverArt recipe={recipe} />
       </span>
+      <GenieBadge genie={genie} />
       <span className="tile-foot">
         <span className="tile-name">{title}</span>
         <span className="tile-go" aria-hidden="true">
@@ -174,6 +178,7 @@ export function CartridgeRack({
                   recipe={entry.cartridge.recipe}
                   title={entry.title}
                   badge={entry.cartridge.lineage ? "Remix" : "Saved"}
+                  genie={entry.cartridge.genie}
                   no={i + 1}
                   onPlay={() => onPlaySaved(entry.cartridge)}
                 />

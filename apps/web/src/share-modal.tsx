@@ -4,6 +4,7 @@
 import type { ValidRecipe } from "@retrogenie/schema";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { COPIED, COPY_FAILED, QR_TOO_LONG, SHARE_INTRO } from "./cartridge-lines";
+import { cartridgeWithGenie, type GenieState } from "./genie-state";
 import { COPY_CONFIRM_MS, copyLink, shareLink } from "./link-actions";
 import { QrCanvas } from "./qr-canvas";
 import { buildShareView } from "./share-view";
@@ -11,12 +12,14 @@ import { buildShareView } from "./share-view";
 interface ShareModalProps {
   readonly open: boolean;
   readonly recipe: ValidRecipe;
+  // Set for a genie-made game: it travels inside the link (D-112).
+  readonly genie?: GenieState;
   // Shipped games share as seed links. Absent means every game shares as a full #c= link.
   readonly seedIdFor?: (recipe: ValidRecipe) => string | null;
   readonly onClose: () => void;
 }
 
-export function ShareModal({ open, recipe, seedIdFor, onClose }: ShareModalProps) {
+export function ShareModal({ open, recipe, genie = null, seedIdFor, onClose }: ShareModalProps) {
   const areaRef = useRef<HTMLTextAreaElement>(null);
   const [note, setNote] = useState<"copied" | "failed" | null>(null);
   const [qrFailed, setQrFailed] = useState(false);
@@ -25,8 +28,15 @@ export function ShareModal({ open, recipe, seedIdFor, onClose }: ShareModalProps
   // The link is built each time the sheet opens, from the address the player is on.
   const view = useMemo(
     () =>
-      open ? buildShareView({ recipe }, window.location.href, seedIdFor?.(recipe) ?? null) : null,
-    [open, recipe, seedIdFor],
+      open
+        ? buildShareView(
+            cartridgeWithGenie(recipe, genie),
+            window.location.href,
+            // A genie-made game always shares as a full link, so the badge and the form arrive too.
+            genie === null ? (seedIdFor?.(recipe) ?? null) : null,
+          )
+        : null,
+    [open, recipe, genie, seedIdFor],
   );
 
   useEffect(() => {

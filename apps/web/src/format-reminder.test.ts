@@ -2,7 +2,7 @@
 // library ids of the new Asset_Library (`<group>.<name>`), not the old `<templateId>.<id>` form.
 // The constant is not exported, so the test reads the file text.
 import { describe, expect, it } from "vitest";
-import proxySource from "../vite-api-proxy.ts?raw";
+import proxySource from "../../api/src/old-path-format.ts?raw";
 
 const reminder = (): string => {
   const start = proxySource.indexOf("const FORMAT_REMINDER = `");
@@ -12,7 +12,7 @@ const reminder = (): string => {
   return proxySource.slice(start, end);
 };
 
-describe("FORMAT_REMINDER in vite-api-proxy.ts", () => {
+describe("FORMAT_REMINDER in apps/api/src/old-path-format.ts", () => {
   it("uses ghost.float and crypt.wall as its example ids", () => {
     const text = reminder();
     expect(text).toContain('"ghost.float"');

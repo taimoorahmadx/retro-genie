@@ -1,9 +1,12 @@
 // The 160 × 144 screen in its lens. Runs the host loop on requestAnimationFrame, paints the
 // framebuffer through the skin's 4-shade palette, and shows the win, lose, and pause banners.
+
+import type { CartridgeGenieMeta } from "@retrogenie/cartridge";
 import { DEFAULT_PALETTE_ID, PALETTES, toRgba } from "@retrogenie/console";
 import { useEffect, useRef, useState } from "react";
 import type { AudioSynth } from "./audio-synth";
 import type { GameHost } from "./game-host";
+import { GenieBadge } from "./genie-badge";
 import type { InputSource } from "./input-source";
 
 const WIDTH = 160;
@@ -15,6 +18,7 @@ interface DisplayProps {
   synth: AudioSynth;
   paletteId: string;
   title: string;
+  genie?: CartridgeGenieMeta | null;
   paused: boolean;
   onResume: () => void;
   onRestart: () => void;
@@ -26,6 +30,7 @@ export function Display({
   synth,
   paletteId,
   title,
+  genie,
   paused,
   onResume,
   onRestart,
@@ -112,6 +117,7 @@ export function Display({
         )}
       </div>
       <p className="cart-title">{title}</p>
+      <GenieBadge genie={genie} />
     </section>
   );
 }

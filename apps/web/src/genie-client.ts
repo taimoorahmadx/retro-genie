@@ -43,6 +43,12 @@ const PRESET_LINES: Readonly<Record<string, string>> = {
   "spooky colours": "The colors went spooky. Lovely!",
 };
 
+// The form and seed of a game the Director made, as the route sends them back and as the next
+// wish sends them in. The form is opaque here: the route validates it again (D-112).
+export interface GenieReplyMeta {
+  readonly form: Readonly<Record<string, unknown>>;
+  readonly seed: number;
+}
 export interface WishDeps {
   readonly ctx: EditContext;
   readonly online: () => boolean;
@@ -60,6 +66,8 @@ export type WishOutcome =
       readonly say: string;
       readonly source: "preset" | "genie";
       readonly level: GenieLevel;
+      // Set only when the Director built or rebuilt the game.
+      readonly genie?: GenieReplyMeta;
     }
   | {
       readonly changed: false;
@@ -70,7 +78,7 @@ export type WishOutcome =
     };
 
 export interface WishRunner {
-  run(wish: string, recipe: ValidRecipe): Promise<WishOutcome | null>;
+  run(wish: string, recipe: ValidRecipe, genie?: GenieReplyMeta): Promise<WishOutcome | null>;
   isPending(): boolean;
 }
 
@@ -91,7 +99,12 @@ function clip(text: string, max: number): string {
   return text.length <= max ? text : text.slice(0, max);
 }
 
-async function runWish(wish: string, recipe: ValidRecipe, deps: WishDeps): Promise<WishOutcome> {
+async function runWish(
+  wish: string,
+  recipe: ValidRecipe,
+  deps: WishDeps,
+  genie: GenieReplyMeta | undefined,
+): Promise<WishOutcome> {
   if (wish.trim() === "") return unchanged(recipe, "empty", EMPTY_WISH_LINE);
 
   const presetOps = matchPreset(wish, recipe);
@@ -112,7 +125,12 @@ async function runWish(wish: string, recipe: ValidRecipe, deps: WishDeps): Promi
       once: true,
     });
   });
-  const body = JSON.stringify({ wish, recipe, maxLevel: GENIE_MAX_LEVEL });
+  const body = JSON.stringify({
+    wish,
+    recipe,
+    maxLevel: GENIE_MAX_LEVEL,
+    ...(genie === undefined ? {} : { genie }),
+  });
 
   let status: number;
   let json: unknown;
@@ -143,7 +161,18 @@ async function runWish(wish: string, recipe: ValidRecipe, deps: WishDeps): Promi
 
   const modelLine = reply.say.trim();
   const say = modelLine === "" ? GENIE_DONE_LINE : clip(modelLine, deps.ctx.limits.textLengthMax);
-  return { changed: true, recipe: applied.value, say, source: "genie", level: reply.level };
+  const made =
+    reply.genie === undefined
+      ? {}
+      : { genie: { form: { ...reply.genie.form }, seed: reply.genie.seed } };
+  return {
+    changed: true,
+    recipe: applied.value,
+    say,
+    source: "genie",
+    level: reply.level,
+    ...made,
+  };
 }
 
 // Never throws: any unexpected error becomes the signal line with the recipe unchanged (design C9).
@@ -151,9 +180,10 @@ export async function handleWish(
   wish: string,
   recipe: ValidRecipe,
   deps: WishDeps,
+  genie?: GenieReplyMeta,
 ): Promise<WishOutcome> {
   try {
-    return await runWish(wish, recipe, deps);
+    return await runWish(wish, recipe, deps, genie);
   } catch {
     return unchanged(recipe, "failed", FAILED_LINE);
   }
@@ -165,11 +195,11 @@ export function createWishRunner(deps: WishDeps): WishRunner {
   let pending = false;
   return {
     isPending: () => pending,
-    async run(wish, recipe) {
+    async run(wish, recipe, genie) {
       if (pending) return null;
       pending = true;
       try {
-        return await handleWish(wish, recipe, deps);
+        return await handleWish(wish, recipe, deps, genie);
       } finally {
         pending = false;
       }

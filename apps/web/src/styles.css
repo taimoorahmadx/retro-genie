@@ -1285,3 +1285,21 @@ body,
     animation: none;
   }
 }
+
+/* ----- genie-made badge (D-112): a label, never a button ----- */
+.genie-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  margin: 6px 0 0;
+  padding: 3px 10px;
+  background: var(--wish-btn-bg);
+  color: var(--wish-btn-ink);
+  font-family: ui-monospace, "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: none;
+  user-select: none;
+}

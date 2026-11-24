@@ -11,6 +11,13 @@ import { Display } from "./display";
 import { createGameHost } from "./game-host";
 import { createWishRunner } from "./genie-client";
 import { GenieDrawer } from "./genie-drawer";
+import {
+  cartridgeWithGenie,
+  type GenieState,
+  genieAfterWish,
+  genieFromCartridge,
+  genieToSend,
+} from "./genie-state";
 import { createInputSource } from "./input-source";
 import { LinkSheet } from "./link-sheet";
 import { createLocalStorageShelf } from "./local-storage-shelf";
@@ -109,6 +116,8 @@ export function App() {
   const [round, setRound] = useState(0);
   // The recipe after genie wishes. Null means the picked seed as it ships.
   const [working, setWorking] = useState<ValidRecipe | null>(null);
+  // D-112: set when the genie made the working game. Cleared by any game that has none.
+  const [genie, setGenie] = useState<GenieState>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [cameraOpen, setCameraOpen] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
@@ -218,6 +227,7 @@ export function App() {
     input.releaseAll();
     setSeedId(picked.id);
     setWorking(null);
+    setGenie(null);
     setRound((r) => r + 1);
     setPaused(false);
     setView("play");
@@ -225,7 +235,7 @@ export function App() {
   const goHome = () => {
     // A game changed by the genie goes onto the shelf when the player leaves it. The same game
     // saves to the same id, so this never makes duplicates. A full shelf just skips it.
-    if (working) saveToShelf(shelfStorage, { recipe: working });
+    if (working) saveToShelf(shelfStorage, cartridgeWithGenie(working, genie));
     setSaved(listShelf(shelfStorage).entries);
     input.releaseAll();
     synth.silence();
@@ -233,8 +243,9 @@ export function App() {
     setDrawerOpen(false);
     setView("home");
   };
-  const applyWish = (next: ValidRecipe) => {
+  const applyWish = (next: ValidRecipe, outcome: Parameters<typeof genieAfterWish>[1]) => {
     setWorking(next);
+    setGenie((current) => genieAfterWish(current, outcome, composing));
     // A composed game is a new game: close the drawer and go play it.
     if (composing) {
       setDrawerOpen(false);
@@ -261,6 +272,7 @@ export function App() {
   const playCartridge = (cartridge: Cartridge<ValidRecipe>) => {
     input.releaseAll();
     setWorking(cartridge.recipe);
+    setGenie(genieFromCartridge(cartridge));
     setShareOpen(false);
     setPaused(false);
     setView("play");
@@ -385,6 +397,7 @@ export function App() {
             synth={synth}
             paletteId={booted.recipe.skin.palette}
             title={booted.recipe.title}
+            genie={genie}
             paused={paused || sheetOpen}
             onResume={() => setPaused(false)}
             onRestart={() => setRound((r) => r + 1)}
@@ -398,12 +411,14 @@ export function App() {
         recipe={activeRecipe ?? defaultPatternRecipe}
         mode={composing ? "compose" : "edit"}
         runner={wishRunner}
+        genie={genieToSend(genie)}
         onApply={applyWish}
         onClose={closeDrawer}
       />
       <ShareModal
         open={shareOpen}
         recipe={activeRecipe ?? defaultPatternRecipe}
+        genie={genie}
         seedIdFor={seedIdFor}
         onClose={() => setShareOpen(false)}
       />

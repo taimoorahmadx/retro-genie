@@ -10,7 +10,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 |---|---|---|---|
 | Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt; goal ids, label styles, and limits synced to the schema by test | in use | #001, #072 |
 | Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (GS built through task 6.2, its last task; CR drafted, in review; AI requirements and design written) | #005, #054, #072, #078, #079 |
-| Vibe coding | one feature built by vibe coding for the spec vs vibe experiment | in use | #001 |
+| Vibe coding | one feature built by vibe coding for the spec vs vibe experiment; the genie pivot (Director, genre functions, genie metadata) was vibe-coded in four phases after a measured failure | in use | #001, #125 to #128 |
 | Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003 |
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
@@ -26,6 +26,12 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Powers | 1–2 that match the stack | planned | |
 | Kiro Crew | separate app: game idea in, validated cartridge JSON out (own public repo) | stretch | |
 
+## The genie: what failed and what replaced it
+- **First design (D-109):** the model wrote the game. At level 3 Gemini composed a whole recipe as JSON, and repair code patched what it got wrong. Our evaluation of six wishes (frog and flies, UFO and asteroids, ninja and rubies, rising lava, puppy and bones, wizard and slimes) failed 6 out of 6.
+- **Cause:** the language model was writing a program: a recipe with many interlocking keys, level maps, rules and ids. More repair code did not change that.
+- **Fix (D-111, D-112):** the model only fills a small form (archetype, setting, hero, good thing, bad thing, shot, pace, extras). Code does the rest: nine tuned genre functions build the game, art comes from a CC0 sprite library matched by tag and then by embedding, a headless play check gates every game, and the say line is written in code when the console could not match the wish. Follow-up wishes ("make the slimes faster") rebuild the game from the stored form and seed, so the layout stays and only the change differs.
+- **Genie metadata (D-112):** the cartridge carries optional `{ origin: "genie", seed, form? }`. It shows a "Genie-made" badge, lets a shared or saved game take follow-up edits, is left out of the cartridge id, counts toward the 64 KB limit, and is dropped quietly if invalid. A cartridge without it is byte for byte what it was, and the golden test still passes unchanged.
+- **Evidence:** #125 to #128, `docs/genie-eval.md` (20 wishes and 3 follow-ups, filled in by a human), `docs/decisions.md` D-109, D-111, D-112.
 ## Q1. Kiro IDE, CLI, Web, Crew: how did they differ?
 _What to show:_ the same kind of task in two surfaces, and why we picked each one for its job.
 - Notes so far:

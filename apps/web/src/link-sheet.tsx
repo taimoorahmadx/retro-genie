@@ -3,6 +3,7 @@
 // Close drops the held cartridge and boots nothing. Titles are React text only.
 import { useEffect, useState } from "react";
 import { SHELF_LINES, SHELF_SAVED } from "./cartridge-lines";
+import { GenieBadge } from "./genie-badge";
 import type { OpenLinkState } from "./open-link";
 import { type ShelfStorage, saveToShelf } from "./shelf";
 
@@ -45,6 +46,7 @@ export function LinkSheet({ state, storage, onPlay, onClose }: LinkSheetProps) {
   return (
     <section className="sheet open" aria-label="A cartridge for you">
       <h2 className="sheet-title">{cartridge.recipe.title}</h2>
+      <GenieBadge genie={cartridge.genie} />
       <div className="sheet-row">
         <button type="button" onClick={onPlay}>
           Play
