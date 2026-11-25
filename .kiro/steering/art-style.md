@@ -77,3 +77,12 @@ The default palette is open (D-16). Every palette must keep shades 0 and 3 far a
 7. Let the player touch it up in the sprite editor before it goes into the game.
 
 Output must contain only indices 0–3 at exactly the target size, for any input image.
+
+## Vault Sprites & Grounding Rules (Genie Library Expansion)
+New Genie sprites live in `assets/library/sprites/vault_<category>.json` (`vault_animals`, `vault_characters`, `vault_fantasy`, `vault_monsters`, `vault_scifi`, `vault_vehicles`, `vault_pickups`, `vault_props`), never editing the legacy shelf files (`heroes.json`, `pickups.json`, `props.json`).
+
+- **Unique silhouettes:** Never repeat one front-facing potato body across creatures. Use 3/4 or side profiles for anything defined by a snout, mane, trunk, horn, tail, wheels, or wings.
+- **Bounds & padding:** 10–13 px wide (`≥ 2` px empty on left/right) and 10–14 px tall (`≥ 2` px empty at top) in both frames. Use all four digits (`0–3`) with a real `2` midtone and top-left specular gleam (`211`/`11`).
+- **Grounding (critical for platformers):** Grounded walkers, pets, dinosaurs, heroes, land vehicles, and floor props MUST rest their feet/wheels/base flush on **row 15** (`0` empty rows below) in Frame 0. Flying, swimming, hovering, and pickup sprites leave 2–3 empty rows at the bottom.
+- **Animation juice:** Frame 1 must change `≥ 12` pixels and move torso/head + a secondary trait (tail, mouth, wing, thruster). Never shift only the bottom row of feet.
+- **Tags & validation:** Every tag must come from `TAG_VOCABULARY` in `packages/genie/src/tags.ts` (1–8 tags per sprite). Validate with `.kiro/skills/sprite-artist/scripts/check_sprites.py` (or the `sprite-smith` MCP tools), format with `biome`, rebuild `packages/genie/generated/asset-library.json`, and run `pnpm --filter @retrogenie/genie exec vitest run`. Do not run `embed-library` without an explicit API key.

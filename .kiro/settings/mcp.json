@@ -3,6 +3,11 @@
     "context7": {
       "url": "https://mcp.context7.com/mcp/oauth",
       "disabled": false
+    },
+    "sprite-smith": {
+      "command": "node",
+      "args": ["tools/sprite-smith-mcp/index.mjs"],
+      "disabled": false
     }
   }
 }

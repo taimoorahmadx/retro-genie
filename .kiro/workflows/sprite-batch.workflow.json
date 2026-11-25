@@ -1,0 +1,35 @@
+{
+  "name": "sprite-batch",
+  "description": "Draws one batch of 10-12 16x16 Game Boy sprites into a target vault JSON, validates silhouettes, grounding, tags, and animation via check_sprites.py, rebuilds asset-library.json, and runs Genie vitest checks.",
+  "inputs": {
+    "request": "string",
+    "vault_file": "string",
+    "floating_ids": "string"
+  },
+  "steps": [
+    {
+      "type": "step",
+      "id": "design_and_write",
+      "agent": "sprite-artist",
+      "modelId": "claude-sonnet-5.5",
+      "effort": "high",
+      "prompt": "Repo: /home/user/Desktop/retro-genie. Read .kiro/skills/sprite-artist/SKILL.md, packages/genie/src/tags.ts, packages/genie/src/library-build.ts, and existing assets/library/sprites/*.json IDs. Design sprites for REQUEST: {{request}}. Write them into {{vault_file}} keeping all existing entries intact. Enforce: 10-13 px width (>=2 px left/right padding), >=2 px top padding, grounded sprites touching row 15 in Frame 0 (exempt floating IDs: {{floating_ids}}), real 2 midtones + 3 outlines, 3/4 or side profiles for snout/tail/wheel subjects (no cookie-cutter potato clones), and >=12 px dynamic Frame 1 animation (torso/head bob + secondary motion, never feet-only). Every tag must exist in TAG_VOCABULARY; use lowercase snake_case <role>.<name> IDs and plain lowercase labels <=24 chars."
+    },
+    {
+      "type": "step",
+      "id": "validate_and_polish",
+      "agent": "sprite-artist",
+      "modelId": "claude-sonnet-5.5",
+      "effort": "medium",
+      "prompt": "Repo: /home/user/Desktop/retro-genie. Run python3 .kiro/skills/sprite-artist/scripts/check_sprites.py {{vault_file}} --floating '{{floating_ids}}'. Visually inspect every printed ASCII sprite in {{vault_file}} for silhouette variety, 1x readability, midtone shading, row-15 grounding, and dynamic Frame 1 motion. Fix any FAIL errors, WARN bounds/diff issues, or lookalike shapes in {{vault_file}} and re-run check_sprites.py until clean."
+    },
+    {
+      "type": "step",
+      "id": "build_and_test",
+      "agent": "wf-coder",
+      "modelId": "claude-haiku-5.5",
+      "prompt": "Repo: /home/user/Desktop/retro-genie. Run: pnpm biome format --write assets/library && (pnpm exec tsx packages/genie/scripts/build-generated.ts --dev || node node_modules/.pnpm/tsx@4.23.15/node_modules/tsx/dist/cli.mjs packages/genie/scripts/build-generated.ts --dev) && pnpm --filter @retrogenie/genie exec vitest run. Do not edit test files or run embed-library. Report the built sprite count, tileOrder count (/ 999), test summary, and the embed command for the user."
+    }
+  ]
+}
+
