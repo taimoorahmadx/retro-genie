@@ -225,6 +225,18 @@ describe("createGeminiEmbedder", () => {
     expect(out).toEqual([[1, 0]]);
     expect(calls.map((c) => c.key)).toEqual(["k1", "k1"]);
   });
+  it("skips a 403 key so a working key can retry after 429, and includes error detail", async () => {
+    const { cfg, calls } = config([
+      failure(429, "rate limit"),
+      failure(403, "free tier unavailable"),
+      embedReply([[1, 0]]),
+    ]);
+    const embed = createGeminiEmbedder(cfg);
+    await expect(embed(["a"], 5_000)).rejects.toThrow("HTTP 429: free tier unavailable");
+    const out = await embed(["a"], 5_000);
+    expect(out).toEqual([[1, 0]]);
+    expect(calls.map((c) => c.key)).toEqual(["k1", "k2", "k1"]);
+  });
   it("rejects with kind timeout on a hang", async () => {
     const { cfg } = config(["hang"]);
     await expect(createGeminiEmbedder(cfg)(["a"], 30)).rejects.toMatchObject({ kind: "timeout" });

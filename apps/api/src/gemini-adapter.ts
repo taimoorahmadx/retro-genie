@@ -232,6 +232,8 @@ export function createGeminiEmbedder(config: GeminiConfig): Embedder {
       })),
     };
     let lastStatus = 0;
+    let lastMessage = "";
+    let saw429 = false;
     for (let tried = 0; tried < config.apiKeys.length; tried += 1) {
       const left = timeoutMs - (Date.now() - startedAt);
       if (left <= 0) throw timeoutError(timeoutMs);
@@ -244,8 +246,15 @@ export function createGeminiEmbedder(config: GeminiConfig): Embedder {
         left,
       );
       lastStatus = outcome.status;
+      lastMessage = errorMessage(outcome.json);
       if (outcome.timedOut) throw timeoutError(timeoutMs);
       if (outcome.status === 429) {
+        saw429 = true;
+        keyIndex += 1;
+        continue;
+      }
+      if (outcome.status === 403) {
+        console.error(`[Gemini Embed 403] ${lastMessage || "Permission denied"}`);
         keyIndex += 1;
         continue;
       }
@@ -263,6 +272,8 @@ export function createGeminiEmbedder(config: GeminiConfig): Embedder {
         return unit(values as number[]);
       });
     }
-    throw new Error(`Gemini embedding call failed with HTTP ${lastStatus}`);
+    const status = saw429 && lastStatus === 403 ? 429 : lastStatus;
+    const detail = lastMessage !== "" ? `: ${lastMessage}` : "";
+    throw new Error(`Gemini embedding call failed with HTTP ${status}${detail}`);
   };
 }
