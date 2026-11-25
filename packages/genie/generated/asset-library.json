@@ -2207,6 +2207,37 @@
         "staff"
       ]
     },
+    "hero.army_tank": {
+      "frames": [
+        [
+          "hero.army_tank.f0t0",
+          "hero.army_tank.f0t1",
+          "hero.army_tank.f0t2",
+          "hero.army_tank.f0t3"
+        ],
+        [
+          "hero.army_tank.f1t0",
+          "hero.army_tank.f1t1",
+          "hero.army_tank.f1t2",
+          "hero.army_tank.f1t3"
+        ]
+      ],
+      "label": "army tank",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "cannon",
+        "combat",
+        "hero",
+        "soldier",
+        "tank",
+        "tanks"
+      ]
+    },
     "hero.astro_droid": {
       "frames": [
         [
@@ -2613,6 +2644,37 @@
         "pet"
       ]
     },
+    "hero.chopper_bike": {
+      "frames": [
+        [
+          "hero.chopper_bike.f0t0",
+          "hero.chopper_bike.f0t1",
+          "hero.chopper_bike.f0t2",
+          "hero.chopper_bike.f0t3"
+        ],
+        [
+          "hero.chopper_bike.f1t0",
+          "hero.chopper_bike.f1t1",
+          "hero.chopper_bike.f1t2",
+          "hero.chopper_bike.f1t3"
+        ]
+      ],
+      "label": "chopper motorbike",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "bike",
+        "chopper",
+        "cycle",
+        "fast",
+        "hero",
+        "motorbike",
+        "race"
+      ]
+    },
     "hero.chubby_hamster": {
       "frames": [
         [
@@ -2643,6 +2705,36 @@
         "rodent",
         "small",
         "tiny"
+      ]
+    },
+    "hero.construction_builder": {
+      "frames": [
+        [
+          "hero.construction_builder.f0t0",
+          "hero.construction_builder.f0t1",
+          "hero.construction_builder.f0t2",
+          "hero.construction_builder.f0t3"
+        ],
+        [
+          "hero.construction_builder.f1t0",
+          "hero.construction_builder.f1t1",
+          "hero.construction_builder.f1t2",
+          "hero.construction_builder.f1t3"
+        ]
+      ],
+      "label": "construction builder",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "brick",
+        "builder",
+        "hammer",
+        "helmet",
+        "hero",
+        "modern",
+        "urban"
       ]
     },
     "hero.corgi_dog": {
@@ -2978,6 +3070,37 @@
         "red"
       ]
     },
+    "hero.fire_truck": {
+      "frames": [
+        [
+          "hero.fire_truck.f0t0",
+          "hero.fire_truck.f0t1",
+          "hero.fire_truck.f0t2",
+          "hero.fire_truck.f0t3"
+        ],
+        [
+          "hero.fire_truck.f1t0",
+          "hero.fire_truck.f1t1",
+          "hero.fire_truck.f1t2",
+          "hero.fire_truck.f1t3"
+        ]
+      ],
+      "label": "fire truck",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "fire",
+        "firefighter",
+        "fireman",
+        "hero",
+        "red",
+        "truck",
+        "urban"
+      ]
+    },
     "hero.fire_wizard": {
       "frames": [
         [
@@ -3006,6 +3129,36 @@
         "mage",
         "magic",
         "wizard"
+      ]
+    },
+    "hero.firefighter": {
+      "frames": [
+        [
+          "hero.firefighter.f0t0",
+          "hero.firefighter.f0t1",
+          "hero.firefighter.f0t2",
+          "hero.firefighter.f0t3"
+        ],
+        [
+          "hero.firefighter.f1t0",
+          "hero.firefighter.f1t1",
+          "hero.firefighter.f1t2",
+          "hero.firefighter.f1t3"
+        ]
+      ],
+      "label": "firefighter",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "fire",
+        "firefighter",
+        "fireman",
+        "helmet",
+        "hero",
+        "urban",
+        "water"
       ]
     },
     "hero.firefly": {
@@ -3752,6 +3905,36 @@
         "spaceman"
       ]
     },
+    "hero.karate_fighter": {
+      "frames": [
+        [
+          "hero.karate_fighter.f0t0",
+          "hero.karate_fighter.f0t1",
+          "hero.karate_fighter.f0t2",
+          "hero.karate_fighter.f0t3"
+        ],
+        [
+          "hero.karate_fighter.f1t0",
+          "hero.karate_fighter.f1t1",
+          "hero.karate_fighter.f1t2",
+          "hero.karate_fighter.f1t3"
+        ]
+      ],
+      "label": "karate fighter",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "brawler",
+        "combat",
+        "fighter",
+        "hero",
+        "karate",
+        "monk",
+        "white"
+      ]
+    },
     "hero.laser_turret": {
       "frames": [
         [
@@ -3874,6 +4057,66 @@
         "monk"
       ]
     },
+    "hero.masked_wrestler": {
+      "frames": [
+        [
+          "hero.masked_wrestler.f0t0",
+          "hero.masked_wrestler.f0t1",
+          "hero.masked_wrestler.f0t2",
+          "hero.masked_wrestler.f0t3"
+        ],
+        [
+          "hero.masked_wrestler.f1t0",
+          "hero.masked_wrestler.f1t1",
+          "hero.masked_wrestler.f1t2",
+          "hero.masked_wrestler.f1t3"
+        ]
+      ],
+      "label": "masked wrestler",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "brawler",
+        "combat",
+        "fighter",
+        "hero",
+        "mask",
+        "power",
+        "wrestler"
+      ]
+    },
+    "hero.master_chef": {
+      "frames": [
+        [
+          "hero.master_chef.f0t0",
+          "hero.master_chef.f0t1",
+          "hero.master_chef.f0t2",
+          "hero.master_chef.f0t3"
+        ],
+        [
+          "hero.master_chef.f1t0",
+          "hero.master_chef.f1t1",
+          "hero.master_chef.f1t2",
+          "hero.master_chef.f1t3"
+        ]
+      ],
+      "label": "chef with pan",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "burger",
+        "chef",
+        "cook",
+        "food",
+        "hat",
+        "hero",
+        "pizza"
+      ]
+    },
     "hero.mining_vessel": {
       "frames": [
         [
@@ -3935,6 +4178,37 @@
         "garden",
         "insect",
         "orange"
+      ]
+    },
+    "hero.monster_truck": {
+      "frames": [
+        [
+          "hero.monster_truck.f0t0",
+          "hero.monster_truck.f0t1",
+          "hero.monster_truck.f0t2",
+          "hero.monster_truck.f0t3"
+        ],
+        [
+          "hero.monster_truck.f1t0",
+          "hero.monster_truck.f1t1",
+          "hero.monster_truck.f1t2",
+          "hero.monster_truck.f1t3"
+        ]
+      ],
+      "label": "monster truck",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "car",
+        "fast",
+        "hero",
+        "jump",
+        "monster",
+        "power",
+        "truck"
       ]
     },
     "hero.mountain_yeti": {
@@ -4120,6 +4394,99 @@
         "tech"
       ]
     },
+    "hero.police_cruiser": {
+      "frames": [
+        [
+          "hero.police_cruiser.f0t0",
+          "hero.police_cruiser.f0t1",
+          "hero.police_cruiser.f0t2",
+          "hero.police_cruiser.f0t3"
+        ],
+        [
+          "hero.police_cruiser.f1t0",
+          "hero.police_cruiser.f1t1",
+          "hero.police_cruiser.f1t2",
+          "hero.police_cruiser.f1t3"
+        ]
+      ],
+      "label": "police cruiser",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "car",
+        "cop",
+        "fast",
+        "hero",
+        "police",
+        "street",
+        "urban"
+      ]
+    },
+    "hero.police_helicopter": {
+      "frames": [
+        [
+          "hero.police_helicopter.f0t0",
+          "hero.police_helicopter.f0t1",
+          "hero.police_helicopter.f0t2",
+          "hero.police_helicopter.f0t3"
+        ],
+        [
+          "hero.police_helicopter.f1t0",
+          "hero.police_helicopter.f1t1",
+          "hero.police_helicopter.f1t2",
+          "hero.police_helicopter.f1t3"
+        ]
+      ],
+      "label": "police helicopter",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "cop",
+        "copter",
+        "fly",
+        "flying",
+        "helicopter",
+        "hero",
+        "police",
+        "sky"
+      ]
+    },
+    "hero.police_officer": {
+      "frames": [
+        [
+          "hero.police_officer.f0t0",
+          "hero.police_officer.f0t1",
+          "hero.police_officer.f0t2",
+          "hero.police_officer.f0t3"
+        ],
+        [
+          "hero.police_officer.f1t0",
+          "hero.police_officer.f1t1",
+          "hero.police_officer.f1t2",
+          "hero.police_officer.f1t3"
+        ]
+      ],
+      "label": "police officer",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "badge",
+        "city",
+        "cop",
+        "guard",
+        "hero",
+        "officer",
+        "police"
+      ]
+    },
     "hero.praying_mantis": {
       "frames": [
         [
@@ -4271,6 +4638,37 @@
         "sea",
         "sharp",
         "water"
+      ]
+    },
+    "hero.red_racecar": {
+      "frames": [
+        [
+          "hero.red_racecar.f0t0",
+          "hero.red_racecar.f0t1",
+          "hero.red_racecar.f0t2",
+          "hero.red_racecar.f0t3"
+        ],
+        [
+          "hero.red_racecar.f1t0",
+          "hero.red_racecar.f1t1",
+          "hero.red_racecar.f1t2",
+          "hero.red_racecar.f1t3"
+        ]
+      ],
+      "label": "red race car",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "car",
+        "fast",
+        "hero",
+        "race",
+        "racecar",
+        "racer",
+        "red"
       ]
     },
     "hero.repair_droid": {
@@ -4610,6 +5008,37 @@
         "warrior"
       ]
     },
+    "hero.school_bus": {
+      "frames": [
+        [
+          "hero.school_bus.f0t0",
+          "hero.school_bus.f0t1",
+          "hero.school_bus.f0t2",
+          "hero.school_bus.f0t3"
+        ],
+        [
+          "hero.school_bus.f1t0",
+          "hero.school_bus.f1t1",
+          "hero.school_bus.f1t2",
+          "hero.school_bus.f1t3"
+        ]
+      ],
+      "label": "yellow school bus",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "bus",
+        "car",
+        "city",
+        "hero",
+        "street",
+        "urban",
+        "yellow"
+      ]
+    },
     "hero.sea_turtle": {
       "frames": [
         [
@@ -4672,6 +5101,37 @@
         "yellow"
       ]
     },
+    "hero.secret_agent": {
+      "frames": [
+        [
+          "hero.secret_agent.f0t0",
+          "hero.secret_agent.f0t1",
+          "hero.secret_agent.f0t2",
+          "hero.secret_agent.f0t3"
+        ],
+        [
+          "hero.secret_agent.f1t0",
+          "hero.secret_agent.f1t1",
+          "hero.secret_agent.f1t2",
+          "hero.secret_agent.f1t3"
+        ]
+      ],
+      "label": "secret agent",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "agent",
+        "dark",
+        "hero",
+        "modern",
+        "spy",
+        "stealth",
+        "suit",
+        "urban"
+      ]
+    },
     "hero.shadow_rogue": {
       "frames": [
         [
@@ -4700,6 +5160,67 @@
         "shadow",
         "stealth",
         "thief"
+      ]
+    },
+    "hero.skate_kid": {
+      "frames": [
+        [
+          "hero.skate_kid.f0t0",
+          "hero.skate_kid.f0t1",
+          "hero.skate_kid.f0t2",
+          "hero.skate_kid.f0t3"
+        ],
+        [
+          "hero.skate_kid.f1t0",
+          "hero.skate_kid.f1t1",
+          "hero.skate_kid.f1t2",
+          "hero.skate_kid.f1t3"
+        ]
+      ],
+      "label": "skateboard kid",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "hat",
+        "hero",
+        "kid",
+        "skate",
+        "skateboard",
+        "skater",
+        "street",
+        "urban"
+      ]
+    },
+    "hero.soccer_player": {
+      "frames": [
+        [
+          "hero.soccer_player.f0t0",
+          "hero.soccer_player.f0t1",
+          "hero.soccer_player.f0t2",
+          "hero.soccer_player.f0t3"
+        ],
+        [
+          "hero.soccer_player.f1t0",
+          "hero.soccer_player.f1t1",
+          "hero.soccer_player.f1t2",
+          "hero.soccer_player.f1t3"
+        ]
+      ],
+      "label": "soccer player",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "athlete",
+        "hero",
+        "jump",
+        "kid",
+        "run",
+        "runner",
+        "soccer"
       ]
     },
     "hero.space_jelly": {
@@ -4921,6 +5442,37 @@
         "stealth"
       ]
     },
+    "hero.steam_locomotive": {
+      "frames": [
+        [
+          "hero.steam_locomotive.f0t0",
+          "hero.steam_locomotive.f0t1",
+          "hero.steam_locomotive.f0t2",
+          "hero.steam_locomotive.f0t3"
+        ],
+        [
+          "hero.steam_locomotive.f1t0",
+          "hero.steam_locomotive.f1t1",
+          "hero.steam_locomotive.f1t2",
+          "hero.steam_locomotive.f1t3"
+        ]
+      ],
+      "label": "steam locomotive",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "fast",
+        "hero",
+        "locomotive",
+        "metal",
+        "train",
+        "trains",
+        "urban"
+      ]
+    },
     "hero.stegosaurus": {
       "frames": [
         [
@@ -4950,6 +5502,69 @@
         "sharp",
         "stegosaurus",
         "wild"
+      ]
+    },
+    "hero.superhero": {
+      "frames": [
+        [
+          "hero.superhero.f0t0",
+          "hero.superhero.f0t1",
+          "hero.superhero.f0t2",
+          "hero.superhero.f0t3"
+        ],
+        [
+          "hero.superhero.f1t0",
+          "hero.superhero.f1t1",
+          "hero.superhero.f1t2",
+          "hero.superhero.f1t3"
+        ]
+      ],
+      "label": "superhero",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "cape",
+        "dash",
+        "fly",
+        "flying",
+        "hero",
+        "power",
+        "star",
+        "superhero"
+      ]
+    },
+    "hero.supersonic_jet": {
+      "frames": [
+        [
+          "hero.supersonic_jet.f0t0",
+          "hero.supersonic_jet.f0t1",
+          "hero.supersonic_jet.f0t2",
+          "hero.supersonic_jet.f0t3"
+        ],
+        [
+          "hero.supersonic_jet.f1t0",
+          "hero.supersonic_jet.f1t1",
+          "hero.supersonic_jet.f1t2",
+          "hero.supersonic_jet.f1t3"
+        ]
+      ],
+      "label": "supersonic jet fighter",
+      "roles": [
+        "hero",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "airplane",
+        "fast",
+        "fighter",
+        "fly",
+        "flying",
+        "jet",
+        "plane",
+        "sky"
       ]
     },
     "hero.t_rex": {
@@ -5846,6 +6461,14 @@
     "hero.antler_druid.f1t1",
     "hero.antler_druid.f1t2",
     "hero.antler_druid.f1t3",
+    "hero.army_tank.f0t0",
+    "hero.army_tank.f0t1",
+    "hero.army_tank.f0t2",
+    "hero.army_tank.f0t3",
+    "hero.army_tank.f1t0",
+    "hero.army_tank.f1t1",
+    "hero.army_tank.f1t2",
+    "hero.army_tank.f1t3",
     "hero.astro_droid.f0t0",
     "hero.astro_droid.f0t1",
     "hero.astro_droid.f0t2",
@@ -5950,6 +6573,14 @@
     "hero.chibi_cat.f1t1",
     "hero.chibi_cat.f1t2",
     "hero.chibi_cat.f1t3",
+    "hero.chopper_bike.f0t0",
+    "hero.chopper_bike.f0t1",
+    "hero.chopper_bike.f0t2",
+    "hero.chopper_bike.f0t3",
+    "hero.chopper_bike.f1t0",
+    "hero.chopper_bike.f1t1",
+    "hero.chopper_bike.f1t2",
+    "hero.chopper_bike.f1t3",
     "hero.chubby_hamster.f0t0",
     "hero.chubby_hamster.f0t1",
     "hero.chubby_hamster.f0t2",
@@ -5958,6 +6589,14 @@
     "hero.chubby_hamster.f1t1",
     "hero.chubby_hamster.f1t2",
     "hero.chubby_hamster.f1t3",
+    "hero.construction_builder.f0t0",
+    "hero.construction_builder.f0t1",
+    "hero.construction_builder.f0t2",
+    "hero.construction_builder.f0t3",
+    "hero.construction_builder.f1t0",
+    "hero.construction_builder.f1t1",
+    "hero.construction_builder.f1t2",
+    "hero.construction_builder.f1t3",
     "hero.corgi_dog.f0t0",
     "hero.corgi_dog.f0t1",
     "hero.corgi_dog.f0t2",
@@ -6046,6 +6685,14 @@
     "hero.fire_dragon.f1t1",
     "hero.fire_dragon.f1t2",
     "hero.fire_dragon.f1t3",
+    "hero.fire_truck.f0t0",
+    "hero.fire_truck.f0t1",
+    "hero.fire_truck.f0t2",
+    "hero.fire_truck.f0t3",
+    "hero.fire_truck.f1t0",
+    "hero.fire_truck.f1t1",
+    "hero.fire_truck.f1t2",
+    "hero.fire_truck.f1t3",
     "hero.fire_wizard.f0t0",
     "hero.fire_wizard.f0t1",
     "hero.fire_wizard.f0t2",
@@ -6054,6 +6701,14 @@
     "hero.fire_wizard.f1t1",
     "hero.fire_wizard.f1t2",
     "hero.fire_wizard.f1t3",
+    "hero.firefighter.f0t0",
+    "hero.firefighter.f0t1",
+    "hero.firefighter.f0t2",
+    "hero.firefighter.f0t3",
+    "hero.firefighter.f1t0",
+    "hero.firefighter.f1t1",
+    "hero.firefighter.f1t2",
+    "hero.firefighter.f1t3",
     "hero.firefly.f0t0",
     "hero.firefly.f0t1",
     "hero.firefly.f0t2",
@@ -6246,6 +6901,14 @@
     "hero.jetpack_walker.f1t1",
     "hero.jetpack_walker.f1t2",
     "hero.jetpack_walker.f1t3",
+    "hero.karate_fighter.f0t0",
+    "hero.karate_fighter.f0t1",
+    "hero.karate_fighter.f0t2",
+    "hero.karate_fighter.f0t3",
+    "hero.karate_fighter.f1t0",
+    "hero.karate_fighter.f1t1",
+    "hero.karate_fighter.f1t2",
+    "hero.karate_fighter.f1t3",
     "hero.laser_turret.f0t0",
     "hero.laser_turret.f0t1",
     "hero.laser_turret.f0t2",
@@ -6278,6 +6941,22 @@
     "hero.martial_monk.f1t1",
     "hero.martial_monk.f1t2",
     "hero.martial_monk.f1t3",
+    "hero.masked_wrestler.f0t0",
+    "hero.masked_wrestler.f0t1",
+    "hero.masked_wrestler.f0t2",
+    "hero.masked_wrestler.f0t3",
+    "hero.masked_wrestler.f1t0",
+    "hero.masked_wrestler.f1t1",
+    "hero.masked_wrestler.f1t2",
+    "hero.masked_wrestler.f1t3",
+    "hero.master_chef.f0t0",
+    "hero.master_chef.f0t1",
+    "hero.master_chef.f0t2",
+    "hero.master_chef.f0t3",
+    "hero.master_chef.f1t0",
+    "hero.master_chef.f1t1",
+    "hero.master_chef.f1t2",
+    "hero.master_chef.f1t3",
     "hero.mining_vessel.f0t0",
     "hero.mining_vessel.f0t1",
     "hero.mining_vessel.f0t2",
@@ -6294,6 +6973,14 @@
     "hero.monarch_butterfly.f1t1",
     "hero.monarch_butterfly.f1t2",
     "hero.monarch_butterfly.f1t3",
+    "hero.monster_truck.f0t0",
+    "hero.monster_truck.f0t1",
+    "hero.monster_truck.f0t2",
+    "hero.monster_truck.f0t3",
+    "hero.monster_truck.f1t0",
+    "hero.monster_truck.f1t1",
+    "hero.monster_truck.f1t2",
+    "hero.monster_truck.f1t3",
     "hero.mountain_yeti.f0t0",
     "hero.mountain_yeti.f0t1",
     "hero.mountain_yeti.f0t2",
@@ -6342,6 +7029,30 @@
     "hero.plasma_sentry.f1t1",
     "hero.plasma_sentry.f1t2",
     "hero.plasma_sentry.f1t3",
+    "hero.police_cruiser.f0t0",
+    "hero.police_cruiser.f0t1",
+    "hero.police_cruiser.f0t2",
+    "hero.police_cruiser.f0t3",
+    "hero.police_cruiser.f1t0",
+    "hero.police_cruiser.f1t1",
+    "hero.police_cruiser.f1t2",
+    "hero.police_cruiser.f1t3",
+    "hero.police_helicopter.f0t0",
+    "hero.police_helicopter.f0t1",
+    "hero.police_helicopter.f0t2",
+    "hero.police_helicopter.f0t3",
+    "hero.police_helicopter.f1t0",
+    "hero.police_helicopter.f1t1",
+    "hero.police_helicopter.f1t2",
+    "hero.police_helicopter.f1t3",
+    "hero.police_officer.f0t0",
+    "hero.police_officer.f0t1",
+    "hero.police_officer.f0t2",
+    "hero.police_officer.f0t3",
+    "hero.police_officer.f1t0",
+    "hero.police_officer.f1t1",
+    "hero.police_officer.f1t2",
+    "hero.police_officer.f1t3",
     "hero.praying_mantis.f0t0",
     "hero.praying_mantis.f0t1",
     "hero.praying_mantis.f0t2",
@@ -6382,6 +7093,14 @@
     "hero.red_crab.f1t1",
     "hero.red_crab.f1t2",
     "hero.red_crab.f1t3",
+    "hero.red_racecar.f0t0",
+    "hero.red_racecar.f0t1",
+    "hero.red_racecar.f0t2",
+    "hero.red_racecar.f0t3",
+    "hero.red_racecar.f1t0",
+    "hero.red_racecar.f1t1",
+    "hero.red_racecar.f1t2",
+    "hero.red_racecar.f1t3",
     "hero.repair_droid.f0t0",
     "hero.repair_droid.f0t1",
     "hero.repair_droid.f0t2",
@@ -6470,6 +7189,14 @@
     "hero.samurai.f1t1",
     "hero.samurai.f1t2",
     "hero.samurai.f1t3",
+    "hero.school_bus.f0t0",
+    "hero.school_bus.f0t1",
+    "hero.school_bus.f0t2",
+    "hero.school_bus.f0t3",
+    "hero.school_bus.f1t0",
+    "hero.school_bus.f1t1",
+    "hero.school_bus.f1t2",
+    "hero.school_bus.f1t3",
     "hero.sea_turtle.f0t0",
     "hero.sea_turtle.f0t1",
     "hero.sea_turtle.f0t2",
@@ -6486,6 +7213,14 @@
     "hero.seahorse.f1t1",
     "hero.seahorse.f1t2",
     "hero.seahorse.f1t3",
+    "hero.secret_agent.f0t0",
+    "hero.secret_agent.f0t1",
+    "hero.secret_agent.f0t2",
+    "hero.secret_agent.f0t3",
+    "hero.secret_agent.f1t0",
+    "hero.secret_agent.f1t1",
+    "hero.secret_agent.f1t2",
+    "hero.secret_agent.f1t3",
     "hero.shadow_rogue.f0t0",
     "hero.shadow_rogue.f0t1",
     "hero.shadow_rogue.f0t2",
@@ -6494,6 +7229,22 @@
     "hero.shadow_rogue.f1t1",
     "hero.shadow_rogue.f1t2",
     "hero.shadow_rogue.f1t3",
+    "hero.skate_kid.f0t0",
+    "hero.skate_kid.f0t1",
+    "hero.skate_kid.f0t2",
+    "hero.skate_kid.f0t3",
+    "hero.skate_kid.f1t0",
+    "hero.skate_kid.f1t1",
+    "hero.skate_kid.f1t2",
+    "hero.skate_kid.f1t3",
+    "hero.soccer_player.f0t0",
+    "hero.soccer_player.f0t1",
+    "hero.soccer_player.f0t2",
+    "hero.soccer_player.f0t3",
+    "hero.soccer_player.f1t0",
+    "hero.soccer_player.f1t1",
+    "hero.soccer_player.f1t2",
+    "hero.soccer_player.f1t3",
     "hero.space_jelly.f0t0",
     "hero.space_jelly.f0t1",
     "hero.space_jelly.f0t2",
@@ -6550,6 +7301,14 @@
     "hero.stealth_fighter.f1t1",
     "hero.stealth_fighter.f1t2",
     "hero.stealth_fighter.f1t3",
+    "hero.steam_locomotive.f0t0",
+    "hero.steam_locomotive.f0t1",
+    "hero.steam_locomotive.f0t2",
+    "hero.steam_locomotive.f0t3",
+    "hero.steam_locomotive.f1t0",
+    "hero.steam_locomotive.f1t1",
+    "hero.steam_locomotive.f1t2",
+    "hero.steam_locomotive.f1t3",
     "hero.stegosaurus.f0t0",
     "hero.stegosaurus.f0t1",
     "hero.stegosaurus.f0t2",
@@ -6558,6 +7317,22 @@
     "hero.stegosaurus.f1t1",
     "hero.stegosaurus.f1t2",
     "hero.stegosaurus.f1t3",
+    "hero.superhero.f0t0",
+    "hero.superhero.f0t1",
+    "hero.superhero.f0t2",
+    "hero.superhero.f0t3",
+    "hero.superhero.f1t0",
+    "hero.superhero.f1t1",
+    "hero.superhero.f1t2",
+    "hero.superhero.f1t3",
+    "hero.supersonic_jet.f0t0",
+    "hero.supersonic_jet.f0t1",
+    "hero.supersonic_jet.f0t2",
+    "hero.supersonic_jet.f0t3",
+    "hero.supersonic_jet.f1t0",
+    "hero.supersonic_jet.f1t1",
+    "hero.supersonic_jet.f1t2",
+    "hero.supersonic_jet.f1t3",
     "hero.t_rex.f0t0",
     "hero.t_rex.f0t1",
     "hero.t_rex.f0t2",
@@ -9479,6 +10254,86 @@
       "30300000",
       "30300000"
     ],
+    "hero.army_tank.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000331",
+      "00003211",
+      "00003222"
+    ],
+    "hero.army_tank.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "22333300",
+      "22311300"
+    ],
+    "hero.army_tank.f0t2": [
+      "00033333",
+      "00321122",
+      "00322222",
+      "00333333",
+      "00313231",
+      "00322222",
+      "00333333",
+      "00033033"
+    ],
+    "hero.army_tank.f0t3": [
+      "33333300",
+      "22223000",
+      "22222300",
+      "33333300",
+      "32313300",
+      "22222300",
+      "33333300",
+      "03303000"
+    ],
+    "hero.army_tank.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00003311",
+      "00032112",
+      "00032222"
+    ],
+    "hero.army_tank.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000100",
+      "23331100",
+      "23111300"
+    ],
+    "hero.army_tank.f1t2": [
+      "00033333",
+      "00321122",
+      "00322222",
+      "00333333",
+      "00323132",
+      "00322222",
+      "00333333",
+      "00003303"
+    ],
+    "hero.army_tank.f1t3": [
+      "33330100",
+      "22223000",
+      "22222300",
+      "33333300",
+      "31323300",
+      "22222300",
+      "33333300",
+      "30330000"
+    ],
     "hero.astro_droid.f0t0": [
       "00000000",
       "00000000",
@@ -10519,6 +11374,86 @@
       "03133000",
       "00330000"
     ],
+    "hero.chopper_bike.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000332",
+      "00333311"
+    ],
+    "hero.chopper_bike.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "13000000",
+      "23000000",
+      "22300000"
+    ],
+    "hero.chopper_bike.f0t2": [
+      "00322222",
+      "00332112",
+      "00333333",
+      "00311300",
+      "00312300",
+      "00321300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.chopper_bike.f0t3": [
+      "33230000",
+      "32130000",
+      "33330000",
+      "03113000",
+      "03123000",
+      "03213000",
+      "03333000",
+      "00330000"
+    ],
+    "hero.chopper_bike.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000332",
+      "00333311",
+      "00322222"
+    ],
+    "hero.chopper_bike.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "13000000",
+      "23000000",
+      "22300000",
+      "33230000"
+    ],
+    "hero.chopper_bike.f1t2": [
+      "00112112",
+      "00333333",
+      "00311300",
+      "00321300",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.chopper_bike.f1t3": [
+      "32113000",
+      "33330000",
+      "03113000",
+      "03213000",
+      "03123000",
+      "03333000",
+      "00330000",
+      "00000000"
+    ],
     "hero.chubby_hamster.f0t0": [
       "00000000",
       "00000000",
@@ -10598,6 +11533,86 @@
       "11130000",
       "13300000",
       "33000000"
+    ],
+    "hero.construction_builder.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031122",
+      "00333333",
+      "00031131",
+      "00031111"
+    ],
+    "hero.construction_builder.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "33000000",
+      "13000000"
+    ],
+    "hero.construction_builder.f0t2": [
+      "00003333",
+      "00321222",
+      "00322222",
+      "00033333",
+      "00032303",
+      "00032303",
+      "00032303",
+      "00033303"
+    ],
+    "hero.construction_builder.f0t3": [
+      "30033300",
+      "13031300",
+      "23333000",
+      "30000000",
+      "23000000",
+      "23000000",
+      "23000000",
+      "33000000"
+    ],
+    "hero.construction_builder.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031122",
+      "00333333",
+      "00031131",
+      "00031111",
+      "00003333"
+    ],
+    "hero.construction_builder.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "33000000",
+      "13000000",
+      "30000000"
+    ],
+    "hero.construction_builder.f1t2": [
+      "00321222",
+      "00322222",
+      "00322222",
+      "00033333",
+      "00323000",
+      "00323000",
+      "00333000",
+      "00000000"
+    ],
+    "hero.construction_builder.f1t3": [
+      "13000000",
+      "23330000",
+      "23033300",
+      "30031300",
+      "32300000",
+      "32300000",
+      "33300000",
+      "00000000"
     ],
     "hero.corgi_dog.f0t0": [
       "00000000",
@@ -11479,6 +12494,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.fire_truck.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333333",
+      "00312121",
+      "00333333"
+    ],
+    "hero.fire_truck.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "33313000",
+      "23112300",
+      "33222300"
+    ],
+    "hero.fire_truck.f0t2": [
+      "00322222",
+      "00321122",
+      "00322222",
+      "00333322",
+      "00311333",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.fire_truck.f0t3": [
+      "23222300",
+      "23221300",
+      "22222300",
+      "22333300",
+      "33311300",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.fire_truck.f1t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000312",
+      "00031213",
+      "00312333",
+      "00333333",
+      "00322222"
+    ],
+    "hero.fire_truck.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "13110000",
+      "33130000",
+      "33112300",
+      "33222300",
+      "23222300"
+    ],
+    "hero.fire_truck.f1t2": [
+      "00321122",
+      "00322222",
+      "00333322",
+      "00321333",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.fire_truck.f1t3": [
+      "23221300",
+      "22222300",
+      "22333300",
+      "33321300",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
     "hero.fire_wizard.f0t0": [
       "00000000",
       "00000000",
@@ -11558,6 +12653,86 @@
       "22300000",
       "33300000",
       "33000000"
+    ],
+    "hero.firefighter.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00332233",
+      "00003111",
+      "00003111"
+    ],
+    "hero.firefighter.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22330000",
+      "31300000",
+      "11300000"
+    ],
+    "hero.firefighter.f0t2": [
+      "00000333",
+      "00032211",
+      "00032223",
+      "00032112",
+      "00003333",
+      "00003230",
+      "00003230",
+      "00003330"
+    ],
+    "hero.firefighter.f0t3": [
+      "33000000",
+      "22300000",
+      "33331000",
+      "23000100",
+      "33000000",
+      "32300000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.firefighter.f1t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00332233",
+      "00003111",
+      "00003111",
+      "00000333"
+    ],
+    "hero.firefighter.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22330000",
+      "31300000",
+      "11300000",
+      "33000000"
+    ],
+    "hero.firefighter.f1t2": [
+      "00032211",
+      "00032223",
+      "00032112",
+      "00003333",
+      "00032300",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.firefighter.f1t3": [
+      "22300000",
+      "33331100",
+      "23010100",
+      "33001000",
+      "03230000",
+      "03230000",
+      "03330000",
+      "00000000"
     ],
     "hero.firefly.f0t0": [
       "00000000",
@@ -13479,6 +14654,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.karate_fighter.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00333222",
+      "00320311",
+      "00000311",
+      "00000033"
+    ],
+    "hero.karate_fighter.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "31300000",
+      "11300000",
+      "33000000"
+    ],
+    "hero.karate_fighter.f0t2": [
+      "00003112",
+      "00031111",
+      "00033333",
+      "00003111",
+      "00003130",
+      "00031300",
+      "00032300",
+      "00033300"
+    ],
+    "hero.karate_fighter.f0t3": [
+      "11300000",
+      "11133000",
+      "33300000",
+      "13000000",
+      "31300000",
+      "03130000",
+      "03230000",
+      "03330000"
+    ],
+    "hero.karate_fighter.f1t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00333222",
+      "00320311",
+      "00000311",
+      "00000033",
+      "00003112"
+    ],
+    "hero.karate_fighter.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "31300000",
+      "11300000",
+      "33000000",
+      "11300000"
+    ],
+    "hero.karate_fighter.f1t2": [
+      "00031111",
+      "00033333",
+      "00003111",
+      "00003130",
+      "00031300",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.karate_fighter.f1t3": [
+      "11133300",
+      "33300000",
+      "13333000",
+      "00323000",
+      "00330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
     "hero.laser_turret.f0t0": [
       "00000000",
       "00000000",
@@ -13799,6 +15054,166 @@
       "03330000",
       "00000000"
     ],
+    "hero.masked_wrestler.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00003231",
+      "00003221",
+      "00000333"
+    ],
+    "hero.masked_wrestler.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "21230000",
+      "21330000",
+      "11230000",
+      "33000000"
+    ],
+    "hero.masked_wrestler.f0t2": [
+      "00033111",
+      "00311122",
+      "00323111",
+      "00333322",
+      "00003130",
+      "00003230",
+      "00003230",
+      "00003330"
+    ],
+    "hero.masked_wrestler.f0t3": [
+      "11133000",
+      "11111300",
+      "11323000",
+      "23333000",
+      "31300000",
+      "32300000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.masked_wrestler.f1t0": [
+      "00000000",
+      "00000000",
+      "00330333",
+      "00313212",
+      "00323231",
+      "00033221",
+      "00000333",
+      "00003111"
+    ],
+    "hero.masked_wrestler.f1t1": [
+      "00000000",
+      "00000000",
+      "33303300",
+      "21231300",
+      "21332300",
+      "11233000",
+      "33000000",
+      "11130000"
+    ],
+    "hero.masked_wrestler.f1t2": [
+      "00003112",
+      "00003322",
+      "00003130",
+      "00003230",
+      "00003230",
+      "00003330",
+      "00000000",
+      "00000000"
+    ],
+    "hero.masked_wrestler.f1t3": [
+      "21130000",
+      "22330000",
+      "03130000",
+      "03230000",
+      "03230000",
+      "03330000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.master_chef.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311211",
+      "00033333",
+      "00031131",
+      "00031333"
+    ],
+    "hero.master_chef.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "30000000",
+      "33000000",
+      "33000000"
+    ],
+    "hero.master_chef.f0t2": [
+      "00003333",
+      "00311121",
+      "00311121",
+      "00322222",
+      "00033333",
+      "00032303",
+      "00032303",
+      "00033303"
+    ],
+    "hero.master_chef.f0t3": [
+      "30000000",
+      "13000000",
+      "13333300",
+      "23011300",
+      "30000000",
+      "23000000",
+      "23000000",
+      "33000000"
+    ],
+    "hero.master_chef.f1t0": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311211",
+      "00033333",
+      "00031131",
+      "00031333",
+      "00003333"
+    ],
+    "hero.master_chef.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "30000000",
+      "33000000",
+      "33000000",
+      "30033000"
+    ],
+    "hero.master_chef.f1t2": [
+      "00311121",
+      "00311121",
+      "00322222",
+      "00033333",
+      "00323000",
+      "00323000",
+      "00333000",
+      "00000000"
+    ],
+    "hero.master_chef.f1t3": [
+      "13011300",
+      "13333000",
+      "23000000",
+      "30000000",
+      "32300000",
+      "32300000",
+      "33300000",
+      "00000000"
+    ],
     "hero.mining_vessel.f0t0": [
       "00000000",
       "00000000",
@@ -13957,6 +15372,86 @@
       "00000000",
       "00000000",
       "00000000",
+      "00000000"
+    ],
+    "hero.monster_truck.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031112",
+      "00031222",
+      "00322222",
+      "00322222"
+    ],
+    "hero.monster_truck.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22333000",
+      "22211300",
+      "22222300"
+    ],
+    "hero.monster_truck.f0t2": [
+      "00333333",
+      "00311330",
+      "00313230",
+      "00322230",
+      "00321230",
+      "00333330",
+      "00033300",
+      "00003000"
+    ],
+    "hero.monster_truck.f0t3": [
+      "33333300",
+      "03113300",
+      "03132300",
+      "03222300",
+      "03212300",
+      "03333300",
+      "00333000",
+      "00030000"
+    ],
+    "hero.monster_truck.f1t0": [
+      "00000000",
+      "00000000",
+      "00303333",
+      "00031112",
+      "00031222",
+      "00322222",
+      "00322222",
+      "00333333"
+    ],
+    "hero.monster_truck.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22333000",
+      "22211300",
+      "22222300",
+      "33333300"
+    ],
+    "hero.monster_truck.f1t2": [
+      "00321330",
+      "00323130",
+      "00322230",
+      "00312230",
+      "00333330",
+      "00033300",
+      "00003000",
+      "00000000"
+    ],
+    "hero.monster_truck.f1t3": [
+      "03213300",
+      "03231300",
+      "03222300",
+      "03122300",
+      "03333300",
+      "00333000",
+      "00030000",
       "00000000"
     ],
     "hero.mountain_yeti.f0t0": [
@@ -14439,6 +15934,246 @@
       "00000000",
       "00000000"
     ],
+    "hero.police_cruiser.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000321",
+      "00003333",
+      "00031123"
+    ],
+    "hero.police_cruiser.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "21230000"
+    ],
+    "hero.police_cruiser.f0t2": [
+      "00322222",
+      "00321111",
+      "00322222",
+      "00333322",
+      "00311333",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.police_cruiser.f0t3": [
+      "22223300",
+      "11112300",
+      "22221300",
+      "22333300",
+      "33311300",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.police_cruiser.f1t0": [
+      "00000000",
+      "00000000",
+      "00000010",
+      "00000131",
+      "00000311",
+      "00003333",
+      "00031123",
+      "00322222"
+    ],
+    "hero.police_cruiser.f1t1": [
+      "00000000",
+      "00000000",
+      "10000000",
+      "31000000",
+      "13000000",
+      "33300000",
+      "21230000",
+      "22223300"
+    ],
+    "hero.police_cruiser.f1t2": [
+      "00321111",
+      "00322222",
+      "00333322",
+      "00321333",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.police_cruiser.f1t3": [
+      "11112300",
+      "22221300",
+      "22333300",
+      "33321300",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.police_helicopter.f0t0": [
+      "00000000",
+      "00000000",
+      "00333333",
+      "00000003",
+      "00000032",
+      "00330311",
+      "00313211",
+      "00333332"
+    ],
+    "hero.police_helicopter.f0t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "30000000",
+      "23300000",
+      "12230000",
+      "22223000",
+      "22222300"
+    ],
+    "hero.police_helicopter.f0t2": [
+      "00000321",
+      "00000322",
+      "00000033",
+      "00000300",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.police_helicopter.f0t3": [
+      "11122300",
+      "22223000",
+      "33330000",
+      "00300000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.police_helicopter.f1t0": [
+      "00000000",
+      "00000000",
+      "00001133",
+      "00000003",
+      "00000031",
+      "00310311",
+      "00333211",
+      "00313332"
+    ],
+    "hero.police_helicopter.f1t1": [
+      "00000000",
+      "00000000",
+      "33110000",
+      "30000000",
+      "13300000",
+      "12230000",
+      "22223000",
+      "22222300"
+    ],
+    "hero.police_helicopter.f1t2": [
+      "00000321",
+      "00000322",
+      "00000033",
+      "00000300",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.police_helicopter.f1t3": [
+      "11122300",
+      "22223000",
+      "33330000",
+      "00300000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.police_officer.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032211",
+      "00033333",
+      "00003133",
+      "00003111"
+    ],
+    "hero.police_officer.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "33333000",
+      "13313000",
+      "11130000"
+    ],
+    "hero.police_officer.f0t2": [
+      "00000333",
+      "00032213",
+      "00322222",
+      "00313313",
+      "00003333",
+      "00003230",
+      "00003230",
+      "00003330"
+    ],
+    "hero.police_officer.f0t3": [
+      "33300000",
+      "22230000",
+      "22223000",
+      "33223000",
+      "33300000",
+      "32300000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.police_officer.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032211",
+      "00033333",
+      "00003133",
+      "00003111",
+      "00000333"
+    ],
+    "hero.police_officer.f1t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "33333000",
+      "13313000",
+      "11130000",
+      "33303300"
+    ],
+    "hero.police_officer.f1t2": [
+      "00032213",
+      "00322222",
+      "00313313",
+      "00003333",
+      "00032300",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.police_officer.f1t3": [
+      "22231300",
+      "22233000",
+      "33230000",
+      "33300000",
+      "03230000",
+      "03230000",
+      "03330000",
+      "00000000"
+    ],
     "hero.praying_mantis.f0t0": [
       "00000000",
       "00000000",
@@ -14837,6 +16572,86 @@
       "00303300",
       "03003000",
       "03003000",
+      "00000000"
+    ],
+    "hero.red_racecar.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00330033"
+    ],
+    "hero.red_racecar.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "33300000"
+    ],
+    "hero.red_racecar.f0t2": [
+      "00323321",
+      "00322222",
+      "00332222",
+      "00333322",
+      "00311333",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.red_racecar.f0t3": [
+      "12230000",
+      "22223000",
+      "22222300",
+      "22333300",
+      "33311300",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.red_racecar.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00330033",
+      "00323321"
+    ],
+    "hero.red_racecar.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "33300000",
+      "12230000"
+    ],
+    "hero.red_racecar.f1t2": [
+      "00322222",
+      "00313222",
+      "00333322",
+      "00321333",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.red_racecar.f1t3": [
+      "22223000",
+      "22222300",
+      "22333300",
+      "33321300",
+      "00312300",
+      "00333300",
+      "00033000",
       "00000000"
     ],
     "hero.repair_droid.f0t0": [
@@ -15719,6 +17534,86 @@
       "33300000",
       "00000000"
     ],
+    "hero.school_bus.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333333",
+      "00311111",
+      "00312312",
+      "00311311"
+    ],
+    "hero.school_bus.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "31223000",
+      "31113300"
+    ],
+    "hero.school_bus.f0t2": [
+      "00311111",
+      "00322222",
+      "00311111",
+      "00333322",
+      "00311333",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.school_bus.f0t3": [
+      "11112300",
+      "22221300",
+      "11112300",
+      "22333300",
+      "33311300",
+      "00312300",
+      "00333300",
+      "00033000"
+    ],
+    "hero.school_bus.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333333",
+      "00311111",
+      "00312312",
+      "00311311",
+      "00311111"
+    ],
+    "hero.school_bus.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "31223000",
+      "31113300",
+      "11112300"
+    ],
+    "hero.school_bus.f1t2": [
+      "00322222",
+      "00311111",
+      "00333322",
+      "00321333",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
+    "hero.school_bus.f1t3": [
+      "22221300",
+      "11112300",
+      "22333300",
+      "33321300",
+      "00312300",
+      "00333300",
+      "00033000",
+      "00000000"
+    ],
     "hero.sea_turtle.f0t0": [
       "00000000",
       "00000000",
@@ -15879,6 +17774,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.secret_agent.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00003223",
+      "00003111",
+      "00003331",
+      "00003111"
+    ],
+    "hero.secret_agent.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "33000000",
+      "11300000",
+      "33300000",
+      "11300000"
+    ],
+    "hero.secret_agent.f0t2": [
+      "00000333",
+      "00033311",
+      "00322331",
+      "00313223",
+      "00323333",
+      "00033032",
+      "00000032",
+      "00000033"
+    ],
+    "hero.secret_agent.f0t3": [
+      "33000000",
+      "13300000",
+      "32230000",
+      "22230000",
+      "33300000",
+      "30323000",
+      "30323000",
+      "30333000"
+    ],
+    "hero.secret_agent.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00003223",
+      "00003111",
+      "00003311",
+      "00003111",
+      "00000333"
+    ],
+    "hero.secret_agent.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "33000000",
+      "11300000",
+      "33300000",
+      "11300000",
+      "33000000"
+    ],
+    "hero.secret_agent.f1t2": [
+      "00033311",
+      "00322331",
+      "00313223",
+      "00323333",
+      "00033323",
+      "00000323",
+      "00000333",
+      "00000000"
+    ],
+    "hero.secret_agent.f1t3": [
+      "13300000",
+      "32233100",
+      "22230000",
+      "33300000",
+      "00323000",
+      "00323000",
+      "00333000",
+      "00000000"
+    ],
     "hero.shadow_rogue.f0t0": [
       "00000000",
       "00000000",
@@ -15958,6 +17933,166 @@
       "03230000",
       "03330000",
       "03330000"
+    ],
+    "hero.skate_kid.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00033321",
+      "00322322",
+      "00033333",
+      "00000311"
+    ],
+    "hero.skate_kid.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "12230000",
+      "22230000",
+      "33330000",
+      "13130000"
+    ],
+    "hero.skate_kid.f0t2": [
+      "00000311",
+      "00000033",
+      "00003211",
+      "00032222",
+      "00003230",
+      "00333333",
+      "00031300",
+      "00033300"
+    ],
+    "hero.skate_kid.f0t3": [
+      "11130000",
+      "33300000",
+      "23230000",
+      "23000000",
+      "32300000",
+      "33333000",
+      "03130000",
+      "03330000"
+    ],
+    "hero.skate_kid.f1t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00033321",
+      "00322322",
+      "00033333",
+      "00000311",
+      "00000311"
+    ],
+    "hero.skate_kid.f1t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12230000",
+      "22230000",
+      "33330000",
+      "13130000",
+      "11130000"
+    ],
+    "hero.skate_kid.f1t2": [
+      "00030033",
+      "00003211",
+      "00003222",
+      "00003230",
+      "00333333",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.skate_kid.f1t3": [
+      "33303000",
+      "23230000",
+      "23000000",
+      "32300000",
+      "33333000",
+      "03230000",
+      "03330000",
+      "00000000"
+    ],
+    "hero.soccer_player.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032212",
+      "00031131",
+      "00031111",
+      "00003333"
+    ],
+    "hero.soccer_player.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "00000000"
+    ],
+    "hero.soccer_player.f0t2": [
+      "00312121",
+      "00312121",
+      "00332223",
+      "00031303",
+      "00032300",
+      "00033300",
+      "00000000",
+      "00033300"
+    ],
+    "hero.soccer_player.f0t3": [
+      "30000000",
+      "30000000",
+      "30000000",
+      "13000000",
+      "32300000",
+      "31330000",
+      "33130000",
+      "33330000"
+    ],
+    "hero.soccer_player.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032212",
+      "00031131",
+      "00031111",
+      "00003333",
+      "00312121"
+    ],
+    "hero.soccer_player.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "30000000",
+      "00000000",
+      "30000000"
+    ],
+    "hero.soccer_player.f1t2": [
+      "00312121",
+      "00332223",
+      "00031331",
+      "00032303",
+      "00033300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.soccer_player.f1t3": [
+      "33000000",
+      "30000000",
+      "30000000",
+      "23033000",
+      "33313300",
+      "00331300",
+      "00033300",
+      "00000000"
     ],
     "hero.space_jelly.f0t0": [
       "00000000",
@@ -16519,6 +18654,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.steam_locomotive.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333300",
+      "00311300",
+      "00312333",
+      "00322222"
+    ],
+    "hero.steam_locomotive.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "03330000",
+      "00313000",
+      "33323000",
+      "11223000",
+      "22223300"
+    ],
+    "hero.steam_locomotive.f0t2": [
+      "00322222",
+      "00333333",
+      "00322332",
+      "00311303",
+      "00312303",
+      "00322333",
+      "00333303",
+      "00033000"
+    ],
+    "hero.steam_locomotive.f0t3": [
+      "22211300",
+      "33333300",
+      "22332300",
+      "13033300",
+      "23003000",
+      "33000000",
+      "33000000",
+      "30000000"
+    ],
+    "hero.steam_locomotive.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00333300",
+      "00311300",
+      "00312333",
+      "00322222"
+    ],
+    "hero.steam_locomotive.f1t1": [
+      "00000000",
+      "00000000",
+      "31130000",
+      "11333000",
+      "00313000",
+      "33323000",
+      "11223000",
+      "22223300"
+    ],
+    "hero.steam_locomotive.f1t2": [
+      "00322222",
+      "00333333",
+      "00322332",
+      "00321303",
+      "00311333",
+      "00322303",
+      "00333303",
+      "00033000"
+    ],
+    "hero.steam_locomotive.f1t3": [
+      "22211300",
+      "33333300",
+      "22332300",
+      "13033300",
+      "23003000",
+      "33000000",
+      "33000000",
+      "30000000"
+    ],
     "hero.stegosaurus.f0t0": [
       "00000000",
       "00000000",
@@ -16597,6 +18812,166 @@
       "03230000",
       "03230000",
       "03330000",
+      "00000000"
+    ],
+    "hero.superhero.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000321",
+      "00000323",
+      "00000311",
+      "00000033"
+    ],
+    "hero.superhero.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "13300000",
+      "11300000",
+      "33000000"
+    ],
+    "hero.superhero.f0t2": [
+      "00033312",
+      "00322311",
+      "00323322",
+      "00323032",
+      "00333031",
+      "00000323",
+      "00000323",
+      "00000333"
+    ],
+    "hero.superhero.f0t3": [
+      "21330000",
+      "11300000",
+      "22300000",
+      "23000000",
+      "33000000",
+      "03230000",
+      "03230000",
+      "03330000"
+    ],
+    "hero.superhero.f1t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000321",
+      "00000323",
+      "00000311",
+      "00000033",
+      "00333312"
+    ],
+    "hero.superhero.f1t1": [
+      "00000000",
+      "00000000",
+      "33033000",
+      "22331300",
+      "13332300",
+      "11300000",
+      "33000000",
+      "21300000"
+    ],
+    "hero.superhero.f1t2": [
+      "00322311",
+      "00323322",
+      "00323032",
+      "00330323",
+      "00000323",
+      "00000333",
+      "00000000",
+      "00000000"
+    ],
+    "hero.superhero.f1t3": [
+      "11300000",
+      "22300000",
+      "23000000",
+      "03230000",
+      "03230000",
+      "03330000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.supersonic_jet.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000321",
+      "00000322",
+      "00003111",
+      "00031122"
+    ],
+    "hero.supersonic_jet.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "12300000",
+      "22300000",
+      "11130000",
+      "22113000"
+    ],
+    "hero.supersonic_jet.f0t2": [
+      "00311222",
+      "00332233",
+      "00003313",
+      "00000313",
+      "00000030",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.supersonic_jet.f0t3": [
+      "22211300",
+      "33223300",
+      "31330000",
+      "31300000",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.supersonic_jet.f1t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000321",
+      "00000322",
+      "00003111",
+      "00031122"
+    ],
+    "hero.supersonic_jet.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "12300000",
+      "22300000",
+      "11130000",
+      "22113000"
+    ],
+    "hero.supersonic_jet.f1t2": [
+      "00311222",
+      "00332233",
+      "00003313",
+      "00003113",
+      "00000313",
+      "00000030",
+      "00000000",
+      "00000000"
+    ],
+    "hero.supersonic_jet.f1t3": [
+      "22211300",
+      "33223300",
+      "31330000",
+      "31130000",
+      "31300000",
+      "03000000",
+      "00000000",
       "00000000"
     ],
     "hero.t_rex.f0t0": [
