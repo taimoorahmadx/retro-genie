@@ -83,7 +83,7 @@ const shellSchema = z.strictObject({
   startingItems: z.unknown(),
 });
 
-const RESERVED_ART_ID = /^t[0-9]{3}$/;
+const RESERVED_ART_ID = /^t[0-9]{3,4}$/;
 const CLIP_DETAIL = 40;
 
 const clip = (text: string): string => text.slice(0, CLIP_DETAIL);
@@ -173,7 +173,7 @@ function expandUnchecked(
   const recipeTileId = (libraryId: string): string => {
     const index = order.get(libraryId);
     if (index === undefined) throw new Error(`tile ${libraryId} is not in tileOrder`);
-    return `t${String(index).padStart(3, "0")}`;
+    return `t${String(index).padStart(4, "0")}`;
   };
   const unknownId = (path: (string | number)[], id: string): void => {
     errors.push({ code: "unknown_asset_id", path, detail: clip(id) });

@@ -497,17 +497,17 @@ describe("buildAssetLibrary: errors name the path and the entry id", () => {
     );
   });
 
-  // 1,000 unique ids from letters only, so no id rule about digits can interfere.
+  // 10,000 unique ids from letters only, so no id rule about digits can interfere.
   const manySprites = (count: number): Json[] =>
     Array.from({ length: count }, (_, i) => {
       const name = String(i)
-        .padStart(4, "0")
+        .padStart(5, "0")
         .replace(/\d/g, (d) => String.fromCharCode(97 + Number(d)));
       return sprite(`lot.s${name}`, 8, ["coin"], [oneFrame(1, i)]);
     });
 
-  it("tile_order_overflow: 1,000 tiles fail, while 999 tiles are fine", () => {
-    const over = build([spriteFile("sprites/lot.json", manySprites(1_000))]);
+  it("tile_order_overflow: 10,000 tiles fail, while 9,999 tiles are fine", () => {
+    const over = build([spriteFile("sprites/lot.json", manySprites(10_000))]);
     expect(over.ok).toBe(false);
     if (!over.ok) {
       expect("value" in over).toBe(false);
@@ -515,7 +515,7 @@ describe("buildAssetLibrary: errors name the path and the entry id", () => {
       expect(hit.length).toBeGreaterThan(0);
       for (const e of hit) expect(e.path).toBeTypeOf("string");
     }
-    const under = build([spriteFile("sprites/lot.json", manySprites(999))]);
+    const under = build([spriteFile("sprites/lot.json", manySprites(9_999))]);
     expect(under.ok).toBe(true);
   });
 
@@ -656,7 +656,7 @@ describe("the real Asset_Library in assets/library", () => {
 
   it("makes a committed file that createAssetLibrary accepts, with every tile id in tileOrder", () => {
     const library = createAssetLibrary(JSON.parse(readFileSync(COMMITTED_PATH, "utf8")));
-    expect(library.tileOrder.length).toBeLessThanOrEqual(999);
+    expect(library.tileOrder.length).toBeLessThanOrEqual(9999);
     for (const sprite of library.sprites.values()) {
       for (const frame of sprite.frames)
         for (const tile of frame) expect(library.tiles.has(tile)).toBe(true);

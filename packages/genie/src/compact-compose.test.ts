@@ -86,7 +86,7 @@ const FIELD_ORDER = [
   "startingItems",
 ];
 
-const pad3 = (n: number): string => String(n).padStart(3, "0");
+const pad4 = (n: number): string => String(n).padStart(4, "0");
 
 describe("expandCompose on the four seeds", () => {
   for (const id of TEMPLATE_IDS) {
@@ -177,12 +177,12 @@ describe("expandCompose on the four seeds", () => {
 });
 
 describe("expandCompose recipe tile ids and assets", () => {
-  it("names a tile 't' plus the 3-digit index of its library id in tileOrder", () => {
+  it("names a tile 't' plus the 4-digit index of its library id in tileOrder", () => {
     const recipe = expanded(compactOf("haunted-forest-runner"));
     const names: string[] = [];
     for (const asset of recipe.assets as { id: string; kind: string; rows: string[] }[]) {
       expect(asset.kind).toBe("tile");
-      expect(asset.id).toMatch(/^t[0-9]{3}$/);
+      expect(asset.id).toMatch(/^t[0-9]{4}$/);
       const index = Number(asset.id.slice(1));
       const libraryId = LIBRARY.tileOrder[index];
       expect(libraryId).toBeDefined();
@@ -205,7 +205,7 @@ describe("expandCompose recipe tile ids and assets", () => {
       }
     }
     const recipe = expanded(compact);
-    const want = [...referenced].map((tile) => `t${pad3(LIBRARY.tileOrder.indexOf(tile))}`).sort();
+    const want = [...referenced].map((tile) => `t${pad4(LIBRARY.tileOrder.indexOf(tile))}`).sort();
     expect(recipe.assets.map((a: { id: string }) => a.id)).toEqual(want);
     expect(recipe.assets.length).toBeLessThan(LIBRARY.tiles.size);
   });
@@ -337,7 +337,7 @@ describe("expandCompose errors", () => {
   });
 
   it("returns reserved_id for an art id shaped like an expanded tile id", () => {
-    for (const reserved of ["t001", "t000", "t999"]) {
+    for (const reserved of ["t001", "t000", "t999", "t0000", "t9999"]) {
       const compact = compactOf("cat-pizza-race");
       compact.art[0].id = reserved;
       expect(codesOf(compact)).toContain("reserved_id");

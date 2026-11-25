@@ -9,7 +9,7 @@ Design 16×16 2-frame Game Boy sprites directly into `assets/library/sprites/vau
 
 ## 1. Read First
 - `packages/genie/src/tags.ts`: closed `TAG_VOCABULARY` (every tag MUST exist here; never edit `tags.ts`).
-- `packages/genie/src/library-build.ts`: entry schema, limits (`TAGS_PER_ENTRY_MAX = 8`, `LABEL_MAX = 24`, `TILE_ORDER_MAX = 999`).
+- `packages/genie/src/library-build.ts`: entry schema, limits (`TAGS_PER_ENTRY_MAX = 8`, `LABEL_MAX = 24`, `TILE_ORDER_MAX = 9999`).
 - `assets/library/sprites/vault_*.json`: existing vault entries and taken IDs.
 
 ## 2. Taste, Silhouette & Grounding Rules

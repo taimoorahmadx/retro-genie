@@ -42,8 +42,8 @@ const TAGS_PER_ENTRY_MAX = 8;
 const TILE_ROWS = 8;
 const LABEL_MAX = 24;
 const LABEL = /^[a-z][a-z0-9 ]*$/;
-// Compact compose names tiles t000 to t999, so the library holds at most 999 tiles.
-const TILE_ORDER_MAX = 999;
+// Compact compose names tiles t0000 to t9999, so the library holds at most 9,999 tiles.
+const TILE_ORDER_MAX = 9999;
 
 const spriteEntrySchema = z.strictObject({
   id: z.string(),

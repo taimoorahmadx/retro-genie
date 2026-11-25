@@ -269,7 +269,7 @@ describe("maze_chase", () => {
     expect(recipe.player.size).toBe(8);
   });
   it("puts the pellet and chaser art in the slots and keeps the power candy art", () => {
-    const art = { hero: "cat.hero", good: "pickup.fly", bad: "enemy.slime", shot: null };
+    const art = { hero: "cat.hero", good: "pizza.slice", bad: "enemy.slime_blob", shot: null };
     const result = assemble({
       form: makeForm({ archetype: "maze_chase" }),
       art,
@@ -323,7 +323,12 @@ describe("key_hunt", () => {
     expect(texts).toContain("Find the key!");
   });
   it("keeps the art of the key and the door, and swaps the treasure and the hunters", () => {
-    const art = { hero: "hero.tiny_frog", good: "pickup.fly", bad: "enemy.skeleton", shot: null };
+    const art = {
+      hero: "hero.frog_prince",
+      good: "pizza.slice",
+      bad: "enemy.skater_skull",
+      shot: null,
+    };
     const result = assemble({
       form: makeForm({ archetype: "key_hunt" }),
       art,

@@ -33,7 +33,7 @@ describe("resolveArtByTags", () => {
 
   it('gives "frog" its own sprite and "zebra" the fallback with an honest note', () => {
     const frog = resolveArtByTags(makeForm({ hero: "frog" }), genre("catcher"), library);
-    expect(frog.art.hero).toBe("hero.frog");
+    expect(frog.art.hero).toBe("hero.frog_prince");
     expect(frog.notes).toEqual([]);
     const { art, notes } = resolveArtByTags(makeForm({ hero: "zebra" }), genre("catcher"), library);
     expect(art.hero).toBe("hero.pumpkin_kid");
@@ -52,10 +52,10 @@ describe("resolveArtByTags", () => {
   });
 
   it("only matches a sprite of the slot's size", () => {
-    // The catcher's bad slot is 8 px, so the 16 px bat is not offered but its 8 px twin is.
-    const { art, notes } = resolveArtByTags(makeForm({ bad: "bat" }), genre("catcher"), library);
+    // The catcher's bad slot is 8 px, so the 16 px ghost is not offered but its 8 px twin is.
+    const { art, notes } = resolveArtByTags(makeForm({ bad: "ghost" }), genre("catcher"), library);
     expect(library.sprites.get(art.bad)?.size).toBe(8);
-    expect(art.bad).toBe("enemy.bat_8");
+    expect(art.bad).toBe("ghost.scared");
     expect(notes).toEqual([]);
   });
 
@@ -85,10 +85,10 @@ describe("resolveArtByTags", () => {
 
   it("gives a shot only to a genre that has a shot slot", () => {
     expect(
-      resolveArtByTags(makeForm({ shot: "fireball" }), genre("catcher"), library).art.shot,
+      resolveArtByTags(makeForm({ shot: "candle" }), genre("catcher"), library).art.shot,
     ).toBeNull();
-    const shooter = resolveArtByTags(makeForm({ shot: "fireball" }), genre("shooter"), library);
-    expect(shooter.art.shot).toBe("projectile.fireball");
+    const shooter = resolveArtByTags(makeForm({ shot: "candle" }), genre("shooter"), library);
+    expect(shooter.art.shot).toBe("candle.flame");
     expect(shooter.notes).toEqual([]);
     const missing = resolveArtByTags(makeForm({ shot: "zzz" }), genre("shooter"), library);
     expect(missing.art.shot).toBe("candle.flame");

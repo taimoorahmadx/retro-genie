@@ -335,7 +335,7 @@ function handleSpriteBrief(args) {
               animation: ">=12 diff px, bob torso/head + secondary trait, never feet-only",
               silhouettes: "use 3/4 or side profile for snout/tail/wheels; no potato clones",
             },
-            budget: { sprites: spriteCount, tilesUsed: tileCount, tilesMax: 999 },
+            budget: { sprites: spriteCount, tilesUsed: tileCount, tilesMax: 9999 },
             validVaults: [...VALID_VAULTS],
             takenSpriteIds: [...ids.keys()].sort(),
             tagVocabularyCount: tags.length,

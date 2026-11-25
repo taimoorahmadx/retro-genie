@@ -72,7 +72,7 @@ describe("cosine", () => {
 
 describe("spriteEmbedText and the threshold", () => {
   it("joins the label and the tags the way the tool embeds them", () => {
-    const sprite = realLibrary().sprites.get("hero.frog");
+    const sprite = realLibrary().sprites.get("hero.frog_prince");
     expect(sprite).toBeDefined();
     expect(spriteEmbedText({ label: "frog", tags: ["toad", "green"] })).toBe("frog. toad, green");
   });
