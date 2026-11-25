@@ -232,13 +232,14 @@ export function createGeminiEmbedder(config: GeminiConfig): Embedder {
       })),
     };
     let lastStatus = 0;
-    while (keyIndex < config.apiKeys.length) {
+    for (let tried = 0; tried < config.apiKeys.length; tried += 1) {
       const left = timeoutMs - (Date.now() - startedAt);
       if (left <= 0) throw timeoutError(timeoutMs);
+      const key = config.apiKeys[keyIndex % config.apiKeys.length] as string;
       const outcome = await post(
         fetchFn,
         `${BASE_URL}/${config.embedModel}:batchEmbedContents`,
-        config.apiKeys[keyIndex] as string,
+        key,
         body,
         left,
       );

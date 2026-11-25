@@ -43,15 +43,15 @@ for (let start = 0; start < ids.length; start += CHUNK) {
     return sprite === undefined ? id : spriteEmbedText(sprite);
   });
   let vectors: readonly (readonly number[])[] | undefined;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < 4; attempt += 1) {
     try {
       vectors = await embed(texts, CALL_MS);
       break;
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : String(err);
-      if (msg.includes("429") && attempt < 2) {
-        process.stdout.write("Hit 429 rate limit, waiting 10s before retry...\n");
-        await sleep(10_000);
+      if (msg.includes("429") && attempt < 3) {
+        process.stdout.write("Hit 429 rate limit, waiting 65s for quota reset before retry...\n");
+        await sleep(65_000);
         continue;
       }
       throw err;

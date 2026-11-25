@@ -217,6 +217,14 @@ describe("createGeminiEmbedder", () => {
     await createGeminiEmbedder(cfg)(["a"], 5_000);
     expect(calls.map((c) => c.key)).toEqual(["k1", "k2"]);
   });
+  it("can retry a single key after 429 on a subsequent call", async () => {
+    const { cfg, calls } = config([failure(429), embedReply([[1, 0]])], { apiKeys: ["k1"] });
+    const embed = createGeminiEmbedder(cfg);
+    await expect(embed(["a"], 5_000)).rejects.toThrow("HTTP 429");
+    const out = await embed(["a"], 5_000);
+    expect(out).toEqual([[1, 0]]);
+    expect(calls.map((c) => c.key)).toEqual(["k1", "k1"]);
+  });
   it("rejects with kind timeout on a hang", async () => {
     const { cfg } = config(["hang"]);
     await expect(createGeminiEmbedder(cfg)(["a"], 30)).rejects.toMatchObject({ kind: "timeout" });
