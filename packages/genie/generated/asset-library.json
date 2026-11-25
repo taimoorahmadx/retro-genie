@@ -1549,6 +1549,156 @@
         "wall"
       ]
     },
+    "enemy.armored_orc": {
+      "frames": [
+        [
+          "enemy.armored_orc.f0t0",
+          "enemy.armored_orc.f0t1",
+          "enemy.armored_orc.f0t2",
+          "enemy.armored_orc.f0t3"
+        ],
+        [
+          "enemy.armored_orc.f1t0",
+          "enemy.armored_orc.f1t1",
+          "enemy.armored_orc.f1t2",
+          "enemy.armored_orc.f1t3"
+        ]
+      ],
+      "label": "armored orc",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "axe",
+        "brawler",
+        "dungeon",
+        "enemy",
+        "orc",
+        "warrior"
+      ]
+    },
+    "enemy.cave_troll": {
+      "frames": [
+        [
+          "enemy.cave_troll.f0t0",
+          "enemy.cave_troll.f0t1",
+          "enemy.cave_troll.f0t2",
+          "enemy.cave_troll.f0t3"
+        ],
+        [
+          "enemy.cave_troll.f1t0",
+          "enemy.cave_troll.f1t1",
+          "enemy.cave_troll.f1t2",
+          "enemy.cave_troll.f1t3"
+        ]
+      ],
+      "label": "cave troll",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "cave",
+        "club",
+        "enemy",
+        "giant",
+        "monster",
+        "rock",
+        "troll"
+      ]
+    },
+    "enemy.cyclops": {
+      "frames": [
+        [
+          "enemy.cyclops.f0t0",
+          "enemy.cyclops.f0t1",
+          "enemy.cyclops.f0t2",
+          "enemy.cyclops.f0t3"
+        ],
+        [
+          "enemy.cyclops.f1t0",
+          "enemy.cyclops.f1t1",
+          "enemy.cyclops.f1t2",
+          "enemy.cyclops.f1t3"
+        ]
+      ],
+      "label": "one eyed cyclops",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "cave",
+        "club",
+        "cyclops",
+        "enemy",
+        "eye",
+        "giant",
+        "monster"
+      ]
+    },
+    "enemy.horned_imp": {
+      "frames": [
+        [
+          "enemy.horned_imp.f0t0",
+          "enemy.horned_imp.f0t1",
+          "enemy.horned_imp.f0t2",
+          "enemy.horned_imp.f0t3"
+        ],
+        [
+          "enemy.horned_imp.f1t0",
+          "enemy.horned_imp.f1t1",
+          "enemy.horned_imp.f1t2",
+          "enemy.horned_imp.f1t3"
+        ]
+      ],
+      "label": "horned imp",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "demon",
+        "devil",
+        "enemy",
+        "fire",
+        "fly",
+        "flying",
+        "imp"
+      ]
+    },
+    "enemy.lizardman": {
+      "frames": [
+        [
+          "enemy.lizardman.f0t0",
+          "enemy.lizardman.f0t1",
+          "enemy.lizardman.f0t2",
+          "enemy.lizardman.f0t3"
+        ],
+        [
+          "enemy.lizardman.f1t0",
+          "enemy.lizardman.f1t1",
+          "enemy.lizardman.f1t2",
+          "enemy.lizardman.f1t3"
+        ]
+      ],
+      "label": "lizardman warrior",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "green",
+        "lizard",
+        "lizardman",
+        "spear",
+        "swamp",
+        "warrior"
+      ]
+    },
     "enemy.mecha_golem": {
       "frames": [
         [
@@ -1576,6 +1726,36 @@
         "metal",
         "robot",
         "tech"
+      ]
+    },
+    "enemy.minotaur": {
+      "frames": [
+        [
+          "enemy.minotaur.f0t0",
+          "enemy.minotaur.f0t1",
+          "enemy.minotaur.f0t2",
+          "enemy.minotaur.f0t3"
+        ],
+        [
+          "enemy.minotaur.f1t0",
+          "enemy.minotaur.f1t1",
+          "enemy.minotaur.f1t2",
+          "enemy.minotaur.f1t3"
+        ]
+      ],
+      "label": "horned minotaur",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "axe",
+        "beast",
+        "dungeon",
+        "enemy",
+        "maze",
+        "minotaur",
+        "monster"
       ]
     },
     "enemy.shadow_reaper": {
@@ -1636,6 +1816,37 @@
         "undead"
       ]
     },
+    "enemy.skeleton_guard": {
+      "frames": [
+        [
+          "enemy.skeleton_guard.f0t0",
+          "enemy.skeleton_guard.f0t1",
+          "enemy.skeleton_guard.f0t2",
+          "enemy.skeleton_guard.f0t3"
+        ],
+        [
+          "enemy.skeleton_guard.f1t0",
+          "enemy.skeleton_guard.f1t1",
+          "enemy.skeleton_guard.f1t2",
+          "enemy.skeleton_guard.f1t3"
+        ]
+      ],
+      "label": "skeleton guard",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "bones",
+        "dungeon",
+        "enemy",
+        "guard",
+        "shield",
+        "skeleton",
+        "spear",
+        "undead"
+      ]
+    },
     "enemy.slime_blob": {
       "frames": [
         [
@@ -1664,6 +1875,36 @@
         "slime"
       ]
     },
+    "enemy.spear_goblin": {
+      "frames": [
+        [
+          "enemy.spear_goblin.f0t0",
+          "enemy.spear_goblin.f0t1",
+          "enemy.spear_goblin.f0t2",
+          "enemy.spear_goblin.f0t3"
+        ],
+        [
+          "enemy.spear_goblin.f1t0",
+          "enemy.spear_goblin.f1t1",
+          "enemy.spear_goblin.f1t2",
+          "enemy.spear_goblin.f1t3"
+        ]
+      ],
+      "label": "spear goblin",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "cave",
+        "dungeon",
+        "enemy",
+        "goblin",
+        "green",
+        "small",
+        "spear"
+      ]
+    },
     "enemy.spooky_jack": {
       "frames": [
         [
@@ -1690,6 +1931,66 @@
         "pumpkin",
         "pumpkins",
         "spooky"
+      ]
+    },
+    "enemy.stone_gargoyle": {
+      "frames": [
+        [
+          "enemy.stone_gargoyle.f0t0",
+          "enemy.stone_gargoyle.f0t1",
+          "enemy.stone_gargoyle.f0t2",
+          "enemy.stone_gargoyle.f0t3"
+        ],
+        [
+          "enemy.stone_gargoyle.f1t0",
+          "enemy.stone_gargoyle.f1t1",
+          "enemy.stone_gargoyle.f1t2",
+          "enemy.stone_gargoyle.f1t3"
+        ]
+      ],
+      "label": "stone gargoyle",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "dungeon",
+        "enemy",
+        "fly",
+        "gargoyle",
+        "monster",
+        "rock",
+        "stone"
+      ]
+    },
+    "enemy.swamp_hydra": {
+      "frames": [
+        [
+          "enemy.swamp_hydra.f0t0",
+          "enemy.swamp_hydra.f0t1",
+          "enemy.swamp_hydra.f0t2",
+          "enemy.swamp_hydra.f0t3"
+        ],
+        [
+          "enemy.swamp_hydra.f1t0",
+          "enemy.swamp_hydra.f1t1",
+          "enemy.swamp_hydra.f1t2",
+          "enemy.swamp_hydra.f1t3"
+        ]
+      ],
+      "label": "swamp hydra",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "dragon",
+        "enemy",
+        "hydra",
+        "monster",
+        "swamp",
+        "water"
       ]
     },
     "enemy.vampire_bat": {
@@ -1843,6 +2144,36 @@
         "shield",
         "sword",
         "tiny"
+      ]
+    },
+    "hero.antler_druid": {
+      "frames": [
+        [
+          "hero.antler_druid.f0t0",
+          "hero.antler_druid.f0t1",
+          "hero.antler_druid.f0t2",
+          "hero.antler_druid.f0t3"
+        ],
+        [
+          "hero.antler_druid.f1t0",
+          "hero.antler_druid.f1t1",
+          "hero.antler_druid.f1t2",
+          "hero.antler_druid.f1t3"
+        ]
+      ],
+      "label": "antler druid",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "druid",
+        "forest",
+        "healer",
+        "hero",
+        "magic",
+        "nature",
+        "staff"
       ]
     },
     "hero.baby_duck": {
@@ -2033,6 +2364,38 @@
         "pet",
         "small",
         "water"
+      ]
+    },
+    "hero.cerberus_hound": {
+      "frames": [
+        [
+          "hero.cerberus_hound.f0t0",
+          "hero.cerberus_hound.f0t1",
+          "hero.cerberus_hound.f0t2",
+          "hero.cerberus_hound.f0t3"
+        ],
+        [
+          "hero.cerberus_hound.f1t0",
+          "hero.cerberus_hound.f1t1",
+          "hero.cerberus_hound.f1t2",
+          "hero.cerberus_hound.f1t3"
+        ]
+      ],
+      "label": "three headed hound",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "boss",
+        "cerberus",
+        "dog",
+        "fire",
+        "guard",
+        "hell",
+        "hound"
       ]
     },
     "hero.charging_rhino": {
@@ -2276,6 +2639,127 @@
         "runner"
       ]
     },
+    "hero.dwarf_warrior": {
+      "frames": [
+        [
+          "hero.dwarf_warrior.f0t0",
+          "hero.dwarf_warrior.f0t1",
+          "hero.dwarf_warrior.f0t2",
+          "hero.dwarf_warrior.f0t3"
+        ],
+        [
+          "hero.dwarf_warrior.f1t0",
+          "hero.dwarf_warrior.f1t1",
+          "hero.dwarf_warrior.f1t2",
+          "hero.dwarf_warrior.f1t3"
+        ]
+      ],
+      "label": "dwarf warrior",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "axe",
+        "brawler",
+        "dwarf",
+        "helmet",
+        "hero",
+        "warrior"
+      ]
+    },
+    "hero.elven_ranger": {
+      "frames": [
+        [
+          "hero.elven_ranger.f0t0",
+          "hero.elven_ranger.f0t1",
+          "hero.elven_ranger.f0t2",
+          "hero.elven_ranger.f0t3"
+        ],
+        [
+          "hero.elven_ranger.f1t0",
+          "hero.elven_ranger.f1t1",
+          "hero.elven_ranger.f1t2",
+          "hero.elven_ranger.f1t3"
+        ]
+      ],
+      "label": "elven ranger",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "archer",
+        "arrow",
+        "bow",
+        "elf",
+        "forest",
+        "hero",
+        "ranger"
+      ]
+    },
+    "hero.fire_dragon": {
+      "frames": [
+        [
+          "hero.fire_dragon.f0t0",
+          "hero.fire_dragon.f0t1",
+          "hero.fire_dragon.f0t2",
+          "hero.fire_dragon.f0t3"
+        ],
+        [
+          "hero.fire_dragon.f1t0",
+          "hero.fire_dragon.f1t1",
+          "hero.fire_dragon.f1t2",
+          "hero.fire_dragon.f1t3"
+        ]
+      ],
+      "label": "fire dragon",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "boss",
+        "dragon",
+        "fire",
+        "flame",
+        "fly",
+        "flying",
+        "red"
+      ]
+    },
+    "hero.fire_wizard": {
+      "frames": [
+        [
+          "hero.fire_wizard.f0t0",
+          "hero.fire_wizard.f0t1",
+          "hero.fire_wizard.f0t2",
+          "hero.fire_wizard.f0t3"
+        ],
+        [
+          "hero.fire_wizard.f1t0",
+          "hero.fire_wizard.f1t1",
+          "hero.fire_wizard.f1t2",
+          "hero.fire_wizard.f1t3"
+        ]
+      ],
+      "label": "fire wizard",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "fire",
+        "fireball",
+        "hat",
+        "hero",
+        "mage",
+        "magic",
+        "wizard"
+      ]
+    },
     "hero.firefly": {
       "frames": [
         [
@@ -2369,6 +2853,38 @@
         "rabbit"
       ]
     },
+    "hero.forest_centaur": {
+      "frames": [
+        [
+          "hero.forest_centaur.f0t0",
+          "hero.forest_centaur.f0t1",
+          "hero.forest_centaur.f0t2",
+          "hero.forest_centaur.f0t3"
+        ],
+        [
+          "hero.forest_centaur.f1t0",
+          "hero.forest_centaur.f1t1",
+          "hero.forest_centaur.f1t2",
+          "hero.forest_centaur.f1t3"
+        ]
+      ],
+      "label": "forest centaur",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "archer",
+        "arrow",
+        "bow",
+        "centaur",
+        "enemy",
+        "forest",
+        "hero",
+        "nature"
+      ]
+    },
     "hero.forest_kid": {
       "frames": [
         [
@@ -2424,6 +2940,37 @@
         "hero",
         "royalty",
         "toad"
+      ]
+    },
+    "hero.frost_wyrm": {
+      "frames": [
+        [
+          "hero.frost_wyrm.f0t0",
+          "hero.frost_wyrm.f0t1",
+          "hero.frost_wyrm.f0t2",
+          "hero.frost_wyrm.f0t3"
+        ],
+        [
+          "hero.frost_wyrm.f1t0",
+          "hero.frost_wyrm.f1t1",
+          "hero.frost_wyrm.f1t2",
+          "hero.frost_wyrm.f1t3"
+        ]
+      ],
+      "label": "frost wyrm",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "blue",
+        "dragon",
+        "flying",
+        "frost",
+        "frozen",
+        "ice",
+        "wyrm"
       ]
     },
     "hero.giant_panda": {
@@ -2487,6 +3034,37 @@
         "ocean",
         "sea",
         "water"
+      ]
+    },
+    "hero.golden_griffin": {
+      "frames": [
+        [
+          "hero.golden_griffin.f0t0",
+          "hero.golden_griffin.f0t1",
+          "hero.golden_griffin.f0t2",
+          "hero.golden_griffin.f0t3"
+        ],
+        [
+          "hero.golden_griffin.f1t0",
+          "hero.golden_griffin.f1t1",
+          "hero.golden_griffin.f1t2",
+          "hero.golden_griffin.f1t3"
+        ]
+      ],
+      "label": "golden griffin",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "eagle",
+        "fly",
+        "gold",
+        "golden",
+        "griffin",
+        "lion"
       ]
     },
     "hero.golden_puppy": {
@@ -2647,6 +3225,36 @@
         "wild"
       ]
     },
+    "hero.holy_paladin": {
+      "frames": [
+        [
+          "hero.holy_paladin.f0t0",
+          "hero.holy_paladin.f0t1",
+          "hero.holy_paladin.f0t2",
+          "hero.holy_paladin.f0t3"
+        ],
+        [
+          "hero.holy_paladin.f1t0",
+          "hero.holy_paladin.f1t1",
+          "hero.holy_paladin.f1t2",
+          "hero.holy_paladin.f1t3"
+        ]
+      ],
+      "label": "holy paladin",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "gold",
+        "hammer",
+        "hero",
+        "holy",
+        "knight",
+        "paladin"
+      ]
+    },
     "hero.honeybee": {
       "frames": [
         [
@@ -2677,6 +3285,38 @@
         "insect",
         "sting",
         "yellow"
+      ]
+    },
+    "hero.horned_unicorn": {
+      "frames": [
+        [
+          "hero.horned_unicorn.f0t0",
+          "hero.horned_unicorn.f0t1",
+          "hero.horned_unicorn.f0t2",
+          "hero.horned_unicorn.f0t3"
+        ],
+        [
+          "hero.horned_unicorn.f1t0",
+          "hero.horned_unicorn.f1t1",
+          "hero.horned_unicorn.f1t2",
+          "hero.horned_unicorn.f1t3"
+        ]
+      ],
+      "label": "horned unicorn",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "fast",
+        "forest",
+        "hero",
+        "holy",
+        "magic",
+        "unicorn",
+        "white"
       ]
     },
     "hero.hover_speeder": {
@@ -2740,6 +3380,66 @@
         "wolves"
       ]
     },
+    "hero.lute_bard": {
+      "frames": [
+        [
+          "hero.lute_bard.f0t0",
+          "hero.lute_bard.f0t1",
+          "hero.lute_bard.f0t2",
+          "hero.lute_bard.f0t3"
+        ],
+        [
+          "hero.lute_bard.f1t0",
+          "hero.lute_bard.f1t1",
+          "hero.lute_bard.f1t2",
+          "hero.lute_bard.f1t3"
+        ]
+      ],
+      "label": "lute bard",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "adventurer",
+        "bard",
+        "cute",
+        "feather",
+        "hat",
+        "hero",
+        "magic"
+      ]
+    },
+    "hero.martial_monk": {
+      "frames": [
+        [
+          "hero.martial_monk.f0t0",
+          "hero.martial_monk.f0t1",
+          "hero.martial_monk.f0t2",
+          "hero.martial_monk.f0t3"
+        ],
+        [
+          "hero.martial_monk.f1t0",
+          "hero.martial_monk.f1t1",
+          "hero.martial_monk.f1t2",
+          "hero.martial_monk.f1t3"
+        ]
+      ],
+      "label": "martial monk",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "brawler",
+        "dash",
+        "fighter",
+        "hero",
+        "jump",
+        "karate",
+        "monk"
+      ]
+    },
     "hero.monarch_butterfly": {
       "frames": [
         [
@@ -2770,6 +3470,37 @@
         "garden",
         "insect",
         "orange"
+      ]
+    },
+    "hero.mountain_yeti": {
+      "frames": [
+        [
+          "hero.mountain_yeti.f0t0",
+          "hero.mountain_yeti.f0t1",
+          "hero.mountain_yeti.f0t2",
+          "hero.mountain_yeti.f0t3"
+        ],
+        [
+          "hero.mountain_yeti.f1t0",
+          "hero.mountain_yeti.f1t1",
+          "hero.mountain_yeti.f1t2",
+          "hero.mountain_yeti.f1t3"
+        ]
+      ],
+      "label": "mountain yeti",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "frost",
+        "frozen",
+        "ice",
+        "snow",
+        "winter",
+        "yeti"
       ]
     },
     "hero.muncher": {
@@ -3042,6 +3773,37 @@
         "ufo"
       ]
     },
+    "hero.rising_phoenix": {
+      "frames": [
+        [
+          "hero.rising_phoenix.f0t0",
+          "hero.rising_phoenix.f0t1",
+          "hero.rising_phoenix.f0t2",
+          "hero.rising_phoenix.f0t3"
+        ],
+        [
+          "hero.rising_phoenix.f1t0",
+          "hero.rising_phoenix.f1t1",
+          "hero.rising_phoenix.f1t2",
+          "hero.rising_phoenix.f1t3"
+        ]
+      ],
+      "label": "rising phoenix",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "ash",
+        "bird",
+        "burn",
+        "fire",
+        "flame",
+        "fly",
+        "phoenix"
+      ]
+    },
     "hero.river_hippo": {
       "frames": [
         [
@@ -3137,6 +3899,36 @@
         "wild"
       ]
     },
+    "hero.samurai": {
+      "frames": [
+        [
+          "hero.samurai.f0t0",
+          "hero.samurai.f0t1",
+          "hero.samurai.f0t2",
+          "hero.samurai.f0t3"
+        ],
+        [
+          "hero.samurai.f1t0",
+          "hero.samurai.f1t1",
+          "hero.samurai.f1t2",
+          "hero.samurai.f1t3"
+        ]
+      ],
+      "label": "wandering samurai",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "blade",
+        "fighter",
+        "hero",
+        "samurai",
+        "sword",
+        "warrior"
+      ]
+    },
     "hero.sea_turtle": {
       "frames": [
         [
@@ -3197,6 +3989,36 @@
         "tiny",
         "water",
         "yellow"
+      ]
+    },
+    "hero.shadow_rogue": {
+      "frames": [
+        [
+          "hero.shadow_rogue.f0t0",
+          "hero.shadow_rogue.f0t1",
+          "hero.shadow_rogue.f0t2",
+          "hero.shadow_rogue.f0t3"
+        ],
+        [
+          "hero.shadow_rogue.f1t0",
+          "hero.shadow_rogue.f1t1",
+          "hero.shadow_rogue.f1t2",
+          "hero.shadow_rogue.f1t3"
+        ]
+      ],
+      "label": "shadow rogue",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "assassin",
+        "dagger",
+        "hero",
+        "rogue",
+        "shadow",
+        "stealth",
+        "thief"
       ]
     },
     "hero.spiky_hedgehog": {
@@ -3388,6 +4210,37 @@
         "yellow"
       ]
     },
+    "hero.thunderbird": {
+      "frames": [
+        [
+          "hero.thunderbird.f0t0",
+          "hero.thunderbird.f0t1",
+          "hero.thunderbird.f0t2",
+          "hero.thunderbird.f0t3"
+        ],
+        [
+          "hero.thunderbird.f1t0",
+          "hero.thunderbird.f1t1",
+          "hero.thunderbird.f1t2",
+          "hero.thunderbird.f1t3"
+        ]
+      ],
+      "label": "storm thunderbird",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "bird",
+        "fly",
+        "flying",
+        "lightning",
+        "sky",
+        "spark",
+        "thunderbird"
+      ]
+    },
     "hero.triceratops": {
       "frames": [
         [
@@ -3417,6 +4270,67 @@
         "sharp",
         "triceratops",
         "wild"
+      ]
+    },
+    "hero.valkyrie": {
+      "frames": [
+        [
+          "hero.valkyrie.f0t0",
+          "hero.valkyrie.f0t1",
+          "hero.valkyrie.f0t2",
+          "hero.valkyrie.f0t3"
+        ],
+        [
+          "hero.valkyrie.f1t0",
+          "hero.valkyrie.f1t1",
+          "hero.valkyrie.f1t2",
+          "hero.valkyrie.f1t3"
+        ]
+      ],
+      "label": "valkyrie",
+      "roles": [
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "helmet",
+        "hero",
+        "holy",
+        "shield",
+        "spear",
+        "valkyrie",
+        "warrior"
+      ]
+    },
+    "hero.winged_pegasus": {
+      "frames": [
+        [
+          "hero.winged_pegasus.f0t0",
+          "hero.winged_pegasus.f0t1",
+          "hero.winged_pegasus.f0t2",
+          "hero.winged_pegasus.f0t3"
+        ],
+        [
+          "hero.winged_pegasus.f1t0",
+          "hero.winged_pegasus.f1t1",
+          "hero.winged_pegasus.f1t2",
+          "hero.winged_pegasus.f1t3"
+        ]
+      ],
+      "label": "winged pegasus",
+      "roles": [
+        "enemy",
+        "hero"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "fly",
+        "flying",
+        "holy",
+        "pegasus",
+        "sky",
+        "white"
       ]
     },
     "hero.woolly_mammoth": {
@@ -3790,6 +4704,46 @@
     "desert.wall",
     "door.exit.f0t0",
     "door.locked.f0t0",
+    "enemy.armored_orc.f0t0",
+    "enemy.armored_orc.f0t1",
+    "enemy.armored_orc.f0t2",
+    "enemy.armored_orc.f0t3",
+    "enemy.armored_orc.f1t0",
+    "enemy.armored_orc.f1t1",
+    "enemy.armored_orc.f1t2",
+    "enemy.armored_orc.f1t3",
+    "enemy.cave_troll.f0t0",
+    "enemy.cave_troll.f0t1",
+    "enemy.cave_troll.f0t2",
+    "enemy.cave_troll.f0t3",
+    "enemy.cave_troll.f1t0",
+    "enemy.cave_troll.f1t1",
+    "enemy.cave_troll.f1t2",
+    "enemy.cave_troll.f1t3",
+    "enemy.cyclops.f0t0",
+    "enemy.cyclops.f0t1",
+    "enemy.cyclops.f0t2",
+    "enemy.cyclops.f0t3",
+    "enemy.cyclops.f1t0",
+    "enemy.cyclops.f1t1",
+    "enemy.cyclops.f1t2",
+    "enemy.cyclops.f1t3",
+    "enemy.horned_imp.f0t0",
+    "enemy.horned_imp.f0t1",
+    "enemy.horned_imp.f0t2",
+    "enemy.horned_imp.f0t3",
+    "enemy.horned_imp.f1t0",
+    "enemy.horned_imp.f1t1",
+    "enemy.horned_imp.f1t2",
+    "enemy.horned_imp.f1t3",
+    "enemy.lizardman.f0t0",
+    "enemy.lizardman.f0t1",
+    "enemy.lizardman.f0t2",
+    "enemy.lizardman.f0t3",
+    "enemy.lizardman.f1t0",
+    "enemy.lizardman.f1t1",
+    "enemy.lizardman.f1t2",
+    "enemy.lizardman.f1t3",
     "enemy.mecha_golem.f0t0",
     "enemy.mecha_golem.f0t1",
     "enemy.mecha_golem.f0t2",
@@ -3798,6 +4752,14 @@
     "enemy.mecha_golem.f1t1",
     "enemy.mecha_golem.f1t2",
     "enemy.mecha_golem.f1t3",
+    "enemy.minotaur.f0t0",
+    "enemy.minotaur.f0t1",
+    "enemy.minotaur.f0t2",
+    "enemy.minotaur.f0t3",
+    "enemy.minotaur.f1t0",
+    "enemy.minotaur.f1t1",
+    "enemy.minotaur.f1t2",
+    "enemy.minotaur.f1t3",
     "enemy.shadow_reaper.f0t0",
     "enemy.shadow_reaper.f0t1",
     "enemy.shadow_reaper.f0t2",
@@ -3814,6 +4776,14 @@
     "enemy.skater_skull.f1t1",
     "enemy.skater_skull.f1t2",
     "enemy.skater_skull.f1t3",
+    "enemy.skeleton_guard.f0t0",
+    "enemy.skeleton_guard.f0t1",
+    "enemy.skeleton_guard.f0t2",
+    "enemy.skeleton_guard.f0t3",
+    "enemy.skeleton_guard.f1t0",
+    "enemy.skeleton_guard.f1t1",
+    "enemy.skeleton_guard.f1t2",
+    "enemy.skeleton_guard.f1t3",
     "enemy.slime_blob.f0t0",
     "enemy.slime_blob.f0t1",
     "enemy.slime_blob.f0t2",
@@ -3822,6 +4792,14 @@
     "enemy.slime_blob.f1t1",
     "enemy.slime_blob.f1t2",
     "enemy.slime_blob.f1t3",
+    "enemy.spear_goblin.f0t0",
+    "enemy.spear_goblin.f0t1",
+    "enemy.spear_goblin.f0t2",
+    "enemy.spear_goblin.f0t3",
+    "enemy.spear_goblin.f1t0",
+    "enemy.spear_goblin.f1t1",
+    "enemy.spear_goblin.f1t2",
+    "enemy.spear_goblin.f1t3",
     "enemy.spooky_jack.f0t0",
     "enemy.spooky_jack.f0t1",
     "enemy.spooky_jack.f0t2",
@@ -3830,6 +4808,22 @@
     "enemy.spooky_jack.f1t1",
     "enemy.spooky_jack.f1t2",
     "enemy.spooky_jack.f1t3",
+    "enemy.stone_gargoyle.f0t0",
+    "enemy.stone_gargoyle.f0t1",
+    "enemy.stone_gargoyle.f0t2",
+    "enemy.stone_gargoyle.f0t3",
+    "enemy.stone_gargoyle.f1t0",
+    "enemy.stone_gargoyle.f1t1",
+    "enemy.stone_gargoyle.f1t2",
+    "enemy.stone_gargoyle.f1t3",
+    "enemy.swamp_hydra.f0t0",
+    "enemy.swamp_hydra.f0t1",
+    "enemy.swamp_hydra.f0t2",
+    "enemy.swamp_hydra.f0t3",
+    "enemy.swamp_hydra.f1t0",
+    "enemy.swamp_hydra.f1t1",
+    "enemy.swamp_hydra.f1t2",
+    "enemy.swamp_hydra.f1t3",
     "enemy.vampire_bat.f0t0",
     "enemy.vampire_bat.f0t1",
     "enemy.vampire_bat.f0t2",
@@ -3907,6 +4901,14 @@
     "hero.acorn_knight.f1t1",
     "hero.acorn_knight.f1t2",
     "hero.acorn_knight.f1t3",
+    "hero.antler_druid.f0t0",
+    "hero.antler_druid.f0t1",
+    "hero.antler_druid.f0t2",
+    "hero.antler_druid.f0t3",
+    "hero.antler_druid.f1t0",
+    "hero.antler_druid.f1t1",
+    "hero.antler_druid.f1t2",
+    "hero.antler_druid.f1t3",
     "hero.baby_duck.f0t0",
     "hero.baby_duck.f0t1",
     "hero.baby_duck.f0t2",
@@ -3955,6 +4957,14 @@
     "hero.bowl_goldfish.f1t1",
     "hero.bowl_goldfish.f1t2",
     "hero.bowl_goldfish.f1t3",
+    "hero.cerberus_hound.f0t0",
+    "hero.cerberus_hound.f0t1",
+    "hero.cerberus_hound.f0t2",
+    "hero.cerberus_hound.f0t3",
+    "hero.cerberus_hound.f1t0",
+    "hero.cerberus_hound.f1t1",
+    "hero.cerberus_hound.f1t2",
+    "hero.cerberus_hound.f1t3",
     "hero.charging_rhino.f0t0",
     "hero.charging_rhino.f0t1",
     "hero.charging_rhino.f0t2",
@@ -4019,6 +5029,38 @@
     "hero.dash_runner.f1t1",
     "hero.dash_runner.f1t2",
     "hero.dash_runner.f1t3",
+    "hero.dwarf_warrior.f0t0",
+    "hero.dwarf_warrior.f0t1",
+    "hero.dwarf_warrior.f0t2",
+    "hero.dwarf_warrior.f0t3",
+    "hero.dwarf_warrior.f1t0",
+    "hero.dwarf_warrior.f1t1",
+    "hero.dwarf_warrior.f1t2",
+    "hero.dwarf_warrior.f1t3",
+    "hero.elven_ranger.f0t0",
+    "hero.elven_ranger.f0t1",
+    "hero.elven_ranger.f0t2",
+    "hero.elven_ranger.f0t3",
+    "hero.elven_ranger.f1t0",
+    "hero.elven_ranger.f1t1",
+    "hero.elven_ranger.f1t2",
+    "hero.elven_ranger.f1t3",
+    "hero.fire_dragon.f0t0",
+    "hero.fire_dragon.f0t1",
+    "hero.fire_dragon.f0t2",
+    "hero.fire_dragon.f0t3",
+    "hero.fire_dragon.f1t0",
+    "hero.fire_dragon.f1t1",
+    "hero.fire_dragon.f1t2",
+    "hero.fire_dragon.f1t3",
+    "hero.fire_wizard.f0t0",
+    "hero.fire_wizard.f0t1",
+    "hero.fire_wizard.f0t2",
+    "hero.fire_wizard.f0t3",
+    "hero.fire_wizard.f1t0",
+    "hero.fire_wizard.f1t1",
+    "hero.fire_wizard.f1t2",
+    "hero.fire_wizard.f1t3",
     "hero.firefly.f0t0",
     "hero.firefly.f0t1",
     "hero.firefly.f0t2",
@@ -4043,6 +5085,14 @@
     "hero.fluffy_rabbit.f1t1",
     "hero.fluffy_rabbit.f1t2",
     "hero.fluffy_rabbit.f1t3",
+    "hero.forest_centaur.f0t0",
+    "hero.forest_centaur.f0t1",
+    "hero.forest_centaur.f0t2",
+    "hero.forest_centaur.f0t3",
+    "hero.forest_centaur.f1t0",
+    "hero.forest_centaur.f1t1",
+    "hero.forest_centaur.f1t2",
+    "hero.forest_centaur.f1t3",
     "hero.forest_kid.f0t0",
     "hero.forest_kid.f0t1",
     "hero.forest_kid.f0t2",
@@ -4059,6 +5109,14 @@
     "hero.frog_prince.f1t1",
     "hero.frog_prince.f1t2",
     "hero.frog_prince.f1t3",
+    "hero.frost_wyrm.f0t0",
+    "hero.frost_wyrm.f0t1",
+    "hero.frost_wyrm.f0t2",
+    "hero.frost_wyrm.f0t3",
+    "hero.frost_wyrm.f1t0",
+    "hero.frost_wyrm.f1t1",
+    "hero.frost_wyrm.f1t2",
+    "hero.frost_wyrm.f1t3",
     "hero.giant_panda.f0t0",
     "hero.giant_panda.f0t1",
     "hero.giant_panda.f0t2",
@@ -4075,6 +5133,14 @@
     "hero.glowing_jellyfish.f1t1",
     "hero.glowing_jellyfish.f1t2",
     "hero.glowing_jellyfish.f1t3",
+    "hero.golden_griffin.f0t0",
+    "hero.golden_griffin.f0t1",
+    "hero.golden_griffin.f0t2",
+    "hero.golden_griffin.f0t3",
+    "hero.golden_griffin.f1t0",
+    "hero.golden_griffin.f1t1",
+    "hero.golden_griffin.f1t2",
+    "hero.golden_griffin.f1t3",
     "hero.golden_puppy.f0t0",
     "hero.golden_puppy.f0t1",
     "hero.golden_puppy.f0t2",
@@ -4115,6 +5181,14 @@
     "hero.hammerhead_shark.f1t1",
     "hero.hammerhead_shark.f1t2",
     "hero.hammerhead_shark.f1t3",
+    "hero.holy_paladin.f0t0",
+    "hero.holy_paladin.f0t1",
+    "hero.holy_paladin.f0t2",
+    "hero.holy_paladin.f0t3",
+    "hero.holy_paladin.f1t0",
+    "hero.holy_paladin.f1t1",
+    "hero.holy_paladin.f1t2",
+    "hero.holy_paladin.f1t3",
     "hero.honeybee.f0t0",
     "hero.honeybee.f0t1",
     "hero.honeybee.f0t2",
@@ -4123,6 +5197,14 @@
     "hero.honeybee.f1t1",
     "hero.honeybee.f1t2",
     "hero.honeybee.f1t3",
+    "hero.horned_unicorn.f0t0",
+    "hero.horned_unicorn.f0t1",
+    "hero.horned_unicorn.f0t2",
+    "hero.horned_unicorn.f0t3",
+    "hero.horned_unicorn.f1t0",
+    "hero.horned_unicorn.f1t1",
+    "hero.horned_unicorn.f1t2",
+    "hero.horned_unicorn.f1t3",
     "hero.hover_speeder.f0t0",
     "hero.hover_speeder.f0t1",
     "hero.hover_speeder.f0t2",
@@ -4139,6 +5221,22 @@
     "hero.howling_wolf.f1t1",
     "hero.howling_wolf.f1t2",
     "hero.howling_wolf.f1t3",
+    "hero.lute_bard.f0t0",
+    "hero.lute_bard.f0t1",
+    "hero.lute_bard.f0t2",
+    "hero.lute_bard.f0t3",
+    "hero.lute_bard.f1t0",
+    "hero.lute_bard.f1t1",
+    "hero.lute_bard.f1t2",
+    "hero.lute_bard.f1t3",
+    "hero.martial_monk.f0t0",
+    "hero.martial_monk.f0t1",
+    "hero.martial_monk.f0t2",
+    "hero.martial_monk.f0t3",
+    "hero.martial_monk.f1t0",
+    "hero.martial_monk.f1t1",
+    "hero.martial_monk.f1t2",
+    "hero.martial_monk.f1t3",
     "hero.monarch_butterfly.f0t0",
     "hero.monarch_butterfly.f0t1",
     "hero.monarch_butterfly.f0t2",
@@ -4147,6 +5245,14 @@
     "hero.monarch_butterfly.f1t1",
     "hero.monarch_butterfly.f1t2",
     "hero.monarch_butterfly.f1t3",
+    "hero.mountain_yeti.f0t0",
+    "hero.mountain_yeti.f0t1",
+    "hero.mountain_yeti.f0t2",
+    "hero.mountain_yeti.f0t3",
+    "hero.mountain_yeti.f1t0",
+    "hero.mountain_yeti.f1t1",
+    "hero.mountain_yeti.f1t2",
+    "hero.mountain_yeti.f1t3",
     "hero.muncher.f0t0",
     "hero.muncher.f0t1",
     "hero.muncher.f0t2",
@@ -4219,6 +5325,14 @@
     "hero.retro_ufo.f1t1",
     "hero.retro_ufo.f1t2",
     "hero.retro_ufo.f1t3",
+    "hero.rising_phoenix.f0t0",
+    "hero.rising_phoenix.f0t1",
+    "hero.rising_phoenix.f0t2",
+    "hero.rising_phoenix.f0t3",
+    "hero.rising_phoenix.f1t0",
+    "hero.rising_phoenix.f1t1",
+    "hero.rising_phoenix.f1t2",
+    "hero.rising_phoenix.f1t3",
     "hero.river_hippo.f0t0",
     "hero.river_hippo.f0t1",
     "hero.river_hippo.f0t2",
@@ -4243,6 +5357,14 @@
     "hero.safari_chimp.f1t1",
     "hero.safari_chimp.f1t2",
     "hero.safari_chimp.f1t3",
+    "hero.samurai.f0t0",
+    "hero.samurai.f0t1",
+    "hero.samurai.f0t2",
+    "hero.samurai.f0t3",
+    "hero.samurai.f1t0",
+    "hero.samurai.f1t1",
+    "hero.samurai.f1t2",
+    "hero.samurai.f1t3",
     "hero.sea_turtle.f0t0",
     "hero.sea_turtle.f0t1",
     "hero.sea_turtle.f0t2",
@@ -4259,6 +5381,14 @@
     "hero.seahorse.f1t1",
     "hero.seahorse.f1t2",
     "hero.seahorse.f1t3",
+    "hero.shadow_rogue.f0t0",
+    "hero.shadow_rogue.f0t1",
+    "hero.shadow_rogue.f0t2",
+    "hero.shadow_rogue.f0t3",
+    "hero.shadow_rogue.f1t0",
+    "hero.shadow_rogue.f1t1",
+    "hero.shadow_rogue.f1t2",
+    "hero.shadow_rogue.f1t3",
     "hero.spiky_hedgehog.f0t0",
     "hero.spiky_hedgehog.f0t1",
     "hero.spiky_hedgehog.f0t2",
@@ -4307,6 +5437,14 @@
     "hero.tall_giraffe.f1t1",
     "hero.tall_giraffe.f1t2",
     "hero.tall_giraffe.f1t3",
+    "hero.thunderbird.f0t0",
+    "hero.thunderbird.f0t1",
+    "hero.thunderbird.f0t2",
+    "hero.thunderbird.f0t3",
+    "hero.thunderbird.f1t0",
+    "hero.thunderbird.f1t1",
+    "hero.thunderbird.f1t2",
+    "hero.thunderbird.f1t3",
     "hero.triceratops.f0t0",
     "hero.triceratops.f0t1",
     "hero.triceratops.f0t2",
@@ -4315,6 +5453,22 @@
     "hero.triceratops.f1t1",
     "hero.triceratops.f1t2",
     "hero.triceratops.f1t3",
+    "hero.valkyrie.f0t0",
+    "hero.valkyrie.f0t1",
+    "hero.valkyrie.f0t2",
+    "hero.valkyrie.f0t3",
+    "hero.valkyrie.f1t0",
+    "hero.valkyrie.f1t1",
+    "hero.valkyrie.f1t2",
+    "hero.valkyrie.f1t3",
+    "hero.winged_pegasus.f0t0",
+    "hero.winged_pegasus.f0t1",
+    "hero.winged_pegasus.f0t2",
+    "hero.winged_pegasus.f0t3",
+    "hero.winged_pegasus.f1t0",
+    "hero.winged_pegasus.f1t1",
+    "hero.winged_pegasus.f1t2",
+    "hero.winged_pegasus.f1t3",
     "hero.woolly_mammoth.f0t0",
     "hero.woolly_mammoth.f0t1",
     "hero.woolly_mammoth.f0t2",
@@ -5026,6 +6180,406 @@
       "32222223",
       "33333333"
     ],
+    "enemy.armored_orc.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032122",
+      "00032132",
+      "00032222",
+      "00331333",
+      "00322333"
+    ],
+    "enemy.armored_orc.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "13300000",
+      "22303000",
+      "13331300",
+      "22332300"
+    ],
+    "enemy.armored_orc.f0t2": [
+      "00312222",
+      "00322311",
+      "00322322",
+      "00033322",
+      "00032233",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.armored_orc.f0t3": [
+      "22323000",
+      "32323000",
+      "32330000",
+      "33300000",
+      "22300000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.armored_orc.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032122",
+      "00032132",
+      "00032222",
+      "00331333"
+    ],
+    "enemy.armored_orc.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "13300000",
+      "22300000",
+      "13333000"
+    ],
+    "enemy.armored_orc.f1t2": [
+      "00322333",
+      "00312222",
+      "00322311",
+      "00322322",
+      "00033322",
+      "00032233",
+      "00032300",
+      "00033300"
+    ],
+    "enemy.armored_orc.f1t3": [
+      "22312300",
+      "22312300",
+      "32333000",
+      "32323000",
+      "33300000",
+      "22300000",
+      "32300000",
+      "33300000"
+    ],
+    "enemy.cave_troll.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00332112",
+      "00321321",
+      "00322222",
+      "00323122"
+    ],
+    "enemy.cave_troll.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23300000",
+      "32230000",
+      "22230000",
+      "13230000"
+    ],
+    "enemy.cave_troll.f0t2": [
+      "00322222",
+      "00323221",
+      "00323222",
+      "00333222",
+      "00003222",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.cave_troll.f0t3": [
+      "22333000",
+      "23223000",
+      "23223000",
+      "23333000",
+      "23000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.cave_troll.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00332112",
+      "00321321",
+      "00322222"
+    ],
+    "enemy.cave_troll.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23300000",
+      "32230000",
+      "22233000"
+    ],
+    "enemy.cave_troll.f1t2": [
+      "00323122",
+      "00322222",
+      "00323221",
+      "00323222",
+      "00033222",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.cave_troll.f1t3": [
+      "13232300",
+      "22332300",
+      "23333000",
+      "23000000",
+      "23000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.cyclops.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032211",
+      "00032113",
+      "00032111",
+      "00032333",
+      "00332222"
+    ],
+    "enemy.cyclops.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "12300000",
+      "12303300",
+      "32332300",
+      "22332300"
+    ],
+    "enemy.cyclops.f0t2": [
+      "00322212",
+      "00322222",
+      "00323222",
+      "00033222",
+      "00032233",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.cyclops.f0t3": [
+      "22322300",
+      "22323000",
+      "23330000",
+      "23000000",
+      "22300000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.cyclops.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032211",
+      "00032333",
+      "00032222",
+      "00032311"
+    ],
+    "enemy.cyclops.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "32300000",
+      "22300000",
+      "32300000"
+    ],
+    "enemy.cyclops.f1t2": [
+      "00332222",
+      "00322212",
+      "00322222",
+      "00323222",
+      "00033222",
+      "00032233",
+      "00032300",
+      "00033300"
+    ],
+    "enemy.cyclops.f1t3": [
+      "22333000",
+      "22322300",
+      "22322300",
+      "23333000",
+      "23000000",
+      "22300000",
+      "32300000",
+      "33300000"
+    ],
+    "enemy.horned_imp.f0t0": [
+      "00000000",
+      "00000000",
+      "00003000",
+      "00003233",
+      "00333222",
+      "00323132",
+      "00322322",
+      "00033313"
+    ],
+    "enemy.horned_imp.f0t1": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "23000000",
+      "23330000",
+      "31323000",
+      "23223000",
+      "13330000"
+    ],
+    "enemy.horned_imp.f0t2": [
+      "00003222",
+      "00003212",
+      "00003222",
+      "00000323",
+      "00000330",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.horned_imp.f0t3": [
+      "23000000",
+      "23300000",
+      "23030000",
+      "23030000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.horned_imp.f1t0": [
+      "00000000",
+      "00000000",
+      "00330300",
+      "00323233",
+      "00322322",
+      "00033313",
+      "00000322",
+      "00000313"
+    ],
+    "enemy.horned_imp.f1t1": [
+      "00000000",
+      "00000000",
+      "00303300",
+      "33232300",
+      "22322300",
+      "23133000",
+      "22300000",
+      "13300000"
+    ],
+    "enemy.horned_imp.f1t2": [
+      "00000322",
+      "00000321",
+      "00000322",
+      "00000323",
+      "00000330",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.horned_imp.f1t3": [
+      "23000000",
+      "23300000",
+      "23030000",
+      "23000000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.lizardman.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00003221",
+      "00003222",
+      "00000323",
+      "00003222"
+    ],
+    "enemy.lizardman.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23300000",
+      "32230000",
+      "22233000",
+      "13331300",
+      "23032300"
+    ],
+    "enemy.lizardman.f0t2": [
+      "00032212",
+      "00322222",
+      "00332222",
+      "00003322",
+      "00000322",
+      "00003232",
+      "00003303",
+      "00003303"
+    ],
+    "enemy.lizardman.f0t3": [
+      "23333000",
+      "23230000",
+      "23230000",
+      "23230000",
+      "33300000",
+      "30000000",
+      "30000000",
+      "30000000"
+    ],
+    "enemy.lizardman.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00003221",
+      "00003222",
+      "00000323"
+    ],
+    "enemy.lizardman.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23300000",
+      "32230000",
+      "22230000",
+      "13303300"
+    ],
+    "enemy.lizardman.f1t2": [
+      "00003222",
+      "00032212",
+      "00322222",
+      "00033222",
+      "00000322",
+      "00003230",
+      "00003330",
+      "00003330"
+    ],
+    "enemy.lizardman.f1t3": [
+      "23331300",
+      "23323000",
+      "23230000",
+      "23000000",
+      "33000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
     "enemy.mecha_golem.f0t0": [
       "00000000",
       "00000033",
@@ -5105,6 +6659,86 @@
       "03223000",
       "03111300",
       "03333300"
+    ],
+    "enemy.minotaur.f0t0": [
+      "00000000",
+      "00000000",
+      "00310000",
+      "00323333",
+      "00032222",
+      "00031322",
+      "00032211",
+      "00333313"
+    ],
+    "enemy.minotaur.f0t1": [
+      "00000000",
+      "00000000",
+      "00130000",
+      "33230000",
+      "22300000",
+      "31300000",
+      "22300000",
+      "13330000"
+    ],
+    "enemy.minotaur.f0t2": [
+      "00322222",
+      "00321222",
+      "00322222",
+      "00033222",
+      "00032233",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.minotaur.f0t3": [
+      "22233000",
+      "22312300",
+      "22312300",
+      "23333000",
+      "22300000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.minotaur.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00310000",
+      "00323333",
+      "00032222",
+      "00031322",
+      "00332211"
+    ],
+    "enemy.minotaur.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00130000",
+      "33230000",
+      "22300000",
+      "31300000",
+      "22330000"
+    ],
+    "enemy.minotaur.f1t2": [
+      "00323313",
+      "00322222",
+      "00321222",
+      "00033222",
+      "00032233",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.minotaur.f1t3": [
+      "13230000",
+      "22233000",
+      "22312300",
+      "23333000",
+      "22300000",
+      "03230000",
+      "03330000",
+      "03330000"
     ],
     "enemy.shadow_reaper.f0t0": [
       "00000000",
@@ -5266,6 +6900,86 @@
       "33000000",
       "30000000"
     ],
+    "enemy.skeleton_guard.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00033333",
+      "00003111",
+      "00003131",
+      "00003113"
+    ],
+    "enemy.skeleton_guard.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "13003000",
+      "33031300",
+      "13032300"
+    ],
+    "enemy.skeleton_guard.f0t2": [
+      "00033131",
+      "00323333",
+      "00313121",
+      "00313212",
+      "00033121",
+      "00003131",
+      "00003303",
+      "00003303"
+    ],
+    "enemy.skeleton_guard.f0t3": [
+      "33333000",
+      "33230000",
+      "23230000",
+      "23230000",
+      "33300000",
+      "30000000",
+      "30000000",
+      "30000000"
+    ],
+    "enemy.skeleton_guard.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00033333",
+      "00003111",
+      "00003131"
+    ],
+    "enemy.skeleton_guard.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "13000000",
+      "33003000"
+    ],
+    "enemy.skeleton_guard.f1t2": [
+      "00003113",
+      "00033131",
+      "00323333",
+      "00313121",
+      "00313212",
+      "00033121",
+      "00031303",
+      "00033303"
+    ],
+    "enemy.skeleton_guard.f1t3": [
+      "13031300",
+      "33332300",
+      "33333000",
+      "23000000",
+      "23000000",
+      "33000000",
+      "13000000",
+      "33000000"
+    ],
     "enemy.slime_blob.f0t0": [
       "00000000",
       "00000000",
@@ -5346,6 +7060,86 @@
       "22222230",
       "33333300"
     ],
+    "enemy.spear_goblin.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "00323333",
+      "00032212",
+      "00031323",
+      "00032222"
+    ],
+    "enemy.spear_goblin.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "23003000",
+      "13031300",
+      "23033000"
+    ],
+    "enemy.spear_goblin.f0t2": [
+      "00003333",
+      "00032212",
+      "00322222",
+      "00032222",
+      "00003223",
+      "00032303",
+      "00033303",
+      "00033303"
+    ],
+    "enemy.spear_goblin.f0t3": [
+      "33330000",
+      "23230000",
+      "23230000",
+      "33230000",
+      "30300000",
+      "23000000",
+      "33000000",
+      "33000000"
+    ],
+    "enemy.spear_goblin.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "00323333",
+      "00032212",
+      "00031323"
+    ],
+    "enemy.spear_goblin.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "23000000",
+      "13000000"
+    ],
+    "enemy.spear_goblin.f1t2": [
+      "00032222",
+      "00003333",
+      "00032212",
+      "00322222",
+      "00032222",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.spear_goblin.f1t3": [
+      "23033000",
+      "33311300",
+      "23333000",
+      "23230000",
+      "33000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
     "enemy.spooky_jack.f0t0": [
       "00000000",
       "00000000",
@@ -5425,6 +7219,166 @@
       "33333300",
       "22330000",
       "33300000"
+    ],
+    "enemy.stone_gargoyle.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00030000",
+      "00032333",
+      "00032132",
+      "00332222",
+      "00323313"
+    ],
+    "enemy.stone_gargoyle.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00300000",
+      "32300000",
+      "31300000",
+      "22330000",
+      "13230000"
+    ],
+    "enemy.stone_gargoyle.f0t2": [
+      "00323222",
+      "00323212",
+      "00323222",
+      "00033222",
+      "00003222",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "enemy.stone_gargoyle.f0t3": [
+      "23230000",
+      "23230000",
+      "23230000",
+      "23300000",
+      "23000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "enemy.stone_gargoyle.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "00323033",
+      "00322321",
+      "00322313",
+      "00033322"
+    ],
+    "enemy.stone_gargoyle.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00330000",
+      "30323000",
+      "23223000",
+      "13223000",
+      "23330000"
+    ],
+    "enemy.stone_gargoyle.f1t2": [
+      "00003212",
+      "00003222",
+      "00003222",
+      "00003322",
+      "00032300",
+      "00033300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.stone_gargoyle.f1t3": [
+      "23000000",
+      "23000000",
+      "23000000",
+      "33000000",
+      "32300000",
+      "33300000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.swamp_hydra.f0t0": [
+      "00000000",
+      "00000000",
+      "00330033",
+      "00313031",
+      "00323332",
+      "00032232",
+      "00003222",
+      "00003212"
+    ],
+    "enemy.swamp_hydra.f0t1": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "30313000",
+      "33323000",
+      "32230000",
+      "22300000",
+      "12300000"
+    ],
+    "enemy.swamp_hydra.f0t2": [
+      "00032222",
+      "00322112",
+      "00322222",
+      "00322222",
+      "00032222",
+      "00003322",
+      "00033222",
+      "00033333"
+    ],
+    "enemy.swamp_hydra.f0t3": [
+      "22230000",
+      "22223000",
+      "22223000",
+      "22223000",
+      "22230000",
+      "23300000",
+      "22330000",
+      "33330000"
+    ],
+    "enemy.swamp_hydra.f1t0": [
+      "00000000",
+      "00000000",
+      "00033003",
+      "00031303",
+      "00032333",
+      "00003223",
+      "00003222",
+      "00003212"
+    ],
+    "enemy.swamp_hydra.f1t1": [
+      "00000000",
+      "00000000",
+      "30033000",
+      "13031300",
+      "23332300",
+      "23223000",
+      "22230000",
+      "12300000"
+    ],
+    "enemy.swamp_hydra.f1t2": [
+      "00032222",
+      "00322112",
+      "00322222",
+      "00322222",
+      "00032222",
+      "00003322",
+      "00033222",
+      "00033333"
+    ],
+    "enemy.swamp_hydra.f1t3": [
+      "22230000",
+      "22223000",
+      "22223000",
+      "22223000",
+      "22230000",
+      "23300000",
+      "22330000",
+      "33330000"
     ],
     "enemy.vampire_bat.f0t0": [
       "00000000",
@@ -6196,6 +8150,86 @@
       "22300000",
       "03300000"
     ],
+    "hero.antler_druid.f0t0": [
+      "00000000",
+      "00000000",
+      "00303000",
+      "00323333",
+      "00032112",
+      "00032222",
+      "00031313",
+      "00031111"
+    ],
+    "hero.antler_druid.f0t1": [
+      "00000000",
+      "00000000",
+      "30300000",
+      "32300000",
+      "23000000",
+      "23003000",
+      "13031300",
+      "13032300"
+    ],
+    "hero.antler_druid.f0t2": [
+      "00003333",
+      "00032112",
+      "00322222",
+      "00322212",
+      "00322222",
+      "00032222",
+      "00033233",
+      "00033303"
+    ],
+    "hero.antler_druid.f0t3": [
+      "30033000",
+      "23330000",
+      "23230000",
+      "23230000",
+      "23230000",
+      "33230000",
+      "30300000",
+      "30300000"
+    ],
+    "hero.antler_druid.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00303000",
+      "00323333",
+      "00032112",
+      "00032222",
+      "00031313"
+    ],
+    "hero.antler_druid.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30303000",
+      "32331300",
+      "23031300",
+      "23032300",
+      "13033000"
+    ],
+    "hero.antler_druid.f1t2": [
+      "00031111",
+      "00003333",
+      "00032112",
+      "00322222",
+      "00322212",
+      "00032222",
+      "00033233",
+      "00033303"
+    ],
+    "hero.antler_druid.f1t3": [
+      "13330000",
+      "33230000",
+      "23230000",
+      "23230000",
+      "23230000",
+      "33230000",
+      "30300000",
+      "30300000"
+    ],
     "hero.baby_duck.f0t0": [
       "00000000",
       "00000000",
@@ -6675,6 +8709,86 @@
       "22223000",
       "22230000",
       "33330000"
+    ],
+    "hero.cerberus_hound.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00330312",
+      "00313313",
+      "00322322",
+      "00033333",
+      "00003222"
+    ],
+    "hero.cerberus_hound.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30330000",
+      "33123000",
+      "33223000",
+      "33330000",
+      "22300000"
+    ],
+    "hero.cerberus_hound.f0t2": [
+      "00333211",
+      "00313222",
+      "00003222",
+      "00003222",
+      "00003230",
+      "00003230",
+      "00003330",
+      "00003330"
+    ],
+    "hero.cerberus_hound.f0t3": [
+      "22300000",
+      "22230000",
+      "22230000",
+      "22230000",
+      "03230000",
+      "03230000",
+      "03330000",
+      "03330000"
+    ],
+    "hero.cerberus_hound.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00330312",
+      "00313313",
+      "00322322",
+      "00333333"
+    ],
+    "hero.cerberus_hound.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30330000",
+      "33123000",
+      "33223000",
+      "33330000"
+    ],
+    "hero.cerberus_hound.f1t2": [
+      "00313222",
+      "00003211",
+      "00003222",
+      "00003222",
+      "00032300",
+      "00033300",
+      "00000000",
+      "00000000"
+    ],
+    "hero.cerberus_hound.f1t3": [
+      "22300000",
+      "22230000",
+      "22230000",
+      "22230000",
+      "03230000",
+      "03330000",
+      "00000000",
+      "00000000"
     ],
     "hero.charging_rhino.f0t0": [
       "00000000",
@@ -7316,6 +9430,326 @@
       "03300000",
       "03300000"
     ],
+    "hero.dwarf_warrior.f0t0": [
+      "00000000",
+      "00000000",
+      "00300000",
+      "00313333",
+      "00332112",
+      "00032222",
+      "00031313",
+      "00031111"
+    ],
+    "hero.dwarf_warrior.f0t1": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "31300000",
+      "23300000",
+      "23003000",
+      "13032300",
+      "13332300"
+    ],
+    "hero.dwarf_warrior.f0t2": [
+      "00311111",
+      "00312112",
+      "00321111",
+      "00322222",
+      "00033222",
+      "00032303",
+      "00033303",
+      "00033303"
+    ],
+    "hero.dwarf_warrior.f0t3": [
+      "13233000",
+      "13230000",
+      "23300000",
+      "23000000",
+      "33000000",
+      "23000000",
+      "33000000",
+      "33000000"
+    ],
+    "hero.dwarf_warrior.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00300000",
+      "00313333",
+      "00332112",
+      "00032222",
+      "00031313"
+    ],
+    "hero.dwarf_warrior.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "03000000",
+      "31300000",
+      "23300000",
+      "23000000",
+      "13000000"
+    ],
+    "hero.dwarf_warrior.f1t2": [
+      "00031111",
+      "00311111",
+      "00312112",
+      "00321111",
+      "00032222",
+      "00003322",
+      "00032300",
+      "00033300"
+    ],
+    "hero.dwarf_warrior.f1t3": [
+      "13333000",
+      "13122300",
+      "13122300",
+      "23333000",
+      "23230000",
+      "33000000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.elven_ranger.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032112",
+      "00322222",
+      "00333333",
+      "00031313",
+      "00031111"
+    ],
+    "hero.elven_ranger.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "23003000",
+      "13032300",
+      "13312300"
+    ],
+    "hero.elven_ranger.f0t2": [
+      "00003333",
+      "00032222",
+      "00322112",
+      "00332222",
+      "00003223",
+      "00003232",
+      "00033303",
+      "00033303"
+    ],
+    "hero.elven_ranger.f0t3": [
+      "33112300",
+      "33332300",
+      "30032300",
+      "30033000",
+      "30000000",
+      "30000000",
+      "33000000",
+      "33000000"
+    ],
+    "hero.elven_ranger.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032112",
+      "00322222",
+      "00333333",
+      "00031313"
+    ],
+    "hero.elven_ranger.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23003000",
+      "23032300",
+      "13312300"
+    ],
+    "hero.elven_ranger.f1t2": [
+      "00031111",
+      "00003333",
+      "00032222",
+      "00322112",
+      "00033223",
+      "00003232",
+      "00032300",
+      "00033300"
+    ],
+    "hero.elven_ranger.f1t3": [
+      "13112300",
+      "33332300",
+      "30032300",
+      "30033000",
+      "30000000",
+      "30000000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.fire_dragon.f0t0": [
+      "00000000",
+      "00000000",
+      "00300033",
+      "00323321",
+      "00322322",
+      "00032222",
+      "00003222",
+      "00003212"
+    ],
+    "hero.fire_dragon.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "32300000",
+      "22230000",
+      "23300000",
+      "22330000"
+    ],
+    "hero.fire_dragon.f0t2": [
+      "00032211",
+      "00322222",
+      "00332222",
+      "00003230",
+      "00003300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.fire_dragon.f0t3": [
+      "22223000",
+      "22230000",
+      "22300000",
+      "32300000",
+      "03300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.fire_dragon.f1t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00323033",
+      "00322321",
+      "00032222",
+      "00003222",
+      "00003212"
+    ],
+    "hero.fire_dragon.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "32303000",
+      "22231300",
+      "22311300"
+    ],
+    "hero.fire_dragon.f1t2": [
+      "00032211",
+      "00322222",
+      "00332222",
+      "00003230",
+      "00003300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.fire_dragon.f1t3": [
+      "22233000",
+      "22300000",
+      "23000000",
+      "32300000",
+      "03300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.fire_wizard.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00032112",
+      "00322222",
+      "00333333",
+      "00031311"
+    ],
+    "hero.fire_wizard.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "33330000",
+      "31303000"
+    ],
+    "hero.fire_wizard.f0t2": [
+      "00031111",
+      "00332111",
+      "00313222",
+      "00323221",
+      "00323222",
+      "00323222",
+      "00323333",
+      "00030330"
+    ],
+    "hero.fire_wizard.f0t3": [
+      "11331300",
+      "12333000",
+      "23323000",
+      "22323000",
+      "22323000",
+      "22300000",
+      "33300000",
+      "33000000"
+    ],
+    "hero.fire_wizard.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00032112",
+      "00322222",
+      "00333333"
+    ],
+    "hero.fire_wizard.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23003000",
+      "22331300",
+      "33311300"
+    ],
+    "hero.fire_wizard.f1t2": [
+      "00031311",
+      "00031111",
+      "00332111",
+      "00313222",
+      "00323221",
+      "00323222",
+      "00323333",
+      "00030330"
+    ],
+    "hero.fire_wizard.f1t3": [
+      "31331300",
+      "11333000",
+      "12323000",
+      "23323000",
+      "22300000",
+      "22300000",
+      "33300000",
+      "33000000"
+    ],
     "hero.firefly.f0t0": [
       "00000000",
       "00000000",
@@ -7556,6 +9990,86 @@
       "00033000",
       "00000000"
     ],
+    "hero.forest_centaur.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000321",
+      "00000313",
+      "00000311",
+      "00000033",
+      "00000311"
+    ],
+    "hero.forest_centaur.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "13300000",
+      "11303000",
+      "33032300",
+      "11312300"
+    ],
+    "hero.forest_centaur.f0t2": [
+      "00003112",
+      "00333222",
+      "00323222",
+      "00313222",
+      "00003222",
+      "00003230",
+      "00003230",
+      "00003330"
+    ],
+    "hero.forest_centaur.f0t3": [
+      "11332300",
+      "22303000",
+      "22300000",
+      "22300000",
+      "22300000",
+      "32300000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.forest_centaur.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000321",
+      "00000313",
+      "00000311",
+      "00000033"
+    ],
+    "hero.forest_centaur.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "13303000",
+      "11332300",
+      "33112300"
+    ],
+    "hero.forest_centaur.f1t2": [
+      "00000311",
+      "00333222",
+      "00323222",
+      "00313222",
+      "00003222",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.forest_centaur.f1t3": [
+      "11332300",
+      "22303000",
+      "22300000",
+      "22300000",
+      "22300000",
+      "32300000",
+      "33300000",
+      "00000000"
+    ],
     "hero.forest_kid.f0t0": [
       "00000000",
       "00000003",
@@ -7716,6 +10230,86 @@
       "33031330",
       "00003300"
     ],
+    "hero.frost_wyrm.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000311",
+      "00000313",
+      "00000322",
+      "00033321",
+      "00311222"
+    ],
+    "hero.frost_wyrm.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "22300000",
+      "12230000",
+      "22300000",
+      "23000000",
+      "30000000"
+    ],
+    "hero.frost_wyrm.f0t2": [
+      "00322222",
+      "00033221",
+      "00000322",
+      "00003221",
+      "00332222",
+      "00311333",
+      "00000000",
+      "00000000"
+    ],
+    "hero.frost_wyrm.f0t3": [
+      "30000000",
+      "23300000",
+      "22230000",
+      "22230000",
+      "23300000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.frost_wyrm.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000311",
+      "00000313",
+      "00000322",
+      "00033321"
+    ],
+    "hero.frost_wyrm.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22303000",
+      "12231300",
+      "22313000",
+      "23000000"
+    ],
+    "hero.frost_wyrm.f1t2": [
+      "00311222",
+      "00322222",
+      "00033221",
+      "00000322",
+      "00333221",
+      "00311222",
+      "00000000",
+      "00000000"
+    ],
+    "hero.frost_wyrm.f1t3": [
+      "30000000",
+      "30000000",
+      "23300000",
+      "22230000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000"
+    ],
     "hero.giant_panda.f0t0": [
       "00000000",
       "00000000",
@@ -7871,6 +10465,86 @@
       "03130000",
       "00030000",
       "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.golden_griffin.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333003",
+      "00312331",
+      "00322231",
+      "00032222",
+      "00032122"
+    ],
+    "hero.golden_griffin.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "31123000",
+      "11330000",
+      "11230000",
+      "22230000"
+    ],
+    "hero.golden_griffin.f0t2": [
+      "00322222",
+      "00323222",
+      "00003230",
+      "00003300",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.golden_griffin.f0t3": [
+      "22230000",
+      "22300000",
+      "32300000",
+      "03300000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.golden_griffin.f1t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00313000",
+      "00322303",
+      "00032231",
+      "00032221",
+      "00003222"
+    ],
+    "hero.golden_griffin.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "31123000",
+      "11330000",
+      "11230000"
+    ],
+    "hero.golden_griffin.f1t2": [
+      "00322222",
+      "00323222",
+      "00003230",
+      "00003300",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.golden_griffin.f1t3": [
+      "22230000",
+      "22300000",
+      "32300000",
+      "03300000",
       "00000000",
       "00000000",
       "00000000",
@@ -8276,6 +10950,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.holy_paladin.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00031122",
+      "00031333",
+      "00031313",
+      "00333333"
+    ],
+    "hero.holy_paladin.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23033000",
+      "13311300",
+      "13312300",
+      "33333000"
+    ],
+    "hero.holy_paladin.f0t2": [
+      "00313211",
+      "00313222",
+      "00313111",
+      "00323222",
+      "00033222",
+      "00032303",
+      "00033303",
+      "00033303"
+    ],
+    "hero.holy_paladin.f0t3": [
+      "23230000",
+      "23230000",
+      "13300000",
+      "23000000",
+      "23000000",
+      "23000000",
+      "33000000",
+      "33000000"
+    ],
+    "hero.holy_paladin.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003212",
+      "00031122",
+      "00031333",
+      "00031313"
+    ],
+    "hero.holy_paladin.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "13033000",
+      "13311300"
+    ],
+    "hero.holy_paladin.f1t2": [
+      "00333333",
+      "00313211",
+      "00313222",
+      "00313111",
+      "00323222",
+      "00033222",
+      "00323003",
+      "00333003"
+    ],
+    "hero.holy_paladin.f1t3": [
+      "33312300",
+      "23333000",
+      "23230000",
+      "13300000",
+      "23000000",
+      "23000000",
+      "23000000",
+      "33000000"
+    ],
     "hero.honeybee.f0t0": [
       "00000000",
       "00000000",
@@ -8353,6 +11107,86 @@
       "00000000",
       "00000000",
       "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.horned_unicorn.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000321"
+    ],
+    "hero.horned_unicorn.f0t1": [
+      "00000000",
+      "00000000",
+      "00030000",
+      "03130000",
+      "31300000",
+      "21130000",
+      "13113000",
+      "11330000"
+    ],
+    "hero.horned_unicorn.f0t2": [
+      "00333111",
+      "00313112",
+      "00323111",
+      "00003111",
+      "00003130",
+      "00003130",
+      "00003230",
+      "00003330"
+    ],
+    "hero.horned_unicorn.f0t3": [
+      "11300000",
+      "21300000",
+      "11300000",
+      "11300000",
+      "31300000",
+      "31300000",
+      "32300000",
+      "33300000"
+    ],
+    "hero.horned_unicorn.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000032"
+    ],
+    "hero.horned_unicorn.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00030000",
+      "03130000",
+      "31300000",
+      "21130000",
+      "13113000"
+    ],
+    "hero.horned_unicorn.f1t2": [
+      "00000321",
+      "00333111",
+      "00313112",
+      "00323111",
+      "00003111",
+      "00003130",
+      "00003230",
+      "00003330"
+    ],
+    "hero.horned_unicorn.f1t3": [
+      "11330000",
+      "11300000",
+      "21300000",
+      "11330000",
+      "11323000",
+      "03330000",
       "00000000",
       "00000000"
     ],
@@ -8516,6 +11350,166 @@
       "03130000",
       "03330000"
     ],
+    "hero.lute_bard.f0t0": [
+      "00000000",
+      "00000000",
+      "00310000",
+      "00323333",
+      "00032112",
+      "00333333",
+      "00031311",
+      "00031111"
+    ],
+    "hero.lute_bard.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "31300000",
+      "11300000"
+    ],
+    "hero.lute_bard.f0t2": [
+      "00003333",
+      "00032211",
+      "00322322",
+      "00323112",
+      "00033222",
+      "00003233",
+      "00003303",
+      "00003303"
+    ],
+    "hero.lute_bard.f0t3": [
+      "33003000",
+      "23032300",
+      "13332300",
+      "23233000",
+      "33300000",
+      "23000000",
+      "30000000",
+      "30000000"
+    ],
+    "hero.lute_bard.f1t0": [
+      "00000000",
+      "00000000",
+      "00310000",
+      "00323333",
+      "00032112",
+      "00333333",
+      "00031311",
+      "00031111"
+    ],
+    "hero.lute_bard.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "33300000",
+      "31303000",
+      "11332300"
+    ],
+    "hero.lute_bard.f1t2": [
+      "00003333",
+      "00032211",
+      "00322322",
+      "00323112",
+      "00033222",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.lute_bard.f1t3": [
+      "33323000",
+      "23230000",
+      "13300000",
+      "23000000",
+      "33000000",
+      "32300000",
+      "33300000",
+      "00000000"
+    ],
+    "hero.martial_monk.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00333222",
+      "00313131",
+      "00003111",
+      "00000333"
+    ],
+    "hero.martial_monk.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "22300000",
+      "13300000",
+      "11300000",
+      "33000000"
+    ],
+    "hero.martial_monk.f0t2": [
+      "00003211",
+      "00032211",
+      "00031333",
+      "00003223",
+      "00003223",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "hero.martial_monk.f0t3": [
+      "22300000",
+      "22230000",
+      "33130000",
+      "22300000",
+      "22300000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "hero.martial_monk.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031111",
+      "00332222",
+      "00303131",
+      "00003111"
+    ],
+    "hero.martial_monk.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "23000000",
+      "33000000",
+      "13000000"
+    ],
+    "hero.martial_monk.f1t2": [
+      "00000333",
+      "00032211",
+      "00313222",
+      "00033333",
+      "00032230",
+      "00323000",
+      "00333000",
+      "00000000"
+    ],
+    "hero.martial_monk.f1t3": [
+      "30000000",
+      "23330000",
+      "23113000",
+      "33330000",
+      "33333000",
+      "03113000",
+      "03330000",
+      "00000000"
+    ],
     "hero.monarch_butterfly.f0t0": [
       "00000000",
       "00000000",
@@ -8595,6 +11589,86 @@
       "00000000",
       "00000000",
       "00000000"
+    ],
+    "hero.mountain_yeti.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031111",
+      "00311222",
+      "00312312",
+      "00312233",
+      "00311111"
+    ],
+    "hero.mountain_yeti.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "22130000",
+      "13230000",
+      "32230000",
+      "11230000"
+    ],
+    "hero.mountain_yeti.f0t2": [
+      "00311211",
+      "00312111",
+      "00321111",
+      "00031122",
+      "00031133",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "hero.mountain_yeti.f0t3": [
+      "12130000",
+      "11230000",
+      "11130000",
+      "11300000",
+      "11300000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "hero.mountain_yeti.f1t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00313333",
+      "00311111",
+      "00321222",
+      "00032312",
+      "00032233"
+    ],
+    "hero.mountain_yeti.f1t1": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "33130000",
+      "12130000",
+      "22230000",
+      "13300000",
+      "32300000"
+    ],
+    "hero.mountain_yeti.f1t2": [
+      "00031111",
+      "00031211",
+      "00031111",
+      "00031122",
+      "00031133",
+      "00032300",
+      "00033300",
+      "00033300"
+    ],
+    "hero.mountain_yeti.f1t3": [
+      "12300000",
+      "12300000",
+      "11300000",
+      "11300000",
+      "11300000",
+      "32300000",
+      "33300000",
+      "33300000"
     ],
     "hero.muncher.f0t0": [
       "00003003",
@@ -9316,6 +12390,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.rising_phoenix.f0t0": [
+      "00000000",
+      "00000000",
+      "00000031",
+      "00300311",
+      "00313313",
+      "00312211",
+      "00031221",
+      "00003122"
+    ],
+    "hero.rising_phoenix.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23003000",
+      "12331300",
+      "12223000",
+      "22230000",
+      "23000000"
+    ],
+    "hero.rising_phoenix.f0t2": [
+      "00032112",
+      "00321221",
+      "00312321",
+      "00030313",
+      "00000030",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.rising_phoenix.f0t3": [
+      "23000000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.rising_phoenix.f1t0": [
+      "00000000",
+      "00000000",
+      "00300031",
+      "00313311",
+      "00322313",
+      "00032211",
+      "00003121",
+      "00003211"
+    ],
+    "hero.rising_phoenix.f1t1": [
+      "00000000",
+      "00000000",
+      "30003000",
+      "23313000",
+      "12223000",
+      "12230000",
+      "22300000",
+      "23000000"
+    ],
+    "hero.rising_phoenix.f1t2": [
+      "00032122",
+      "00321321",
+      "00313031",
+      "00030003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.rising_phoenix.f1t3": [
+      "13000000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
     "hero.river_hippo.f0t0": [
       "00000000",
       "00000000",
@@ -9556,6 +12710,86 @@
       "00000000",
       "00000000"
     ],
+    "hero.samurai.f0t0": [
+      "00000000",
+      "00000000",
+      "00300000",
+      "00313331",
+      "00322122",
+      "00332222",
+      "00031313",
+      "00031111"
+    ],
+    "hero.samurai.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "23000000",
+      "23300000",
+      "13000000",
+      "13003000"
+    ],
+    "hero.samurai.f0t2": [
+      "00003333",
+      "00032112",
+      "00322222",
+      "00323222",
+      "00033222",
+      "00003230",
+      "00003330",
+      "00003330"
+    ],
+    "hero.samurai.f0t3": [
+      "30031300",
+      "23313000",
+      "23330000",
+      "23230000",
+      "33000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "hero.samurai.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00300000",
+      "00313331",
+      "00322122",
+      "00332222",
+      "00031313"
+    ],
+    "hero.samurai.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "23000000",
+      "23300000",
+      "13000000"
+    ],
+    "hero.samurai.f1t2": [
+      "00031111",
+      "00003333",
+      "00032112",
+      "00322222",
+      "00033222",
+      "00032300",
+      "00033300",
+      "00000000"
+    ],
+    "hero.samurai.f1t3": [
+      "13000000",
+      "33333000",
+      "23111300",
+      "23333000",
+      "33230000",
+      "32300000",
+      "33300000",
+      "00000000"
+    ],
     "hero.sea_turtle.f0t0": [
       "00000000",
       "00000000",
@@ -9715,6 +12949,86 @@
       "00000000",
       "00000000",
       "00000000"
+    ],
+    "hero.shadow_rogue.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000322",
+      "00003222",
+      "00003311",
+      "00003222"
+    ],
+    "hero.shadow_rogue.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "22300000",
+      "31300000",
+      "22300000"
+    ],
+    "hero.shadow_rogue.f0t2": [
+      "00333322",
+      "00312222",
+      "00033212",
+      "00313222",
+      "00313222",
+      "00033230",
+      "00033300",
+      "00033300"
+    ],
+    "hero.shadow_rogue.f0t3": [
+      "23300000",
+      "22333000",
+      "23113000",
+      "23330000",
+      "23000000",
+      "32300000",
+      "33300000",
+      "33300000"
+    ],
+    "hero.shadow_rogue.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000322",
+      "00003222",
+      "00003311"
+    ],
+    "hero.shadow_rogue.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "22300000",
+      "31300000"
+    ],
+    "hero.shadow_rogue.f1t2": [
+      "00333322",
+      "00312222",
+      "00033212",
+      "00003222",
+      "00313222",
+      "00313230",
+      "00333300",
+      "00033300"
+    ],
+    "hero.shadow_rogue.f1t3": [
+      "22300000",
+      "22333300",
+      "23111300",
+      "23333000",
+      "23000000",
+      "03230000",
+      "03330000",
+      "03330000"
     ],
     "hero.spiky_hedgehog.f0t0": [
       "00000000",
@@ -10196,6 +13510,86 @@
       "00313000",
       "00333000"
     ],
+    "hero.thunderbird.f0t0": [
+      "00000000",
+      "00000000",
+      "00000313",
+      "00330321",
+      "00313313",
+      "00321321",
+      "00032222",
+      "00003211"
+    ],
+    "hero.thunderbird.f0t1": [
+      "00000000",
+      "00000000",
+      "13000000",
+      "23033000",
+      "13313000",
+      "23123000",
+      "22230000",
+      "12300000"
+    ],
+    "hero.thunderbird.f0t2": [
+      "00000321",
+      "00003132",
+      "00003303",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.thunderbird.f0t3": [
+      "23000000",
+      "31300000",
+      "03300000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.thunderbird.f1t0": [
+      "00000000",
+      "00000000",
+      "00000313",
+      "00000321",
+      "00000313",
+      "00003221",
+      "00332222",
+      "00311211"
+    ],
+    "hero.thunderbird.f1t1": [
+      "00000000",
+      "00000000",
+      "13000000",
+      "23000000",
+      "13000000",
+      "22300000",
+      "22233000",
+      "12113000"
+    ],
+    "hero.thunderbird.f1t2": [
+      "00323321",
+      "00030313",
+      "00000330",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.thunderbird.f1t3": [
+      "23323000",
+      "13030000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
     "hero.triceratops.f0t0": [
       "00000000",
       "00000000",
@@ -10273,6 +13667,166 @@
       "33323000",
       "00323000",
       "00333000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.valkyrie.f0t0": [
+      "00000000",
+      "00000000",
+      "00300333",
+      "00313211",
+      "00033222",
+      "00031313",
+      "00031111",
+      "00032333"
+    ],
+    "hero.valkyrie.f0t1": [
+      "00000000",
+      "00000000",
+      "30030000",
+      "23130000",
+      "23303000",
+      "13031300",
+      "13032300",
+      "23033000"
+    ],
+    "hero.valkyrie.f0t2": [
+      "00323112",
+      "00313211",
+      "00313222",
+      "00323222",
+      "00033322",
+      "00003232",
+      "00003303",
+      "00003303"
+    ],
+    "hero.valkyrie.f0t3": [
+      "23330000",
+      "23230000",
+      "23230000",
+      "23230000",
+      "33230000",
+      "30300000",
+      "30300000",
+      "30300000"
+    ],
+    "hero.valkyrie.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00300333",
+      "00313211",
+      "00333222",
+      "00031313",
+      "00031111"
+    ],
+    "hero.valkyrie.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30030000",
+      "23130000",
+      "23330000",
+      "13003000",
+      "13031300"
+    ],
+    "hero.valkyrie.f1t2": [
+      "00032333",
+      "00323112",
+      "00313211",
+      "00313222",
+      "00323222",
+      "00033322",
+      "00032303",
+      "00033303"
+    ],
+    "hero.valkyrie.f1t3": [
+      "23332300",
+      "23333000",
+      "23230000",
+      "23230000",
+      "23300000",
+      "33000000",
+      "23000000",
+      "33000000"
+    ],
+    "hero.winged_pegasus.f0t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00313303",
+      "00311331",
+      "00321131",
+      "00031111",
+      "00331122"
+    ],
+    "hero.winged_pegasus.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "11300000",
+      "31130000",
+      "11300000",
+      "12300000",
+      "11300000"
+    ],
+    "hero.winged_pegasus.f0t2": [
+      "00313111",
+      "00003130",
+      "00003130",
+      "00003300",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.winged_pegasus.f0t3": [
+      "11300000",
+      "31300000",
+      "31300000",
+      "03300000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.winged_pegasus.f1t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00313000",
+      "00321303",
+      "00031131",
+      "00031111",
+      "00331221"
+    ],
+    "hero.winged_pegasus.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "11300000",
+      "31130000",
+      "11300000",
+      "12300000"
+    ],
+    "hero.winged_pegasus.f1t2": [
+      "00313111",
+      "00003130",
+      "00003130",
+      "00000330",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "hero.winged_pegasus.f1t3": [
+      "11300000",
+      "31300000",
+      "31300000",
+      "03300000",
+      "00000000",
+      "00000000",
       "00000000",
       "00000000"
     ],
