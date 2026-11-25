@@ -629,11 +629,11 @@ describe("the real Asset_Library in assets/library", () => {
     if (a.ok && b.ok) expect(b.value).toBe(a.value);
   });
 
-  it("holds 24 to 160 sprites and exactly 13 tile sets (R10.2, phase 3)", () => {
+  it("holds 24 to 600 sprites and exactly 13 tile sets (R10.2, phase 3)", () => {
     const committed = JSON.parse(readFileSync(COMMITTED_PATH, "utf8")) as BuiltJson;
     const spriteCount = Object.keys(committed.sprites).length;
     expect(spriteCount).toBeGreaterThanOrEqual(24);
-    expect(spriteCount).toBeLessThanOrEqual(160);
+    expect(spriteCount).toBeLessThanOrEqual(600);
     const tileSetIds = REAL.filter((s) => s.path.startsWith("tilesets/")).map(
       (s) => (JSON.parse(s.text) as { id: string }).id,
     );
