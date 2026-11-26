@@ -6235,6 +6235,378 @@
         "key"
       ]
     },
+    "pickup.birthday_cake": {
+      "frames": [
+        [
+          "pickup.birthday_cake.f0t0",
+          "pickup.birthday_cake.f0t1",
+          "pickup.birthday_cake.f0t2",
+          "pickup.birthday_cake.f0t3"
+        ],
+        [
+          "pickup.birthday_cake.f1t0",
+          "pickup.birthday_cake.f1t1",
+          "pickup.birthday_cake.f1t2",
+          "pickup.birthday_cake.f1t3"
+        ]
+      ],
+      "label": "birthday cake",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "cake",
+        "candle",
+        "flame",
+        "food",
+        "pickup",
+        "sugar",
+        "sweet",
+        "treat"
+      ]
+    },
+    "pickup.box_fries": {
+      "frames": [
+        [
+          "pickup.box_fries.f0t0",
+          "pickup.box_fries.f0t1",
+          "pickup.box_fries.f0t2",
+          "pickup.box_fries.f0t3"
+        ],
+        [
+          "pickup.box_fries.f1t0",
+          "pickup.box_fries.f1t1",
+          "pickup.box_fries.f1t2",
+          "pickup.box_fries.f1t3"
+        ]
+      ],
+      "label": "box of fries",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "eat",
+        "food",
+        "fries",
+        "pickup",
+        "red",
+        "snack",
+        "treat",
+        "yellow"
+      ]
+    },
+    "pickup.choc_cookie": {
+      "frames": [
+        [
+          "pickup.choc_cookie.f0t0",
+          "pickup.choc_cookie.f0t1",
+          "pickup.choc_cookie.f0t2",
+          "pickup.choc_cookie.f0t3"
+        ],
+        [
+          "pickup.choc_cookie.f1t0",
+          "pickup.choc_cookie.f1t1",
+          "pickup.choc_cookie.f1t2",
+          "pickup.choc_cookie.f1t3"
+        ]
+      ],
+      "label": "chocolate chip cookie",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "chocolate",
+        "cookie",
+        "food",
+        "pickup",
+        "snack",
+        "sugar",
+        "sweet",
+        "treat"
+      ]
+    },
+    "pickup.double_burger": {
+      "frames": [
+        [
+          "pickup.double_burger.f0t0",
+          "pickup.double_burger.f0t1",
+          "pickup.double_burger.f0t2",
+          "pickup.double_burger.f0t3"
+        ],
+        [
+          "pickup.double_burger.f1t0",
+          "pickup.double_burger.f1t1",
+          "pickup.double_burger.f1t2",
+          "pickup.double_burger.f1t3"
+        ]
+      ],
+      "label": "double burger",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "burger",
+        "cheese",
+        "cheeseburger",
+        "eat",
+        "food",
+        "meat",
+        "pickup",
+        "snack"
+      ]
+    },
+    "pickup.dynamite_bundle": {
+      "frames": [
+        [
+          "pickup.dynamite_bundle.f0t0",
+          "pickup.dynamite_bundle.f0t1",
+          "pickup.dynamite_bundle.f0t2",
+          "pickup.dynamite_bundle.f0t3"
+        ],
+        [
+          "pickup.dynamite_bundle.f1t0",
+          "pickup.dynamite_bundle.f1t1",
+          "pickup.dynamite_bundle.f1t2",
+          "pickup.dynamite_bundle.f1t3"
+        ]
+      ],
+      "label": "dynamite bundle",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blast",
+        "bomb",
+        "burn",
+        "dynamite",
+        "fuse",
+        "pickup",
+        "red",
+        "tnt"
+      ]
+    },
+    "pickup.fried_drumstick": {
+      "frames": [
+        [
+          "pickup.fried_drumstick.f0t0",
+          "pickup.fried_drumstick.f0t1",
+          "pickup.fried_drumstick.f0t2",
+          "pickup.fried_drumstick.f0t3"
+        ],
+        [
+          "pickup.fried_drumstick.f1t0",
+          "pickup.fried_drumstick.f1t1",
+          "pickup.fried_drumstick.f1t2",
+          "pickup.fried_drumstick.f1t3"
+        ]
+      ],
+      "label": "fried drumstick",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "chicken",
+        "drumstick",
+        "eat",
+        "food",
+        "gold",
+        "meat",
+        "pickup",
+        "snack"
+      ]
+    },
+    "pickup.glitter_diamond": {
+      "frames": [
+        [
+          "pickup.glitter_diamond.f0t0",
+          "pickup.glitter_diamond.f0t1",
+          "pickup.glitter_diamond.f0t2",
+          "pickup.glitter_diamond.f0t3"
+        ],
+        [
+          "pickup.glitter_diamond.f1t0",
+          "pickup.glitter_diamond.f1t1",
+          "pickup.glitter_diamond.f1t2",
+          "pickup.glitter_diamond.f1t3"
+        ]
+      ],
+      "label": "glitter diamond",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "crystal",
+        "diamond",
+        "gem",
+        "jewel",
+        "pickup",
+        "shiny",
+        "sparkle",
+        "treasure"
+      ]
+    },
+    "pickup.gold_chest": {
+      "frames": [
+        [
+          "pickup.gold_chest.f0t0",
+          "pickup.gold_chest.f0t1",
+          "pickup.gold_chest.f0t2",
+          "pickup.gold_chest.f0t3"
+        ],
+        [
+          "pickup.gold_chest.f1t0",
+          "pickup.gold_chest.f1t1",
+          "pickup.gold_chest.f1t2",
+          "pickup.gold_chest.f1t3"
+        ]
+      ],
+      "label": "gold chest",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "chest",
+        "coins",
+        "gold",
+        "golden",
+        "loot",
+        "pickup",
+        "treasure"
+      ]
+    },
+    "pickup.golden_shield": {
+      "frames": [
+        [
+          "pickup.golden_shield.f0t0",
+          "pickup.golden_shield.f0t1",
+          "pickup.golden_shield.f0t2",
+          "pickup.golden_shield.f0t3"
+        ],
+        [
+          "pickup.golden_shield.f1t0",
+          "pickup.golden_shield.f1t1",
+          "pickup.golden_shield.f1t2",
+          "pickup.golden_shield.f1t3"
+        ]
+      ],
+      "label": "golden shield",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "armor",
+        "gold",
+        "golden",
+        "guard",
+        "knight",
+        "pickup",
+        "power",
+        "shield"
+      ]
+    },
+    "pickup.golden_skull_key": {
+      "frames": [
+        [
+          "pickup.golden_skull_key.f0t0",
+          "pickup.golden_skull_key.f0t1",
+          "pickup.golden_skull_key.f0t2",
+          "pickup.golden_skull_key.f0t3"
+        ],
+        [
+          "pickup.golden_skull_key.f1t0",
+          "pickup.golden_skull_key.f1t1",
+          "pickup.golden_skull_key.f1t2",
+          "pickup.golden_skull_key.f1t3"
+        ]
+      ],
+      "label": "golden skull key",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "gold",
+        "golden",
+        "key",
+        "lock",
+        "loot",
+        "pickup",
+        "skull",
+        "treasure"
+      ]
+    },
+    "pickup.green_emerald": {
+      "frames": [
+        [
+          "pickup.green_emerald.f0t0",
+          "pickup.green_emerald.f0t1",
+          "pickup.green_emerald.f0t2",
+          "pickup.green_emerald.f0t3"
+        ],
+        [
+          "pickup.green_emerald.f1t0",
+          "pickup.green_emerald.f1t1",
+          "pickup.green_emerald.f1t2",
+          "pickup.green_emerald.f1t3"
+        ]
+      ],
+      "label": "green emerald",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "crystal",
+        "emerald",
+        "gem",
+        "green",
+        "jewel",
+        "pickup",
+        "shiny",
+        "treasure"
+      ]
+    },
+    "pickup.health_potion": {
+      "frames": [
+        [
+          "pickup.health_potion.f0t0",
+          "pickup.health_potion.f0t1",
+          "pickup.health_potion.f0t2",
+          "pickup.health_potion.f0t3"
+        ],
+        [
+          "pickup.health_potion.f1t0",
+          "pickup.health_potion.f1t1",
+          "pickup.health_potion.f1t2",
+          "pickup.health_potion.f1t3"
+        ]
+      ],
+      "label": "health potion",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bottle",
+        "flask",
+        "heal",
+        "health",
+        "life",
+        "pickup",
+        "potion",
+        "red"
+      ]
+    },
     "pickup.heart_battery": {
       "frames": [
         [
@@ -6260,6 +6632,254 @@
         "health",
         "heart",
         "life",
+        "vitality"
+      ]
+    },
+    "pickup.lightning_bolt": {
+      "frames": [
+        [
+          "pickup.lightning_bolt.f0t0",
+          "pickup.lightning_bolt.f0t1",
+          "pickup.lightning_bolt.f0t2",
+          "pickup.lightning_bolt.f0t3"
+        ],
+        [
+          "pickup.lightning_bolt.f1t0",
+          "pickup.lightning_bolt.f1t1",
+          "pickup.lightning_bolt.f1t2",
+          "pickup.lightning_bolt.f1t3"
+        ]
+      ],
+      "label": "lightning bolt",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "dash",
+        "energy",
+        "fast",
+        "lightning",
+        "pickup",
+        "power",
+        "spark",
+        "yellow"
+      ]
+    },
+    "pickup.magic_wand": {
+      "frames": [
+        [
+          "pickup.magic_wand.f0t0",
+          "pickup.magic_wand.f0t1",
+          "pickup.magic_wand.f0t2",
+          "pickup.magic_wand.f0t3"
+        ],
+        [
+          "pickup.magic_wand.f1t0",
+          "pickup.magic_wand.f1t1",
+          "pickup.magic_wand.f1t2",
+          "pickup.magic_wand.f1t3"
+        ]
+      ],
+      "label": "magic wand",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "fairy",
+        "magic",
+        "pickup",
+        "power",
+        "sparkle",
+        "spell",
+        "star",
+        "wand"
+      ]
+    },
+    "pickup.mana_potion": {
+      "frames": [
+        [
+          "pickup.mana_potion.f0t0",
+          "pickup.mana_potion.f0t1",
+          "pickup.mana_potion.f0t2",
+          "pickup.mana_potion.f0t3"
+        ],
+        [
+          "pickup.mana_potion.f1t0",
+          "pickup.mana_potion.f1t1",
+          "pickup.mana_potion.f1t2",
+          "pickup.mana_potion.f1t3"
+        ]
+      ],
+      "label": "mana potion",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blue",
+        "bottle",
+        "flask",
+        "magic",
+        "pickup",
+        "potion",
+        "power",
+        "spell"
+      ]
+    },
+    "pickup.metal_battleaxe": {
+      "frames": [
+        [
+          "pickup.metal_battleaxe.f0t0",
+          "pickup.metal_battleaxe.f0t1",
+          "pickup.metal_battleaxe.f0t2",
+          "pickup.metal_battleaxe.f0t3"
+        ],
+        [
+          "pickup.metal_battleaxe.f1t0",
+          "pickup.metal_battleaxe.f1t1",
+          "pickup.metal_battleaxe.f1t2",
+          "pickup.metal_battleaxe.f1t3"
+        ]
+      ],
+      "label": "metal battleaxe",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "axe",
+        "blade",
+        "combat",
+        "knight",
+        "metal",
+        "pickup",
+        "power",
+        "warrior"
+      ]
+    },
+    "pickup.mystery_gift": {
+      "frames": [
+        [
+          "pickup.mystery_gift.f0t0",
+          "pickup.mystery_gift.f0t1",
+          "pickup.mystery_gift.f0t2",
+          "pickup.mystery_gift.f0t3"
+        ],
+        [
+          "pickup.mystery_gift.f1t0",
+          "pickup.mystery_gift.f1t1",
+          "pickup.mystery_gift.f1t2",
+          "pickup.mystery_gift.f1t3"
+        ]
+      ],
+      "label": "mystery gift",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "box",
+        "gift",
+        "loot",
+        "pickup",
+        "ribbon",
+        "treasure",
+        "treat"
+      ]
+    },
+    "pickup.pepperoni_pizza": {
+      "frames": [
+        [
+          "pickup.pepperoni_pizza.f0t0",
+          "pickup.pepperoni_pizza.f0t1",
+          "pickup.pepperoni_pizza.f0t2",
+          "pickup.pepperoni_pizza.f0t3"
+        ],
+        [
+          "pickup.pepperoni_pizza.f1t0",
+          "pickup.pepperoni_pizza.f1t1",
+          "pickup.pepperoni_pizza.f1t2",
+          "pickup.pepperoni_pizza.f1t3"
+        ]
+      ],
+      "label": "pepperoni pizza",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "cheese",
+        "eat",
+        "food",
+        "pickup",
+        "pizza",
+        "red",
+        "snack",
+        "treat"
+      ]
+    },
+    "pickup.pink_donut": {
+      "frames": [
+        [
+          "pickup.pink_donut.f0t0",
+          "pickup.pink_donut.f0t1",
+          "pickup.pink_donut.f0t2",
+          "pickup.pink_donut.f0t3"
+        ],
+        [
+          "pickup.pink_donut.f1t0",
+          "pickup.pink_donut.f1t1",
+          "pickup.pink_donut.f1t2",
+          "pickup.pink_donut.f1t3"
+        ]
+      ],
+      "label": "pink donut",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "candy",
+        "donut",
+        "food",
+        "pickup",
+        "pink",
+        "sugar",
+        "sweet",
+        "treat"
+      ]
+    },
+    "pickup.plus_mushroom": {
+      "frames": [
+        [
+          "pickup.plus_mushroom.f0t0",
+          "pickup.plus_mushroom.f0t1",
+          "pickup.plus_mushroom.f0t2",
+          "pickup.plus_mushroom.f0t3"
+        ],
+        [
+          "pickup.plus_mushroom.f1t0",
+          "pickup.plus_mushroom.f1t1",
+          "pickup.plus_mushroom.f1t2",
+          "pickup.plus_mushroom.f1t3"
+        ]
+      ],
+      "label": "plus mushroom",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blue",
+        "heal",
+        "health",
+        "life",
+        "mushroom",
+        "mushrooms",
+        "pickup",
         "vitality"
       ]
     },
@@ -6292,6 +6912,68 @@
         "treasure"
       ]
     },
+    "pickup.rainbow_star": {
+      "frames": [
+        [
+          "pickup.rainbow_star.f0t0",
+          "pickup.rainbow_star.f0t1",
+          "pickup.rainbow_star.f0t2",
+          "pickup.rainbow_star.f0t3"
+        ],
+        [
+          "pickup.rainbow_star.f1t0",
+          "pickup.rainbow_star.f1t1",
+          "pickup.rainbow_star.f1t2",
+          "pickup.rainbow_star.f1t3"
+        ]
+      ],
+      "label": "rainbow star",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "magic",
+        "pickup",
+        "power",
+        "shiny",
+        "sparkle",
+        "star",
+        "stars"
+      ]
+    },
+    "pickup.red_apple": {
+      "frames": [
+        [
+          "pickup.red_apple.f0t0",
+          "pickup.red_apple.f0t1",
+          "pickup.red_apple.f0t2",
+          "pickup.red_apple.f0t3"
+        ],
+        [
+          "pickup.red_apple.f1t0",
+          "pickup.red_apple.f1t1",
+          "pickup.red_apple.f1t2",
+          "pickup.red_apple.f1t3"
+        ]
+      ],
+      "label": "red apple",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "apple",
+        "eat",
+        "food",
+        "fruit",
+        "heal",
+        "health",
+        "pickup",
+        "red"
+      ]
+    },
     "pickup.retro_floppy": {
       "frames": [
         [
@@ -6318,6 +7000,254 @@
         "loot",
         "score",
         "tech"
+      ]
+    },
+    "pickup.skeleton_key": {
+      "frames": [
+        [
+          "pickup.skeleton_key.f0t0",
+          "pickup.skeleton_key.f0t1",
+          "pickup.skeleton_key.f0t2",
+          "pickup.skeleton_key.f0t3"
+        ],
+        [
+          "pickup.skeleton_key.f1t0",
+          "pickup.skeleton_key.f1t1",
+          "pickup.skeleton_key.f1t2",
+          "pickup.skeleton_key.f1t3"
+        ]
+      ],
+      "label": "skeleton key",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "door",
+        "key",
+        "lock",
+        "loot",
+        "metal",
+        "pickup",
+        "skeleton",
+        "skull"
+      ]
+    },
+    "pickup.sweet_fruit": {
+      "frames": [
+        [
+          "pickup.sweet_fruit.f0t0",
+          "pickup.sweet_fruit.f0t1",
+          "pickup.sweet_fruit.f0t2",
+          "pickup.sweet_fruit.f0t3"
+        ],
+        [
+          "pickup.sweet_fruit.f1t0",
+          "pickup.sweet_fruit.f1t1",
+          "pickup.sweet_fruit.f1t2",
+          "pickup.sweet_fruit.f1t3"
+        ]
+      ],
+      "label": "sweet fruit",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "berry",
+        "eat",
+        "food",
+        "fruit",
+        "grape",
+        "grapes",
+        "pickup",
+        "sweet"
+      ]
+    },
+    "pickup.swirl_icecream": {
+      "frames": [
+        [
+          "pickup.swirl_icecream.f0t0",
+          "pickup.swirl_icecream.f0t1",
+          "pickup.swirl_icecream.f0t2",
+          "pickup.swirl_icecream.f0t3"
+        ],
+        [
+          "pickup.swirl_icecream.f1t0",
+          "pickup.swirl_icecream.f1t1",
+          "pickup.swirl_icecream.f1t2",
+          "pickup.swirl_icecream.f1t3"
+        ]
+      ],
+      "label": "swirl ice cream",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "candy",
+        "eat",
+        "food",
+        "icecream",
+        "pickup",
+        "sugar",
+        "sweet",
+        "treat"
+      ]
+    },
+    "pickup.time_hourglass": {
+      "frames": [
+        [
+          "pickup.time_hourglass.f0t0",
+          "pickup.time_hourglass.f0t1",
+          "pickup.time_hourglass.f0t2",
+          "pickup.time_hourglass.f0t3"
+        ],
+        [
+          "pickup.time_hourglass.f1t0",
+          "pickup.time_hourglass.f1t1",
+          "pickup.time_hourglass.f1t2",
+          "pickup.time_hourglass.f1t3"
+        ]
+      ],
+      "label": "time hourglass",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "crystal",
+        "gold",
+        "hourglass",
+        "magic",
+        "pickup",
+        "power",
+        "sand",
+        "timer"
+      ]
+    },
+    "pickup.toy_blaster": {
+      "frames": [
+        [
+          "pickup.toy_blaster.f0t0",
+          "pickup.toy_blaster.f0t1",
+          "pickup.toy_blaster.f0t2",
+          "pickup.toy_blaster.f0t3"
+        ],
+        [
+          "pickup.toy_blaster.f1t0",
+          "pickup.toy_blaster.f1t1",
+          "pickup.toy_blaster.f1t2",
+          "pickup.toy_blaster.f1t3"
+        ]
+      ],
+      "label": "toy blaster",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blaster",
+        "future",
+        "gun",
+        "laser",
+        "pickup",
+        "shoot",
+        "space",
+        "tech"
+      ]
+    },
+    "pickup.toy_bomb": {
+      "frames": [
+        [
+          "pickup.toy_bomb.f0t0",
+          "pickup.toy_bomb.f0t1",
+          "pickup.toy_bomb.f0t2",
+          "pickup.toy_bomb.f0t3"
+        ],
+        [
+          "pickup.toy_bomb.f1t0",
+          "pickup.toy_bomb.f1t1",
+          "pickup.toy_bomb.f1t2",
+          "pickup.toy_bomb.f1t3"
+        ]
+      ],
+      "label": "toy bomb",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "blast",
+        "bomb",
+        "bombs",
+        "burn",
+        "danger",
+        "fire",
+        "fuse",
+        "pickup"
+      ]
+    },
+    "pickup.winged_boots": {
+      "frames": [
+        [
+          "pickup.winged_boots.f0t0",
+          "pickup.winged_boots.f0t1",
+          "pickup.winged_boots.f0t2",
+          "pickup.winged_boots.f0t3"
+        ],
+        [
+          "pickup.winged_boots.f1t0",
+          "pickup.winged_boots.f1t1",
+          "pickup.winged_boots.f1t2",
+          "pickup.winged_boots.f1t3"
+        ]
+      ],
+      "label": "winged boots",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "boots",
+        "dash",
+        "fast",
+        "fly",
+        "pickup",
+        "power",
+        "run",
+        "shoes"
+      ]
+    },
+    "pickup.winner_trophy": {
+      "frames": [
+        [
+          "pickup.winner_trophy.f0t0",
+          "pickup.winner_trophy.f0t1",
+          "pickup.winner_trophy.f0t2",
+          "pickup.winner_trophy.f0t3"
+        ],
+        [
+          "pickup.winner_trophy.f1t0",
+          "pickup.winner_trophy.f1t1",
+          "pickup.winner_trophy.f1t2",
+          "pickup.winner_trophy.f1t3"
+        ]
+      ],
+      "label": "winner trophy",
+      "roles": [
+        "pickup"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "collect",
+        "gold",
+        "golden",
+        "pickup",
+        "score",
+        "treasure",
+        "trophy"
       ]
     },
     "pizza.slice": {
@@ -7841,6 +8771,102 @@
     "ocean.platform",
     "ocean.sky",
     "ocean.wall",
+    "pickup.birthday_cake.f0t0",
+    "pickup.birthday_cake.f0t1",
+    "pickup.birthday_cake.f0t2",
+    "pickup.birthday_cake.f0t3",
+    "pickup.birthday_cake.f1t0",
+    "pickup.birthday_cake.f1t1",
+    "pickup.birthday_cake.f1t2",
+    "pickup.birthday_cake.f1t3",
+    "pickup.box_fries.f0t0",
+    "pickup.box_fries.f0t1",
+    "pickup.box_fries.f0t2",
+    "pickup.box_fries.f0t3",
+    "pickup.box_fries.f1t0",
+    "pickup.box_fries.f1t1",
+    "pickup.box_fries.f1t2",
+    "pickup.box_fries.f1t3",
+    "pickup.choc_cookie.f0t0",
+    "pickup.choc_cookie.f0t1",
+    "pickup.choc_cookie.f0t2",
+    "pickup.choc_cookie.f0t3",
+    "pickup.choc_cookie.f1t0",
+    "pickup.choc_cookie.f1t1",
+    "pickup.choc_cookie.f1t2",
+    "pickup.choc_cookie.f1t3",
+    "pickup.double_burger.f0t0",
+    "pickup.double_burger.f0t1",
+    "pickup.double_burger.f0t2",
+    "pickup.double_burger.f0t3",
+    "pickup.double_burger.f1t0",
+    "pickup.double_burger.f1t1",
+    "pickup.double_burger.f1t2",
+    "pickup.double_burger.f1t3",
+    "pickup.dynamite_bundle.f0t0",
+    "pickup.dynamite_bundle.f0t1",
+    "pickup.dynamite_bundle.f0t2",
+    "pickup.dynamite_bundle.f0t3",
+    "pickup.dynamite_bundle.f1t0",
+    "pickup.dynamite_bundle.f1t1",
+    "pickup.dynamite_bundle.f1t2",
+    "pickup.dynamite_bundle.f1t3",
+    "pickup.fried_drumstick.f0t0",
+    "pickup.fried_drumstick.f0t1",
+    "pickup.fried_drumstick.f0t2",
+    "pickup.fried_drumstick.f0t3",
+    "pickup.fried_drumstick.f1t0",
+    "pickup.fried_drumstick.f1t1",
+    "pickup.fried_drumstick.f1t2",
+    "pickup.fried_drumstick.f1t3",
+    "pickup.glitter_diamond.f0t0",
+    "pickup.glitter_diamond.f0t1",
+    "pickup.glitter_diamond.f0t2",
+    "pickup.glitter_diamond.f0t3",
+    "pickup.glitter_diamond.f1t0",
+    "pickup.glitter_diamond.f1t1",
+    "pickup.glitter_diamond.f1t2",
+    "pickup.glitter_diamond.f1t3",
+    "pickup.gold_chest.f0t0",
+    "pickup.gold_chest.f0t1",
+    "pickup.gold_chest.f0t2",
+    "pickup.gold_chest.f0t3",
+    "pickup.gold_chest.f1t0",
+    "pickup.gold_chest.f1t1",
+    "pickup.gold_chest.f1t2",
+    "pickup.gold_chest.f1t3",
+    "pickup.golden_shield.f0t0",
+    "pickup.golden_shield.f0t1",
+    "pickup.golden_shield.f0t2",
+    "pickup.golden_shield.f0t3",
+    "pickup.golden_shield.f1t0",
+    "pickup.golden_shield.f1t1",
+    "pickup.golden_shield.f1t2",
+    "pickup.golden_shield.f1t3",
+    "pickup.golden_skull_key.f0t0",
+    "pickup.golden_skull_key.f0t1",
+    "pickup.golden_skull_key.f0t2",
+    "pickup.golden_skull_key.f0t3",
+    "pickup.golden_skull_key.f1t0",
+    "pickup.golden_skull_key.f1t1",
+    "pickup.golden_skull_key.f1t2",
+    "pickup.golden_skull_key.f1t3",
+    "pickup.green_emerald.f0t0",
+    "pickup.green_emerald.f0t1",
+    "pickup.green_emerald.f0t2",
+    "pickup.green_emerald.f0t3",
+    "pickup.green_emerald.f1t0",
+    "pickup.green_emerald.f1t1",
+    "pickup.green_emerald.f1t2",
+    "pickup.green_emerald.f1t3",
+    "pickup.health_potion.f0t0",
+    "pickup.health_potion.f0t1",
+    "pickup.health_potion.f0t2",
+    "pickup.health_potion.f0t3",
+    "pickup.health_potion.f1t0",
+    "pickup.health_potion.f1t1",
+    "pickup.health_potion.f1t2",
+    "pickup.health_potion.f1t3",
     "pickup.heart_battery.f0t0",
     "pickup.heart_battery.f0t1",
     "pickup.heart_battery.f0t2",
@@ -7849,6 +8875,70 @@
     "pickup.heart_battery.f1t1",
     "pickup.heart_battery.f1t2",
     "pickup.heart_battery.f1t3",
+    "pickup.lightning_bolt.f0t0",
+    "pickup.lightning_bolt.f0t1",
+    "pickup.lightning_bolt.f0t2",
+    "pickup.lightning_bolt.f0t3",
+    "pickup.lightning_bolt.f1t0",
+    "pickup.lightning_bolt.f1t1",
+    "pickup.lightning_bolt.f1t2",
+    "pickup.lightning_bolt.f1t3",
+    "pickup.magic_wand.f0t0",
+    "pickup.magic_wand.f0t1",
+    "pickup.magic_wand.f0t2",
+    "pickup.magic_wand.f0t3",
+    "pickup.magic_wand.f1t0",
+    "pickup.magic_wand.f1t1",
+    "pickup.magic_wand.f1t2",
+    "pickup.magic_wand.f1t3",
+    "pickup.mana_potion.f0t0",
+    "pickup.mana_potion.f0t1",
+    "pickup.mana_potion.f0t2",
+    "pickup.mana_potion.f0t3",
+    "pickup.mana_potion.f1t0",
+    "pickup.mana_potion.f1t1",
+    "pickup.mana_potion.f1t2",
+    "pickup.mana_potion.f1t3",
+    "pickup.metal_battleaxe.f0t0",
+    "pickup.metal_battleaxe.f0t1",
+    "pickup.metal_battleaxe.f0t2",
+    "pickup.metal_battleaxe.f0t3",
+    "pickup.metal_battleaxe.f1t0",
+    "pickup.metal_battleaxe.f1t1",
+    "pickup.metal_battleaxe.f1t2",
+    "pickup.metal_battleaxe.f1t3",
+    "pickup.mystery_gift.f0t0",
+    "pickup.mystery_gift.f0t1",
+    "pickup.mystery_gift.f0t2",
+    "pickup.mystery_gift.f0t3",
+    "pickup.mystery_gift.f1t0",
+    "pickup.mystery_gift.f1t1",
+    "pickup.mystery_gift.f1t2",
+    "pickup.mystery_gift.f1t3",
+    "pickup.pepperoni_pizza.f0t0",
+    "pickup.pepperoni_pizza.f0t1",
+    "pickup.pepperoni_pizza.f0t2",
+    "pickup.pepperoni_pizza.f0t3",
+    "pickup.pepperoni_pizza.f1t0",
+    "pickup.pepperoni_pizza.f1t1",
+    "pickup.pepperoni_pizza.f1t2",
+    "pickup.pepperoni_pizza.f1t3",
+    "pickup.pink_donut.f0t0",
+    "pickup.pink_donut.f0t1",
+    "pickup.pink_donut.f0t2",
+    "pickup.pink_donut.f0t3",
+    "pickup.pink_donut.f1t0",
+    "pickup.pink_donut.f1t1",
+    "pickup.pink_donut.f1t2",
+    "pickup.pink_donut.f1t3",
+    "pickup.plus_mushroom.f0t0",
+    "pickup.plus_mushroom.f0t1",
+    "pickup.plus_mushroom.f0t2",
+    "pickup.plus_mushroom.f0t3",
+    "pickup.plus_mushroom.f1t0",
+    "pickup.plus_mushroom.f1t1",
+    "pickup.plus_mushroom.f1t2",
+    "pickup.plus_mushroom.f1t3",
     "pickup.power_gem.f0t0",
     "pickup.power_gem.f0t1",
     "pickup.power_gem.f0t2",
@@ -7857,6 +8947,22 @@
     "pickup.power_gem.f1t1",
     "pickup.power_gem.f1t2",
     "pickup.power_gem.f1t3",
+    "pickup.rainbow_star.f0t0",
+    "pickup.rainbow_star.f0t1",
+    "pickup.rainbow_star.f0t2",
+    "pickup.rainbow_star.f0t3",
+    "pickup.rainbow_star.f1t0",
+    "pickup.rainbow_star.f1t1",
+    "pickup.rainbow_star.f1t2",
+    "pickup.rainbow_star.f1t3",
+    "pickup.red_apple.f0t0",
+    "pickup.red_apple.f0t1",
+    "pickup.red_apple.f0t2",
+    "pickup.red_apple.f0t3",
+    "pickup.red_apple.f1t0",
+    "pickup.red_apple.f1t1",
+    "pickup.red_apple.f1t2",
+    "pickup.red_apple.f1t3",
     "pickup.retro_floppy.f0t0",
     "pickup.retro_floppy.f0t1",
     "pickup.retro_floppy.f0t2",
@@ -7865,6 +8971,70 @@
     "pickup.retro_floppy.f1t1",
     "pickup.retro_floppy.f1t2",
     "pickup.retro_floppy.f1t3",
+    "pickup.skeleton_key.f0t0",
+    "pickup.skeleton_key.f0t1",
+    "pickup.skeleton_key.f0t2",
+    "pickup.skeleton_key.f0t3",
+    "pickup.skeleton_key.f1t0",
+    "pickup.skeleton_key.f1t1",
+    "pickup.skeleton_key.f1t2",
+    "pickup.skeleton_key.f1t3",
+    "pickup.sweet_fruit.f0t0",
+    "pickup.sweet_fruit.f0t1",
+    "pickup.sweet_fruit.f0t2",
+    "pickup.sweet_fruit.f0t3",
+    "pickup.sweet_fruit.f1t0",
+    "pickup.sweet_fruit.f1t1",
+    "pickup.sweet_fruit.f1t2",
+    "pickup.sweet_fruit.f1t3",
+    "pickup.swirl_icecream.f0t0",
+    "pickup.swirl_icecream.f0t1",
+    "pickup.swirl_icecream.f0t2",
+    "pickup.swirl_icecream.f0t3",
+    "pickup.swirl_icecream.f1t0",
+    "pickup.swirl_icecream.f1t1",
+    "pickup.swirl_icecream.f1t2",
+    "pickup.swirl_icecream.f1t3",
+    "pickup.time_hourglass.f0t0",
+    "pickup.time_hourglass.f0t1",
+    "pickup.time_hourglass.f0t2",
+    "pickup.time_hourglass.f0t3",
+    "pickup.time_hourglass.f1t0",
+    "pickup.time_hourglass.f1t1",
+    "pickup.time_hourglass.f1t2",
+    "pickup.time_hourglass.f1t3",
+    "pickup.toy_blaster.f0t0",
+    "pickup.toy_blaster.f0t1",
+    "pickup.toy_blaster.f0t2",
+    "pickup.toy_blaster.f0t3",
+    "pickup.toy_blaster.f1t0",
+    "pickup.toy_blaster.f1t1",
+    "pickup.toy_blaster.f1t2",
+    "pickup.toy_blaster.f1t3",
+    "pickup.toy_bomb.f0t0",
+    "pickup.toy_bomb.f0t1",
+    "pickup.toy_bomb.f0t2",
+    "pickup.toy_bomb.f0t3",
+    "pickup.toy_bomb.f1t0",
+    "pickup.toy_bomb.f1t1",
+    "pickup.toy_bomb.f1t2",
+    "pickup.toy_bomb.f1t3",
+    "pickup.winged_boots.f0t0",
+    "pickup.winged_boots.f0t1",
+    "pickup.winged_boots.f0t2",
+    "pickup.winged_boots.f0t3",
+    "pickup.winged_boots.f1t0",
+    "pickup.winged_boots.f1t1",
+    "pickup.winged_boots.f1t2",
+    "pickup.winged_boots.f1t3",
+    "pickup.winner_trophy.f0t0",
+    "pickup.winner_trophy.f0t1",
+    "pickup.winner_trophy.f0t2",
+    "pickup.winner_trophy.f0t3",
+    "pickup.winner_trophy.f1t0",
+    "pickup.winner_trophy.f1t1",
+    "pickup.winner_trophy.f1t2",
+    "pickup.winner_trophy.f1t3",
     "pizza.slice.f0t0",
     "potion.phase.f0t0",
     "pumpkin.golden.f0t0",
@@ -21353,6 +22523,966 @@
       "00000033",
       "00033033"
     ],
+    "pickup.birthday_cake.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00003333",
+      "00031111",
+      "00311111"
+    ],
+    "pickup.birthday_cake.f0t1": [
+      "00000000",
+      "00000000",
+      "13000000",
+      "23000000",
+      "13000000",
+      "33330000",
+      "11223000",
+      "11122300"
+    ],
+    "pickup.birthday_cake.f0t2": [
+      "00333221",
+      "00322222",
+      "00311111",
+      "00322222",
+      "00333333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.birthday_cake.f0t3": [
+      "12233300",
+      "22222300",
+      "11112300",
+      "22222300",
+      "33333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.birthday_cake.f1t0": [
+      "00000000",
+      "00000000",
+      "00000031",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00003333",
+      "00031111"
+    ],
+    "pickup.birthday_cake.f1t1": [
+      "00000000",
+      "00000000",
+      "11300000",
+      "13000000",
+      "23000000",
+      "13000000",
+      "33330000",
+      "11223000"
+    ],
+    "pickup.birthday_cake.f1t2": [
+      "00311111",
+      "00333221",
+      "00322222",
+      "00311111",
+      "00322222",
+      "00333333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.birthday_cake.f1t3": [
+      "11122300",
+      "12233300",
+      "22222300",
+      "11112300",
+      "22222300",
+      "33333300",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.box_fries.f0t0": [
+      "00000000",
+      "00000000",
+      "00003130",
+      "00031331",
+      "00031313",
+      "00031313",
+      "00333333",
+      "00321122"
+    ],
+    "pickup.box_fries.f0t1": [
+      "00000000",
+      "00000000",
+      "31300000",
+      "31333000",
+      "13113000",
+      "13123000",
+      "33333300",
+      "22222300"
+    ],
+    "pickup.box_fries.f0t2": [
+      "00321223",
+      "00032223",
+      "00032223",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.box_fries.f0t3": [
+      "33222300",
+      "13223000",
+      "33223000",
+      "22223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.box_fries.f1t0": [
+      "00000000",
+      "00000000",
+      "00000313",
+      "00031313",
+      "00031313",
+      "00031313",
+      "00333333",
+      "00321122"
+    ],
+    "pickup.box_fries.f1t1": [
+      "00000000",
+      "00000000",
+      "03130000",
+      "13133000",
+      "13113000",
+      "13123000",
+      "33333300",
+      "22222300"
+    ],
+    "pickup.box_fries.f1t2": [
+      "00321223",
+      "00032223",
+      "00032223",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.box_fries.f1t3": [
+      "33222300",
+      "13223000",
+      "33223000",
+      "22223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.choc_cookie.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033111",
+      "00311311",
+      "00311112",
+      "00313322",
+      "00313322"
+    ],
+    "pickup.choc_cookie.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22233000",
+      "22322300",
+      "22222300",
+      "33222300",
+      "22233300"
+    ],
+    "pickup.choc_cookie.f0t2": [
+      "00322221",
+      "00322322",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.choc_cookie.f0t3": [
+      "22233300",
+      "22222300",
+      "33223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.choc_cookie.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033111",
+      "00311311",
+      "00311112",
+      "00313322"
+    ],
+    "pickup.choc_cookie.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "22233000",
+      "22322300",
+      "22222300",
+      "33222300"
+    ],
+    "pickup.choc_cookie.f1t2": [
+      "00313322",
+      "00322221",
+      "00322322",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.choc_cookie.f1t3": [
+      "22233300",
+      "22233300",
+      "22222300",
+      "33223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.double_burger.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031212",
+      "00311122",
+      "00333333",
+      "00311211",
+      "00333333"
+    ],
+    "pickup.double_burger.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "12223000",
+      "22222300",
+      "33333300",
+      "21121300",
+      "33333300"
+    ],
+    "pickup.double_burger.f0t2": [
+      "00322211",
+      "00333333",
+      "00311222",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.double_burger.f0t3": [
+      "22222300",
+      "33333300",
+      "22222300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.double_burger.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031212",
+      "00311122",
+      "00333333",
+      "00311211"
+    ],
+    "pickup.double_burger.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33330000",
+      "12223000",
+      "22222300",
+      "33333300",
+      "21121300"
+    ],
+    "pickup.double_burger.f1t2": [
+      "00333333",
+      "00322211",
+      "00333333",
+      "00311222",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.double_burger.f1t3": [
+      "33333300",
+      "22222300",
+      "33333300",
+      "22222300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.dynamite_bundle.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00003333",
+      "00031231",
+      "00031231",
+      "00033333"
+    ],
+    "pickup.dynamite_bundle.f0t1": [
+      "00000000",
+      "00000000",
+      "13000000",
+      "30000000",
+      "33330000",
+      "23123000",
+      "23123000",
+      "33333000"
+    ],
+    "pickup.dynamite_bundle.f0t2": [
+      "00032222",
+      "00033333",
+      "00031231",
+      "00031231",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.dynamite_bundle.f0t3": [
+      "22223000",
+      "33333000",
+      "23123000",
+      "23123000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.dynamite_bundle.f1t0": [
+      "00000000",
+      "00000000",
+      "00000031",
+      "00000003",
+      "00000003",
+      "00003333",
+      "00031231",
+      "00033333"
+    ],
+    "pickup.dynamite_bundle.f1t1": [
+      "00000000",
+      "00000000",
+      "11300000",
+      "13000000",
+      "30000000",
+      "33330000",
+      "23123000",
+      "33333000"
+    ],
+    "pickup.dynamite_bundle.f1t2": [
+      "00032222",
+      "00033333",
+      "00031231",
+      "00031231",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.dynamite_bundle.f1t3": [
+      "22223000",
+      "33333000",
+      "23123000",
+      "23123000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fried_drumstick.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031122",
+      "00311222",
+      "00312221",
+      "00322222",
+      "00032222"
+    ],
+    "pickup.fried_drumstick.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "22300000",
+      "23000000"
+    ],
+    "pickup.fried_drumstick.f0t2": [
+      "00003322",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fried_drumstick.f0t3": [
+      "31300000",
+      "03133000",
+      "00313000",
+      "00033000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fried_drumstick.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00031122",
+      "00311222",
+      "00312212",
+      "00322222"
+    ],
+    "pickup.fried_drumstick.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "22300000"
+    ],
+    "pickup.fried_drumstick.f1t2": [
+      "00032222",
+      "00003322",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.fried_drumstick.f1t3": [
+      "23000000",
+      "31300000",
+      "03133000",
+      "00313000",
+      "00033000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.glitter_diamond.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000311",
+      "00003111",
+      "00031121",
+      "00311222",
+      "00333333"
+    ],
+    "pickup.glitter_diamond.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300000",
+      "22230000",
+      "12223000",
+      "22222300",
+      "33333300"
+    ],
+    "pickup.glitter_diamond.f0t2": [
+      "00031122",
+      "00003122",
+      "00000312",
+      "00000032",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.glitter_diamond.f0t3": [
+      "22223000",
+      "22230000",
+      "22300000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.glitter_diamond.f1t0": [
+      "00000000",
+      "00000000",
+      "00100033",
+      "00000321",
+      "00003211",
+      "00032211",
+      "00322211",
+      "00333333"
+    ],
+    "pickup.glitter_diamond.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "12300100",
+      "11230000",
+      "11223000",
+      "12222300",
+      "33333300"
+    ],
+    "pickup.glitter_diamond.f1t2": [
+      "00032211",
+      "00003221",
+      "00000321",
+      "00000031",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.glitter_diamond.f1t3": [
+      "12223000",
+      "22230000",
+      "22301000",
+      "13000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gold_chest.f0t0": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311222",
+      "00322333",
+      "00333111",
+      "00311121",
+      "00333333"
+    ],
+    "pickup.gold_chest.f0t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "22222300",
+      "33322300",
+      "11133300",
+      "11211300",
+      "33333300"
+    ],
+    "pickup.gold_chest.f0t2": [
+      "00322221",
+      "00322223",
+      "00322222",
+      "00322222",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gold_chest.f0t3": [
+      "12222300",
+      "32222300",
+      "22222300",
+      "22222300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gold_chest.f1t0": [
+      "00000000",
+      "00000000",
+      "00100000",
+      "00033333",
+      "00311222",
+      "00322333",
+      "00333111",
+      "00311112"
+    ],
+    "pickup.gold_chest.f1t1": [
+      "00000000",
+      "00000000",
+      "00000100",
+      "33333000",
+      "22222300",
+      "33322300",
+      "11133300",
+      "11111300"
+    ],
+    "pickup.gold_chest.f1t2": [
+      "00333333",
+      "00322221",
+      "00322223",
+      "00322222",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.gold_chest.f1t3": [
+      "33333300",
+      "12222300",
+      "32222300",
+      "22222300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_shield.f0t0": [
+      "00000000",
+      "00000000",
+      "00333333",
+      "00311122",
+      "00313331",
+      "00313111",
+      "00323111",
+      "00323221"
+    ],
+    "pickup.golden_shield.f0t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "22223000",
+      "13323000",
+      "12323000",
+      "12323000",
+      "12323000"
+    ],
+    "pickup.golden_shield.f0t2": [
+      "00032231",
+      "00032223",
+      "00003222",
+      "00000322",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_shield.f0t3": [
+      "13230000",
+      "32230000",
+      "22300000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_shield.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333333",
+      "00321112",
+      "00323331",
+      "00323211",
+      "00323211"
+    ],
+    "pickup.golden_shield.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333000",
+      "22223000",
+      "13313000",
+      "11313000",
+      "11323000"
+    ],
+    "pickup.golden_shield.f1t2": [
+      "00323221",
+      "00032231",
+      "00032223",
+      "00003222",
+      "00000322",
+      "00000033",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_shield.f1t3": [
+      "11323000",
+      "13230000",
+      "32230000",
+      "22300000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_skull_key.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00031133",
+      "00031133",
+      "00003112",
+      "00000331"
+    ],
+    "pickup.golden_skull_key.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "13323000",
+      "13323000",
+      "22130000",
+      "23300000"
+    ],
+    "pickup.golden_skull_key.f0t2": [
+      "00000031",
+      "00000031",
+      "00000031",
+      "00000031",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_skull_key.f0t3": [
+      "23000000",
+      "23330000",
+      "21130000",
+      "23330000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_skull_key.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00031113",
+      "00031131",
+      "00003112"
+    ],
+    "pickup.golden_skull_key.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "11323000",
+      "13123000",
+      "22130000"
+    ],
+    "pickup.golden_skull_key.f1t2": [
+      "00000331",
+      "00000031",
+      "00000031",
+      "00000031",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.golden_skull_key.f1t3": [
+      "23300000",
+      "23330000",
+      "21130000",
+      "23330000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.green_emerald.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00031133",
+      "00031311",
+      "00031311",
+      "00032322"
+    ],
+    "pickup.green_emerald.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "33223000",
+      "22323000",
+      "22323000",
+      "22323000"
+    ],
+    "pickup.green_emerald.f0t2": [
+      "00032322",
+      "00032322",
+      "00032233",
+      "00003222",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.green_emerald.f0t3": [
+      "22323000",
+      "22323000",
+      "33223000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.green_emerald.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00032233",
+      "00032321",
+      "00032311"
+    ],
+    "pickup.green_emerald.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "12230000",
+      "33123000",
+      "12313000",
+      "12323000"
+    ],
+    "pickup.green_emerald.f1t2": [
+      "00032311",
+      "00032322",
+      "00032233",
+      "00003222",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.green_emerald.f1t3": [
+      "22323000",
+      "21323000",
+      "33123000",
+      "21130000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.health_potion.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000032",
+      "00000333",
+      "00000311",
+      "00033112",
+      "00311333"
+    ],
+    "pickup.health_potion.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "13000000",
+      "33300000",
+      "22300000",
+      "22330000",
+      "33223000"
+    ],
+    "pickup.health_potion.f0t2": [
+      "00312212",
+      "00322111",
+      "00322212",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.health_potion.f0t3": [
+      "22223000",
+      "22223000",
+      "22223000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.health_potion.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000032",
+      "00000333",
+      "00000311",
+      "00033112"
+    ],
+    "pickup.health_potion.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "13000000",
+      "33300000",
+      "22300000",
+      "22330000"
+    ],
+    "pickup.health_potion.f1t2": [
+      "00311333",
+      "00312221",
+      "00322222",
+      "00032122",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.health_potion.f1t3": [
+      "33223000",
+      "22223000",
+      "12223000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
     "pickup.heart_battery.f0t0": [
       "00000000",
       "00033300",
@@ -21430,6 +23560,646 @@
       "22300000",
       "23000000",
       "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.lightning_bolt.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000311",
+      "00003111",
+      "00031111",
+      "00311111"
+    ],
+    "pickup.lightning_bolt.f0t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "11123000",
+      "11230000",
+      "12300000",
+      "11333000",
+      "11113000"
+    ],
+    "pickup.lightning_bolt.f0t2": [
+      "00333331",
+      "00000311",
+      "00003112",
+      "00031223",
+      "00333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.lightning_bolt.f0t3": [
+      "11230000",
+      "12300000",
+      "23000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.lightning_bolt.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000311",
+      "00003111",
+      "00031111"
+    ],
+    "pickup.lightning_bolt.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333000",
+      "11113000",
+      "11130000",
+      "11300000",
+      "11333000"
+    ],
+    "pickup.lightning_bolt.f1t2": [
+      "00311111",
+      "00333331",
+      "00000311",
+      "00003111",
+      "00031123",
+      "00333300",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.lightning_bolt.f1t3": [
+      "11113000",
+      "11130000",
+      "11300000",
+      "23000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.magic_wand.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000031"
+    ],
+    "pickup.magic_wand.f0t1": [
+      "00000000",
+      "00000000",
+      "03300000",
+      "31233000",
+      "31130000",
+      "31123000",
+      "23330000",
+      "30000000"
+    ],
+    "pickup.magic_wand.f0t2": [
+      "00000312",
+      "00003123",
+      "00031230",
+      "00322300",
+      "00333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.magic_wand.f0t3": [
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.magic_wand.f1t0": [
+      "00000000",
+      "00000000",
+      "00000001",
+      "00000000",
+      "00000003",
+      "00000000",
+      "00000003",
+      "00000003"
+    ],
+    "pickup.magic_wand.f1t1": [
+      "00000000",
+      "00000000",
+      "00000100",
+      "03300000",
+      "31133000",
+      "31130100",
+      "31123000",
+      "23330000"
+    ],
+    "pickup.magic_wand.f1t2": [
+      "00000031",
+      "00000312",
+      "00003123",
+      "00031230",
+      "00322300",
+      "00333000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.magic_wand.f1t3": [
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mana_potion.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000031",
+      "00000333",
+      "00000031",
+      "00000311",
+      "00003112"
+    ],
+    "pickup.mana_potion.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "33300000",
+      "23000000",
+      "22300000",
+      "22230000"
+    ],
+    "pickup.mana_potion.f0t2": [
+      "00031122",
+      "00311333",
+      "00322211",
+      "00322222",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mana_potion.f0t3": [
+      "22223000",
+      "33322300",
+      "22222300",
+      "21222300",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mana_potion.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000031",
+      "00000333",
+      "00000031",
+      "00000311"
+    ],
+    "pickup.mana_potion.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "33300000",
+      "23000000",
+      "22300000"
+    ],
+    "pickup.mana_potion.f1t2": [
+      "00003112",
+      "00031122",
+      "00311333",
+      "00322221",
+      "00322122",
+      "00033333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mana_potion.f1t3": [
+      "12230000",
+      "22223000",
+      "33322300",
+      "22122300",
+      "22222300",
+      "33333000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.metal_battleaxe.f0t0": [
+      "00000000",
+      "00000000",
+      "00033303",
+      "00311231",
+      "00311231",
+      "00311221",
+      "00322331",
+      "00033003"
+    ],
+    "pickup.metal_battleaxe.f0t1": [
+      "00000000",
+      "00000000",
+      "30333000",
+      "23222300",
+      "23222300",
+      "22222300",
+      "23322300",
+      "23033000"
+    ],
+    "pickup.metal_battleaxe.f0t2": [
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.metal_battleaxe.f0t3": [
+      "13000000",
+      "23000000",
+      "13000000",
+      "23000000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.metal_battleaxe.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033303",
+      "00321131",
+      "00311231",
+      "00312221",
+      "00322331"
+    ],
+    "pickup.metal_battleaxe.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30333000",
+      "23112300",
+      "23211300",
+      "22221300",
+      "23322300"
+    ],
+    "pickup.metal_battleaxe.f1t2": [
+      "00033003",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.metal_battleaxe.f1t3": [
+      "23033000",
+      "13000000",
+      "23000000",
+      "13000000",
+      "23000000",
+      "33000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mystery_gift.f0t0": [
+      "00000000",
+      "00000000",
+      "00003330",
+      "00031133",
+      "00033331",
+      "00311111",
+      "00322221",
+      "00333333"
+    ],
+    "pickup.mystery_gift.f0t1": [
+      "00000000",
+      "00000000",
+      "03330000",
+      "33223000",
+      "13333000",
+      "12222300",
+      "12222300",
+      "33333300"
+    ],
+    "pickup.mystery_gift.f0t2": [
+      "00031121",
+      "00031221",
+      "00032221",
+      "00032221",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mystery_gift.f0t3": [
+      "12223000",
+      "12223000",
+      "12223000",
+      "12223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mystery_gift.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003330",
+      "00031133",
+      "00033331",
+      "00311111",
+      "00322221"
+    ],
+    "pickup.mystery_gift.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "03330000",
+      "33223000",
+      "13333000",
+      "12222300",
+      "12222300"
+    ],
+    "pickup.mystery_gift.f1t2": [
+      "00333333",
+      "00031121",
+      "00031221",
+      "00032221",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.mystery_gift.f1t3": [
+      "33333300",
+      "12223000",
+      "12223000",
+      "12223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pepperoni_pizza.f0t0": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311222",
+      "00322222",
+      "00333333",
+      "00031113",
+      "00031123"
+    ],
+    "pickup.pepperoni_pizza.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "22223000",
+      "22223000",
+      "33330000",
+      "31130000",
+      "31300000"
+    ],
+    "pickup.pepperoni_pizza.f0t2": [
+      "00003111",
+      "00003331",
+      "00000331",
+      "00000311",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pepperoni_pizza.f0t3": [
+      "13000000",
+      "23000000",
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pepperoni_pizza.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311222",
+      "00322222",
+      "00333333",
+      "00031113"
+    ],
+    "pickup.pepperoni_pizza.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33330000",
+      "22223000",
+      "22223000",
+      "33330000",
+      "31130000"
+    ],
+    "pickup.pepperoni_pizza.f1t2": [
+      "00031123",
+      "00003111",
+      "00003331",
+      "00000331",
+      "00000311",
+      "00000033",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pepperoni_pizza.f1t3": [
+      "31300000",
+      "13000000",
+      "23000000",
+      "30000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pink_donut.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033111",
+      "00311311",
+      "00311113",
+      "00311230",
+      "00322130"
+    ],
+    "pickup.pink_donut.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12233000",
+      "13122300",
+      "31122300",
+      "03222300",
+      "03122300"
+    ],
+    "pickup.pink_donut.f0t2": [
+      "00322233",
+      "00322112",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pink_donut.f0t3": [
+      "33222300",
+      "21222300",
+      "22223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pink_donut.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033111",
+      "00311311",
+      "00311113",
+      "00311230"
+    ],
+    "pickup.pink_donut.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "12233000",
+      "13122300",
+      "31122300",
+      "03222300"
+    ],
+    "pickup.pink_donut.f1t2": [
+      "00322130",
+      "00322233",
+      "00322112",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.pink_donut.f1t3": [
+      "03122300",
+      "33222300",
+      "21222300",
+      "22223000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.plus_mushroom.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033221",
+      "00312221",
+      "00322111",
+      "00322221",
+      "00322221"
+    ],
+    "pickup.plus_mushroom.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12233000",
+      "12222300",
+      "11122300",
+      "12222300",
+      "12222300"
+    ],
+    "pickup.plus_mushroom.f0t2": [
+      "00033333",
+      "00003111",
+      "00003131",
+      "00003111",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.plus_mushroom.f0t3": [
+      "33333000",
+      "11130000",
+      "13130000",
+      "11230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.plus_mushroom.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00033221",
+      "00312221",
+      "00322111",
+      "00322221"
+    ],
+    "pickup.plus_mushroom.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "12233000",
+      "12222300",
+      "11122300",
+      "12222300"
+    ],
+    "pickup.plus_mushroom.f1t2": [
+      "00033333",
+      "00003111",
+      "00003131",
+      "00003111",
+      "00000333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.plus_mushroom.f1t3": [
+      "33333000",
+      "11130000",
+      "13130000",
+      "11230000",
+      "33300000",
+      "00000000",
       "00000000",
       "00000000"
     ],
@@ -21513,6 +24283,166 @@
       "00000000",
       "00000000"
     ],
+    "pickup.rainbow_star.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000311",
+      "00333311",
+      "00311113",
+      "00031113"
+    ],
+    "pickup.rainbow_star.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23000000",
+      "22300000",
+      "22333300",
+      "13222300",
+      "13223000"
+    ],
+    "pickup.rainbow_star.f0t2": [
+      "00003111",
+      "00031122",
+      "00031223",
+      "00322300",
+      "00333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.rainbow_star.f0t3": [
+      "22230000",
+      "22223000",
+      "32223000",
+      "00322300",
+      "00033300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.rainbow_star.f1t0": [
+      "00000000",
+      "00000000",
+      "00100003",
+      "00000032",
+      "00000321",
+      "00333321",
+      "00322113",
+      "00032113"
+    ],
+    "pickup.rainbow_star.f1t1": [
+      "00000000",
+      "00000000",
+      "30000100",
+      "13000000",
+      "11300000",
+      "11333300",
+      "13111300",
+      "13113000"
+    ],
+    "pickup.rainbow_star.f1t2": [
+      "00003211",
+      "00032211",
+      "00032223",
+      "00322300",
+      "00333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.rainbow_star.f1t3": [
+      "11130000",
+      "11123000",
+      "31113000",
+      "00311300",
+      "00033300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.red_apple.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00033333",
+      "00311222",
+      "00311222",
+      "00312222"
+    ],
+    "pickup.red_apple.f0t1": [
+      "00000000",
+      "00000000",
+      "30330000",
+      "23123000",
+      "33330000",
+      "32223000",
+      "22223000",
+      "22223000"
+    ],
+    "pickup.red_apple.f0t2": [
+      "00322222",
+      "00322222",
+      "00032222",
+      "00003223",
+      "00000330",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.red_apple.f0t3": [
+      "22223000",
+      "22223000",
+      "22230000",
+      "22300000",
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.red_apple.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00033333",
+      "00311222",
+      "00311222"
+    ],
+    "pickup.red_apple.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30330000",
+      "23123000",
+      "33330000",
+      "32223000",
+      "22223000"
+    ],
+    "pickup.red_apple.f1t2": [
+      "00312222",
+      "00322222",
+      "00322222",
+      "00032222",
+      "00003223",
+      "00000330",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.red_apple.f1t3": [
+      "22223000",
+      "22223000",
+      "22223000",
+      "22230000",
+      "22300000",
+      "33000000",
+      "00000000",
+      "00000000"
+    ],
     "pickup.retro_floppy.f0t0": [
       "00000000",
       "00033333",
@@ -21591,6 +24521,646 @@
       "22222230",
       "22220330",
       "33333300",
+      "00000000"
+    ],
+    "pickup.skeleton_key.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000031",
+      "00000312"
+    ],
+    "pickup.skeleton_key.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "11223000",
+      "13323000",
+      "23313000",
+      "22230000",
+      "33300000"
+    ],
+    "pickup.skeleton_key.f0t2": [
+      "00003123",
+      "00031233",
+      "00312313",
+      "00323330",
+      "00031300",
+      "00003000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.skeleton_key.f0t3": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.skeleton_key.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000003",
+      "00000003",
+      "00000032"
+    ],
+    "pickup.skeleton_key.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33330000",
+      "21123000",
+      "13313000",
+      "13323000",
+      "11230000"
+    ],
+    "pickup.skeleton_key.f1t2": [
+      "00000312",
+      "00003123",
+      "00031233",
+      "00312313",
+      "00323330",
+      "00031300",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.skeleton_key.f1t3": [
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.sweet_fruit.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00003333",
+      "00031131",
+      "00311232",
+      "00322233",
+      "00033311"
+    ],
+    "pickup.sweet_fruit.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12300000",
+      "13230000",
+      "23223000",
+      "33223000",
+      "31230000"
+    ],
+    "pickup.sweet_fruit.f0t2": [
+      "00031122",
+      "00003333",
+      "00000311",
+      "00000322",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.sweet_fruit.f0t3": [
+      "32230000",
+      "33300000",
+      "23000000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.sweet_fruit.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00003333",
+      "00031131",
+      "00311232",
+      "00322233"
+    ],
+    "pickup.sweet_fruit.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "12300000",
+      "13230000",
+      "23223000",
+      "33223000"
+    ],
+    "pickup.sweet_fruit.f1t2": [
+      "00033311",
+      "00031122",
+      "00003333",
+      "00000311",
+      "00000322",
+      "00000033",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.sweet_fruit.f1t3": [
+      "31230000",
+      "32230000",
+      "33300000",
+      "23000000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.swirl_icecream.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000311",
+      "00003112",
+      "00031112",
+      "00033333"
+    ],
+    "pickup.swirl_icecream.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "12300000",
+      "22230000",
+      "22223000",
+      "33333000"
+    ],
+    "pickup.swirl_icecream.f0t2": [
+      "00003212",
+      "00003221",
+      "00000321",
+      "00000032",
+      "00000003",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.swirl_icecream.f0t3": [
+      "12230000",
+      "22230000",
+      "22300000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.swirl_icecream.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000311",
+      "00003112",
+      "00031112"
+    ],
+    "pickup.swirl_icecream.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "13000000",
+      "12300000",
+      "22230000",
+      "22223000"
+    ],
+    "pickup.swirl_icecream.f1t2": [
+      "00033333",
+      "00003212",
+      "00003221",
+      "00000321",
+      "00000032",
+      "00000003",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.swirl_icecream.f1t3": [
+      "33333000",
+      "12230000",
+      "22230000",
+      "22300000",
+      "23000000",
+      "30000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.time_hourglass.f0t0": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "00031122",
+      "00033333",
+      "00003121",
+      "00000311",
+      "00000031"
+    ],
+    "pickup.time_hourglass.f0t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "22223000",
+      "33333000",
+      "12230000",
+      "12300000",
+      "23000000"
+    ],
+    "pickup.time_hourglass.f0t2": [
+      "00000310",
+      "00003101",
+      "00003333",
+      "00031122",
+      "00033333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.time_hourglass.f0t3": [
+      "12300000",
+      "10230000",
+      "33330000",
+      "22223000",
+      "33333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.time_hourglass.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033333",
+      "00031122",
+      "00033333",
+      "00003120",
+      "00000311"
+    ],
+    "pickup.time_hourglass.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333000",
+      "22223000",
+      "33333000",
+      "02230000",
+      "22300000"
+    ],
+    "pickup.time_hourglass.f1t2": [
+      "00000031",
+      "00000311",
+      "00003111",
+      "00003333",
+      "00031122",
+      "00033333",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.time_hourglass.f1t3": [
+      "23000000",
+      "12300000",
+      "11230000",
+      "33330000",
+      "22223000",
+      "33333000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_blaster.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00331122",
+      "00311222",
+      "00323311",
+      "00323222",
+      "00031133"
+    ],
+    "pickup.toy_blaster.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "22330000",
+      "22223000",
+      "22230000",
+      "33000000"
+    ],
+    "pickup.toy_blaster.f0t2": [
+      "00031233",
+      "00312230",
+      "00322300",
+      "00033000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_blaster.f0t3": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_blaster.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00331122",
+      "00311222",
+      "00323311",
+      "00323222"
+    ],
+    "pickup.toy_blaster.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300100",
+      "22331100",
+      "22223100",
+      "22230000"
+    ],
+    "pickup.toy_blaster.f1t2": [
+      "00031133",
+      "00031233",
+      "00312230",
+      "00322300",
+      "00033000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_blaster.f1t3": [
+      "33000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_bomb.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000333",
+      "00000322",
+      "00003333",
+      "00032112"
+    ],
+    "pickup.toy_bomb.f0t1": [
+      "00000000",
+      "00000000",
+      "03130000",
+      "30300000",
+      "33000000",
+      "23000000",
+      "33300000",
+      "22230000"
+    ],
+    "pickup.toy_bomb.f0t2": [
+      "00321122",
+      "00321222",
+      "00322222",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_bomb.f0t3": [
+      "22223000",
+      "22223000",
+      "22223000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_bomb.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000333",
+      "00003222",
+      "00032112",
+      "00321112"
+    ],
+    "pickup.toy_bomb.f1t1": [
+      "00000000",
+      "00000000",
+      "31113000",
+      "33130000",
+      "33000000",
+      "22300000",
+      "22230000",
+      "22223000"
+    ],
+    "pickup.toy_bomb.f1t2": [
+      "00321222",
+      "00322222",
+      "00032222",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.toy_bomb.f1t3": [
+      "22223000",
+      "22223000",
+      "22230000",
+      "33300000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winged_boots.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000031",
+      "00033031",
+      "00311331",
+      "00311132",
+      "00031132"
+    ],
+    "pickup.winged_boots.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12300000",
+      "22300000",
+      "22300000",
+      "22300000",
+      "22333000"
+    ],
+    "pickup.winged_boots.f0t2": [
+      "00003332",
+      "00000032",
+      "00000033",
+      "00000032",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winged_boots.f0t3": [
+      "21112300",
+      "22222300",
+      "33333300",
+      "23322300",
+      "33333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winged_boots.f1t0": [
+      "00000000",
+      "00000000",
+      "00330033",
+      "00313031",
+      "00311331",
+      "00031131",
+      "00003332",
+      "00000032"
+    ],
+    "pickup.winged_boots.f1t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "12300000",
+      "22300000",
+      "22300000",
+      "22300000",
+      "22333000"
+    ],
+    "pickup.winged_boots.f1t2": [
+      "00000032",
+      "00000032",
+      "00000033",
+      "00000032",
+      "00000033",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winged_boots.f1t3": [
+      "21112300",
+      "22222300",
+      "33333300",
+      "23322300",
+      "33333300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winner_trophy.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00333111",
+      "00313112",
+      "00333112",
+      "00003122",
+      "00000312"
+    ],
+    "pickup.winner_trophy.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "22233300",
+      "22232300",
+      "22233300",
+      "22230000",
+      "22300000"
+    ],
+    "pickup.winner_trophy.f0t2": [
+      "00000031",
+      "00000031",
+      "00000311",
+      "00003112",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winner_trophy.f0t3": [
+      "23000000",
+      "23000000",
+      "22300000",
+      "22230000",
+      "33330000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winner_trophy.f1t0": [
+      "00000000",
+      "00000000",
+      "00100000",
+      "00003333",
+      "00333211",
+      "00313211",
+      "00333112",
+      "00003122"
+    ],
+    "pickup.winner_trophy.f1t1": [
+      "00000000",
+      "00000000",
+      "00000100",
+      "33330000",
+      "12233300",
+      "12232300",
+      "11233300",
+      "21230000"
+    ],
+    "pickup.winner_trophy.f1t2": [
+      "00000321",
+      "00000031",
+      "00000311",
+      "00003112",
+      "00003333",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "pickup.winner_trophy.f1t3": [
+      "22300000",
+      "23000000",
+      "22300000",
+      "22230000",
+      "33330000",
+      "00000000",
+      "00000000",
       "00000000"
     ],
     "pizza.slice.f0t0": [
