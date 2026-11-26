@@ -7666,6 +7666,251 @@
         "pumpkins"
       ]
     },
+    "shot.alien_goo": {
+      "frames": [
+        [
+          "shot.alien_goo.f0t0"
+        ],
+        [
+          "shot.alien_goo.f1t0"
+        ]
+      ],
+      "label": "alien goo",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "blob",
+        "green",
+        "ooze",
+        "shoot",
+        "shot",
+        "slime",
+        "space"
+      ]
+    },
+    "shot.fireball": {
+      "frames": [
+        [
+          "shot.fireball.f0t0"
+        ],
+        [
+          "shot.fireball.f1t0"
+        ]
+      ],
+      "label": "fireball",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "blast",
+        "fire",
+        "fireball",
+        "flame",
+        "magic",
+        "red",
+        "shoot",
+        "shot"
+      ]
+    },
+    "shot.ice_shard": {
+      "frames": [
+        [
+          "shot.ice_shard.f0t0"
+        ],
+        [
+          "shot.ice_shard.f1t0"
+        ]
+      ],
+      "label": "ice shard",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "blue",
+        "crystal",
+        "dart",
+        "ice",
+        "magic",
+        "sharp",
+        "shoot",
+        "shot"
+      ]
+    },
+    "shot.love_heart": {
+      "frames": [
+        [
+          "shot.love_heart.f0t0"
+        ],
+        [
+          "shot.love_heart.f1t0"
+        ]
+      ],
+      "label": "love heart",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "cute",
+        "heart",
+        "love",
+        "magic",
+        "pink",
+        "shoot",
+        "shot",
+        "sparkle"
+      ]
+    },
+    "shot.magic_star": {
+      "frames": [
+        [
+          "shot.magic_star.f0t0"
+        ],
+        [
+          "shot.magic_star.f1t0"
+        ]
+      ],
+      "label": "magic star",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "magic",
+        "shoot",
+        "shot",
+        "sparkle",
+        "star",
+        "stars",
+        "yellow"
+      ]
+    },
+    "shot.plasma_ball": {
+      "frames": [
+        [
+          "shot.plasma_ball.f0t0"
+        ],
+        [
+          "shot.plasma_ball.f1t0"
+        ]
+      ],
+      "label": "plasma ball",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "blast",
+        "blue",
+        "energy",
+        "orb",
+        "shoot",
+        "shot",
+        "space",
+        "spark"
+      ]
+    },
+    "shot.red_laser": {
+      "frames": [
+        [
+          "shot.red_laser.f0t0"
+        ],
+        [
+          "shot.red_laser.f1t0"
+        ]
+      ],
+      "label": "red laser",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "beam",
+        "blast",
+        "energy",
+        "laser",
+        "red",
+        "shoot",
+        "shot",
+        "space"
+      ]
+    },
+    "shot.spin_bone": {
+      "frames": [
+        [
+          "shot.spin_bone.f0t0"
+        ],
+        [
+          "shot.spin_bone.f1t0"
+        ]
+      ],
+      "label": "spin bone",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "bone",
+        "bones",
+        "shoot",
+        "shot",
+        "skeleton",
+        "skull",
+        "spooky"
+      ]
+    },
+    "shot.toy_rocket": {
+      "frames": [
+        [
+          "shot.toy_rocket.f0t0"
+        ],
+        [
+          "shot.toy_rocket.f1t0"
+        ]
+      ],
+      "label": "toy rocket",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "blast",
+        "missile",
+        "rocket",
+        "ship",
+        "shoot",
+        "shot",
+        "space"
+      ]
+    },
+    "shot.wood_arrow": {
+      "frames": [
+        [
+          "shot.wood_arrow.f0t0"
+        ],
+        [
+          "shot.wood_arrow.f1t0"
+        ]
+      ],
+      "label": "wood arrow",
+      "roles": [
+        "projectile"
+      ],
+      "size": 8,
+      "tags": [
+        "arrow",
+        "bow",
+        "feather",
+        "sharp",
+        "shoot",
+        "shot",
+        "wood"
+      ]
+    },
     "spikes.floor": {
       "frames": [
         [
@@ -9440,6 +9685,26 @@
     "pumpkin.golden.f1t0",
     "pumpkin.good.f0t0",
     "pumpkin.rotten.f0t0",
+    "shot.alien_goo.f0t0",
+    "shot.alien_goo.f1t0",
+    "shot.fireball.f0t0",
+    "shot.fireball.f1t0",
+    "shot.ice_shard.f0t0",
+    "shot.ice_shard.f1t0",
+    "shot.love_heart.f0t0",
+    "shot.love_heart.f1t0",
+    "shot.magic_star.f0t0",
+    "shot.magic_star.f1t0",
+    "shot.plasma_ball.f0t0",
+    "shot.plasma_ball.f1t0",
+    "shot.red_laser.f0t0",
+    "shot.red_laser.f1t0",
+    "shot.spin_bone.f0t0",
+    "shot.spin_bone.f1t0",
+    "shot.toy_rocket.f0t0",
+    "shot.toy_rocket.f1t0",
+    "shot.wood_arrow.f0t0",
+    "shot.wood_arrow.f1t0",
     "snow.ground",
     "snow.hazard",
     "snow.platform",
@@ -26421,6 +26686,206 @@
       "32211223",
       "03122130",
       "00333300"
+    ],
+    "shot.alien_goo.f0t0": [
+      "00000000",
+      "00033000",
+      "00312300",
+      "00312230",
+      "00322230",
+      "00322300",
+      "00033000",
+      "00000000"
+    ],
+    "shot.alien_goo.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333300",
+      "03112230",
+      "03222230",
+      "00333300",
+      "00000000"
+    ],
+    "shot.fireball.f0t0": [
+      "00000000",
+      "03200000",
+      "00323300",
+      "00311230",
+      "00312230",
+      "00033300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.fireball.f1t0": [
+      "00000000",
+      "00000000",
+      "00033300",
+      "00312130",
+      "00311230",
+      "00323300",
+      "02300000",
+      "00000000"
+    ],
+    "shot.ice_shard.f0t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "03113300",
+      "03221230",
+      "03323300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.ice_shard.f1t0": [
+      "00000000",
+      "00000000",
+      "00313000",
+      "03221300",
+      "03122130",
+      "03333300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.love_heart.f0t0": [
+      "00000000",
+      "00000000",
+      "00303000",
+      "03132300",
+      "00323000",
+      "00030000",
+      "00000000",
+      "00000000"
+    ],
+    "shot.love_heart.f1t0": [
+      "00000000",
+      "00300300",
+      "03133130",
+      "03112230",
+      "00312300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "shot.magic_star.f0t0": [
+      "00000000",
+      "00030000",
+      "00313000",
+      "03112300",
+      "00323000",
+      "00030000",
+      "00000000",
+      "00000000"
+    ],
+    "shot.magic_star.f1t0": [
+      "00000000",
+      "03000300",
+      "00132000",
+      "00313000",
+      "00232000",
+      "03000300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.plasma_ball.f0t0": [
+      "00000000",
+      "00000000",
+      "01033300",
+      "00311230",
+      "00321230",
+      "02033300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.plasma_ball.f1t0": [
+      "00000000",
+      "00000000",
+      "00231300",
+      "03111130",
+      "03211230",
+      "00132300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.red_laser.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003230",
+      "03211130",
+      "00003230",
+      "00000000",
+      "00000000"
+    ],
+    "shot.red_laser.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00031300",
+      "02111230",
+      "00031300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.spin_bone.f0t0": [
+      "00000000",
+      "03300330",
+      "03133130",
+      "00312300",
+      "03233230",
+      "03300330",
+      "00000000",
+      "00000000"
+    ],
+    "shot.spin_bone.f1t0": [
+      "00000000",
+      "03303300",
+      "03131300",
+      "00313000",
+      "00323000",
+      "03232300",
+      "03303300",
+      "00000000"
+    ],
+    "shot.toy_rocket.f0t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "00031300",
+      "00312130",
+      "00032300",
+      "00330000",
+      "00000000"
+    ],
+    "shot.toy_rocket.f1t0": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "03131300",
+      "01122130",
+      "03232300",
+      "00330000",
+      "00000000"
+    ],
+    "shot.wood_arrow.f0t0": [
+      "00000000",
+      "00000000",
+      "01000000",
+      "03200300",
+      "00322130",
+      "03200300",
+      "00000000",
+      "00000000"
+    ],
+    "shot.wood_arrow.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "02300300",
+      "00321230",
+      "03100300",
+      "02100000",
+      "00000000"
     ],
     "snow.ground": [
       "00000000",
