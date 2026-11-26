@@ -249,7 +249,7 @@ function formFromWish(wish: string, archetype: Archetype, deps: WishDeps): Direc
     if (spec === undefined) return "";
     const noun = findNounFor(
       words.filter((word) => !taken.has(word)),
-      spec.size,
+      spec.sizes,
       deps.library,
     );
     if (noun === null) return "";

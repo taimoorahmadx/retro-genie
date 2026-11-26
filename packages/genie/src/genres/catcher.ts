@@ -86,14 +86,14 @@ export const CATCHER: GenreDef = {
   id: "catcher",
   baseTemplateId: "pumpkin-patch",
   slots: {
-    hero: { artSlots: ["kid_art"], size: 16, roles: ["hero"], fallback: "hero.pumpkin_kid" },
+    hero: { artSlots: ["kid_art"], sizes: [16, 8], roles: ["hero"], fallback: "hero.pumpkin_kid" },
     good: {
       artSlots: [GOOD_ART, GOLDEN_ART],
-      size: 8,
+      sizes: [8, 16],
       roles: ["pickup"],
       fallback: GOOD_FALLBACK,
     },
-    bad: { artSlots: ["rotten_art"], size: 8, roles: ["enemy"], fallback: "pumpkin.rotten" },
+    bad: { artSlots: ["rotten_art"], sizes: [8, 16], roles: ["enemy"], fallback: "pumpkin.rotten" },
   },
   tileRoles: { sky: "sky", grs: "ground", drt: "wall" },
   variants: START_X.length,

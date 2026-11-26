@@ -51,12 +51,26 @@ describe("resolveArtByTags", () => {
     expect(notes).toEqual([]);
   });
 
-  it("only matches a sprite of the slot's size", () => {
-    // The catcher's bad slot is 8 px, so the 16 px ghost is not offered but its 8 px twin is.
-    const { art, notes } = resolveArtByTags(makeForm({ bad: "ghost" }), genre("catcher"), library);
-    expect(library.sprites.get(art.bad)?.size).toBe(8);
-    expect(art.bad).toBe("ghost.scared");
+  it("takes a sprite of either size for a hero, an enemy or a pickup, and the name decides", () => {
+    // The shooter's hero slot is 8 px. A 16 px UFO is the noun that was asked for, so it wins.
+    const { art, notes } = resolveArtByTags(
+      makeForm({ archetype: "shooter", hero: "ufo", bad: "alien" }),
+      genre("shooter"),
+      library,
+    );
+    expect(art.hero).toBe("hero.retro_ufo");
+    expect(library.sprites.get(art.bad)?.size).toBe(16);
     expect(notes).toEqual([]);
+  });
+
+  it("never gives a shot slot a 16 px sprite", () => {
+    // bat.flap is 16 px. The shooter's shot slot takes 8 px only, so the bat is not offered.
+    const { art } = resolveArtByTags(
+      makeForm({ archetype: "shooter", shot: "bat" }),
+      genre("shooter"),
+      library,
+    );
+    expect(art.shot === null ? 8 : library.sprites.get(art.shot)?.size).toBe(8);
   });
 
   it("uses no sprite twice, and never a blank one", () => {
@@ -113,8 +127,8 @@ describe("helpers", () => {
 
   it("finds the first wish word that the library has a sprite of this size for", () => {
     const library = realLibrary();
-    expect(findNounFor(["a", "zzz", "bats"], 16, library)).toBe("bats");
-    expect(findNounFor(["a", "zzz", "qqq"], 8, library)).toBeNull();
+    expect(findNounFor(["a", "zzz", "bats"], [16], library)).toBe("bats");
+    expect(findNounFor(["a", "zzz", "qqq"], [8], library)).toBeNull();
   });
 });
 

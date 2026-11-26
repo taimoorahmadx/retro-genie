@@ -287,12 +287,12 @@ export const SHOOTER: GenreDef = {
   id: "shooter",
   baseTemplateId: "shoot-bats",
   slots: {
-    hero: { artSlots: ["hero_art"], size: 8, roles: ["hero"], fallback: "cat.hero" },
-    good: { artSlots: ["good_art"], size: 8, roles: ["pickup"], fallback: "potion.phase" },
-    bad: { artSlots: ["bat_art"], size: 8, roles: ["enemy"], fallback: "wisp.glow" },
+    hero: { artSlots: ["hero_art"], sizes: [8, 16], roles: ["hero"], fallback: "cat.hero" },
+    good: { artSlots: ["good_art"], sizes: [8, 16], roles: ["pickup"], fallback: "potion.phase" },
+    bad: { artSlots: ["bat_art"], sizes: [8, 16], roles: ["enemy"], fallback: "wisp.glow" },
     shot: {
       artSlots: ["bolt_art"],
-      size: 8,
+      sizes: [8],
       roles: ["projectile"],
       fallback: "candle.flame",
     },

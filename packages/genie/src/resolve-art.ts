@@ -98,20 +98,24 @@ const startPass = (form: DirectorForm, genre: GenreDef, library: AssetLibrary): 
   used: new Set<string>(),
   chosen: new Map<SlotName, string>(),
 });
-// A sprite fits a slot when it has the slot's size, draws something, is not another slot's art,
-// and (when `byRole`) shares a role with the slot. A sprite with no roles fits any slot.
+// A sprite fits a slot when it has one of the slot's sizes, draws something, is not another slot's
+// art, and (when `byRole`) shares a role with the slot. A sprite with no roles fits any slot. The
+// slot's own size comes first, so a noun that both an 8 and a 16 sprite match takes the size the
+// game was tuned for; a noun that only a sprite of the other size matches still gets it.
 const freeFor = (pass: Pass, name: SlotName, byRole: boolean): Candidate[] => {
   const spec = pass.genre.slots[name];
   if (spec === undefined) return [];
-  return pass.sorted.filter(
+  const fits = pass.sorted.filter(
     (candidate) =>
-      candidate.sprite.size === spec.size &&
+      spec.sizes.includes(candidate.sprite.size) &&
       !pass.used.has(candidate.id) &&
       !isBlankSprite(pass.library, candidate.id) &&
       (!byRole ||
         candidate.sprite.roles.length === 0 ||
         candidate.sprite.roles.some((role) => spec.roles.includes(role))),
   );
+  const rank = (candidate: Candidate): number => spec.sizes.indexOf(candidate.sprite.size);
+  return fits.sort((a, b) => rank(a) - rank(b));
 };
 // First every slot that has a noun, so a match is never taken away by a fallback.
 function namePass(pass: Pass, byRole: boolean): void {
@@ -259,15 +263,15 @@ function taggedAs(pass: Pass, id: string, noun: string): boolean {
   const candidate: Candidate = { id, sprite };
   return phrasesOf(noun).some((phrase) => matchFor(phrase, [candidate]) !== null);
 }
-// The first of `words` that the library has a sprite of this size for, or null. The offline path
-// uses it to pick nouns out of a wish.
+// The first of `words` that the library has a sprite of one of these sizes for, or null. The
+// offline path uses it to pick nouns out of a wish.
 export function findNounFor(
   words: readonly string[],
-  size: 8 | 16,
+  sizes: readonly (8 | 16)[],
   library: AssetLibrary,
 ): string | null {
   const sprites = [...library.sprites].filter(
-    ([id, sprite]) => sprite.size === size && !isBlankSprite(library, id),
+    ([id, sprite]) => sizes.includes(sprite.size) && !isBlankSprite(library, id),
   );
   for (const word of words) {
     const hit = sprites.some(

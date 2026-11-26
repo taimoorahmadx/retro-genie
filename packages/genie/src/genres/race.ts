@@ -149,9 +149,9 @@ export const RACE: GenreDef = {
   id: "race",
   baseTemplateId: "rival-race",
   slots: {
-    hero: { artSlots: ["hero_art"], size: 8, roles: ["hero"], fallback: "cat.hero" },
-    good: { artSlots: ["pizza_art"], size: 8, roles: ["pickup"], fallback: "pizza.slice" },
-    bad: { artSlots: ["rival_art"], size: 8, roles: ["enemy"], fallback: "cat.rival" },
+    hero: { artSlots: ["hero_art"], sizes: [8, 16], roles: ["hero"], fallback: "cat.hero" },
+    good: { artSlots: ["pizza_art"], sizes: [8, 16], roles: ["pickup"], fallback: "pizza.slice" },
+    bad: { artSlots: ["rival_art"], sizes: [8, 16], roles: ["enemy"], fallback: "cat.rival" },
   },
   tileRoles: { floor_tile: "sky", wall_tile: "wall" },
   variants: LAYOUTS.length,

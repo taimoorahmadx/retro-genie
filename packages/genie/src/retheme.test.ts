@@ -84,7 +84,7 @@ describe("reTheme: swap_art", () => {
       if (asset.kind === "tile") expect(used.has(asset.id)).toBe(true);
   });
 
-  it("drops a swap whose sprite is a different size than the slot", () => {
+  it("drops a 16 px swap for the hero of a maze, where a big hero would be stuck", () => {
     const ops = reTheme(
       [swap("muncher_art", "bat.flap")],
       { base: MUNCHER, library: LIBRARY },
@@ -369,7 +369,7 @@ describe("runGenie: steering toward the shelf", () => {
     const levelOne = (ops: unknown[]): string =>
       JSON.stringify({ level: 1, ops, say: "Done!", refusal: null });
     const wrongSize = levelOne([
-      { type: "swap_art", slot: FOREST.player.artSlot, sprite: "cat.hero" },
+      { type: "swap_art", slot: FOREST.player.artSlot, sprite: "no.such_sprite" },
     ]);
     const fixed = levelOne([
       { type: "swap_art", slot: FOREST.player.artSlot, sprite: "hero.pumpkin_kid" },
@@ -380,7 +380,7 @@ describe("runGenie: steering toward the shelf", () => {
     );
     expect(seen).toHaveLength(2);
     expect(seen[1]).toContain("empty_reply");
-    expect(seen[1]).toContain("needs a 16 px sprite");
+    expect(seen[1]).toContain("not in the menu");
     expect(result.kind).toBe("ops");
     if (result.kind === "ops") expect(result.ops.length).toBeGreaterThan(0);
   });

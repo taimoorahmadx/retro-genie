@@ -75,9 +75,9 @@ export const KEY_HUNT: GenreDef = {
   id: "key_hunt",
   baseTemplateId: "crypt-crawler",
   slots: {
-    hero: { artSlots: ["crawler_art"], size: 8, roles: ["hero"], fallback: "hero.tiny_wizard" },
-    good: { artSlots: ["candle_art"], size: 8, roles: ["pickup"], fallback: "candle.flame" },
-    bad: { artSlots: ["haunt_art"], size: 16, roles: ["enemy"], fallback: "ghost.chaser" },
+    hero: { artSlots: ["crawler_art"], sizes: [8], roles: ["hero"], fallback: "hero.tiny_wizard" },
+    good: { artSlots: ["candle_art"], sizes: [8], roles: ["pickup"], fallback: "candle.flame" },
+    bad: { artSlots: ["haunt_art"], sizes: [16, 8], roles: ["enemy"], fallback: "ghost.chaser" },
   },
   tileRoles: {
     fl: "sky",

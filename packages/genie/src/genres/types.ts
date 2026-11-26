@@ -12,7 +12,10 @@ export type SlotName = "hero" | "good" | "bad" | "shot";
 
 export interface SlotSpec {
   readonly artSlots: readonly string[]; // art slot ids in the base template that this noun reskins
-  readonly size: 8 | 16; // equals those slots' sprite size
+  // The sprite sizes this slot takes, the base template's own size first. A sprite of another
+  // size resizes the slot and every entity that uses it (see retheme.ts), so a 16 px UFO can
+  // take an 8 px hero slot. A slot of shots lists only 8: bullets are many and small.
+  readonly sizes: readonly (8 | 16)[];
   readonly roles: readonly SpriteRole[]; // used from phase 3; ignored while library sprites have no roles
   readonly fallback: string; // library sprite id that looks right in this base (often its current art)
 }

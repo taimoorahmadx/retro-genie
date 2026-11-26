@@ -42,9 +42,9 @@ export const RUNNER: GenreDef = {
   id: "runner",
   baseTemplateId: "graveyard-dash",
   slots: {
-    hero: { artSlots: ["hero_art"], size: 16, roles: ["hero"], fallback: "hero.dash_runner" },
-    good: { artSlots: ["coin_art"], size: 8, roles: ["pickup"], fallback: "coin.spin" },
-    bad: { artSlots: ["spike_art"], size: 8, roles: ["enemy"], fallback: "spikes.floor" },
+    hero: { artSlots: ["hero_art"], sizes: [16, 8], roles: ["hero"], fallback: "hero.dash_runner" },
+    good: { artSlots: ["coin_art"], sizes: [8, 16], roles: ["pickup"], fallback: "coin.spin" },
+    bad: { artSlots: ["spike_art"], sizes: [8, 16], roles: ["enemy"], fallback: "spikes.floor" },
   },
   tileRoles: { sky: "sky", grs: "ground", drt: "wall", stn: "wall" },
   variants: STARTS.length,

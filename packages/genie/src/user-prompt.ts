@@ -61,7 +61,7 @@ export function toPromptRecipe(recipe: Recipe): Record<string, unknown> {
   return { ...rest, assetIds: assets.map((asset) => asset.id) };
 }
 
-// The art slots a swap_art op can name, with the size each one needs and what uses it. The model
+// The art slots a swap_art op can name, with the size each one has now and what uses it. The model
 // reads this instead of the tile data, which says nothing about what a slot shows.
 const SLOT_USERS_SHOWN = 2;
 export function swapSlots(recipe: Recipe): { slot: string; px: 8 | 16; for: string }[] {

@@ -5,8 +5,11 @@ import type { GenieError } from "./types";
 // Retheming a game with library art, and the title of a switched game. The model names a sprite
 // with one short `swap_art` op. This file turns each one into plain `set` ops, so the web app
 // applies the reply with the same applyOps as every other edit and needs no new op.
-// A swap that cannot be done (unknown slot, unknown sprite, a different size) is dropped, never an
-// error: a missing hero swap should not cost the player a whole wish.
+// A swap that cannot be done (unknown slot, unknown sprite, a shot slot given a 16 px sprite) is
+// dropped, never an error: a missing hero swap should not cost the player a whole wish.
+// A sprite of another size than the slot's resizes the slot (D-113): every entity that uses the
+// slot takes the sprite's size, and the tiles it stands on, its spawn points and the spawners that
+// make it are moved to fit, so a 16 px UFO can take the place of an 8 px cat.
 
 type Obj = Record<string, unknown>;
 
@@ -32,9 +35,76 @@ export interface ReThemeInput {
   readonly library: AssetLibrary;
 }
 
+type Px = 8 | 16;
 interface PlannedSwap {
   readonly slot: string;
   readonly frames: string[][];
+  readonly size: Px;
+}
+// A slot is 8 px when each frame is one tile and 16 px when it is four.
+const slotPx = (slot: { readonly frames: readonly (readonly string[])[] }): Px | null => {
+  const tiles = slot.frames[0]?.length;
+  return tiles === 1 ? 8 : tiles === 4 ? 16 : null;
+};
+// Slots that cannot change size. Shots stay 8 px: there are many of them and they fly along one
+// line. A hero stays 8 px when a 16 px body would not fit the level (see heroFits).
+const lockedSlots = (ops: readonly unknown[], base: Recipe): Set<string> => {
+  const locked = new Set<string>();
+  if (!heroFits(ops, base)) locked.add(base.player.artSlot);
+  for (const def of base.entityDefs) if (def.kind === "projectile") locked.add(def.artSlot);
+  for (const op of ops) {
+    const add = opOf(op, "add");
+    if (add === null || !isEntityDefPath(add.path) || !isObj(add.entry)) continue;
+    if (add.entry.kind === "projectile" && typeof add.entry.artSlot === "string") {
+      locked.add(add.entry.artSlot);
+    }
+  }
+  return locked;
+};
+const isEntityDefPath = (path: unknown): boolean =>
+  Array.isArray(path) && path.length === 1 && path[0] === "entityDefs";
+// Whether a 16 px hero can live in every level: its start box clear of walls, and, for a hero that
+// steers in four directions, a level with room to turn (a maze of one-tile corridors has none).
+// Rows, size and start are read as the ops leave them, because a genre rebuilds its level.
+function heroFits(ops: readonly unknown[], base: Recipe): boolean {
+  if (base.player.size === 16) return true;
+  return base.levels.every((level) => {
+    const at = ["levels", level.id];
+    const pick = <T>(key: string, fallback: T, ok: (v: unknown) => boolean): T => {
+      const value = lastSet(ops, (path) => pathIs(path, ...at, key));
+      return ok(value) ? (value as T) : fallback;
+    };
+    const rows = pick<readonly string[]>("rows", level.rows, Array.isArray);
+    const start = pick<{ x: number; y: number }>("start", level.start, isObj);
+    const width = pick("width", level.width, (v) => typeof v === "number");
+    const height = pick("height", level.height, (v) => typeof v === "number");
+    const solidTiles = new Set(level.solidTiles);
+    const legend = new Map(level.legend.map((entry) => [entry.ch, entry.tile]));
+    const open = (x: number, y: number): boolean => {
+      if (x < 0 || y < 0 || x >= width || y >= height) return false;
+      const tile = legend.get(rows[y]?.[x] ?? "");
+      return tile === undefined || !solidTiles.has(tile);
+    };
+    // The hero grows upward, so its box is the start tile and the ones above and to the right.
+    const sy = Math.max(0, start.y - 1);
+    const clear =
+      open(start.x, sy) &&
+      open(start.x + 1, sy) &&
+      open(start.x, sy + 1) &&
+      open(start.x + 1, sy + 1);
+    if (!clear) return false;
+    if (base.player.control !== "four_way") return true;
+    let cells = 0;
+    let roomy = 0;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (!open(x, y)) continue;
+        cells += 1;
+        if (open(x + 1, y) && open(x, y + 1) && open(x + 1, y + 1)) roomy += 1;
+      }
+    }
+    return roomy * 2 >= cells;
+  });
 }
 
 // The asset id a library tile gets inside a recipe. The same library tile always gets the same
@@ -59,6 +129,7 @@ const assetIdFor = (
 const planSwaps = (
   swaps: readonly Obj[],
   { base, library }: ReThemeInput,
+  locked: ReadonlySet<string>,
 ): { assets: unknown[]; planned: PlannedSwap[] } | null => {
   const assets: unknown[] = structuredClone(base.assets);
   const rowsById = new Map<string, readonly string[]>();
@@ -73,8 +144,9 @@ const planSwaps = (
     const sprite = typeof swap.sprite === "string" ? library.sprites.get(swap.sprite) : undefined;
     if (slot === undefined || sprite === undefined) continue;
     if (typeof swap.sprite === "string" && isBlankSprite(library, swap.sprite)) continue;
-    const tilesPerFrame = slot.frames[0]?.length ?? 0;
-    if (tilesPerFrame !== (sprite.size === 8 ? 1 : 4)) continue;
+    const current = slotPx(slot);
+    if (current === null) continue;
+    if (current !== sprite.size && locked.has(slot.id)) continue;
 
     const additions: { id: string; rows: readonly string[] }[] = [];
     const frames: string[][] = [];
@@ -100,7 +172,7 @@ const planSwaps = (
       assets.push({ id: added.id, kind: "tile", rows: [...added.rows] });
       rowsById.set(added.id, added.rows);
     }
-    planned.set(slot.id, { slot: slot.id, frames });
+    planned.set(slot.id, { slot: slot.id, frames, size: sprite.size });
   }
   if (planned.size === 0) return null;
   return { assets, planned: [...planned.values()] };
@@ -144,7 +216,7 @@ export function reTheme(
   options: { readonly newTitle: string | null },
 ): unknown[] {
   const swaps = ops.filter((op): op is Obj => opOf(op, "swap_art") !== null);
-  const plan = swaps.length === 0 ? null : planSwaps(swaps, input);
+  const plan = swaps.length === 0 ? null : planSwaps(swaps, input, lockedSlots(ops, input.base));
   const out: unknown[] = [];
   let placed = false;
   for (const op of ops) {
@@ -163,10 +235,147 @@ export function reTheme(
       out.push({ type: "set", path: ["artSlots", swap.slot, "frames"], value: swap.frames });
     }
   }
+  const fitted = plan === null ? out : fitToSizes(out, input.base, plan.planned);
   if (options.newTitle !== null && !ops.some(isTitleSet)) {
-    out.push({ type: "set", path: ["title"], value: options.newTitle });
+    fitted.push({ type: "set", path: ["title"], value: options.newTitle });
   }
-  return out;
+  return fitted;
+}
+// ----- resizing -----
+// A thing that grows from 8 to 16 px stands one tile higher, so its feet stay on the same floor. A
+// thing that shrinks stands one tile lower. Big things also come in smaller numbers: each is two
+// sprites on a line, and a line holds ten.
+const shiftOf = (from: Px, to: Px): number => (to > from ? -1 : 1);
+const pathIs = (path: unknown, ...parts: readonly string[]): path is unknown[] =>
+  Array.isArray(path) && path.length === parts.length && parts.every((p, i) => path[i] === p);
+// The value a path ends up with: the last op in the list that sets it, else the base's.
+const lastSet = (ops: readonly unknown[], match: (path: unknown[]) => boolean): unknown => {
+  let found: unknown;
+  for (const op of ops) {
+    const set = opOf(op, "set");
+    if (set !== null && Array.isArray(set.path) && match(set.path)) found = set.value;
+  }
+  return found;
+};
+const clampRow = (y: number, height: number): number => Math.min(Math.max(0, y), height - 1);
+function fitToSizes(
+  ops: readonly unknown[],
+  base: Recipe,
+  planned: readonly PlannedSwap[],
+): unknown[] {
+  const change = new Map<string, { readonly from: Px; readonly to: Px }>();
+  for (const swap of planned) {
+    const slot = base.artSlots.find((candidate) => candidate.id === swap.slot);
+    const from = slot === undefined ? null : slotPx(slot);
+    if (from !== null && from !== swap.size) change.set(swap.slot, { from, to: swap.size });
+  }
+  if (change.size === 0) return [...ops];
+  const removed = (path: readonly string[], id: string): boolean =>
+    ops.some((op) => {
+      const remove = opOf(op, "remove");
+      return remove !== null && remove.id === id && pathIs(remove.path, ...path);
+    });
+  const heightOf = (levelId: string, fallback: number): number => {
+    const value = lastSet(ops, (path) => pathIs(path, "levels", levelId, "height"));
+    return typeof value === "number" ? value : fallback;
+  };
+  // Which defs changed size, and which way.
+  const defShift = new Map<string, { readonly from: Px; readonly to: Px }>();
+  const extra: unknown[] = [];
+  for (const def of base.entityDefs) {
+    const moved = change.get(def.artSlot);
+    if (moved === undefined || removed(["entityDefs"], def.id)) continue;
+    defShift.set(def.id, moved);
+    extra.push({ type: "set", path: ["entityDefs", def.id, "size"], value: moved.to });
+  }
+  const out = ops.map((op): unknown => {
+    const add = opOf(op, "add");
+    if (add === null || !isObj(add.entry)) return op;
+    const entry = add.entry;
+    if (isEntityDefPath(add.path) && typeof entry.artSlot === "string") {
+      const moved = change.get(entry.artSlot);
+      if (moved === undefined || typeof entry.id !== "string") return op;
+      defShift.set(entry.id, moved);
+      return { ...add, entry: { ...entry, size: moved.to } };
+    }
+    return op;
+  });
+  // Adds of placements and spawners come after the defs they name, in the genre's own order, but
+  // a def may be added later than its spawner, so this runs as a second pass.
+  const moved = out.map((op): unknown => {
+    const add = opOf(op, "add");
+    if (add === null || !isObj(add.entry)) return op;
+    const entry = add.entry;
+    const def = typeof entry.def === "string" ? defShift.get(entry.def) : undefined;
+    if (def === undefined || typeof entry.y !== "number") return op;
+    const isPlacement =
+      Array.isArray(add.path) && add.path[0] === "levels" && add.path[2] === "placements";
+    const isSpawner =
+      Array.isArray(add.path) && add.path[0] === "levels" && add.path[2] === "spawners";
+    if (!isPlacement && !isSpawner) return op;
+    const levelId = String((add.path as unknown[])[1]);
+    const level = base.levels.find((candidate) => candidate.id === levelId);
+    const height = heightOf(levelId, level?.height ?? 64);
+    const y = clampRow(entry.y + shiftOf(def.from, def.to), height);
+    const maxAlive =
+      isSpawner && typeof entry.maxAlive === "number" && def.to > def.from
+        ? Math.max(1, Math.ceil(entry.maxAlive / 2))
+        : entry.maxAlive;
+    return { ...add, entry: { ...entry, y, ...(isSpawner ? { maxAlive } : {}) } };
+  });
+  // One set per level and list, not one per entry: a reply holds 64 ops, and the forest has five
+  // levels of placements. The list is what the ops leave (base, minus removes, plus adds), with
+  // the base entries moved. Only a list that holds a base entry of a resized def is written.
+  for (const level of base.levels) {
+    const height = heightOf(level.id, level.height);
+    for (const kind of ["placements", "spawners"] as const) {
+      const at = ["levels", level.id, kind];
+      let changed = false;
+      const list: unknown[] = [];
+      for (const entry of level[kind]) {
+        if (removed(at, entry.id)) continue;
+        const fields: Obj = { ...entry };
+        for (const key of Object.keys(entry)) {
+          const now = lastSet(moved, (path) => pathIs(path, ...at, entry.id, key));
+          if (now !== undefined) fields[key] = now;
+        }
+        const shift = defShift.get(entry.def);
+        if (shift !== undefined) {
+          changed = true;
+          fields.y = clampRow(Number(fields.y) + shiftOf(shift.from, shift.to), height);
+          if (kind === "spawners" && shift.to > shift.from) {
+            fields.maxAlive = Math.max(1, Math.ceil(Number(fields.maxAlive) / 2));
+          }
+        }
+        list.push(fields);
+      }
+      if (!changed) continue;
+      for (const op of moved) {
+        const add = opOf(op, "add");
+        if (add !== null && pathIs(add.path, ...at)) list.push(add.entry);
+      }
+      extra.push({ type: "set", path: at, value: list });
+    }
+  }
+  // The hero.
+  const hero = change.get(base.player.artSlot);
+  if (hero !== undefined) {
+    extra.push({ type: "set", path: ["player", "size"], value: hero.to });
+    for (const level of base.levels) {
+      const now = lastSet(moved, (path) => pathIs(path, "levels", level.id, "start"));
+      const start = isObj(now) ? now : level.start;
+      const y = typeof start.y === "number" ? start.y : level.start.y;
+      extra.push({
+        type: "set",
+        path: ["levels", level.id, "start"],
+        value: {
+          x: start.x ?? level.start.x,
+          y: clampRow(y + shiftOf(hero.from, hero.to), heightOf(level.id, level.height)),
+        },
+      });
+    }
+  }
+  return [...moved, ...extra];
 }
 
 // Why a swap_art op was dropped, in words the model can act on. Used when every op of a reply was
@@ -184,8 +393,11 @@ export function explainDroppedSwap(swap: unknown, { base, library }: ReThemeInpu
   ) {
     return "the sprite is not in the menu";
   }
-  const px = (slot.frames[0]?.length ?? 0) === 1 ? 8 : 16;
-  return `slot ${slot.id} needs a ${px} px sprite, and ${String(swap.sprite).slice(0, 24)} is ${sprite.size} px`;
+  const px = slotPx(slot);
+  if (px !== null && px !== sprite.size && lockedSlots([], base).has(slot.id)) {
+    return `slot ${slot.id} holds shots and needs a ${px} px sprite, and ${String(swap.sprite).slice(0, 24)} is ${sprite.size} px`;
+  }
+  return `the art of ${String(swap.sprite).slice(0, 24)} did not fit slot ${slot.id}`;
 }
 
 export type StartCheck =

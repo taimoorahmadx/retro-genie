@@ -52,11 +52,11 @@ export const PLATFORMER: GenreDef = {
   id: "platformer",
   baseTemplateId: "haunted-forest",
   slots: {
-    hero: { artSlots: ["hero_art"], size: 16, roles: ["hero"], fallback: "hero.forest_kid" },
-    good: { artSlots: ["coin_art"], size: 8, roles: ["pickup"], fallback: "coin.spin" },
+    hero: { artSlots: ["hero_art"], sizes: [16, 8], roles: ["hero"], fallback: "hero.forest_kid" },
+    good: { artSlots: ["coin_art"], sizes: [8, 16], roles: ["pickup"], fallback: "coin.spin" },
     bad: {
       artSlots: ["wisp_art", "gloom_art"],
-      size: 8,
+      sizes: [8, 16],
       roles: ["enemy"],
       fallback: "wisp.glow",
     },

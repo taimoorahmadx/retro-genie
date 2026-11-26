@@ -43,9 +43,9 @@ export const FLAPPER: GenreDef = {
   id: "flapper",
   baseTemplateId: "ghost-flap",
   slots: {
-    hero: { artSlots: ["ghost_art"], size: 16, roles: ["hero"], fallback: "hero.flap_ghost" },
-    good: { artSlots: ["candle_art"], size: 8, roles: ["pickup"], fallback: "candle.flame" },
-    bad: { artSlots: ["bat_art"], size: 16, roles: ["enemy"], fallback: "bat.flap" },
+    hero: { artSlots: ["ghost_art"], sizes: [16, 8], roles: ["hero"], fallback: "hero.flap_ghost" },
+    good: { artSlots: ["candle_art"], sizes: [8, 16], roles: ["pickup"], fallback: "candle.flame" },
+    bad: { artSlots: ["bat_art"], sizes: [16, 8], roles: ["enemy"], fallback: "bat.flap" },
   },
   tileRoles: {
     sky: "sky",

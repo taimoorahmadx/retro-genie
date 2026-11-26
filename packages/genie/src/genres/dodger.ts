@@ -213,9 +213,9 @@ export const DODGER: GenreDef = {
   id: "dodger",
   baseTemplateId: "dash-escape",
   slots: {
-    hero: { artSlots: ["hero_art"], size: 8, roles: ["hero"], fallback: "cat.hero" },
-    good: { artSlots: [GOOD_ART], size: 8, roles: ["pickup"], fallback: "coin.spin" },
-    bad: { artSlots: ["ghost_art"], size: 8, roles: ["enemy"], fallback: "wisp.glow" },
+    hero: { artSlots: ["hero_art"], sizes: [8, 16], roles: ["hero"], fallback: "cat.hero" },
+    good: { artSlots: [GOOD_ART], sizes: [8, 16], roles: ["pickup"], fallback: "coin.spin" },
+    bad: { artSlots: ["ghost_art"], sizes: [8, 16], roles: ["enemy"], fallback: "wisp.glow" },
   },
   tileRoles: { floor_tile: "sky", wall_tile: "wall" },
   variants: LAYOUTS.length,

@@ -1371,3 +1371,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `feat(web): genie-made badge, cartridge genie metadata and follow-up edits`; `packages/cartridge/src/genie-meta.test.ts`, `apps/web/src/genie-state.test.ts`, `apps/api/src/genie-deps.test.ts`, `docs/genie-eval.md`. Screenshot needed: the wizard game with the "Genie-made" badge, and the same game opened from a share link.
 - **Model routing:** phase 4, Sonnet 5.5, no Haiku attempts, 0 escalations. Credits spent: not measured here.
 - **Judge questions:** Q4, Q5
+
+### #129 · 2026-11-26 · 16 px vault sprites were skipped by every 8 px genre slot
+- **Surface:** Kiro IDE · vibe (orchestrator chat, no workflow) · Sonnet 5.5, after Opus 5.5 read the code and wrote the plan
+- **Features:** `[vibe]` `[correction]` `[bug-caught]` `[steering]`
+- **Goal:** the wish "ufo shooting aliens" showed the cat and the blob. Make the 216 new sprites (182 of them 16 px) usable in every genre.
+- **What happened:** `resolve-art.ts` only offered sprites whose size equalled the slot size, and `retheme.ts` dropped any `swap_art` of another size. Slots now list `sizes` (`SlotSpec.sizes`), `resolveArt` offers both sizes with the slot's own size first, and `reTheme` resizes the slot, its entities and the player, moves start, placements and spawners one tile, and halves `maxAlive` of a spawner whose thing grew. Shot slots stay 8 px, a maze hero stays 8 px. New decision D-113, `ai-edit-rules.md` updated. New tests: `retheme-resize.test.ts` (7), `apps/api/src/genre-big-art.test.ts` (10: all nine genres built with 16 px art, playCheck, scanline count of at most 10, and the UFO wish). Genie 774 tests and api 200 tests pass, tsc and biome clean.
+- **Went wrong / surprised us:** two earlier answers (Sonnet, Opus) proposed this without reading the code. Reading it showed that "set every slot to 16" would break mazes and the 64-op limit: the first version emitted one `set` per placement and the forest hit `limit_ops_per_edit_max`, caught by the new all-genre test. Fixed by writing one list per level. Scrolling levels (flapper, platformer, runner) are not covered by the per-line sprite count.
+- **Evidence:** `packages/genie/src/retheme.ts`, `packages/genie/src/resolve-art.ts`, `apps/api/src/genre-big-art.test.ts`, `docs/decisions.md` D-113
+- **Judge questions:** Q4, Q5

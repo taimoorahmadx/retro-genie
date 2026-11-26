@@ -79,9 +79,9 @@ export const MAZE_CHASE: GenreDef = {
   id: "maze_chase",
   baseTemplateId: "candy-muncher",
   slots: {
-    hero: { artSlots: ["muncher_art"], size: 8, roles: ["hero"], fallback: "cat.hero" },
-    good: { artSlots: ["candy_art"], size: 8, roles: ["pickup"], fallback: "candy.pellet" },
-    bad: { artSlots: ["ghost_art"], size: 16, roles: ["enemy"], fallback: "ghost.chaser" },
+    hero: { artSlots: ["muncher_art"], sizes: [8], roles: ["hero"], fallback: "cat.hero" },
+    good: { artSlots: ["candy_art"], sizes: [8], roles: ["pickup"], fallback: "candy.pellet" },
+    bad: { artSlots: ["ghost_art"], sizes: [16, 8], roles: ["enemy"], fallback: "ghost.chaser" },
   },
   tileRoles: { fl: "sky", fl2: "sky", fl3: "sky", wl: "wall", wt: "wall", wd: "wall" },
   variants: 1,
