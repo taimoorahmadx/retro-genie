@@ -1579,6 +1579,37 @@
         "warrior"
       ]
     },
+    "enemy.banshee_wailing": {
+      "frames": [
+        [
+          "enemy.banshee_wailing.f0t0",
+          "enemy.banshee_wailing.f0t1",
+          "enemy.banshee_wailing.f0t2",
+          "enemy.banshee_wailing.f0t3"
+        ],
+        [
+          "enemy.banshee_wailing.f1t0",
+          "enemy.banshee_wailing.f1t1",
+          "enemy.banshee_wailing.f1t2",
+          "enemy.banshee_wailing.f1t3"
+        ]
+      ],
+      "label": "banshee wailing",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "banshee",
+        "enemy",
+        "fly",
+        "flying",
+        "ghost",
+        "haunted",
+        "specter",
+        "wraith"
+      ]
+    },
     "enemy.cave_troll": {
       "frames": [
         [
@@ -1607,6 +1638,68 @@
         "monster",
         "rock",
         "troll"
+      ]
+    },
+    "enemy.crawling_glove": {
+      "frames": [
+        [
+          "enemy.crawling_glove.f0t0",
+          "enemy.crawling_glove.f0t1",
+          "enemy.crawling_glove.f0t2",
+          "enemy.crawling_glove.f0t3"
+        ],
+        [
+          "enemy.crawling_glove.f1t0",
+          "enemy.crawling_glove.f1t1",
+          "enemy.crawling_glove.f1t2",
+          "enemy.crawling_glove.f1t3"
+        ]
+      ],
+      "label": "crawling glove",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "crypt",
+        "dark",
+        "enemy",
+        "glove",
+        "haunted",
+        "monster",
+        "shadow",
+        "spooky"
+      ]
+    },
+    "enemy.cursed_doll": {
+      "frames": [
+        [
+          "enemy.cursed_doll.f0t0",
+          "enemy.cursed_doll.f0t1",
+          "enemy.cursed_doll.f0t2",
+          "enemy.cursed_doll.f0t3"
+        ],
+        [
+          "enemy.cursed_doll.f1t0",
+          "enemy.cursed_doll.f1t1",
+          "enemy.cursed_doll.f1t2",
+          "enemy.cursed_doll.f1t3"
+        ]
+      ],
+      "label": "cursed doll",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "button",
+        "cute",
+        "doll",
+        "enemy",
+        "haunted",
+        "monster",
+        "spooky",
+        "tiny"
       ]
     },
     "enemy.cyclops": {
@@ -1639,6 +1732,37 @@
         "monster"
       ]
     },
+    "enemy.frankenstein": {
+      "frames": [
+        [
+          "enemy.frankenstein.f0t0",
+          "enemy.frankenstein.f0t1",
+          "enemy.frankenstein.f0t2",
+          "enemy.frankenstein.f0t3"
+        ],
+        [
+          "enemy.frankenstein.f1t0",
+          "enemy.frankenstein.f1t1",
+          "enemy.frankenstein.f1t2",
+          "enemy.frankenstein.f1t3"
+        ]
+      ],
+      "label": "frankenstein monster",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "frankenstein",
+        "giant",
+        "green",
+        "lightning",
+        "monster",
+        "spark",
+        "spooky"
+      ]
+    },
     "enemy.horned_imp": {
       "frames": [
         [
@@ -1667,6 +1791,37 @@
         "fly",
         "flying",
         "imp"
+      ]
+    },
+    "enemy.howling_werewolf": {
+      "frames": [
+        [
+          "enemy.howling_werewolf.f0t0",
+          "enemy.howling_werewolf.f0t1",
+          "enemy.howling_werewolf.f0t2",
+          "enemy.howling_werewolf.f0t3"
+        ],
+        [
+          "enemy.howling_werewolf.f1t0",
+          "enemy.howling_werewolf.f1t1",
+          "enemy.howling_werewolf.f1t2",
+          "enemy.howling_werewolf.f1t3"
+        ]
+      ],
+      "label": "howling werewolf",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "beast",
+        "enemy",
+        "monster",
+        "moon",
+        "night",
+        "werewolf",
+        "wolf",
+        "wolfman"
       ]
     },
     "enemy.lizardman": {
@@ -1785,6 +1940,67 @@
         "shadow",
         "specter",
         "undead"
+      ]
+    },
+    "enemy.sheet_ghost": {
+      "frames": [
+        [
+          "enemy.sheet_ghost.f0t0",
+          "enemy.sheet_ghost.f0t1",
+          "enemy.sheet_ghost.f0t2",
+          "enemy.sheet_ghost.f0t3"
+        ],
+        [
+          "enemy.sheet_ghost.f1t0",
+          "enemy.sheet_ghost.f1t1",
+          "enemy.sheet_ghost.f1t2",
+          "enemy.sheet_ghost.f1t3"
+        ]
+      ],
+      "label": "sheet ghost",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "ghost",
+        "ghosts",
+        "haunted",
+        "phantom",
+        "specter",
+        "spooky",
+        "white"
+      ]
+    },
+    "enemy.shuffling_zombie": {
+      "frames": [
+        [
+          "enemy.shuffling_zombie.f0t0",
+          "enemy.shuffling_zombie.f0t1",
+          "enemy.shuffling_zombie.f0t2",
+          "enemy.shuffling_zombie.f0t3"
+        ],
+        [
+          "enemy.shuffling_zombie.f1t0",
+          "enemy.shuffling_zombie.f1t1",
+          "enemy.shuffling_zombie.f1t2",
+          "enemy.shuffling_zombie.f1t3"
+        ]
+      ],
+      "label": "shuffling zombie",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "graveyard",
+        "haunted",
+        "monster",
+        "spooky",
+        "undead",
+        "zombie"
       ]
     },
     "enemy.skater_skull": {
@@ -1963,6 +2179,37 @@
         "stone"
       ]
     },
+    "enemy.swamp_hag": {
+      "frames": [
+        [
+          "enemy.swamp_hag.f0t0",
+          "enemy.swamp_hag.f0t1",
+          "enemy.swamp_hag.f0t2",
+          "enemy.swamp_hag.f0t3"
+        ],
+        [
+          "enemy.swamp_hag.f1t0",
+          "enemy.swamp_hag.f1t1",
+          "enemy.swamp_hag.f1t2",
+          "enemy.swamp_hag.f1t3"
+        ]
+      ],
+      "label": "swamp hag",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "enemy",
+        "hag",
+        "magic",
+        "marsh",
+        "monster",
+        "spooky",
+        "swamp",
+        "witch"
+      ]
+    },
     "enemy.swamp_hydra": {
       "frames": [
         [
@@ -2020,6 +2267,68 @@
         "fly",
         "haunted",
         "vampire"
+      ]
+    },
+    "enemy.walking_bone_dog": {
+      "frames": [
+        [
+          "enemy.walking_bone_dog.f0t0",
+          "enemy.walking_bone_dog.f0t1",
+          "enemy.walking_bone_dog.f0t2",
+          "enemy.walking_bone_dog.f0t3"
+        ],
+        [
+          "enemy.walking_bone_dog.f1t0",
+          "enemy.walking_bone_dog.f1t1",
+          "enemy.walking_bone_dog.f1t2",
+          "enemy.walking_bone_dog.f1t3"
+        ]
+      ],
+      "label": "walking bone dog",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "bone",
+        "bones",
+        "dog",
+        "enemy",
+        "hound",
+        "skeleton",
+        "skull",
+        "undead"
+      ]
+    },
+    "enemy.wrapped_mummy": {
+      "frames": [
+        [
+          "enemy.wrapped_mummy.f0t0",
+          "enemy.wrapped_mummy.f0t1",
+          "enemy.wrapped_mummy.f0t2",
+          "enemy.wrapped_mummy.f0t3"
+        ],
+        [
+          "enemy.wrapped_mummy.f1t0",
+          "enemy.wrapped_mummy.f1t1",
+          "enemy.wrapped_mummy.f1t2",
+          "enemy.wrapped_mummy.f1t3"
+        ]
+      ],
+      "label": "wrapped mummy",
+      "roles": [
+        "enemy"
+      ],
+      "size": 16,
+      "tags": [
+        "ancient",
+        "egypt",
+        "enemy",
+        "monster",
+        "mummy",
+        "pyramid",
+        "spooky",
+        "undead"
       ]
     },
     "feather.double": {
@@ -6256,6 +6565,14 @@
     "enemy.armored_orc.f1t1",
     "enemy.armored_orc.f1t2",
     "enemy.armored_orc.f1t3",
+    "enemy.banshee_wailing.f0t0",
+    "enemy.banshee_wailing.f0t1",
+    "enemy.banshee_wailing.f0t2",
+    "enemy.banshee_wailing.f0t3",
+    "enemy.banshee_wailing.f1t0",
+    "enemy.banshee_wailing.f1t1",
+    "enemy.banshee_wailing.f1t2",
+    "enemy.banshee_wailing.f1t3",
     "enemy.cave_troll.f0t0",
     "enemy.cave_troll.f0t1",
     "enemy.cave_troll.f0t2",
@@ -6264,6 +6581,22 @@
     "enemy.cave_troll.f1t1",
     "enemy.cave_troll.f1t2",
     "enemy.cave_troll.f1t3",
+    "enemy.crawling_glove.f0t0",
+    "enemy.crawling_glove.f0t1",
+    "enemy.crawling_glove.f0t2",
+    "enemy.crawling_glove.f0t3",
+    "enemy.crawling_glove.f1t0",
+    "enemy.crawling_glove.f1t1",
+    "enemy.crawling_glove.f1t2",
+    "enemy.crawling_glove.f1t3",
+    "enemy.cursed_doll.f0t0",
+    "enemy.cursed_doll.f0t1",
+    "enemy.cursed_doll.f0t2",
+    "enemy.cursed_doll.f0t3",
+    "enemy.cursed_doll.f1t0",
+    "enemy.cursed_doll.f1t1",
+    "enemy.cursed_doll.f1t2",
+    "enemy.cursed_doll.f1t3",
     "enemy.cyclops.f0t0",
     "enemy.cyclops.f0t1",
     "enemy.cyclops.f0t2",
@@ -6272,6 +6605,14 @@
     "enemy.cyclops.f1t1",
     "enemy.cyclops.f1t2",
     "enemy.cyclops.f1t3",
+    "enemy.frankenstein.f0t0",
+    "enemy.frankenstein.f0t1",
+    "enemy.frankenstein.f0t2",
+    "enemy.frankenstein.f0t3",
+    "enemy.frankenstein.f1t0",
+    "enemy.frankenstein.f1t1",
+    "enemy.frankenstein.f1t2",
+    "enemy.frankenstein.f1t3",
     "enemy.horned_imp.f0t0",
     "enemy.horned_imp.f0t1",
     "enemy.horned_imp.f0t2",
@@ -6280,6 +6621,14 @@
     "enemy.horned_imp.f1t1",
     "enemy.horned_imp.f1t2",
     "enemy.horned_imp.f1t3",
+    "enemy.howling_werewolf.f0t0",
+    "enemy.howling_werewolf.f0t1",
+    "enemy.howling_werewolf.f0t2",
+    "enemy.howling_werewolf.f0t3",
+    "enemy.howling_werewolf.f1t0",
+    "enemy.howling_werewolf.f1t1",
+    "enemy.howling_werewolf.f1t2",
+    "enemy.howling_werewolf.f1t3",
     "enemy.lizardman.f0t0",
     "enemy.lizardman.f0t1",
     "enemy.lizardman.f0t2",
@@ -6312,6 +6661,22 @@
     "enemy.shadow_reaper.f1t1",
     "enemy.shadow_reaper.f1t2",
     "enemy.shadow_reaper.f1t3",
+    "enemy.sheet_ghost.f0t0",
+    "enemy.sheet_ghost.f0t1",
+    "enemy.sheet_ghost.f0t2",
+    "enemy.sheet_ghost.f0t3",
+    "enemy.sheet_ghost.f1t0",
+    "enemy.sheet_ghost.f1t1",
+    "enemy.sheet_ghost.f1t2",
+    "enemy.sheet_ghost.f1t3",
+    "enemy.shuffling_zombie.f0t0",
+    "enemy.shuffling_zombie.f0t1",
+    "enemy.shuffling_zombie.f0t2",
+    "enemy.shuffling_zombie.f0t3",
+    "enemy.shuffling_zombie.f1t0",
+    "enemy.shuffling_zombie.f1t1",
+    "enemy.shuffling_zombie.f1t2",
+    "enemy.shuffling_zombie.f1t3",
     "enemy.skater_skull.f0t0",
     "enemy.skater_skull.f0t1",
     "enemy.skater_skull.f0t2",
@@ -6360,6 +6725,14 @@
     "enemy.stone_gargoyle.f1t1",
     "enemy.stone_gargoyle.f1t2",
     "enemy.stone_gargoyle.f1t3",
+    "enemy.swamp_hag.f0t0",
+    "enemy.swamp_hag.f0t1",
+    "enemy.swamp_hag.f0t2",
+    "enemy.swamp_hag.f0t3",
+    "enemy.swamp_hag.f1t0",
+    "enemy.swamp_hag.f1t1",
+    "enemy.swamp_hag.f1t2",
+    "enemy.swamp_hag.f1t3",
     "enemy.swamp_hydra.f0t0",
     "enemy.swamp_hydra.f0t1",
     "enemy.swamp_hydra.f0t2",
@@ -6376,6 +6749,22 @@
     "enemy.vampire_bat.f1t1",
     "enemy.vampire_bat.f1t2",
     "enemy.vampire_bat.f1t3",
+    "enemy.walking_bone_dog.f0t0",
+    "enemy.walking_bone_dog.f0t1",
+    "enemy.walking_bone_dog.f0t2",
+    "enemy.walking_bone_dog.f0t3",
+    "enemy.walking_bone_dog.f1t0",
+    "enemy.walking_bone_dog.f1t1",
+    "enemy.walking_bone_dog.f1t2",
+    "enemy.walking_bone_dog.f1t3",
+    "enemy.wrapped_mummy.f0t0",
+    "enemy.wrapped_mummy.f0t1",
+    "enemy.wrapped_mummy.f0t2",
+    "enemy.wrapped_mummy.f0t3",
+    "enemy.wrapped_mummy.f1t0",
+    "enemy.wrapped_mummy.f1t1",
+    "enemy.wrapped_mummy.f1t2",
+    "enemy.wrapped_mummy.f1t3",
     "feather.double.f0t0",
     "forest.deco_mushroom",
     "forest.far_hill",
@@ -8204,6 +8593,86 @@
       "32300000",
       "33300000"
     ],
+    "enemy.banshee_wailing.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003211",
+      "00032233",
+      "00032313",
+      "00032331",
+      "00003331"
+    ],
+    "enemy.banshee_wailing.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "22330000",
+      "32223000",
+      "13223300",
+      "33222300",
+      "33323000"
+    ],
+    "enemy.banshee_wailing.f0t2": [
+      "00032233",
+      "00312222",
+      "00332222",
+      "00003223",
+      "00000323",
+      "00000030",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.banshee_wailing.f0t3": [
+      "32230000",
+      "22223000",
+      "22233000",
+      "22300000",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.banshee_wailing.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032112",
+      "00322333",
+      "00323133",
+      "00033311",
+      "00003311"
+    ],
+    "enemy.banshee_wailing.f1t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22233000",
+      "32222300",
+      "13223000",
+      "33223000",
+      "33330000"
+    ],
+    "enemy.banshee_wailing.f1t2": [
+      "00312233",
+      "00332222",
+      "00003222",
+      "00003230",
+      "00000300",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.banshee_wailing.f1t3": [
+      "32223000",
+      "22222300",
+      "22233000",
+      "32300000",
+      "03000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
     "enemy.cave_troll.f0t0": [
       "00000000",
       "00000000",
@@ -8283,6 +8752,166 @@
       "32300000",
       "33300000",
       "33300000"
+    ],
+    "enemy.crawling_glove.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033330",
+      "00311223",
+      "00312322",
+      "00322222"
+    ],
+    "enemy.crawling_glove.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "13300000",
+      "11230000"
+    ],
+    "enemy.crawling_glove.f0t2": [
+      "00032222",
+      "00033223",
+      "00003233",
+      "00003230",
+      "00031300",
+      "00033000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.crawling_glove.f0t3": [
+      "22223000",
+      "22323000",
+      "23323000",
+      "32332300",
+      "32331300",
+      "31332300",
+      "33033300",
+      "00033000"
+    ],
+    "enemy.crawling_glove.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033330",
+      "00311223",
+      "00312322",
+      "00322222",
+      "00032222"
+    ],
+    "enemy.crawling_glove.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "13300000",
+      "11230000",
+      "22223000"
+    ],
+    "enemy.crawling_glove.f1t2": [
+      "00033223",
+      "00003233",
+      "00031303",
+      "00032303",
+      "00033003",
+      "00000003",
+      "00000003",
+      "00000000"
+    ],
+    "enemy.crawling_glove.f1t3": [
+      "22323000",
+      "23323000",
+      "23031300",
+      "13032300",
+      "30033000",
+      "13000000",
+      "30000000",
+      "00000000"
+    ],
+    "enemy.cursed_doll.f0t0": [
+      "00000000",
+      "00000000",
+      "00003330",
+      "00032233",
+      "00032111",
+      "00331311",
+      "00321131",
+      "00031313"
+    ],
+    "enemy.cursed_doll.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "32230000",
+      "11230000",
+      "13133000",
+      "31123000",
+      "13130000"
+    ],
+    "enemy.cursed_doll.f0t2": [
+      "00003333",
+      "00032211",
+      "00313221",
+      "00330322",
+      "00003222",
+      "00003333",
+      "00003130",
+      "00003330"
+    ],
+    "enemy.cursed_doll.f0t3": [
+      "33300000",
+      "12230000",
+      "22313000",
+      "23033000",
+      "22300000",
+      "33300000",
+      "31300000",
+      "33300000"
+    ],
+    "enemy.cursed_doll.f1t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003223",
+      "00003211",
+      "00033131",
+      "00032113",
+      "00003131"
+    ],
+    "enemy.cursed_doll.f1t1": [
+      "00000000",
+      "00000000",
+      "03330000",
+      "33223000",
+      "11123000",
+      "11313300",
+      "13112300",
+      "31313000"
+    ],
+    "enemy.cursed_doll.f1t2": [
+      "00000333",
+      "00313221",
+      "00330322",
+      "00000322",
+      "00003222",
+      "00003333",
+      "00031300",
+      "00033300"
+    ],
+    "enemy.cursed_doll.f1t3": [
+      "33330000",
+      "11223000",
+      "12231300",
+      "22303300",
+      "22300000",
+      "33300000",
+      "03130000",
+      "03330000"
     ],
     "enemy.cyclops.f0t0": [
       "00000000",
@@ -8364,6 +8993,86 @@
       "32300000",
       "33300000"
     ],
+    "enemy.frankenstein.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00003311",
+      "00003112",
+      "00003332",
+      "00003212",
+      "00333233"
+    ],
+    "enemy.frankenstein.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "33330000",
+      "21230000",
+      "33330000",
+      "21230000",
+      "32233300"
+    ],
+    "enemy.frankenstein.f0t2": [
+      "00313333",
+      "00032222",
+      "00322221",
+      "00323222",
+      "00313333",
+      "00003223",
+      "00003223",
+      "00033330"
+    ],
+    "enemy.frankenstein.f0t3": [
+      "33331300",
+      "22223000",
+      "12222300",
+      "22232300",
+      "33331300",
+      "32230000",
+      "32230000",
+      "03333000"
+    ],
+    "enemy.frankenstein.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003333",
+      "00003311",
+      "00003112",
+      "00103332",
+      "00333212"
+    ],
+    "enemy.frankenstein.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33330000",
+      "33330000",
+      "21230000",
+      "33330100",
+      "21233300"
+    ],
+    "enemy.frankenstein.f1t2": [
+      "00313233",
+      "00033333",
+      "00322221",
+      "00313222",
+      "00003333",
+      "00003223",
+      "00032230",
+      "00033330"
+    ],
+    "enemy.frankenstein.f1t3": [
+      "32231300",
+      "33333000",
+      "12222300",
+      "22231300",
+      "33330000",
+      "32230000",
+      "03223000",
+      "03333000"
+    ],
     "enemy.horned_imp.f0t0": [
       "00000000",
       "00000000",
@@ -8443,6 +9152,86 @@
       "00000000",
       "00000000",
       "00000000"
+    ],
+    "enemy.howling_werewolf.f0t0": [
+      "00000000",
+      "00000000",
+      "00000330",
+      "00003233",
+      "00032222",
+      "00312312",
+      "00333222",
+      "00003212"
+    ],
+    "enemy.howling_werewolf.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "23000000",
+      "22300000",
+      "22303300",
+      "22232300"
+    ],
+    "enemy.howling_werewolf.f0t2": [
+      "00032111",
+      "00313321",
+      "00000322",
+      "00003222",
+      "00031332",
+      "00000323",
+      "00000323",
+      "00003330"
+    ],
+    "enemy.howling_werewolf.f0t3": [
+      "22231300",
+      "22232300",
+      "22333000",
+      "22230000",
+      "22230000",
+      "03230000",
+      "03230000",
+      "33300000"
+    ],
+    "enemy.howling_werewolf.f1t0": [
+      "00000000",
+      "00000000",
+      "00003300",
+      "00031330",
+      "00312233",
+      "00331122",
+      "00033322",
+      "00003212"
+    ],
+    "enemy.howling_werewolf.f1t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "23000000",
+      "23000000",
+      "22300000",
+      "22333000",
+      "22231300"
+    ],
+    "enemy.howling_werewolf.f1t2": [
+      "00032111",
+      "00313321",
+      "00000322",
+      "00031322",
+      "00000332",
+      "00003230",
+      "00003230",
+      "00033300"
+    ],
+    "enemy.howling_werewolf.f1t3": [
+      "22232300",
+      "22333000",
+      "22230000",
+      "22230000",
+      "23330000",
+      "03230000",
+      "03230000",
+      "03330000"
     ],
     "enemy.lizardman.f0t0": [
       "00000000",
@@ -8762,6 +9551,166 @@
       "33333000",
       "33333300",
       "33333300",
+      "00330000"
+    ],
+    "enemy.sheet_ghost.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00031111",
+      "00031331",
+      "00031331",
+      "00031113"
+    ],
+    "enemy.sheet_ghost.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "11223000",
+      "33123000",
+      "33123000",
+      "31123000"
+    ],
+    "enemy.sheet_ghost.f0t2": [
+      "00031113",
+      "00031111",
+      "00031211",
+      "00311211",
+      "00333133",
+      "00000300",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.sheet_ghost.f0t3": [
+      "31123000",
+      "11223000",
+      "12223000",
+      "12122300",
+      "31333300",
+      "03000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.sheet_ghost.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003111",
+      "00031111",
+      "00031331",
+      "00031331"
+    ],
+    "enemy.sheet_ghost.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "11223000",
+      "33123000",
+      "33123000"
+    ],
+    "enemy.sheet_ghost.f1t2": [
+      "00031133",
+      "00031113",
+      "00311111",
+      "00312112",
+      "00033133",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.sheet_ghost.f1t3": [
+      "33123000",
+      "31123000",
+      "11222300",
+      "11222300",
+      "31333000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.shuffling_zombie.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000311",
+      "00003112",
+      "00003212",
+      "00003322",
+      "00033222"
+    ],
+    "enemy.shuffling_zombie.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "23223000",
+      "22223000",
+      "33230000",
+      "22330000"
+    ],
+    "enemy.shuffling_zombie.f0t2": [
+      "00311332",
+      "00333032",
+      "00000322",
+      "00000322",
+      "00000332",
+      "00003230",
+      "00003230",
+      "00033300"
+    ],
+    "enemy.shuffling_zombie.f0t3": [
+      "22223000",
+      "22223000",
+      "12223000",
+      "22230000",
+      "23330000",
+      "32300000",
+      "03230000",
+      "03330000"
+    ],
+    "enemy.shuffling_zombie.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000311",
+      "00003112",
+      "00003212",
+      "00003313"
+    ],
+    "enemy.shuffling_zombie.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "22230000",
+      "23223000",
+      "22223000",
+      "33230000"
+    ],
+    "enemy.shuffling_zombie.f1t2": [
+      "00333222",
+      "00311332",
+      "00033032",
+      "00000322",
+      "00000332",
+      "00000323",
+      "00003230",
+      "00033300"
+    ],
+    "enemy.shuffling_zombie.f1t3": [
+      "22230000",
+      "22223000",
+      "12223000",
+      "22230000",
+      "23330000",
+      "03230000",
+      "03230000",
       "00330000"
     ],
     "enemy.skater_skull.f0t0": [
@@ -9244,6 +10193,86 @@
       "00000000",
       "00000000"
     ],
+    "enemy.swamp_hag.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000322",
+      "00033333",
+      "00003212",
+      "00031232"
+    ],
+    "enemy.swamp_hag.f0t1": [
+      "00000000",
+      "00000000",
+      "33000000",
+      "13300000",
+      "22300000",
+      "33333000",
+      "22300000",
+      "22300000"
+    ],
+    "enemy.swamp_hag.f0t2": [
+      "00003322",
+      "00032222",
+      "00313322",
+      "00003222",
+      "00003222",
+      "00032222",
+      "00033333",
+      "00003330"
+    ],
+    "enemy.swamp_hag.f0t3": [
+      "23300000",
+      "22230000",
+      "12223000",
+      "22223000",
+      "22223000",
+      "22222300",
+      "33333300",
+      "03330000"
+    ],
+    "enemy.swamp_hag.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000032",
+      "00000322",
+      "00033333",
+      "00003212"
+    ],
+    "enemy.swamp_hag.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "13300000",
+      "22300000",
+      "33333000",
+      "22300000"
+    ],
+    "enemy.swamp_hag.f1t2": [
+      "00313123",
+      "00103322",
+      "00333222",
+      "00003222",
+      "00003222",
+      "00032222",
+      "00033333",
+      "00000333"
+    ],
+    "enemy.swamp_hag.f1t3": [
+      "22300000",
+      "23300000",
+      "22230000",
+      "12223000",
+      "22223000",
+      "22222300",
+      "33333300",
+      "03330000"
+    ],
     "enemy.swamp_hydra.f0t0": [
       "00000000",
       "00000000",
@@ -9403,6 +10432,166 @@
       "00000000",
       "00000000",
       "00000000"
+    ],
+    "enemy.walking_bone_dog.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033330",
+      "00311213",
+      "00333113"
+    ],
+    "enemy.walking_bone_dog.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003300"
+    ],
+    "enemy.walking_bone_dog.f0t2": [
+      "00311133",
+      "00033312",
+      "00000331",
+      "00000323",
+      "00000313",
+      "00000313",
+      "00003130",
+      "00003330"
+    ],
+    "enemy.walking_bone_dog.f0t3": [
+      "33331300",
+      "12123000",
+      "31313000",
+      "33323000",
+      "00313000",
+      "00313000",
+      "00031300",
+      "00033300"
+    ],
+    "enemy.walking_bone_dog.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033330",
+      "00311213",
+      "00333113",
+      "00311133"
+    ],
+    "enemy.walking_bone_dog.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00003300",
+      "00031300",
+      "33333000"
+    ],
+    "enemy.walking_bone_dog.f1t2": [
+      "00033312",
+      "00000331",
+      "00000323",
+      "00000313",
+      "00000313",
+      "00000330",
+      "00000000",
+      "00000000"
+    ],
+    "enemy.walking_bone_dog.f1t3": [
+      "12123000",
+      "31313000",
+      "33323000",
+      "00031300",
+      "00031300",
+      "00031300",
+      "00033300",
+      "00000000"
+    ],
+    "enemy.wrapped_mummy.f0t0": [
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003112",
+      "00003121",
+      "00003333",
+      "00003313",
+      "00003112"
+    ],
+    "enemy.wrapped_mummy.f0t1": [
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "11230000",
+      "33330000",
+      "31330000",
+      "11230000"
+    ],
+    "enemy.wrapped_mummy.f0t2": [
+      "00033211",
+      "00311312",
+      "00333321",
+      "00003112",
+      "00003211",
+      "00003333",
+      "00003130",
+      "00003330"
+    ],
+    "enemy.wrapped_mummy.f0t3": [
+      "21133000",
+      "11312300",
+      "12331300",
+      "11303300",
+      "21300000",
+      "33300000",
+      "31300000",
+      "33300000"
+    ],
+    "enemy.wrapped_mummy.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000333",
+      "00003112",
+      "00003121",
+      "00003333",
+      "00003313"
+    ],
+    "enemy.wrapped_mummy.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33300000",
+      "11230000",
+      "11230000",
+      "33330000",
+      "31330000"
+    ],
+    "enemy.wrapped_mummy.f1t2": [
+      "00333112",
+      "00311312",
+      "00333321",
+      "00003112",
+      "00003211",
+      "00003333",
+      "00031300",
+      "00033300"
+    ],
+    "enemy.wrapped_mummy.f1t3": [
+      "11233300",
+      "11321300",
+      "12333000",
+      "11300000",
+      "21300000",
+      "33300000",
+      "03130000",
+      "03330000"
     ],
     "feather.double.f0t0": [
       "00003330",
