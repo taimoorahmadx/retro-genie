@@ -7286,6 +7286,325 @@
         "power"
       ]
     },
+    "prop.buzz_saw": {
+      "frames": [
+        [
+          "prop.buzz_saw.f0t0",
+          "prop.buzz_saw.f0t1",
+          "prop.buzz_saw.f0t2",
+          "prop.buzz_saw.f0t3"
+        ],
+        [
+          "prop.buzz_saw.f1t0",
+          "prop.buzz_saw.f1t1",
+          "prop.buzz_saw.f1t2",
+          "prop.buzz_saw.f1t3"
+        ]
+      ],
+      "label": "circular buzzsaw",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "blade",
+        "hazard",
+        "metal",
+        "saw",
+        "sawblade",
+        "sharp",
+        "tech",
+        "trap"
+      ]
+    },
+    "prop.campfire": {
+      "frames": [
+        [
+          "prop.campfire.f0t0",
+          "prop.campfire.f0t1",
+          "prop.campfire.f0t2",
+          "prop.campfire.f0t3"
+        ],
+        [
+          "prop.campfire.f1t0",
+          "prop.campfire.f1t1",
+          "prop.campfire.f1t2",
+          "prop.campfire.f1t3"
+        ]
+      ],
+      "label": "flaming campfire logs",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "burn",
+        "campfire",
+        "fire",
+        "flame",
+        "forest",
+        "light",
+        "spark",
+        "wood"
+      ]
+    },
+    "prop.crushing_block": {
+      "frames": [
+        [
+          "prop.crushing_block.f0t0",
+          "prop.crushing_block.f0t1",
+          "prop.crushing_block.f0t2",
+          "prop.crushing_block.f0t3"
+        ],
+        [
+          "prop.crushing_block.f1t0",
+          "prop.crushing_block.f1t1",
+          "prop.crushing_block.f1t2",
+          "prop.crushing_block.f1t3"
+        ]
+      ],
+      "label": "crushing stone block",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "block",
+        "boss",
+        "dungeon",
+        "hazard",
+        "rock",
+        "stone",
+        "trap",
+        "wall"
+      ]
+    },
+    "prop.floor_spikes": {
+      "frames": [
+        [
+          "prop.floor_spikes.f0t0",
+          "prop.floor_spikes.f0t1",
+          "prop.floor_spikes.f0t2",
+          "prop.floor_spikes.f0t3"
+        ],
+        [
+          "prop.floor_spikes.f1t0",
+          "prop.floor_spikes.f1t1",
+          "prop.floor_spikes.f1t2",
+          "prop.floor_spikes.f1t3"
+        ]
+      ],
+      "label": "floor spikes",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "danger",
+        "dungeon",
+        "floor",
+        "metal",
+        "sharp",
+        "spike",
+        "spikes",
+        "trap"
+      ]
+    },
+    "prop.lever_switch": {
+      "frames": [
+        [
+          "prop.lever_switch.f0t0",
+          "prop.lever_switch.f0t1",
+          "prop.lever_switch.f0t2",
+          "prop.lever_switch.f0t3"
+        ],
+        [
+          "prop.lever_switch.f1t0",
+          "prop.lever_switch.f1t1",
+          "prop.lever_switch.f1t2",
+          "prop.lever_switch.f1t3"
+        ]
+      ],
+      "label": "iron lever switch",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "door",
+        "dungeon",
+        "lever",
+        "lock",
+        "metal",
+        "switch",
+        "tech",
+        "trap"
+      ]
+    },
+    "prop.portal_gate": {
+      "frames": [
+        [
+          "prop.portal_gate.f0t0",
+          "prop.portal_gate.f0t1",
+          "prop.portal_gate.f0t2",
+          "prop.portal_gate.f0t3"
+        ],
+        [
+          "prop.portal_gate.f1t0",
+          "prop.portal_gate.f1t1",
+          "prop.portal_gate.f1t2",
+          "prop.portal_gate.f1t3"
+        ]
+      ],
+      "label": "swirling portal gate",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "ancient",
+        "cosmos",
+        "door",
+        "gate",
+        "magic",
+        "portal",
+        "portals",
+        "void"
+      ]
+    },
+    "prop.red_trampoline": {
+      "frames": [
+        [
+          "prop.red_trampoline.f0t0",
+          "prop.red_trampoline.f0t1",
+          "prop.red_trampoline.f0t2",
+          "prop.red_trampoline.f0t3"
+        ],
+        [
+          "prop.red_trampoline.f1t0",
+          "prop.red_trampoline.f1t1",
+          "prop.red_trampoline.f1t2",
+          "prop.red_trampoline.f1t3"
+        ]
+      ],
+      "label": "bouncing trampoline",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "bonus",
+        "fast",
+        "jump",
+        "platform",
+        "red",
+        "spring",
+        "trampoline"
+      ]
+    },
+    "prop.tnt_barrel": {
+      "frames": [
+        [
+          "prop.tnt_barrel.f0t0",
+          "prop.tnt_barrel.f0t1",
+          "prop.tnt_barrel.f0t2",
+          "prop.tnt_barrel.f0t3"
+        ],
+        [
+          "prop.tnt_barrel.f1t0",
+          "prop.tnt_barrel.f1t1",
+          "prop.tnt_barrel.f1t2",
+          "prop.tnt_barrel.f1t3"
+        ]
+      ],
+      "label": "tnt barrel",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "barrel",
+        "barrels",
+        "blast",
+        "bomb",
+        "danger",
+        "tnt",
+        "trap",
+        "wood"
+      ]
+    },
+    "prop.toxic_drum": {
+      "frames": [
+        [
+          "prop.toxic_drum.f0t0",
+          "prop.toxic_drum.f0t1",
+          "prop.toxic_drum.f0t2",
+          "prop.toxic_drum.f0t3"
+        ],
+        [
+          "prop.toxic_drum.f1t0",
+          "prop.toxic_drum.f1t1",
+          "prop.toxic_drum.f1t2",
+          "prop.toxic_drum.f1t3"
+        ]
+      ],
+      "label": "toxic waste drum",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "barrel",
+        "danger",
+        "hazard",
+        "metal",
+        "ooze",
+        "slime",
+        "toxic",
+        "trap"
+      ]
+    },
+    "prop.wooden_sign": {
+      "frames": [
+        [
+          "prop.wooden_sign.f0t0",
+          "prop.wooden_sign.f0t1",
+          "prop.wooden_sign.f0t2",
+          "prop.wooden_sign.f0t3"
+        ],
+        [
+          "prop.wooden_sign.f1t0",
+          "prop.wooden_sign.f1t1",
+          "prop.wooden_sign.f1t2",
+          "prop.wooden_sign.f1t3"
+        ]
+      ],
+      "label": "wooden signpost",
+      "roles": [
+        "enemy",
+        "prop"
+      ],
+      "size": 16,
+      "tags": [
+        "adventurer",
+        "arrow",
+        "explorer",
+        "forest",
+        "garden",
+        "sign",
+        "signpost",
+        "wood"
+      ]
+    },
     "pumpkin.golden": {
       "frames": [
         [
@@ -9037,6 +9356,86 @@
     "pickup.winner_trophy.f1t3",
     "pizza.slice.f0t0",
     "potion.phase.f0t0",
+    "prop.buzz_saw.f0t0",
+    "prop.buzz_saw.f0t1",
+    "prop.buzz_saw.f0t2",
+    "prop.buzz_saw.f0t3",
+    "prop.buzz_saw.f1t0",
+    "prop.buzz_saw.f1t1",
+    "prop.buzz_saw.f1t2",
+    "prop.buzz_saw.f1t3",
+    "prop.campfire.f0t0",
+    "prop.campfire.f0t1",
+    "prop.campfire.f0t2",
+    "prop.campfire.f0t3",
+    "prop.campfire.f1t0",
+    "prop.campfire.f1t1",
+    "prop.campfire.f1t2",
+    "prop.campfire.f1t3",
+    "prop.crushing_block.f0t0",
+    "prop.crushing_block.f0t1",
+    "prop.crushing_block.f0t2",
+    "prop.crushing_block.f0t3",
+    "prop.crushing_block.f1t0",
+    "prop.crushing_block.f1t1",
+    "prop.crushing_block.f1t2",
+    "prop.crushing_block.f1t3",
+    "prop.floor_spikes.f0t0",
+    "prop.floor_spikes.f0t1",
+    "prop.floor_spikes.f0t2",
+    "prop.floor_spikes.f0t3",
+    "prop.floor_spikes.f1t0",
+    "prop.floor_spikes.f1t1",
+    "prop.floor_spikes.f1t2",
+    "prop.floor_spikes.f1t3",
+    "prop.lever_switch.f0t0",
+    "prop.lever_switch.f0t1",
+    "prop.lever_switch.f0t2",
+    "prop.lever_switch.f0t3",
+    "prop.lever_switch.f1t0",
+    "prop.lever_switch.f1t1",
+    "prop.lever_switch.f1t2",
+    "prop.lever_switch.f1t3",
+    "prop.portal_gate.f0t0",
+    "prop.portal_gate.f0t1",
+    "prop.portal_gate.f0t2",
+    "prop.portal_gate.f0t3",
+    "prop.portal_gate.f1t0",
+    "prop.portal_gate.f1t1",
+    "prop.portal_gate.f1t2",
+    "prop.portal_gate.f1t3",
+    "prop.red_trampoline.f0t0",
+    "prop.red_trampoline.f0t1",
+    "prop.red_trampoline.f0t2",
+    "prop.red_trampoline.f0t3",
+    "prop.red_trampoline.f1t0",
+    "prop.red_trampoline.f1t1",
+    "prop.red_trampoline.f1t2",
+    "prop.red_trampoline.f1t3",
+    "prop.tnt_barrel.f0t0",
+    "prop.tnt_barrel.f0t1",
+    "prop.tnt_barrel.f0t2",
+    "prop.tnt_barrel.f0t3",
+    "prop.tnt_barrel.f1t0",
+    "prop.tnt_barrel.f1t1",
+    "prop.tnt_barrel.f1t2",
+    "prop.tnt_barrel.f1t3",
+    "prop.toxic_drum.f0t0",
+    "prop.toxic_drum.f0t1",
+    "prop.toxic_drum.f0t2",
+    "prop.toxic_drum.f0t3",
+    "prop.toxic_drum.f1t0",
+    "prop.toxic_drum.f1t1",
+    "prop.toxic_drum.f1t2",
+    "prop.toxic_drum.f1t3",
+    "prop.wooden_sign.f0t0",
+    "prop.wooden_sign.f0t1",
+    "prop.wooden_sign.f0t2",
+    "prop.wooden_sign.f0t3",
+    "prop.wooden_sign.f1t0",
+    "prop.wooden_sign.f1t1",
+    "prop.wooden_sign.f1t2",
+    "prop.wooden_sign.f1t3",
     "pumpkin.golden.f0t0",
     "pumpkin.golden.f1t0",
     "pumpkin.good.f0t0",
@@ -25182,6 +25581,806 @@
       "32212223",
       "03222230",
       "00333300"
+    ],
+    "prop.buzz_saw.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00003312",
+      "00031222",
+      "00312211",
+      "00322113",
+      "00032131"
+    ],
+    "prop.buzz_saw.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33000000",
+      "22330000",
+      "12213000",
+      "31223000",
+      "13223300"
+    ],
+    "prop.buzz_saw.f0t2": [
+      "00332213",
+      "00312221",
+      "00033222",
+      "00003322",
+      "00000033",
+      "00033333",
+      "00321122",
+      "00333333"
+    ],
+    "prop.buzz_saw.f0t3": [
+      "31223000",
+      "12213000",
+      "22330000",
+      "33000000",
+      "00000000",
+      "33333000",
+      "22223000",
+      "33333000"
+    ],
+    "prop.buzz_saw.f1t0": [
+      "00000000",
+      "00000000",
+      "00003300",
+      "00031233",
+      "00032122",
+      "00332211",
+      "00312113",
+      "00332132"
+    ],
+    "prop.buzz_saw.f1t1": [
+      "00000000",
+      "00000000",
+      "03300000",
+      "31230000",
+      "22130000",
+      "12233000",
+      "31223000",
+      "23223000"
+    ],
+    "prop.buzz_saw.f1t2": [
+      "00032213",
+      "00332211",
+      "00032122",
+      "00031233",
+      "00003300",
+      "00333333",
+      "00311222",
+      "00333333"
+    ],
+    "prop.buzz_saw.f1t3": [
+      "31213000",
+      "12233000",
+      "22130000",
+      "31230000",
+      "03300000",
+      "33333300",
+      "22113000",
+      "33333000"
+    ],
+    "prop.campfire.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000031",
+      "00000321",
+      "00003211",
+      "00003211",
+      "00032111"
+    ],
+    "prop.campfire.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "23000000",
+      "13000000",
+      "12300000"
+    ],
+    "prop.campfire.f0t2": [
+      "00032111",
+      "00003211",
+      "00333333",
+      "00312311",
+      "00322322",
+      "00331222",
+      "00322333",
+      "00033333"
+    ],
+    "prop.campfire.f0t3": [
+      "12300000",
+      "23000000",
+      "33333000",
+      "32213000",
+      "33223000",
+      "22133000",
+      "33223000",
+      "33330000"
+    ],
+    "prop.campfire.f1t0": [
+      "00000000",
+      "00000000",
+      "00000300",
+      "00000000",
+      "00000003",
+      "00000331",
+      "00003211",
+      "00003211"
+    ],
+    "prop.campfire.f1t1": [
+      "00000000",
+      "00000000",
+      "03000000",
+      "31300000",
+      "12300000",
+      "12300000",
+      "11300000",
+      "12300000"
+    ],
+    "prop.campfire.f1t2": [
+      "00032111",
+      "00003211",
+      "00333333",
+      "00312311",
+      "00322322",
+      "00331222",
+      "00322333",
+      "00033333"
+    ],
+    "prop.campfire.f1t3": [
+      "11230000",
+      "12300000",
+      "33333000",
+      "32213000",
+      "33223000",
+      "22133000",
+      "33223000",
+      "33330000"
+    ],
+    "prop.crushing_block.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033033",
+      "00312321",
+      "00322222",
+      "00323322",
+      "00323132"
+    ],
+    "prop.crushing_block.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "33033000",
+      "12321300",
+      "22222300",
+      "22332300",
+      "23132300"
+    ],
+    "prop.crushing_block.f0t2": [
+      "00322222",
+      "00323333",
+      "00323123",
+      "00323333",
+      "00322222",
+      "00312222",
+      "00332222",
+      "00033333"
+    ],
+    "prop.crushing_block.f0t3": [
+      "22222300",
+      "33332300",
+      "32132300",
+      "33332300",
+      "22222300",
+      "22222300",
+      "22223300",
+      "33333000"
+    ],
+    "prop.crushing_block.f1t0": [
+      "00000000",
+      "00000000",
+      "00033033",
+      "00312321",
+      "00322222",
+      "00323322",
+      "00321132",
+      "00321132"
+    ],
+    "prop.crushing_block.f1t1": [
+      "00000000",
+      "00000000",
+      "33033000",
+      "12321300",
+      "22222300",
+      "22332300",
+      "23112300",
+      "23112300"
+    ],
+    "prop.crushing_block.f1t2": [
+      "00322222",
+      "00323333",
+      "00321313",
+      "00323333",
+      "00322222",
+      "00332222",
+      "00033333",
+      "00000000"
+    ],
+    "prop.crushing_block.f1t3": [
+      "22222300",
+      "33332300",
+      "31312300",
+      "33332300",
+      "22222300",
+      "22223300",
+      "33333000",
+      "00000000"
+    ],
+    "prop.floor_spikes.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033003",
+      "00312331"
+    ],
+    "prop.floor_spikes.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "30033000",
+      "23312300"
+    ],
+    "prop.floor_spikes.f0t2": [
+      "00312231",
+      "00333333",
+      "00321122",
+      "00333333",
+      "00322222",
+      "00321222",
+      "00322222",
+      "00333333"
+    ],
+    "prop.floor_spikes.f0t3": [
+      "22312300",
+      "33333300",
+      "22112300",
+      "33333300",
+      "22222300",
+      "22212300",
+      "22222300",
+      "33333300"
+    ],
+    "prop.floor_spikes.f1t0": [
+      "00000000",
+      "00000000",
+      "00030003",
+      "00313031",
+      "00313031",
+      "00312331",
+      "00312331",
+      "00312231"
+    ],
+    "prop.floor_spikes.f1t1": [
+      "00000000",
+      "00000000",
+      "30003000",
+      "23031300",
+      "23031300",
+      "23312300",
+      "23312300",
+      "22312300"
+    ],
+    "prop.floor_spikes.f1t2": [
+      "00312231",
+      "00333333",
+      "00311111",
+      "00333333",
+      "00322222",
+      "00321222",
+      "00322222",
+      "00333333"
+    ],
+    "prop.floor_spikes.f1t3": [
+      "22312300",
+      "33333300",
+      "11111300",
+      "33333300",
+      "22222300",
+      "22212300",
+      "22222300",
+      "33333300"
+    ],
+    "prop.lever_switch.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033300",
+      "00311230",
+      "00312230",
+      "00033330"
+    ],
+    "prop.lever_switch.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "prop.lever_switch.f0t2": [
+      "00003123",
+      "00000312",
+      "00000031",
+      "00033333",
+      "00312222",
+      "00322322",
+      "00322222",
+      "00333333"
+    ],
+    "prop.lever_switch.f0t3": [
+      "00000000",
+      "30000000",
+      "23000000",
+      "33333000",
+      "22222300",
+      "22322300",
+      "22222300",
+      "33333000"
+    ],
+    "prop.lever_switch.f1t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000"
+    ],
+    "prop.lever_switch.f1t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00333000",
+      "03112300",
+      "03122300",
+      "00333300"
+    ],
+    "prop.lever_switch.f1t2": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00033333",
+      "00312222",
+      "00322311",
+      "00322222",
+      "00333333"
+    ],
+    "prop.lever_switch.f1t3": [
+      "03213000",
+      "32130000",
+      "21300000",
+      "33333000",
+      "22222300",
+      "11322300",
+      "22222300",
+      "33333000"
+    ],
+    "prop.portal_gate.f0t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032112",
+      "00321233",
+      "00322311",
+      "00323112",
+      "00323123"
+    ],
+    "prop.portal_gate.f0t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "22223000",
+      "33222300",
+      "22322300",
+      "21232300",
+      "32132300"
+    ],
+    "prop.portal_gate.f0t2": [
+      "00323213",
+      "00323122",
+      "00322322",
+      "00322333",
+      "00312222",
+      "00322233",
+      "00312222",
+      "00333333"
+    ],
+    "prop.portal_gate.f0t3": [
+      "31232300",
+      "11232300",
+      "11322300",
+      "33322300",
+      "22222300",
+      "33222300",
+      "22222300",
+      "33333300"
+    ],
+    "prop.portal_gate.f1t0": [
+      "00000000",
+      "00000000",
+      "00003333",
+      "00032112",
+      "00321233",
+      "00322322",
+      "00323212",
+      "00323211"
+    ],
+    "prop.portal_gate.f1t1": [
+      "00000000",
+      "00000000",
+      "33330000",
+      "11223000",
+      "33222300",
+      "11322300",
+      "21132300",
+      "12132300"
+    ],
+    "prop.portal_gate.f1t2": [
+      "00323121",
+      "00323112",
+      "00322311",
+      "00322333",
+      "00312222",
+      "00321233",
+      "00312222",
+      "00333333"
+    ],
+    "prop.portal_gate.f1t3": [
+      "11232300",
+      "21232300",
+      "22322300",
+      "33322300",
+      "22222300",
+      "33212300",
+      "22222300",
+      "33333300"
+    ],
+    "prop.red_trampoline.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311122"
+    ],
+    "prop.red_trampoline.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33333000",
+      "22222300"
+    ],
+    "prop.red_trampoline.f0t2": [
+      "00322222",
+      "00033333",
+      "00003133",
+      "00003312",
+      "00003133",
+      "00033333",
+      "00312222",
+      "00333333"
+    ],
+    "prop.red_trampoline.f0t3": [
+      "22222300",
+      "33333000",
+      "33130000",
+      "21330000",
+      "33130000",
+      "33333000",
+      "22222300",
+      "33333000"
+    ],
+    "prop.red_trampoline.f1t0": [
+      "00000000",
+      "00000000",
+      "00033333",
+      "00311122",
+      "00322222",
+      "00033333",
+      "00000313",
+      "00000331"
+    ],
+    "prop.red_trampoline.f1t1": [
+      "00000000",
+      "00000000",
+      "33333000",
+      "22222300",
+      "22222300",
+      "33333000",
+      "31300000",
+      "13300000"
+    ],
+    "prop.red_trampoline.f1t2": [
+      "00003130",
+      "00003313",
+      "00000331",
+      "00003130",
+      "00003313",
+      "00033333",
+      "00312222",
+      "00333333"
+    ],
+    "prop.red_trampoline.f1t3": [
+      "03130000",
+      "31330000",
+      "13300000",
+      "03130000",
+      "31330000",
+      "33333000",
+      "22222300",
+      "33333000"
+    ],
+    "prop.tnt_barrel.f0t0": [
+      "00000000",
+      "00000000",
+      "00000003",
+      "00000331",
+      "00003112",
+      "00033333",
+      "00031212",
+      "00331111"
+    ],
+    "prop.tnt_barrel.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "23300000",
+      "22230000",
+      "33333000",
+      "22223000",
+      "11113300"
+    ],
+    "prop.tnt_barrel.f0t2": [
+      "00313313",
+      "00331111",
+      "00032122",
+      "00033333",
+      "00031222",
+      "00003222",
+      "00003122",
+      "00003333"
+    ],
+    "prop.tnt_barrel.f0t3": [
+      "13312300",
+      "11113300",
+      "22223000",
+      "33333000",
+      "22223000",
+      "22230000",
+      "22230000",
+      "33330000"
+    ],
+    "prop.tnt_barrel.f1t0": [
+      "00000000",
+      "00000000",
+      "00000031",
+      "00000312",
+      "00033112",
+      "00033333",
+      "00312122",
+      "00331111"
+    ],
+    "prop.tnt_barrel.f1t1": [
+      "00000000",
+      "00000000",
+      "31000000",
+      "23300000",
+      "22233000",
+      "33333000",
+      "22222300",
+      "11113300"
+    ],
+    "prop.tnt_barrel.f1t2": [
+      "00313113",
+      "00331111",
+      "00321222",
+      "00033333",
+      "00031222",
+      "00003222",
+      "00003122",
+      "00003333"
+    ],
+    "prop.tnt_barrel.f1t3": [
+      "11312300",
+      "11113300",
+      "22222300",
+      "33333000",
+      "22223000",
+      "22230000",
+      "22230000",
+      "33330000"
+    ],
+    "prop.toxic_drum.f0t0": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000330",
+      "00003113",
+      "00033111",
+      "00031122",
+      "00031133"
+    ],
+    "prop.toxic_drum.f0t1": [
+      "00000000",
+      "00000000",
+      "00000000",
+      "00000000",
+      "33330000",
+      "22223000",
+      "22223000",
+      "33223000"
+    ],
+    "prop.toxic_drum.f0t2": [
+      "00032112",
+      "00032212",
+      "00032222",
+      "00033333",
+      "00031222",
+      "00032222",
+      "00032222",
+      "00033333"
+    ],
+    "prop.toxic_drum.f0t3": [
+      "22223000",
+      "32223000",
+      "22223000",
+      "33333000",
+      "22223000",
+      "22223000",
+      "22223000",
+      "33333000"
+    ],
+    "prop.toxic_drum.f1t0": [
+      "00000000",
+      "00000000",
+      "00000330",
+      "00003113",
+      "00003111",
+      "00033111",
+      "00031122",
+      "00031133"
+    ],
+    "prop.toxic_drum.f1t1": [
+      "00000000",
+      "00000000",
+      "00330000",
+      "33113000",
+      "12213000",
+      "22223000",
+      "22223000",
+      "33123000"
+    ],
+    "prop.toxic_drum.f1t2": [
+      "00032112",
+      "00032112",
+      "00032212",
+      "00033333",
+      "00031222",
+      "00032222",
+      "00032222",
+      "00033333"
+    ],
+    "prop.toxic_drum.f1t3": [
+      "22123000",
+      "31223000",
+      "22223000",
+      "33333000",
+      "22223000",
+      "22223000",
+      "22223000",
+      "33333000"
+    ],
+    "prop.wooden_sign.f0t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000031",
+      "00333333",
+      "00311111",
+      "00312333",
+      "00312222"
+    ],
+    "prop.wooden_sign.f0t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "33300000",
+      "11230000",
+      "32123000",
+      "22112300"
+    ],
+    "prop.wooden_sign.f0t2": [
+      "00312333",
+      "00322222",
+      "00333333",
+      "00000031",
+      "00000031",
+      "00000031",
+      "00003331",
+      "00003233"
+    ],
+    "prop.wooden_sign.f0t3": [
+      "22123000",
+      "22230000",
+      "33300000",
+      "23000000",
+      "23000000",
+      "23000000",
+      "23330000",
+      "33230000"
+    ],
+    "prop.wooden_sign.f1t0": [
+      "00000000",
+      "00000000",
+      "00000033",
+      "00000032",
+      "00033333",
+      "00031111",
+      "00031233",
+      "00031222"
+    ],
+    "prop.wooden_sign.f1t1": [
+      "00000000",
+      "00000000",
+      "30000000",
+      "30000000",
+      "33300000",
+      "11230000",
+      "31123000",
+      "11112300"
+    ],
+    "prop.wooden_sign.f1t2": [
+      "00031233",
+      "00032222",
+      "00033333",
+      "00000031",
+      "00000031",
+      "00000031",
+      "00003331",
+      "00003133"
+    ],
+    "prop.wooden_sign.f1t3": [
+      "31123000",
+      "22230000",
+      "33300000",
+      "23000000",
+      "23000000",
+      "23000000",
+      "23330000",
+      "33130000"
     ],
     "pumpkin.golden.f0t0": [
       "00033000",
