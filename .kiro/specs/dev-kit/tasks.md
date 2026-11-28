@@ -164,7 +164,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Verify: `node_modules/.bin/biome check biome.json packages/devkit cartridges`.
   - Requirements: R5.8, R2.6. (R5.9 is covered by task 4.7.)
 
-- [ ] 3.4 Ban phone code from importing the Dev Kit (isolation layer L2)
+- [x] 3.4 Ban phone code from importing the Dev Kit (isolation layer L2)
   - Files: `biome.json` only (an override on `apps/web/src/**` with `noRestrictedImports` banning `@retrogenie/devkit`, any path containing `cartridges/`, and `./dev/*`; a second override turning it off for `apps/web/src/dev/**` and `apps/web/src/main.tsx`; a third turning the `@retrogenie/devkit` ban off for `apps/web/src/**/*.test.ts` and `apps/web/src/**/*.test.tsx`, which includes `*.prop.test.ts`, because test files never reach the bundle and the scan in task 3.8 still guards the real output). The web fixture files and guard script are cut (D-119).
   - Tests first: `tests/dev-kit-lint.test.ts` gains cases that parse `biome.json` and assert the three overrides exist with the banned specifiers, the `dev/**` and `main.tsx` exemption, and the test-file exemption. The dynamic `import()` in `main.tsx` is covered by the build scan in task 3.8, not by this lint.
   - Requirements: R1.1, R1.5.

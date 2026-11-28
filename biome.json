@@ -226,6 +226,68 @@
           }
         }
       }
+    },
+    {
+      "includes": ["apps/web/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["@retrogenie/devkit", "@retrogenie/devkit/*"],
+                    "message": "Phone code must not import @retrogenie/devkit. Keep devkit usage in dev-only routes or tests."
+                  },
+                  {
+                    "group": ["**/cartridges/**"],
+                    "message": "Phone code must not import cartridges directly."
+                  },
+                  {
+                    "group": ["./dev/*", "./dev/**"],
+                    "message": "Phone code must not import dev-only modules."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/dev/**", "apps/web/src/main.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["apps/web/src/**/*.test.ts", "apps/web/src/**/*.test.tsx"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["**/cartridges/**"],
+                    "message": "Phone tests must not import cartridges directly."
+                  },
+                  {
+                    "group": ["./dev/*", "./dev/**"],
+                    "message": "Phone tests must not import dev-only modules."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
     }
   ]
 }

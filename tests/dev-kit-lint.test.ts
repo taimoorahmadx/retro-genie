@@ -133,3 +133,105 @@ describe("Task 3.3: determinism lint covers cartridges and devkit", () => {
   });
 });
 
+describe("Task 3.4: phone code cannot import Dev Kit or dev/cartridge modules", () => {
+  it("bans @retrogenie/devkit, cartridges/, and ./dev/* in apps/web/src/**", () => {
+    const config = readBiomeConfig();
+    const webOverride = config.overrides?.find(
+      (entry) => entry.includes?.length === 1 && entry.includes.includes("apps/web/src/**"),
+    );
+    expect(webOverride).toBeDefined();
+
+    const restrictedImports = webOverride?.linter?.rules?.style?.noRestrictedImports;
+    expect(typeof restrictedImports).toBe("object");
+    if (typeof restrictedImports === "object" && restrictedImports !== null) {
+      expect(restrictedImports.level).toBe("error");
+      const groups = restrictedImports.options?.patterns?.flatMap((p) => p.group ?? []) ?? [];
+      expect(groups).toContain("@retrogenie/devkit");
+      expect(groups.some((g) => g.includes("cartridges/"))).toBe(true);
+      expect(groups).toContain("./dev/*");
+    }
+  });
+
+  it("exempts apps/web/src/dev/** and apps/web/src/main.tsx from the phone import ban", () => {
+    const config = readBiomeConfig();
+    const devExemption = config.overrides?.find(
+      (entry) =>
+        entry.includes?.includes("apps/web/src/dev/**") &&
+        entry.includes?.includes("apps/web/src/main.tsx"),
+    );
+    expect(devExemption).toBeDefined();
+    expect(devExemption?.linter?.rules?.style?.noRestrictedImports).toBe("off");
+  });
+
+  it("exempts apps/web/src/**/*.test.ts and .test.tsx from the @retrogenie/devkit ban", () => {
+    const config = readBiomeConfig();
+    const testExemption = config.overrides?.find(
+      (entry) =>
+        entry.includes?.includes("apps/web/src/**/*.test.ts") &&
+        entry.includes?.includes("apps/web/src/**/*.test.tsx"),
+    );
+    expect(testExemption).toBeDefined();
+
+    const restrictedImports = testExemption?.linter?.rules?.style?.noRestrictedImports;
+    if (restrictedImports === "off") {
+      expect(restrictedImports).toBe("off");
+    } else if (typeof restrictedImports === "object" && restrictedImports !== null) {
+      const groups = restrictedImports.options?.patterns?.flatMap((p) => p.group ?? []) ?? [];
+      expect(groups).not.toContain("@retrogenie/devkit");
+    } else {
+      expect.unreachable("Expected test override to relax @retrogenie/devkit ban");
+    }
+  });
+});
+describe("Task 3.4: phone code cannot import Dev Kit or dev/cartridge modules", () => {
+  it("bans @retrogenie/devkit, cartridges/, and ./dev/* in apps/web/src/**", () => {
+    const config = readBiomeConfig();
+    const webOverride = config.overrides?.find(
+      (entry) =>
+        entry.includes?.length === 1 && entry.includes.includes("apps/web/src/**"),
+    );
+    expect(webOverride).toBeDefined();
+
+    const restrictedImports = webOverride?.linter?.rules?.style?.noRestrictedImports;
+    expect(typeof restrictedImports).toBe("object");
+    if (typeof restrictedImports === "object" && restrictedImports !== null) {
+      expect(restrictedImports.level).toBe("error");
+      const groups = restrictedImports.options?.patterns?.flatMap((p) => p.group ?? []) ?? [];
+      expect(groups).toContain("@retrogenie/devkit");
+      expect(groups.some((g) => g.includes("cartridges/"))).toBe(true);
+      expect(groups).toContain("./dev/*");
+    }
+  });
+
+  it("exempts apps/web/src/dev/** and apps/web/src/main.tsx from the phone import ban", () => {
+    const config = readBiomeConfig();
+    const devExemption = config.overrides?.find(
+      (entry) =>
+        entry.includes?.includes("apps/web/src/dev/**") &&
+        entry.includes?.includes("apps/web/src/main.tsx"),
+    );
+    expect(devExemption).toBeDefined();
+    expect(devExemption?.linter?.rules?.style?.noRestrictedImports).toBe("off");
+  });
+
+  it("exempts apps/web/src/**/*.test.ts and .test.tsx from the @retrogenie/devkit ban", () => {
+    const config = readBiomeConfig();
+    const testExemption = config.overrides?.find(
+      (entry) =>
+        entry.includes?.includes("apps/web/src/**/*.test.ts") &&
+        entry.includes?.includes("apps/web/src/**/*.test.tsx"),
+    );
+    expect(testExemption).toBeDefined();
+
+    const restrictedImports = testExemption?.linter?.rules?.style?.noRestrictedImports;
+    if (restrictedImports === "off") {
+      expect(restrictedImports).toBe("off");
+    } else if (typeof restrictedImports === "object" && restrictedImports !== null) {
+      const groups = restrictedImports.options?.patterns?.flatMap((p) => p.group ?? []) ?? [];
+      expect(groups).not.toContain("@retrogenie/devkit");
+    } else {
+      expect.unreachable("Expected test override to relax @retrogenie/devkit ban");
+    }
+  });
+});
+
