@@ -157,7 +157,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [x] 3.2 [HUMAN] Run `pnpm install`
 
-- [ ] 3.3 Extend the determinism lint to `cartridges/**` and `packages/devkit/src/**`
+- [x] 3.3 Extend the determinism lint to `cartridges/**` and `packages/devkit/src/**`
   - Goal: both kinds of ban (the grit plugin and the denied globals) apply in cartridge and Devkit code. The self-test fixtures and guard scripts are cut (D-119); task 4.7 proves with real fixtures that each ban fires (R5.9).
   - Files: `biome.json` only (the first override's `includes` gains the two globs; a new override for the same globs adds the denied globals `window`, `document`, `navigator`, `self`, `localStorage`, `process`, `Buffer`, `require`, `global` and `noRestrictedImports` for `node:*`, `fs`, `fs/*`; a third override for `cartridges/**/*.test.ts` and `packages/devkit/src/**/*.test.ts` turns the Node bans off and keeps the clock and random bans, like the console test override).
   - Tests first: `tests/dev-kit-lint.test.ts` parses `biome.json` and asserts: the determinism override's `includes` has both new globs; the denied-globals override lists every name above plus `Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame`, and `crypto`; the test-file override exists and does not turn off the clock and random bans. It also runs `biome check` on `packages/console/src` and asserts it still passes (no regression of the console override).

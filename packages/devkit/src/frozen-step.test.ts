@@ -286,12 +286,14 @@ describe("frozen-step", () => {
   it.each<[string, () => unknown, string]>([
     ["class instance", () => ({ player: new Hero() }), "state.player"],
     ["function", () => ({ callback: () => 1 }), "state.callback"],
+    // biome-ignore lint/style/noRestrictedGlobals: test constructs Date(0) to verify UnsupportedStateError
     ["Date", () => ({ when: new Date(0) }), "state.when"],
     ["WeakMap", () => ({ cache: new WeakMap() }), "state.cache"],
     ["WeakSet", () => ({ cache: new WeakSet() }), "state.cache"],
     ["symbol value", () => ({ tag: Symbol("t") }), "state.tag"],
     [
       "nested in an array",
+      // biome-ignore lint/style/noRestrictedGlobals: test constructs Date(0) to verify UnsupportedStateError
       () => ({ entities: [{ ok: 1 }, { tag: new Date(0) }] }),
       "state.entities[1].tag",
     ],
