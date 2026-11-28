@@ -100,7 +100,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/window.test.ts`. `windowTileGrids` has 9 valid grids (each passes `gridToTile`). `drawWindow` returns a copy (the input array is unchanged), draws the frame with `hudTile(tileBase + i)`, and clips a rectangle that leaves the 20 by 18 grid without writing outside it. `pageText` wraps on spaces, splits a word longer than the width, splits into pages of the given rows, returns one empty page for empty text, and gives the same result for the same arguments. `drawDialogue` shows the page asked for, and a page index beyond the last page clamps to the last page. No call reads time.
   - Requirements: R3.3, R3.4.
 
-- [ ] 1.7 Add the asset-library loader
+- [x] 1.7 Add the asset-library loader
   - Package: `packages/devkit`. File: `src/assets.ts`.
   - Tests first: `src/assets.test.ts`, using small in-memory library values plus a read-only check against the real `assets/library/` JSON (read in the test with `node:fs`, which is allowed in test files) so the loader accepts the real format. `loadSprite`, `loadTileset`, `loadSfx`, `loadMusic`, and `listAssets` return console-format values for known ids; an unknown id gives `not_found` with at most 5 suggestions ordered by edit distance; a malformed value gives `bad_shape` with a detail; `listAssets` filters by `tag` and `kind`. The module has no `fs` or `process` use (a source scan in the test).
   - Requirements: R3.5, R3.6.

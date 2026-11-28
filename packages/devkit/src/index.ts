@@ -1,4 +1,16 @@
 export {
+  type AssetError,
+  type AssetSummary,
+  type LoadedSprite,
+  type LoadedTileset,
+  listAssets,
+  loadMusic,
+  loadSfx,
+  loadSprite,
+  loadTileset,
+  type NamedTile,
+} from "./assets";
+export {
   CODE_CARTRIDGE_KIND,
   type CodeCartridge,
   defineCartridge,
