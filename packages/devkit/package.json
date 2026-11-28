@@ -1,0 +1,39 @@
+{
+  "name": "@retrogenie/devkit",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RetroGenie Dev Kit helpers for TypeScript code cartridges. Developer-only, never in the phone app.",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./src/index.ts",
+      "default": "./src/index.ts"
+    },
+    "./testing": {
+      "types": "./src/testing/index.ts",
+      "default": "./src/testing/index.ts"
+    }
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@retrogenie/console": "workspace:*"
+  },
+  "peerDependencies": {
+    "fast-check": "^4.10.2"
+  },
+  "peerDependenciesMeta": {
+    "fast-check": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@retrogenie/engines": "workspace:*",
+    "@retrogenie/schema": "workspace:*",
+    "@types/node": "26.6.6",
+    "fast-check": "4.10.2"
+  }
+}
