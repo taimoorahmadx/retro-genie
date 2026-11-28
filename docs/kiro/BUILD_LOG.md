@@ -1425,3 +1425,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `.kiro/specs/dev-kit/tasks.md`, `docs/decisions.md` D-119, `docs/deferred.md` (Dev Kit deferrals), `.kiro/hooks/commit-after-spec-task.json`, `.kiro/steering/task-workflow-trigger.md`.
 - **Model routing:** planning, Sonnet 5.5, 0 escalations.
 - **Judge questions:** Q3, Q4, Q5
+### #135 · 2026-11-28 · dev-kit phase B: generic Sim host and DK-P1
+- **Surface:** Kiro IDE · spec (button chat, Path B) · spec-test-writer (Sonnet 5.5), spec-implementer, configured, model unverified
+- **Features:** [spec] [agent] [pbt]
+- **Goal:** Put every `Simulation<S>` on one host (`createSimHost`), bind `createGameHost` to it without changing phone behavior, and prove the Arcade games give the same per-frame hashes as an independent `runFrames` run.
+- **What happened:** Tasks 2.1 and 2.2 were done earlier (fast-check pin in `apps/web`, human `pnpm install`). Task 2.3: the test writer committed `3e66ee1` (`apps/web/src/sim-host.prop.test.ts`, property DK-P1, 30 runs; `apps/web/src/sim-host.test.ts`, 6 unit cases). The implementer committed `4a15fa4`: new `sim-host.ts`, `game-host.ts` now a thin layer. Verified by the orchestrator: `apps/web` vitest 23 files and 359 tests green, `tsc` exit 0, Biome clean on `apps/web/src`. Phase B review (2.4) is deferred into 6.9.
+- **Went wrong / surprised us:** Nothing failed. The implementer's result file was missing on disk, though the session snapshot listed it, so it was created by the agent. The orchestrator also has no edit tool and wrote this log entry by shell append.
+- **Evidence:** commits `3e66ee1`, `4a15fa4`; `apps/web/src/sim-host.ts`, `apps/web/src/game-host.ts`, `apps/web/src/sim-host.prop.test.ts`, `apps/web/src/sim-host.test.ts`.
+- **Model routing:** test writer Sonnet 5.5; implementer configured Sonnet 5.5 (task requires it), unverified; 1 attempt, 0 escalations.
+- **Judge questions:** Q4, Q7

@@ -131,7 +131,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [x] 2.2 [HUMAN] Run `pnpm install` and run the `apps/web` tests once to confirm they are still green
   - Stop: agents never install packages.
 
-- [ ] 2.3 Add `createSimHost`, move `createGameHost` onto it, and test DK-P1
+- [x] 2.3 Add `createSimHost`, move `createGameHost` onto it, and test DK-P1
   - Goal: one host for every `Simulation<S>`, and the Arcade games run through it with the same hashes as an independent run.
   - Package: `apps/web`. Files: `src/sim-host.ts` (new), `src/game-host.ts` (becomes a thin layer), `src/sim-host.test.ts`, `src/sim-host.prop.test.ts`. Implementer: Sonnet 5.5 (frame loop).
   - Property: **DK-P1** (the generic host matches an independent run).

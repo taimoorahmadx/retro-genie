@@ -56,6 +56,18 @@
         "chatSessionId": "sess_38858a18-f8c3-4960-bc97-eaa10a0984fd",
         "timestamp": 1795881308299
       }
+    ],
+    "2.3 Add `createSimHost`, move `createGameHost` onto it, and test DK-P1": [
+      {
+        "executionId": "70420279-49cb-4c3b-853c-5bd21f186a18",
+        "chatSessionId": "sess_1451fb8f-cfd6-4e57-a5a7-f76fbeb03e41",
+        "timestamp": 1795885159147
+      },
+      {
+        "executionId": "70420279-49cb-4c3b-853c-5bd21f186a18",
+        "chatSessionId": "sess_1451fb8f-cfd6-4e57-a5a7-f76fbeb03e41",
+        "timestamp": 1795885408970
+      }
     ]
   }
 }
