@@ -1414,3 +1414,4 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `.kiro/specs/dev-kit/{requirements,design,tasks}.md`, `docs/decisions.md` D-117 and D-118, `docs/deferred.md` (Dev Kit deferrals).
 - **Model routing:** spec authoring, Sonnet 5.5, 0 escalations.
 - **Judge questions:** Q4, Q5
+- **dev-kit task 0.1:** architecture doc section 5, 6, 16, 18 and README diagram updated with the devkit node and Sim host; WRITEUP portability line added. Test-first, one attempt. Commit 8465005. Unrelated pre-existing failure: apps/web size-fns-wiring test (.sheet rule) was red before this task.
