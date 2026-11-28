@@ -110,7 +110,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/script.test.ts`. The grammar of the design (`hold <buttons> <frames>`, `press <buttons>`, `wait <frames>`, statements separated by newlines or `;`). `hold right+a 30` gives 30 frames of the right and A bits; `press a` gives exactly one frame; `wait 10` gives ten zero frames. Errors carry line and column for an unknown word, an unknown button, a frame count that is not an integer or is outside 1 to 36,000 (the limit named from the console `LIMITS` timer name or a devkit constant with a comment), and `start` (rejected, with the reason that the host strips Start). `runScript(sim, initial, text)` equals `runFrames` of the same log with `checkpointEvery: 1`, and two runs give identical checkpoints.
   - Requirements: R3.7, R3.8.
 
-- [ ] 1.9 Add the `./testing` generator `arbInputLog` and the helper `lcgLog` (`arbScript` is cut, D-119)
+- [x] 1.9 Add the `./testing` generator `arbInputLog` and the helper `lcgLog` (`arbScript` is cut, D-119)
   - Package: `packages/devkit`. File: `src/testing/index.ts` (and `src/testing/arbitraries.ts`).
   - Tests first: `src/testing/arbitraries.test.ts`. `arbInputLog` yields `Uint8Array` logs of length 0 to 600 with the Start bit never set, and shrinks (a shrunk value still passes the same predicate). The pseudo-random log generator used by the Verify_Core (the fixed linear congruential log of `tests/health-kit.ts`, with Start cleared) is exported here as `lcgLog(frames, seed)` and tested for determinism and for Start cleared.
   - Requirements: R8.6 (supports).
