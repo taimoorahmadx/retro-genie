@@ -120,7 +120,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 2. Phase B: the generic host
 
-- [ ] 2.1 Add `fast-check` 4.10.2 as a dev dependency of `apps/web`
+- [x] 2.1 Add `fast-check` 4.10.2 as a dev dependency of `apps/web`
   - Single agent (D-119): one agent writes the test, runs it red, writes the file, and runs the checks. No separate test writer or implementer.
   - Goal: the DK-P1 test can import fast-check and the Devkit generators (D-118).
   - Package: `apps/web`. File: `package.json` only: `devDependencies` gains `"fast-check": "4.10.2"` and `"@retrogenie/devkit": "workspace:*"`.
@@ -128,7 +128,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Needs `pnpm install` after: yes, task 2.2.
   - Requirements: R14.1.
 
-- [ ] 2.2 [HUMAN] Run `pnpm install` and run the `apps/web` tests once to confirm they are still green
+- [x] 2.2 [HUMAN] Run `pnpm install` and run the `apps/web` tests once to confirm they are still green
   - Stop: agents never install packages.
 
 - [ ] 2.3 Add `createSimHost`, move `createGameHost` onto it, and test DK-P1
