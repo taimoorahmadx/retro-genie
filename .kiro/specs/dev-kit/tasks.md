@@ -59,7 +59,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 1. Phase A: `packages/devkit`
 
-- [ ] 1.1 Scaffold the `packages/devkit` manifests and an empty public entry
+- [x] 1.1 Scaffold the `packages/devkit` manifests and an empty public entry
   - Single agent (D-119): one agent writes the shape test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Goal: the package exists with exact pins and the console-only dependency rule.
   - Package: `packages/devkit`.
@@ -68,7 +68,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Needs `pnpm install` after: yes, task 1.2.
   - Requirements: R2.1.
 
-- [ ] 1.2 [HUMAN] Run `pnpm install` and confirm `packages/devkit/node_modules` links `@retrogenie/console`
+- [x] 1.2 [HUMAN] Run `pnpm install` and confirm `packages/devkit/node_modules` links `@retrogenie/console`
   - Stop: agents never install packages. The human runs `pnpm install` at the repo root, then runs the tests of `packages/devkit` and `packages/console` once.
 
 - [ ] 1.3 Add `CodeCartridge`, `defineCartridge`, `isCodeCartridge`, and `CODE_CARTRIDGE_KIND`
