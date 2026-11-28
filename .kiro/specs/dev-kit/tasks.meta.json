@@ -44,6 +44,18 @@
         "chatSessionId": "sess_8877cadc-2335-4e67-840c-5ece68c94194",
         "timestamp": 1795877894899
       }
+    ],
+    "1.4 Add `snapshotState`, `diffState`, `frozenStep`, `StateMutationError`, and `UnsupportedStateError`": [
+      {
+        "executionId": "f61fedc8-8487-45bf-a748-239fe7f85aab",
+        "chatSessionId": "sess_38858a18-f8c3-4960-bc97-eaa10a0984fd",
+        "timestamp": 1795880612546
+      },
+      {
+        "executionId": "885ee7dc-ba3f-4173-aec0-1f35865100c8",
+        "chatSessionId": "sess_38858a18-f8c3-4960-bc97-eaa10a0984fd",
+        "timestamp": 1795881308299
+      }
     ]
   }
 }

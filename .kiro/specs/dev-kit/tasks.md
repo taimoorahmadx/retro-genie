@@ -77,7 +77,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/cartridge.test.ts`. `defineCartridge` sets `kind`. `isCodeCartridge` accepts a valid cartridge and rejects: a missing `kind`, a wrong `kind`, a `simulation` without `step`, `render`, or `hash`, an `initial` that is not a function, a title over `titleLengthMax` characters (by `LIMITS`/schema name, not a copied number), an unknown `paletteId` (not in `PALETTES`), `null`, and a primitive. It never calls any function it inspects.
   - Requirements: R2.1, R5.5.
 
-- [ ] 1.4 Add `snapshotState`, `diffState`, `frozenStep`, `StateMutationError`, and `UnsupportedStateError`
+- [x] 1.4 Add `snapshotState`, `diffState`, `frozenStep`, `StateMutationError`, and `UnsupportedStateError`
   - Goal: the Frozen_Step guard that detects any write to the incoming state (design "Frozen_Step").
   - Package: `packages/devkit`. File: `src/frozen-step.ts`.
   - Tests first: `src/frozen-step.test.ts`. Test cap (D-119): about 10 cases; the lists below are a menu, and `it.each` tables count as one case. Keep one row per container type, one per rejected kind, the hash-ignored-field case, the clean-step case, and the engines 300-frame guard.
