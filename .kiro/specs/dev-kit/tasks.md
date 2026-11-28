@@ -71,7 +71,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [x] 1.2 [HUMAN] Run `pnpm install` and confirm `packages/devkit/node_modules` links `@retrogenie/console`
   - Stop: agents never install packages. The human runs `pnpm install` at the repo root, then runs the tests of `packages/devkit` and `packages/console` once.
 
-- [ ] 1.3 Add `CodeCartridge`, `defineCartridge`, `isCodeCartridge`, and `CODE_CARTRIDGE_KIND`
+- [x] 1.3 Add `CodeCartridge`, `defineCartridge`, `isCodeCartridge`, and `CODE_CARTRIDGE_KIND`
   - Goal: the one type that a code cartridge exports, with a shape check that never evaluates anything.
   - Package: `packages/devkit`. File: `src/cartridge.ts`, exported from `src/index.ts`.
   - Tests first: `src/cartridge.test.ts`. `defineCartridge` sets `kind`. `isCodeCartridge` accepts a valid cartridge and rejects: a missing `kind`, a wrong `kind`, a `simulation` without `step`, `render`, or `hash`, an `initial` that is not a function, a title over `titleLengthMax` characters (by `LIMITS`/schema name, not a copied number), an unknown `paletteId` (not in `PALETTES`), `null`, and a primitive. It never calls any function it inspects.
