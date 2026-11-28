@@ -521,28 +521,52 @@ Recipe and share text are untrusted input and go through the same decode and val
 | The phone app's frame loop is unchanged | `sim-host.ts` is a straight generalization; DK-P1 and the unchanged `game-host.test.ts` | the host must not drift from the oracle |
 | Determinism of the tools | `png.ts`, `ascii.ts`, `script.ts` are pure functions | same inputs give the same bytes |
 
+## Components and Interfaces
+
+The components are the sections below, one per package or app area. Each section names its exported interfaces: A `packages/devkit` (code cartridge shape, Frozen_Step, sprite, window, asset loader, scripted input), B the Sim_Host in `apps/web`, C the cartridges workspace and dev route, D `tools/retrogenie-mcp` (the tools, the Verify_Core, the Preview_Tool, the hook), E the Power, F the showcase process, and G the optional polish. This index adds no new interface.
+
+## Data Models
+
+- **Code cartridge:** the `CodeCartridge` shape and `defineCartridge` in section A (Code cartridge shape).
+- **Frozen_Step state:** `snapshotState`, `diffState`, `StateMutationError`, and `UnsupportedStateError` in section A (Frozen_Step).
+- **Input log and script:** the `Uint8Array` input log and the script statements in section A (Scripted input) and "Data and format notes".
+- **Verify result:** `VerifyResult`, `CheckResult`, and `Failure` in section D (Verify_Core). Their fields are the ones shown there.
+
+No schema type is added. `packages/schema` and `console-spec.md` do not change (see "Data and format notes").
+
+## Error Handling
+
+Failure behavior is in "Error handling summary" (what each operation returns and what stays unchanged), "Input validation" (what is checked at each boundary), and the per-section error notes, such as the Frozen_Step rules in section A and the tool error table in section D.
+
+## Testing Strategy
+
+The test layers, the test kind for each layer, and the headless rule are in "Testability". The correctness properties DK-P1, DK-P2, and DK-P3 are in "Correctness Properties". The browser-only checks are listed at the end of "Testability".
+
 ## Correctness Properties
 
-### DK-P1: The generic host matches an independent run
+### Property 1: DK-P1, the generic host matches an independent run
 
 For any valid recipe, seed, and input log, and any way of splitting the elapsed time into `advance` calls, the per-frame hashes of a `createSimHost(simulation, createGame(recipe, seed))` equal the checkpoint hashes of `runFrames(simulation, createGame(recipe, seed), log, { checkpointEvery: 1 })`.
-- **Validates:** 4.3, 4.4.
+**Validates: Requirements 4.3, 4.4**
+
 - **Generators:** `arbRecipe` from `@retrogenie/schema/testing` (valid recipes); `arbInputLog` (new, in `packages/devkit/src/testing`: `fc.uint8Array` of length 0 to 300 with Start masked); a seed `fc.nat`; `arbChunking`: a list of integers 1 to 5 saying how many frames each `advance` call covers (each call passes `FRAME_MS * n`), so that the accumulator path is exercised, not only one frame per call.
 - **Test:** `apps/web/src/sim-host.prop.test.ts`, name starting `DK-P1:`. A recipe that the engine cannot boot is not generated (the generator yields valid recipes).
 - **Note:** the reference is the console's `runFrames`, a separate loop. A Sim_Host compared with the Game_Host would prove nothing after the Game_Host becomes a wrapper.
 
-### DK-P2: The Verify_Core reports every injected bug
+### Property 2: DK-P2, the Verify_Core reports every injected bug
 
 For every injection form F1 to F17 inserted at any of the supported sites in a clean cartridge, `verifyCartridge` returns `ok: false` and at least one failure whose `bugClass` equals the form's expected class; and for each known gap KG-1 to KG-4 it returns `ok: true` and the test marks the gap as known. A clean cartridge always returns `ok: true`.
-- **Validates:** 2.3, 8.3, 8.4, 8.5.
+**Validates: Requirements 2.3, 8.3, 8.4, 8.5**
+
 - **Generators:** `arbInjection`: `fc.constantFrom` over the table of forms (snippet text, site, expected class, and the set of checks allowed to catch it), combined with `fc.constantFrom` over 3 clean base cartridges (a counter, a scrolling field using `Uint8Array` and `Set`, and a text-window game) and an insertion site (inside `step`, inside a helper that `step` calls). Fixtures are written to `tools/retrogenie-mcp/lint-fixtures/cartridges/<generated>/` (excluded from normal lint and typecheck, linted with `lintConfigPath`), and deleted afterward.
 - **Test:** `tools/retrogenie-mcp/src/verify/verify.prop.test.ts`, name starting `DK-P2:`, `numRuns` about 40, timeout 120 s. Forms that only the lint catches (F10) run with `static: true`; forms that only runtime checks catch run with `static: false` to keep the run fast; a separate example test runs F1 with every check on.
 - **Also:** an example test per check for a clean cartridge, a hung `step` (killed within the timeout), a throwing module, and a cartridge that calls `process.exit`.
 
-### DK-P3: PNG output decodes to the framebuffer's pixels
+### Property 3: DK-P3, PNG output decodes to the framebuffer's pixels
 
 For any framebuffer `fb` (23,040 values, including values above 3 that `toRgba` masks) and any palette from `PALETTES`, `decodePng(encodePng(160, 144, toRgba(fb, palette)))` equals `toRgba(fb, palette)` exactly, and for any scale `k` from 1 to 8 the decoded image is the pixel-for-pixel `k × k` repeat of it.
-- **Validates:** 9.2, 9.4.
+**Validates: Requirements 9.2, 9.4**
+
 - **Generators:** `fc.uint8Array({ minLength: 23040, maxLength: 23040 })` for the framebuffer (arbitrary bytes, so the mask path is covered), `fc.constantFrom(...PALETTES)`, `fc.integer({ min: 1, max: 8 })`.
 - **Test:** `tools/retrogenie-mcp/src/png.prop.test.ts`, name starting `DK-P3:`. The decoder lives in the test folder (`png-decode.ts`, about 60 lines: signature, chunks with CRC check, `inflateSync`, the five filters, color type 6 only). Its independence from the encoder is the point.
 - **Also:** an example test that the encoder is byte-stable (two calls, same bytes) and rejects a wrong buffer length.
