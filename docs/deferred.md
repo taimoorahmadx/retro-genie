@@ -146,3 +146,11 @@ Spec AS (`.kiro/specs/arcade-shelf/`) replaces the four seeds with the Arcade Sh
 | Rest of the Asset_Library and sound lines in `libraryMenu` | Only the Wave 1 slice of `assets/library/` is authored (D-101). Sound entries are stored but not written to the generated file or the menu | Wave 1 needs only the sprites and tiles it uses | Author the remaining files under `assets/library/`, then add the sound lines to the menu in `packages/genie` (the `libraryMenu` builder) |
 | Compact-form pattern examples in `PATTERNS` | The level 3 `PATTERNS` block sends full JSON (D-100). A compact form would save prompt room | Full JSON fits the 3,000-byte budget (D-99) for now | Replace `toPromptRecipe` output with the compact form only if a prompt test shows the budget is exceeded |
 | Plural folding | Whole-word Tag match does not fold plurals. The vocabulary lists common plurals as their own Tags instead (D-100) | Stemming and synonyms are out of scope (D-100) | Add a folding step in `selectPatterns` and a test for it, when wishes miss patterns because of plurals |
+## Dev Kit deferrals (spec dev-kit, decided 2026-11-28, D-115 to D-118)
+Spec DK (`.kiro/specs/dev-kit/`) is the developer tier. These optional tasks are left out of the first pass. Each has a resume step.
+| Item | What it is | Why it can wait | Resume |
+|---|---|---|---|
+| Rewind on the cart route (DK task 7.1) | Dev-only ring of the last 600 states with keys to step back and forward | Polish. The showcase proof does not need it | Do task 7.1 in `.kiro/specs/dev-kit/tasks.md`; the production-bundle scan of task 3.8 must still pass |
+| Palette dots on the cart route (DK task 7.2) | Dev-only overlay with the four shades and a pixel count per shade | Polish | Do task 7.2 |
+| Standalone HTML export (DK task 7.3) | `export_html`: one cartridge plus a minimal runtime in one offline HTML file, never a link or QR code | Human decision: developer-only for now, export is optional polish. Needs `esbuild`, a new dependency that needs approval | Ask the human to approve `esbuild`, then do task 7.3 |
+| Power outside the RetroGenie repo (DK task 7.4) | Make the Dev Kit Power run in an empty project, not only inside a checkout | The Power depends on repo packages; the hackathon proof runs inside the repo | Do task 7.4: write a design note, get the human's choice of packaging, then build |
