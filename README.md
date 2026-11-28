@@ -74,8 +74,11 @@ flowchart TD
         depCamera["camera"]
         depSchema["schema"]
         depConsole["console"]
+        depDevkit["devkit, dev only, D-115"]
     end
     depTpl[("templates/ JSON data")]
+    depCarts[("cartridges/ dev code cartridges")]
+    depPower["powers/ Dev Kit Power, D-116"]
 
     depSchema -->|"constants and data types only"| depConsole
     depEngines --> depConsole
@@ -86,6 +89,7 @@ flowchart TD
     depCamera -->|"tile and palette formats"| depConsole
     depLink --> depEngines
     depLink --> depSchema
+    depDevkit -->|"console types only"| depConsole
 
     depWeb -.-> depConsole
     depWeb -.-> depSchema
@@ -106,6 +110,12 @@ flowchart TD
     depTpl -.->|"bundled as catalog"| depWeb
     depTpl -.->|"bundled as catalog"| depApi
     depTpl -.->|"read as catalog"| depMcp
+    depMcp -.->|"child process, by slug"| depCarts
+    depMcp -.-> depDevkit
+    depWeb -.->|"dev server only"| depCarts
+    depCarts -.->|"imports only"| depConsole
+    depCarts -.->|"imports only"| depDevkit
+    depPower -.->|"runs tools from"| depMcp
 ```
 
 ### A wish becomes a game edit
@@ -279,6 +289,8 @@ The [full design](docs/architecture.md) also covers the frame loop and determini
 | `templates/` | the Arcade Shelf games (`shelf/`) and pattern recipes (`patterns/`) as JSON data |
 | `assets/` | original art and sound data |
 | `tools/retrogenie-mcp/` | custom MCP server so Kiro can validate, boot, and see cartridges |
+| `cartridges/` | developer code cartridges, one folder per game (dev only, never in the phone app) |
+| `powers/` | the RetroGenie Dev Kit Kiro Power (dev only) |
 | `docs/` | architecture and system design, decision register, Kiro usage evidence |
 | `ideation/` | the original idea and hackathon notes |
 

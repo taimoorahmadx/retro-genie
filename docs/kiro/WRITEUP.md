@@ -26,6 +26,8 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Powers | 1–2 that match the stack | planned | |
 | Kiro Crew | separate app: game idea in, validated cartridge JSON out (own public repo) | stretch | |
 
+The Dev Kit Power is for the RetroGenie repo; running it elsewhere is deferred (docs/deferred.md).
+
 ## The genie: what failed and what replaced it
 - **First design (D-109):** the model wrote the game. At level 3 Gemini composed a whole recipe as JSON, and repair code patched what it got wrong. Our evaluation of six wishes (frog and flies, UFO and asteroids, ninja and rubies, rising lava, puppy and bones, wizard and slimes) failed 6 out of 6.
 - **Cause:** the language model was writing a program: a recipe with many interlocking keys, level maps, rules and ids. More repair code did not change that.

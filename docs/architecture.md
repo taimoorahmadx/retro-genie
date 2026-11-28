@@ -226,8 +226,11 @@ flowchart TD
         depCamera["camera"]
         depSchema["schema"]
         depConsole["console"]
+        depDevkit["devkit, dev only, D-115"]
     end
     depTpl[("templates/ JSON data")]
+    depCarts[("cartridges/ dev code cartridges")]
+    depPower["powers/ Dev Kit Power, D-116"]
 
     depSchema -->|"constants and data types only"| depConsole
     depEngines --> depConsole
@@ -238,6 +241,7 @@ flowchart TD
     depCamera -->|"tile and palette formats"| depConsole
     depLink --> depEngines
     depLink --> depSchema
+    depDevkit -->|"console types only"| depConsole
 
     depWeb -.-> depConsole
     depWeb -.-> depSchema
@@ -258,9 +262,15 @@ flowchart TD
     depTpl -.->|"bundled as catalog"| depWeb
     depTpl -.->|"bundled as catalog"| depApi
     depTpl -.->|"read as catalog"| depMcp
+    depMcp -.->|"child process, by slug"| depCarts
+    depMcp -.-> depDevkit
+    depWeb -.->|"dev server only"| depCarts
+    depCarts -.->|"imports only"| depConsole
+    depCarts -.->|"imports only"| depDevkit
+    depPower -.->|"runs tools from"| depMcp
 ```
 
-Solid arrows are the nine package-to-package edges allowed by `tech-conventions.md`, and no others. The `link` package stays scaffolded and empty while the Link Cable is deferred (D-73); its edges are kept so the rules do not change when it resumes. Dotted arrows show what each app and tool imports. Packages never import `apps/`, `tools/`, or `templates/`. The top-level `tests/` folder (template health, end-to-end) may import every package, like an app.
+Solid arrows are the ten package-to-package edges: the nine that `tech-conventions.md` allows, and the `devkit` edge to `console` that the Dev Kit proposes (D-115). No others. The `link` package stays scaffolded and empty while the Link Cable is deferred (D-73); its edges are kept so the rules do not change when it resumes. Dotted arrows show what each app, tool, and dev-only code cartridge in `cartridges/` imports, and what the Dev Kit Power drives. Packages never import `apps/`, `tools/`, `cartridges/`, or `templates/`. The top-level `tests/` folder (template health, end-to-end) may import every package, like an app.
 
 ### Package responsibilities
 | Package | Responsibility | Main exports (sketches) | Consumers | Owning spec | Schema ownership |
@@ -272,6 +282,7 @@ Solid arrows are the nine package-to-package edges allowed by `tech-conventions.
 | `genie` | Prompt assembly, genie request and response schemas, response parsing, preset matcher, retry and fallback logic. Pure, no network. | `matchPreset(wish, recipe) -> EditOp[]` or none; `buildPrompt(recipe, wish, level, catalog) -> Prompt`; `parseGenieReply(text) -> Result`; `runGenie(input, llmCall, ctx) -> GenieResponse` | web, api, mcp | AI | Owns `GenieRequest`, `GenieResponse`. Reuses `EditOp`. |
 | `camera` | Pure image functions: crop, luminance, downscale, level stretch, dither. Builds sprite edit ops from tiles. The caller packs the shade grids into bytes. | `photoToSprite(pixels, options) -> Result<SpriteTiles, CameraError>`; `spriteToEditOps(tiles, recipe, options) -> Result<SpriteEditOp[], CameraError>` | web | CS | `PhotoOptions`, `SpriteOpOptions`. Imports only `console`. `@retrogenie/schema` is a test-only dependency. |
 | `link` | **Deferred (D-73).** Link Cable protocol: messages, session rules, turn log, replay, trade handshake. | `LinkMessage` schemas; `replayTurns(recipe, seed, log) -> BattleState`; `sessionReducer(session, event) -> session` | web, api | LC | Owns protocol messages. Reuses schema types and engine state hashing. |
+| `devkit` | **Proposed (D-115), dev only.** Helpers for developer code cartridges: a small typed API on top of `console`. Runs in the browser dev route and in Node, and never ships in the phone app. | `defineCartridge(...)` sketch; Devkit helpers for windows, fixed-point trig tables, and undo | apps/web dev route, cartridges, mcp | DK | None. Imports `console` only. |
 
 ### Where shared simulation services live (decided, D-24)
 Fixed-point helpers, the seeded PRNG, and state hashing live in `packages/console`. Console has no internal dependencies, every deterministic package already depends on it directly or through engines, and the services are "hardware" in spirit: they define how the virtual console computes. `link` must not import console, so `engines` exports `hashGameState` (a fixed-order serialization of `GameState` passed to console's `hashWords`) and re-exports `rngNext`, and link takes them from there. `link` also cannot import `cartridge`, so its messages carry a battle cartridge as an opaque base64url string, and `apps/web` decodes it through `packages/cartridge` before handing the recipe to `link`. The alternative, a new `packages/sim` package, would add a package and an edge that `tech-conventions.md` does not list, so it would need a steering change first.
@@ -302,7 +313,7 @@ flowchart LR
         cCapture["Camera capture"]
     end
     subgraph cAppLogic["Application logic, apps/web"]
-        cHost["Game host loop"]
+        cHost["Sim host"]
         cEditor["Editor store and undo"]
         cShelf["Shelf repository"]
         cGenieClient["Genie client"]
@@ -363,7 +374,7 @@ flowchart LR
 | Canvas blitter | Presentation | Output adapter | Shade indices to palette colors to a 160 × 144 canvas, scaled by an integer. |
 | Web Audio synth adapter | Presentation | Output adapter | Turns console audio events into Web Audio nodes on 4 channels. Unlocks on the first tap. |
 | Camera capture | Presentation | Device adapter | `getUserMedia` stream or a file input; hands raw pixels to `camera` and drops them. |
-| Game host loop | Application logic | Plain TypeScript class | `requestAnimationFrame`, fixed-step accumulator, input sampling, input log, snapshots. Runs outside React. |
+| Sim host | Application logic | Plain TypeScript class | Generic host for any console game: an arcade recipe, or a dev code cartridge (D-115). `requestAnimationFrame`, fixed-step accumulator, input sampling, input log, snapshots. Runs outside React. |
 | Editor store and undo | Application logic | Store | Holds the working recipe and the undo stack. The only writer of the recipe. Calls `applyOps`. |
 | Shelf repository | Application logic | Persistence | IndexedDB reads and writes; publish and fetch through the API. |
 | Genie client | Application logic | Service | Speech and text input, preset matching, `/api/genie` calls (a wish becomes a `compose` or edit op list), degraded mode. |
@@ -381,6 +392,7 @@ flowchart LR
 | Room relay object | Server | Durable Object class | **Deferred (D-73).** Room code, two sockets, turn order, turn log, expiry alarm. |
 | LLM adapter | Server | Adapter | The only code that knows the provider's API (D-07). |
 | Storage adapter | Server | Adapter | The only code that knows KV. |
+| Dev Kit | Dev time | Package, tool, and Power | `packages/devkit` helpers, `tools/retrogenie-mcp` checks that run each code cartridge in a child process, and the `powers/` Dev Kit Power (D-115, D-116). Developer only: never in the phone app, a share link, or a QR code. |
 
 ## 7. Runtime: the console and the frame loop
 This section decides how a frame is computed and shown: a pure simulation step inside the packages, and a host loop in `apps/web` that is the only place allowed to read the clock.
@@ -1209,7 +1221,7 @@ This section lists every route the API Worker serves, with its limits and errors
 Every error body is `{ code, retryAfter? }`. The client maps codes to haunted-voice copy; it never shows codes to the player.
 
 ## 16. Security, privacy, and safety
-This section places a validation gate at each trust boundary and lists the abuse cases and privacy rules.
+This section places a validation gate at each trust boundary and lists the abuse cases and privacy rules. Code cartridges are not cartridges in the sense of section 11 and never enter the share path: they never go into a share link, a QR code, or Workers KV.
 
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
@@ -1337,6 +1349,8 @@ This section decides the test layers and the candidate correctness properties. T
 
 ## 18. Dev-time architecture: how Kiro plugs in
 This section shows how steering, specs, hooks, custom agents, and the MCP server fit around the same packages the app ships, so Kiro's work is checked by our own tools.
+
+The Dev Kit (D-115) adds one more check. `tools/retrogenie-mcp` runs each developer code cartridge in an isolated child process, so a hung or crashing cartridge is killed on timeout and the MCP server keeps running. The RetroGenie Dev Kit Power in `powers/` (D-116) gives Kiro the instructions for these tools. Neither the child process nor the Power is part of the phone app.
 
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
