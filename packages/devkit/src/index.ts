@@ -16,6 +16,14 @@ export {
   defineCartridge,
   isCodeCartridge,
 } from "./cartridge";
+export {
+  MAX_SCRIPT_FRAMES,
+  parseScript,
+  runScript,
+  type ScriptError,
+  type ScriptStep,
+  scriptToLog,
+} from "./script";
 export { type GridError, gridToTile, TileBankBuilder } from "./sprite";
 export {
   drawDialogue,
