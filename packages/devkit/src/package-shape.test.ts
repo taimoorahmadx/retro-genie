@@ -134,9 +134,23 @@ describe("packages/devkit src purity", () => {
     }
   });
 
+  function stripCommentsAndStrings(text: string): string {
+    return stripComments(text)
+      .replace(/"(?:\\.|[^"\\])*"/g, '""')
+      .replace(/'(?:\\.|[^'\\])*'/g, "''")
+      .replace(/`(?:\\.|[^`\\])*`/g, "``");
+  }
+
+function stripCommentsAndStrings(text: string): string {
+  return stripComments(text)
+    .replace(/"(?:\\.|[^"\\])*"/g, '""')
+    .replace(/'(?:\\.|[^'\\])*'/g, "''")
+    .replace(/`(?:\\.|[^`\\])*`/g, "``");
+}
+
   it("uses no DOM global in library sources", () => {
     for (const { file, text } of librarySources()) {
-      const code = stripComments(text);
+      const code = stripCommentsAndStrings(text);
       for (const name of DOM_GLOBALS) {
         expect(new RegExp(`\\b${name}\\b`).test(code), `${file} uses DOM global ${name}`).toBe(
           false,

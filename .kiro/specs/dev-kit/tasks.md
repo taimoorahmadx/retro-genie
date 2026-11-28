@@ -95,7 +95,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/sprite.test.ts`. A valid 8 by 8 grid packs to the same 16 bytes as `packTile` of the same pixels. A grid with 7 rows, a row of 9 characters, and a character `"4"` each give an error with the row and column of the first bad cell (`row: -1` for a wrong row count). `TileBankBuilder` returns the same index for an identical tile, builds bank bytes in index order, and returns an error without adding when the bank is full (the `tileBankMax` limit by name).
   - Requirements: R3.1, R3.2.
 
-- [ ] 1.6 Add the window and dialogue helpers
+- [x] 1.6 Add the window and dialogue helpers
   - Package: `packages/devkit`. File: `src/window.ts`.
   - Tests first: `src/window.test.ts`. `windowTileGrids` has 9 valid grids (each passes `gridToTile`). `drawWindow` returns a copy (the input array is unchanged), draws the frame with `hudTile(tileBase + i)`, and clips a rectangle that leaves the 20 by 18 grid without writing outside it. `pageText` wraps on spaces, splits a word longer than the width, splits into pages of the given rows, returns one empty page for empty text, and gives the same result for the same arguments. `drawDialogue` shows the page asked for, and a page index beyond the last page clamps to the last page. No call reads time.
   - Requirements: R3.3, R3.4.

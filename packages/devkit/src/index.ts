@@ -5,3 +5,10 @@ export {
   isCodeCartridge,
 } from "./cartridge";
 export { type GridError, gridToTile, TileBankBuilder } from "./sprite";
+export {
+  drawDialogue,
+  drawWindow,
+  pageText,
+  type WindowRect,
+  windowTileGrids,
+} from "./window";
