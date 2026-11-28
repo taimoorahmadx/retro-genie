@@ -4,7 +4,7 @@
 
 ## Overview
 
-**Status:** requirements and design are approved. This plan lists 62 tasks in nine groups: records (0), the Devkit package (1), the generic host (2), the cartridge workspace and dev route (3), the MCP server and Verify_Core (4), the Power (5), the showcase proof (6), optional polish (7), and closing (8). Every task has its tests written first. Every phase ends with a `[HUMAN]` review task (two models, credits-spent line, D-114).
+**Status:** requirements and design are approved. This plan lists 62 tasks in nine groups: records (0), the Devkit package (1), the generic host (2), the cartridge workspace and dev route (3), the MCP server and Verify_Core (4), the Power (5), the showcase proof (6), optional polish (7), and closing (8). Every task has its tests written first. After the credit trim (D-119, below), phases no longer end with their own review task: one combined `[HUMAN]` review (6.9) closes the spec.
 
 Three correctness properties are live, each with its own task: **DK-P1** (task 2.3), **DK-P3** (task 4.5), **DK-P2** (task 4.10). Only those three entries name a property, so only they go to `spec-test-writer`. Every other agent task goes to `spec-test-writer-simple`.
 
@@ -22,7 +22,15 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - **Exception:** tasks 2.3 and 3.7 are implemented by Sonnet 5.5 (the `apps/web` frame loop and the cart route). Their entries carry the literal text `Implementer: Sonnet 5.5` so the task trigger can route them. The orchestrator adds the Sonnet-implementer workflow path for them.
 - Task 3.8 (the production-bundle and isolation tests) is implemented by Haiku.
 
-**Human steps** (each is a task; the orchestrator runs the two-model review on each phase diff and the human reads the verdict): `pnpm install` after 1.1, 2.1, 3.1 and 4.1; the phase reviews; the hot-reload check and the cart route play (3.9, 3.10); the headless Kiro CLI run (4.17); the Power install spike, install, and activation proof (5.1, 5.3); the fresh-session showcase builds and playtests (6.2 to 6.8).
+**Credit trim (D-119, human decision 2026-11-28, 910 of 4,000 credits left).** `requirements.md` is unchanged and `design.md` only gains an amendment note at its end; D-119 records the waivers (R14.3 for single-agent tasks, R14.4 for per-phase reviews). What changed:
+- **Test cap.** A test-writing task asks for at most about 10 test cases (a property task: the one property plus at most 5 examples). The bullet lists in a task are a menu: the test writer picks the cases that guard the stated requirements and drops the rest. A table-driven test (`it.each`) counts as one case.
+- **Single-agent tasks.** Tasks 1.1, 2.1, 3.1, and 4.1 only write manifests and config. One agent writes the shape test, sees it fail, writes the files, and runs the checks. Tests still come first. No separate test writer and implementer (Path S in `task-workflow-trigger.md`).
+- **One review.** The phase reviews 1.10, 2.4, 3.11, and 5.4 are cut (`[DEFERRED]`, rows in `docs/deferred.md`). The one combined review is task 6.9, and it carries the cheap gates those four held.
+- **Logging.** `BUILD_LOG.md` gets one entry per phase (written when the last agent task of the phase ends), plus an entry whenever a property test caught a bug, Kiro got something wrong, or a Kiro feature is used for the first time. The one-row-per-task log in `spec-task-runs.md` stays.
+- **Cuts inside tasks.** `arbScript` (1.9), the lint self-test harnesses (3.3, 3.4), the leak-test Vite config (3.8), and most of the DK-P2 matrix (4.10: one base cartridge, one injection form per Bug_Class). Task 4.6 stays as written.
+- **Showcases.** `moon-drifter` first (6.3). `crypt-shove` (6.4) runs only if the remaining credits are comfortably above the reserve of about 400. `ferryman-talk` is cut. The playtest is part of each build task.
+
+**Human steps** (each is a task): `pnpm install` after 1.1, 2.1, 3.1 and 4.1; the hot-reload check and the cart route play (3.9); the headless Kiro CLI run (4.17); the Power install spike, install, and activation proof (5.1, 5.3); the fresh-session showcase builds, each with its playtest (6.2 to 6.4); the combined final review (6.9).
 
 **Never edited by agents:** `packages/console` (frozen, R1.6), `.kiro/steering/console-spec.md` and `.kiro/steering/ai-edit-rules.md` (R1.4), `packages/schema`, `packages/engines`, `packages/cartridge`, `packages/genie`, and `templates/`. A task that needs a change there stops and asks.
 
@@ -31,7 +39,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 **Verification commands** (tests run once, never in watch mode; commands longer than 3 seconds go through background processes, `shell-command-usage.md`):
 - In the package folder: `npx vitest run`, then `../../node_modules/.bin/tsc -p tsconfig.json`.
 - From the repo root: `node_modules/.bin/biome check <path>` on the folder the task changed.
-- A task also lists extra commands it needs (the lint self-test, the build scan).
+- A task also lists extra commands it needs (the build scan).
 
 ## Tasks
 
@@ -52,6 +60,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 ### 1. Phase A: `packages/devkit`
 
 - [ ] 1.1 Scaffold the `packages/devkit` manifests and an empty public entry
+  - Single agent (D-119): one agent writes the shape test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Goal: the package exists with exact pins and the console-only dependency rule.
   - Package: `packages/devkit`.
   - Files: `package.json` (`@retrogenie/devkit`, `private`, `type: module`, `exports` for `.` and `./testing` pointing at `src/index.ts` and `src/testing/index.ts`, dependency `@retrogenie/console: workspace:*`, optional peer `fast-check ^4.10.2`, plus dev dependencies `fast-check 4.10.2`, `@types/node 26.6.6`, `@retrogenie/engines` (`workspace:*`), and `@retrogenie/schema` (`workspace:*`), scripts `test` and `typecheck`), `tsconfig.json` like `packages/engines`, `src/index.ts` with `export {}`, `src/testing/index.ts` with `export {}`.
@@ -71,7 +80,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [ ] 1.4 Add `snapshotState`, `diffState`, `frozenStep`, `StateMutationError`, and `UnsupportedStateError`
   - Goal: the Frozen_Step guard that detects any write to the incoming state (design "Frozen_Step").
   - Package: `packages/devkit`. File: `src/frozen-step.ts`.
-  - Tests first: `src/frozen-step.test.ts`.
+  - Tests first: `src/frozen-step.test.ts`. Test cap (D-119): about 10 cases; the lists below are a menu, and `it.each` tables count as one case. Keep one row per container type, one per rejected kind, the hash-ignored-field case, the clean-step case, and the engines 300-frame guard.
     - Accepted kinds: primitives, plain objects (including a `null` prototype), arrays, typed arrays, `Map`, `Set`, shared references, and cycles keep their aliasing in the snapshot.
     - Detected writes, each reported with its path: a nested object field (`state.player.x`), an array element, an array `push`, a typed array element (`state.flags[2]`), a `Map.set` and `Map.delete`, a `Set.add`, a deleted key, a `NaN` to number change, and `0` to `-0`.
     - Rejected kinds, each with `UnsupportedStateError` and its path: a class instance, a function, a `Date`, a `WeakMap`.
@@ -101,18 +110,18 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/script.test.ts`. The grammar of the design (`hold <buttons> <frames>`, `press <buttons>`, `wait <frames>`, statements separated by newlines or `;`). `hold right+a 30` gives 30 frames of the right and A bits; `press a` gives exactly one frame; `wait 10` gives ten zero frames. Errors carry line and column for an unknown word, an unknown button, a frame count that is not an integer or is outside 1 to 36,000 (the limit named from the console `LIMITS` timer name or a devkit constant with a comment), and `start` (rejected, with the reason that the host strips Start). `runScript(sim, initial, text)` equals `runFrames` of the same log with `checkpointEvery: 1`, and two runs give identical checkpoints.
   - Requirements: R3.7, R3.8.
 
-- [ ] 1.9 Add the `./testing` generators `arbInputLog` and `arbScript`
+- [ ] 1.9 Add the `./testing` generator `arbInputLog` and the helper `lcgLog` (`arbScript` is cut, D-119)
   - Package: `packages/devkit`. File: `src/testing/index.ts` (and `src/testing/arbitraries.ts`).
-  - Tests first: `src/testing/arbitraries.test.ts`. `arbInputLog` yields `Uint8Array` logs of length 0 to 600 with the Start bit never set; `arbScript` yields text that `parseScript` accepts; both shrink (a shrunk value still passes the same predicate). The pseudo-random log generator used by the Verify_Core (the fixed linear congruential log of `tests/health-kit.ts`, with Start cleared) is exported here as `lcgLog(frames, seed)` and tested for determinism and for Start cleared.
+  - Tests first: `src/testing/arbitraries.test.ts`. `arbInputLog` yields `Uint8Array` logs of length 0 to 600 with the Start bit never set, and shrinks (a shrunk value still passes the same predicate). The pseudo-random log generator used by the Verify_Core (the fixed linear congruential log of `tests/health-kit.ts`, with Start cleared) is exported here as `lcgLog(frames, seed)` and tested for determinism and for Start cleared.
   - Requirements: R8.6 (supports).
 
-- [ ] 1.10 [HUMAN] Phase A review
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - Run the full test, `tsc`, and Biome for `packages/devkit`. Check that `git diff --stat main -- packages/console` is empty (R1.6). A second model reviews the diff of phase A against `requirements.md` R2 and R3. Write the credits spent in a `docs/kiro/BUILD_LOG.md` entry (D-114).
+- [ ]* 1.10 [HUMAN] [DEFERRED] Phase A review (cut, D-119)
+  - Folded into task 6.9. The `BUILD_LOG.md` entry for phase A is written by the merged post-task hook when task 1.9 ends.
 
 ### 2. Phase B: the generic host
 
 - [ ] 2.1 Add `fast-check` 4.10.2 as a dev dependency of `apps/web`
+  - Single agent (D-119): one agent writes the test, runs it red, writes the file, and runs the checks. No separate test writer or implementer.
   - Goal: the DK-P1 test can import fast-check and the Devkit generators (D-118).
   - Package: `apps/web`. File: `package.json` only: `devDependencies` gains `"fast-check": "4.10.2"` and `"@retrogenie/devkit": "workspace:*"`.
   - Tests first: `src/dev-deps.test.ts` reads `package.json` and asserts `fast-check` is pinned at exactly `4.10.2`, that `@retrogenie/devkit` is `workspace:*` and appears only in `devDependencies`, and that `dependencies` is unchanged from this list: `@retrogenie/cartridge`, `@retrogenie/camera`, `@retrogenie/console`, `@retrogenie/engines`, `@retrogenie/genie`, `@retrogenie/schema`, `qrcode-generator`, `react`, `react-dom`.
@@ -133,13 +142,13 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Verify: `apps/web` vitest (the whole suite), `tsc`, Biome on `apps/web/src`.
   - Requirements: R4.1 to R4.5, R4.7, R4.8.
 
-- [ ] 2.4 [HUMAN] Phase B review
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - Run the whole `apps/web` suite, `tsc`, and Biome. A second model compares `game-host.ts` before and after (`git diff`) and confirms that the phone path has no new behavior. Log the credits spent (D-114).
+- [ ]* 2.4 [HUMAN] [DEFERRED] Phase B review (cut, D-119)
+  - Folded into task 6.9. Task 2.3 already requires the whole `apps/web` suite to stay green and `game-host.test.ts` to stay unedited.
 
 ### 3. Phase C: cartridge workspace and the dev route
 
 - [ ] 3.1 Add the `cartridges` workspace, its tsconfig, and the root typecheck filter
+  - Single agent (D-119): one agent writes the test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Goal: a place for code cartridges that resolves `@retrogenie/console` and `@retrogenie/devkit`.
   - Files: `cartridges/package.json` (private, `workspace:*` dependencies on `@retrogenie/console` and `@retrogenie/devkit`, no other dependency, `typecheck` script), `cartridges/tsconfig.json` (extends `tsconfig.base.json`, adds `resolveJsonModule`, `include` of `./*/**/*.ts`, `types: ["node"]` is not set: cartridges have no Node types), `cartridges/.gitkeep` is not needed, `pnpm-workspace.yaml` gains the single entry `cartridges`, root `package.json` `typecheck` script gains `--filter "./cartridges"`.
   - Tests first: `tests/cartridges-workspace.test.ts` reads those files and asserts the workspace entry, the exact dependency list, the `resolveJsonModule` option, and the typecheck filter.
@@ -148,16 +157,16 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [ ] 3.2 [HUMAN] Run `pnpm install`
 
-- [ ] 3.3 Extend the determinism lint to `cartridges/**` and `packages/devkit/src/**`, with a fixture self-test
-  - Goal: both kinds of ban (the grit plugin and the denied globals) fail Biome in cartridge and Devkit code.
-  - Files: `biome.json` (the first override's `includes` gains the two globs; a new override for the same globs adds the denied globals `window`, `document`, `navigator`, `self`, `localStorage`, `process`, `Buffer`, `require`, `global` and `noRestrictedImports` for `node:*`, `fs`, `fs/*`; a third override for `cartridges/**/*.test.ts` and `packages/devkit/src/**/*.test.ts` turns the Node bans off and keeps the clock and random bans, like the console test override), `packages/devkit/lint-fixtures/determinism-bad.ts`, `packages/devkit/lint-fixtures/biome.selftest.json`, `packages/devkit/lint-fixtures/guard-selftest.mjs`, and the same three files under `cartridges/lint-fixtures/`; root `package.json` scripts `lint:guard-selftest:devkit` and `lint:guard-selftest:cartridges`. Follow `packages/console/lint-fixtures/` exactly.
-  - Tests first: `tests/dev-kit-lint.test.ts` spawns both self-test scripts and expects exit code 0. Each fixture has one `// expect:` line for every denied global in the override (`Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `crypto`), one `Math.random`, one other banned `Math` function, one `**`, and (cartridges only) one DOM global and one `node:` import. The test also runs `biome check` on the `packages/console/src` folder and asserts it still passes (no regression of the console override).
-  - Verify: both scripts, `node_modules/.bin/biome check biome.json packages/devkit cartridges`.
-  - Requirements: R5.8, R5.9, R2.6.
+- [ ] 3.3 Extend the determinism lint to `cartridges/**` and `packages/devkit/src/**`
+  - Goal: both kinds of ban (the grit plugin and the denied globals) apply in cartridge and Devkit code. The self-test fixtures and guard scripts are cut (D-119); task 4.7 proves with real fixtures that each ban fires (R5.9).
+  - Files: `biome.json` only (the first override's `includes` gains the two globs; a new override for the same globs adds the denied globals `window`, `document`, `navigator`, `self`, `localStorage`, `process`, `Buffer`, `require`, `global` and `noRestrictedImports` for `node:*`, `fs`, `fs/*`; a third override for `cartridges/**/*.test.ts` and `packages/devkit/src/**/*.test.ts` turns the Node bans off and keeps the clock and random bans, like the console test override).
+  - Tests first: `tests/dev-kit-lint.test.ts` parses `biome.json` and asserts: the determinism override's `includes` has both new globs; the denied-globals override lists every name above plus `Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame`, and `crypto`; the test-file override exists and does not turn off the clock and random bans. It also runs `biome check` on `packages/console/src` and asserts it still passes (no regression of the console override).
+  - Verify: `node_modules/.bin/biome check biome.json packages/devkit cartridges`.
+  - Requirements: R5.8, R2.6. (R5.9 is covered by task 4.7.)
 
 - [ ] 3.4 Ban phone code from importing the Dev Kit (isolation layer L2)
-  - Files: `biome.json` (an override on `apps/web/src/**` with `noRestrictedImports` banning `@retrogenie/devkit`, any path containing `cartridges/`, and `./dev/*`; a second override turning it off for `apps/web/src/dev/**` and `apps/web/src/main.tsx`; a third turning the `@retrogenie/devkit` ban off for `apps/web/src/**/*.test.ts` and `apps/web/src/**/*.test.tsx`, which includes `*.prop.test.ts`, because test files never reach the bundle and the scan in task 3.8 still guards the real output), `apps/web/lint-fixtures/dev-import-bad.ts`, `apps/web/lint-fixtures/biome.selftest.json`, `apps/web/lint-fixtures/guard-selftest.mjs`, root script `lint:guard-selftest:web`.
-  - Tests first: `tests/dev-kit-lint.test.ts` gains a case that spawns the web self-test and expects exit 0; the fixture has one `// expect:` line per banned specifier, plus a case showing that a test file (`dev-import-ok.test.ts`) may import `@retrogenie/devkit/testing` with no diagnostic while a non-test file may not. If Biome's `noRestrictedImports` does not match a dynamic `import()`, the test records that fact in a comment and the dynamic import in `main.tsx` is covered by the build scan in task 3.8 instead.
+  - Files: `biome.json` only (an override on `apps/web/src/**` with `noRestrictedImports` banning `@retrogenie/devkit`, any path containing `cartridges/`, and `./dev/*`; a second override turning it off for `apps/web/src/dev/**` and `apps/web/src/main.tsx`; a third turning the `@retrogenie/devkit` ban off for `apps/web/src/**/*.test.ts` and `apps/web/src/**/*.test.tsx`, which includes `*.prop.test.ts`, because test files never reach the bundle and the scan in task 3.8 still guards the real output). The web fixture files and guard script are cut (D-119).
+  - Tests first: `tests/dev-kit-lint.test.ts` gains cases that parse `biome.json` and assert the three overrides exist with the banned specifiers, the `dev/**` and `main.tsx` exemption, and the test-file exemption. The dynamic `import()` in `main.tsx` is covered by the build scan in task 3.8, not by this lint.
   - Requirements: R1.1, R1.5.
 
 - [ ] 3.5 Write the `hello-ghost` starter cartridge
@@ -183,28 +192,28 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [ ] 3.8 Prove the production build has no code cartridge, and test the isolation rules
   - Implementer: Haiku 5.5 (the default).
-  - Goal: the build-output scan, its leak control, and the steering and import-graph checks (isolation layers L1, L3, L4).
-  - Files: `apps/web/src/dev/prod-bundle.test.ts`, `apps/web/vite.leak-test.config.ts` (a test-only Vite config that includes the dev route on purpose; never read by the app), `tests/dev-kit-isolation.test.ts`.
+  - Goal: the build-output scan, and the steering and import-graph checks (isolation layers L1, L3, L4). The leak-test Vite config is cut (D-119).
+  - Files: `apps/web/src/dev/prod-bundle.test.ts`, `tests/dev-kit-isolation.test.ts`.
   - Tests first:
-    - `prod-bundle.test.ts` runs `vite build` into a temp directory (with `VITE_PLAYTEST_BUILD=1`, as the `build` script does) and scans every emitted file for: `retrogenie.code_cartridge.v1`, `cartridges/`, `virtual:retrogenie-cartridges`, `hello-ghost`, and `cart-route`. It expects none. A control run with the leak config expects at least one hit, so the scan is proven able to fail. Timeout 180 s.
+    - `prod-bundle.test.ts` runs `vite build` into a temp directory (with `VITE_PLAYTEST_BUILD=1`, as the `build` script does) and scans every emitted file for: `retrogenie.code_cartridge.v1`, `cartridges/`, `virtual:retrogenie-cartridges`, `hello-ghost`, and `cart-route`. It expects none. The scan is a small pure function `findLeaks(files, needles)`; one cheap case feeds it an in-memory file that contains a needle and expects a hit, so the scan is proven able to fail without a second build. Timeout 180 s.
     - It also reads `apps/web/public/sw.js` and `manifest.webmanifest` and expects no `cart` or `cartridges` text (R5.7).
     - `tests/dev-kit-isolation.test.ts`: the steering files `console-spec.md` and `ai-edit-rules.md` contain none of `Dev Kit`, `devkit`, `code cartridge`, `retrogenie-mcp`, `Power`, `cartridges/`; no file in `packages/{console,schema,engines,cartridge,genie}/src` or `apps/api/src` imports `@retrogenie/devkit`, `cartridges/`, or `retrogenie-mcp`; `encodeCartridge` and `toShareText` reject a code cartridge object (exception or error result, whichever they do today, asserted by type of outcome); no package other than `devkit`, `tools/retrogenie-mcp`, `apps/web/src/dev`, and `cartridges` imports `@retrogenie/devkit`.
   - Verify: both test files, `tsc`, Biome.
   - Requirements: R1.1 to R1.5, R1.7, R5.6, R5.7.
 
-- [ ] 3.9 [HUMAN] Check hot reload in the integrated browser
-  - Start `pnpm --filter @retrogenie/web dev`, run `Browser: Open Integrated Browser`, open `http://localhost:5173/?cart=hello-ghost`, then edit and save a visible value in `cartridges/hello-ghost/game.ts`. Record in `docs/kiro/BUILD_LOG.md`: whether the page updated without a full reload and restarted from `initial` (R5.4), what happened when the edit had a syntax error, and `screenshot needed: the cart route before and after the edit`. If hot reload falls back to a full reload, record it; that still meets R5.4.
+- [ ] 3.9 [HUMAN] Check hot reload and play `hello-ghost` in the integrated browser (one session, merged with 3.10)
+  - Start `pnpm --filter @retrogenie/web dev`, run `Browser: Open Integrated Browser`, open `http://localhost:5173/?cart=hello-ghost`. Edit and save a visible value in `cartridges/hello-ghost/game.ts`. Then play with the keyboard and with the on-screen controls: move, collect a candle, open the dialogue, pause with Start, and open `?cart=nope` to see the error screen. Open the normal app URL and confirm the phone app is unchanged. Record in `docs/kiro/BUILD_LOG.md`: whether the page updated without a full reload and restarted from `initial` (R5.4), what happened with a syntax error, and `screenshot needed: the cart route before and after the edit, and the error screen`. If hot reload falls back to a full reload, record it; that still meets R5.4.
 
-- [ ] 3.10 [HUMAN] Play `hello-ghost` on the cart route
-  - In the integrated browser, play with the keyboard and with the on-screen controls: move, collect a candle, open the dialogue, pause with Start, and open `?cart=nope` to see the error screen. Record the result and `screenshot needed: hello-ghost running and the error screen` in `BUILD_LOG.md`. Also open the normal app URL and confirm the phone app is unchanged.
+- [ ]* 3.10 [HUMAN] [DEFERRED] Play `hello-ghost` on the cart route (merged into 3.9, D-119)
+  - No separate step. Everything in this task is part of task 3.9.
 
-- [ ] 3.11 [HUMAN] Phase C review
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - Run the full suite, `pnpm typecheck`, `pnpm lint`, and the three guard self-tests. A second model reviews the diff of phase C against R1, R4, R5. Log the credits spent (D-114).
+- [ ]* 3.11 [HUMAN] [DEFERRED] Phase C review (cut, D-119)
+  - Folded into task 6.9. The production-bundle scan of task 3.8 is the standing guard for isolation.
 
 ### 4. Phase D: `tools/retrogenie-mcp`
 
 - [ ] 4.1 Scaffold the `tools/retrogenie-mcp` manifests and the launcher
+  - Single agent (D-119): one agent writes the shape test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Files: `tools/retrogenie-mcp/package.json` (`private`, `type: module`; dependencies `@retrogenie/console`, `schema`, `engines`, `cartridge`, `devkit` as `workspace:*`; `zod` 4.6.7, `@modelcontextprotocol/sdk` 1.32.2, `tsx` 4.23.15, `fast-check` 4.10.2, `@types/node` 26.6.6, all exact pins; scripts `test`, `typecheck`), `tsconfig.json` (like `packages/engines`), `bin/retrogenie-mcp.mjs` (registers `tsx/esm/api`, then imports `src/server.ts`; resolves the repo root from `import.meta.url`), `src/server.ts` as a stub that exits with a clear message, `.gitignore` for `lint-fixtures/**/.generated`.
   - Tests first: `src/package-shape.test.ts`: every version is an exact pin and matches D-117 and D-118 (zod equals the version in `packages/schema/package.json`), no dependency outside the list, the launcher file exists and contains no absolute path.
   - Needs `pnpm install` after: yes, task 4.2.
@@ -234,12 +243,13 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Requirements: R6.3, R6.4, R6.5, R9.6.
 
 - [ ] 4.7 Add the static verify checks: typecheck and lint runners
-  - Package: `tools/retrogenie-mcp`. File: `src/verify/static-checks.ts`, `lint-fixtures/biome.fixtures.json` (a copy of the repo config whose overrides also cover `tools/retrogenie-mcp/lint-fixtures/cartridges/**`).
-  - Tests first: `src/verify/static-checks.test.ts`. The typecheck runner runs `tsc -p <cartridge>/tsconfig.json` as a child process with a 60 s timeout and turns each diagnostic into a failure with `file:line`; a fixture with a type error fails, a clean one passes, a hung child (a fake `tsc` script that sleeps) is killed and reported as a timeout failure. The lint runner runs `biome lint --reporter=json` with `--config-path` when given, and maps diagnostics: the denied globals `Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame` to `wall_clock`; `crypto` to `random`; the grit plugin diagnostic to `random` when the source text at its span is `Math.random` and `float_math` otherwise; other rules to `null`. Fixtures: one per mapped case.
+  - Package: `tools/retrogenie-mcp`. File: `src/verify/static-checks.ts`, `writeFixturesBiomeConfig()`, which writes `lint-fixtures/.generated/biome.json` (git-ignored) at test time from the repo's `biome.json`, adding `tools/retrogenie-mcp/lint-fixtures/cartridges/**` to each override's `includes` and fixing the plugin path. There is no hand-written copy that can drift (D-119).
+  - Tests first: `src/verify/static-checks.test.ts`. This test also carries R5.9: the lint fixtures include one fixture per denied global by name (`Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `crypto`), one `Math.random`, one other banned `Math` function (`Math.sin`), and one `**`, and each one fails Biome. Test cap (D-119): about 10 cases, with the fixture cases as one `it.each` table. The typecheck runner runs `tsc -p <cartridge>/tsconfig.json` as a child process with a 60 s timeout and turns each diagnostic into a failure with `file:line`; a fixture with a type error fails, a clean one passes, a hung child (a fake `tsc` script that sleeps) is killed and reported as a timeout failure. The lint runner runs `biome lint --reporter=json` with `--config-path` when given, and maps diagnostics: the denied globals `Date`, `performance`, `setTimeout`, `setInterval`, `requestAnimationFrame` to `wall_clock`; `crypto` to `random`; the grit plugin diagnostic to `random` when the source text at its span is `Math.random` and `float_math` otherwise; other rules to `null`. Fixtures: one per mapped case.
   - Requirements: R8.1, R8.2.
 
 - [ ] 4.8 Add the isolated execution engine: guards, loader, and child process
   - Package: `tools/retrogenie-mcp`. Files: `src/verify/guards.ts`, `src/verify/load.ts`, `src/verify/execute.ts` (the four execution checks), `src/verify/child-entry.ts`, `src/verify/run-child.ts` (spawns `node --import tsx child-entry.ts` with an IPC channel, piped stdout and stderr captured up to 64 KB, a progress message per check, SIGKILL on timeout).
+  - Test cap (D-119): about 10 cases across the three files; the lists below are a menu, and `it.each` tables count as one case.
   - Tests first:
     - `guards.test.ts`: the wrappers record `Math.random`, the banned `Math` functions, `Date.now`, `new Date()`, `performance.now`, `crypto.getRandomValues`, `setTimeout`, and `setInterval` only when the stack contains the cartridge folder; a call from the harness records nothing; the wrapped function returns the real value; a reference captured before the cartridge import is already wrapped.
     - `execute.test.ts`: with a clean fixture, all four checks pass; the contract check runs the two fixed logs with `checkpointEvery: 30` and the render-replay compare (a fixture whose render reads a counter that `step` advances fails only the replay compare); the frozen step run reports the path; the random-log run uses the fixed fast-check seed and reports seed and shrunk log of a failure.
@@ -251,10 +261,11 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/verify/core.test.ts` (`hello-ghost` passes with every check, including typecheck and lint; the result has one entry per check with name, status, failures, and milliseconds; a failed `load` skips the later checks; `static: false` marks the static checks `skipped`; an unsafe slug is rejected before any file is read; the pass result reports frames run and logs run). `src/cli/verify.test.ts` runs the CLI as a child: exit code 0 on pass, 1 on a failing fixture, 2 for a bad argument or unsafe slug; `--json` prints the same `VerifyResult` as the function; `--all` verifies every folder in `cartridges/`; `--no-static`, `--timeout`, `--seed`, and `--log` are honored; the `--changed` flag verifies the cartridge folders with uncommitted changes under `cartridges/` (tested against a temp git repository).
   - Requirements: R8.1, R8.2, R8.7, R10.1.
 
-- [ ] 4.10 Test DK-P2: the Verify_Core reports every injected bug
-  - Package: `tools/retrogenie-mcp`. Files: `src/verify/verify.prop.test.ts`, `lint-fixtures/cartridges/clean-base-*/` (three clean base cartridges: a counter, a field using `Uint8Array` and `Set`, a text-window game), `src/verify/injections.ts` (the table of forms F1 to F17 with snippet, site, expected `bugClass`, and the checks allowed to catch it; the known gaps KG-1 to KG-4).
-  - Property: **DK-P2** (the Verify_Core reports every injected bug).
-  - Tests first: the test name starts `DK-P2:`. For any injection (`fc.constantFrom` over the forms, a clean base, and an insertion site inside `step` or inside a helper that `step` calls), the generated cartridge is written to `lint-fixtures/cartridges/<generated>/` (git-ignored, deleted afterward) and `verifyCartridge` returns `ok: false` with at least one failure whose `bugClass` equals the expected class. For each known gap the result is `ok: true` and the test marks the gap `knownGap`, so a future fix turns the test red on purpose. A clean cartridge always returns `ok: true`. Forms that only the lint catches (F10) run with `static: true`; the other forms run with `static: false` to keep the run fast; an example test runs F1 with every check on. About 40 runs, timeout 120 s. The test asserts the mapping of each form to the check that caught it (R8.5), so the table in `design.md` and the code cannot drift.
+- [ ] 4.10 Test DK-P2: the Verify_Core reports every injected bug (trimmed to one form per Bug_Class, D-119)
+  - Package: `tools/retrogenie-mcp`. Files: `src/verify/verify.prop.test.ts`, `lint-fixtures/cartridges/clean-base/` (one clean base cartridge: a small field game with a nested player object, a `Uint8Array`, and a `Set`, whose `hash` leaves one nested field out), `src/verify/injections.ts` (the six live forms with snippet, site, expected `bugClass`, and the checks allowed to catch it; the known gaps KG-1 and KG-2).
+  - Live forms, one per Bug_Class, from the table in `design.md`: **F3** `Math["random"]()` (`random`, runtime guard only), **F5** `Date.now()` (`wall_clock`), **F10** `x ** 2` (`float_math`, lint only), **F12** a nested-field write the `hash` ignores (`state_mutation`, frozen step only), **F16** `render` reads a counter that `step` increments (`unstable_render`, render-replay compare), **F17** `step` reads a module-level counter that ends up in hashed state (`nondeterminism_unknown`, two-run hash). The other forms (F1, F2, F4, F6 to F9, F11, F13 to F15) are deferred with a row in `docs/deferred.md`; the table in `design.md` keeps all 17.
+  - Property: **DK-P2** (the Verify_Core reports every injected bug). Live scope: every Bug_Class has at least one form under test.
+  - Tests first: the test name starts `DK-P2:`. For any injection (`fc.constantFrom` over the six forms and an insertion site inside `step` or inside a helper that `step` calls), the generated cartridge is written to `lint-fixtures/cartridges/<generated>/` (git-ignored, deleted afterward) and `verifyCartridge` returns `ok: false` with at least one failure whose `bugClass` equals the expected class. Two example tests assert the gaps KG-1 and KG-2 return `ok: true` with a `knownGap` flag, so a future fix turns the test red on purpose (KG-3 and KG-4 stay documented in `design.md`; they cannot be built as fixtures). A clean cartridge always returns `ok: true`. F10 runs with `static: true`; the other forms run with `static: false` to keep the run fast; an example test runs F1 with every check on. About 20 runs, timeout 120 s. The test asserts the mapping of each live form to the check that caught it (R8.5), so the table in `design.md` and the code cannot drift.
   - If a form is not caught and is not a listed gap, the implementer fixes the guard or the mapping; if the fix needs a design change, it stops and asks (R8.5 requires a gap to be listed, never silently passed).
   - Requirements: R2.3, R8.3, R8.4, R8.5.
 
@@ -270,7 +281,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [ ] 4.13 Add `render_preview`
   - Package: `tools/retrogenie-mcp`. Files: `src/tools/render-preview.ts`, `src/verify/preview-child.ts` (runs the cartridge in the child to the frame and returns the framebuffer bytes and the palette id).
-  - Tests first: `src/tools/render-preview.test.ts`. Rendering `hello-ghost` at frame 0 twice returns identical PNG bytes and identical ASCII; frame 60 with a script differs from frame 60 without it; the PNG decodes (with the test decoder of task 4.5) to `toRgba` of the child's framebuffer at scale 1; scale 3 gives a 480 by 432 image; a negative frame, a fractional frame, and a frame above the maximum are tool errors that render nothing; a script with an error returns its line and column; a cartridge that loops forever is killed and returns a tool error; a cartridge that throws at frame N reports N.
+  - Tests first: `src/tools/render-preview.test.ts`. Test cap (D-119): about 10 cases; the list is a menu. Rendering `hello-ghost` at frame 0 twice returns identical PNG bytes and identical ASCII; frame 60 with a script differs from frame 60 without it; the PNG decodes (with the test decoder of task 4.5) to `toRgba` of the child's framebuffer at scale 1; scale 3 gives a 480 by 432 image; a negative frame, a fractional frame, and a frame above the maximum are tool errors that render nothing; a script with an error returns its line and column; a cartridge that loops forever is killed and returns a tool error; a cartridge that throws at frame N reports N.
   - Requirements: R9.1, R9.5, R9.6, R9.7.
 
 - [ ] 4.14 Add dev-server discovery and `open_playable_preview`
@@ -294,9 +305,8 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [ ] 4.17 [HUMAN] Run one headless Kiro CLI verify and record it
   - Run the Kiro CLI headless with a prompt that asks it to run `pnpm verify:cartridge hello-ghost`. Save the exact command, its flags, and its output in `docs/kiro/experiments/headless-verify.md`. If the CLI cannot start, write the cause in `BUILD_LOG.md` (R10.5). `screenshot needed: the terminal with the command and the passing table`.
 
-- [ ] 4.18 [HUMAN] Phase D review
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - Run the whole suite, `pnpm typecheck`, and `pnpm lint`. A second model reviews the diff of phase D against R6 to R10 and the injection table in `design.md`. Confirm the server starts from `.kiro/settings/mcp.json` in Kiro and that Kiro lists the eight tools. Log the credits spent (D-114).
+- [ ] 4.18 [HUMAN] Check that Kiro starts the server and lists the eight tools (no model review, D-119)
+  - Confirm the server starts from `.kiro/settings/mcp.json` in Kiro and that Kiro lists the eight tools. Record it in the phase D `BUILD_LOG.md` entry with `screenshot needed: the MCP panel listing retrogenie-mcp and its tools`. The two-model review of phase D is folded into task 6.9.
 
 ### 5. Phase E: the Power
 
@@ -305,6 +315,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [ ] 5.2 Write the Power files, with the manifest, sync, and secrets tests
   - Package: `powers/retrogenie-dev-kit`. Files: `plugin.json` (name `retrogenie-dev-kit`, description, version, activation keywords from the design, with the key names found in task 5.1), `mcp.json` (one server, `retrogenie-devkit`, command `node`, args `tools/retrogenie-mcp/bin/retrogenie-mcp.mjs`, or the `RETROGENIE_ROOT` fallback found in 5.1), `README.md` (the first paragraph says the Power works only inside a RetroGenie checkout, then local-path install steps and the rules), `skills/create-game/SKILL.md`, `skills/playtest-and-polish/SKILL.md`, and `skills/sprite-artist/` (a byte copy of `.kiro/skills/sprite-artist`).
+  - Test cap (D-119): about 10 cases across the three files; the lists below are a menu.
   - Tests first:
     - `tests/power-manifest.test.ts`: `plugin.json` and `mcp.json` parse; the required keys exist; at least one activation keyword; every skill folder named exists and has a `SKILL.md` with front matter `name` and `description`; `mcp.json` has no absolute path and its relative path points at an existing file.
     - `tests/power-sync.test.ts`: the file set and the bytes under `powers/retrogenie-dev-kit/skills/sprite-artist/` equal `.kiro/skills/sprite-artist/` exactly; the test names the first differing file.
@@ -314,9 +325,8 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [ ] 5.3 [HUMAN] Install the Power from its local path and prove it activates
   - In Kiro, install from `powers/retrogenie-dev-kit`, open a new chat, type a prompt that contains an activation keyword, and check that the Power activates and its tools are listed. Record the result in `BUILD_LOG.md` with `screenshot needed: the Powers panel with the Dev Kit installed, and the chat where it activates`, and record whether the install copied or referenced the folder.
 
-- [ ] 5.4 [HUMAN] Phase E review
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - A second model reviews the Power files against R11. Log the credits spent (D-114).
+- [ ]* 5.4 [HUMAN] [DEFERRED] Phase E review (cut, D-119)
+  - Folded into task 6.9. The three Power tests of task 5.2 are the standing guard.
 
 ### 6. Phase F: showcase proof
 
@@ -328,33 +338,34 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [ ] 6.2 [HUMAN] Prepare the fresh-session setup
   - In `.kiro/settings/mcp.json`, set the `retrogenie-mcp` entry to `"disabled": true` so the tools can come only from the installed Power. Confirm in a new chat that the Dev Kit tools are listed through the Power. Record the setup in `BUILD_LOG.md`.
 
-- [ ] 6.3 [HUMAN] Build `crypt-shove` in a fresh session with only the Power
-  - A push-block puzzle on a grid, turn-based, with an undo stack in state. The human gives one short game idea. Kiro builds it through `scaffold_cartridge`, tests first, `verify_cartridge` after each change, and `open_playable_preview`. Record every fix loop in `BUILD_LOG.md` as a table: attempt, failing check, Bug_Class, the change, the next result. The cartridge ends with a passing `verify_cartridge`, a `README.md` with `## Beyond the Arcade engine`, original names, art, and sound, and its slug added to `EXPECTED_CARTRIDGES` and `SHOWCASE` in `tests/cartridge-health.test.ts`.
-  - Requirements: R12.1 to R12.4, R12.6.
+- [ ] 6.3 [HUMAN] Build `moon-drifter` in a fresh session with only the Power, and play it (first showcase)
+  - Rotate and thrust with inertia and screen wrap, using the fixed-point trig table from the console. The human gives one short game idea. Kiro builds it through `scaffold_cartridge`, tests first, `verify_cartridge` after each change, and `open_playable_preview`. Record every fix loop in `BUILD_LOG.md` as a table: attempt, failing check, Bug_Class, the change, the next result. The cartridge ends with a passing `verify_cartridge`, a `README.md` with `## Beyond the Arcade engine`, original names, art, and sound, and its slug added to `EXPECTED_CARTRIDGES` and `SHOWCASE` in `tests/cartridge-health.test.ts`.
+  - Playtest (merged from the old 6.6 to 6.8, D-119): the human plays it to the end in the integrated browser, records the result and `screenshot needed: moon-drifter in play` in `BUILD_LOG.md`, and checks names, art, and sound against `art-style.md` and for Nintendo lookalikes (R12.6).
+  - Requirements: R12.1 to R12.6.
 
-- [ ] 6.4 [HUMAN] Build `moon-drifter` in a fresh session with only the Power
-  - Rotate and thrust with inertia and screen wrap, using the fixed-point trig table from the console. Same process, log, and ending as task 6.3.
-  - Requirements: R12.1 to R12.4, R12.6.
+- [ ]* 6.4 [HUMAN] Build `crypt-shove` in a fresh session with only the Power, and play it (second showcase, only if credits allow)
+  - Run this task only if the remaining credits are comfortably above the reserve of about 400 (D-119). Otherwise leave it unticked and say so in the final entry.
+  - A push-block puzzle on a grid, turn-based, with an undo stack in state. Same process, log, ending, and playtest as task 6.3, with `screenshot needed: crypt-shove in play`.
+  - Requirements: R12.1 to R12.6.
 
-- [ ] 6.5 [HUMAN] Build `ferryman-talk` in a fresh session with only the Power
-  - A branching conversation with an inventory, using the window helper. Same process, log, and ending as task 6.3.
-  - Requirements: R12.1 to R12.4, R12.6.
+- [ ]* 6.5 [HUMAN] [DEFERRED] Build `ferryman-talk` (cut, D-119)
+  - A branching conversation with an inventory, using the window helper. Row in `docs/deferred.md`.
 
-- [ ] 6.6 [HUMAN] Playtest `crypt-shove` in the integrated browser
-  - Play to the end, undo, and restart. Record the result and `screenshot needed: crypt-shove in play` in `BUILD_LOG.md`. Check names, art, and sound against `art-style.md` and for Nintendo lookalikes (R12.6).
+- [ ]* 6.6 [HUMAN] [DEFERRED] Playtest `crypt-shove` (merged into 6.4, D-119)
+  - No separate step.
+
+- [ ]* 6.7 [HUMAN] [DEFERRED] Playtest `moon-drifter` (merged into 6.3, D-119)
+  - No separate step.
   - Requirements: R12.5, R12.6.
 
-- [ ] 6.7 [HUMAN] Playtest `moon-drifter` in the integrated browser
-  - Same as 6.6, with `screenshot needed: moon-drifter in play`.
-  - Requirements: R12.5, R12.6.
+- [ ]* 6.8 [HUMAN] [DEFERRED] Playtest `ferryman-talk` (cut with 6.5, D-119)
+  - No separate step.
 
-- [ ] 6.8 [HUMAN] Playtest `ferryman-talk` in the integrated browser
-  - Same as 6.6, with `screenshot needed: ferryman-talk in play`.
-  - Requirements: R12.5, R12.6.
-
-- [ ] 6.9 [HUMAN] Restore the workspace setting and review phase F
-  - The orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) on the phase diff; the human reads the verdict.
-  - Set the `retrogenie-mcp` entry in `.kiro/settings/mcp.json` back to `"disabled": false`. A second model reviews the three showcase cartridges and the fix-loop log. Log the credits spent (D-114).
+- [ ] 6.9 [HUMAN] Restore the workspace setting and run the one combined final review (D-119)
+  - Set the `retrogenie-mcp` entry in `.kiro/settings/mcp.json` back to `"disabled": false`.
+  - Cheap gates first, covering the cut phase reviews: the whole suite, `pnpm typecheck`, and `pnpm lint` are green; `git diff --stat <commit before task 1.1> -- packages/console` is empty (R1.6); the whole `apps/web` suite is green and `game-host.test.ts` is unedited (R4.8); `git diff <commit before task 2.3> -- apps/web/src/game-host.ts` shows no new behavior on the phone path.
+  - Then the orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) once, on the whole Dev Kit diff against R1 to R12 and the injection table in `design.md`, plus the showcase cartridges and the fix-loop log. The human reads the verdict.
+  - Write the total credits spent for the spec (from the Kiro credit counter) in the closing `BUILD_LOG.md` entry (D-114).
 
 ### 7. Optional polish
 
@@ -377,8 +388,8 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 ### 8. Closing
 
 - [ ] 8.1 Log the spec, update the write-up coverage table, and record the credits
-  - Files: `docs/kiro/BUILD_LOG.md` (one entry per phase if missing, with the credits spent from the phase reviews), `docs/kiro/WRITEUP.md` (the feature coverage table: Powers moves from planned to used, the custom MCP server row lists the real tools, hooks gain the save trigger, headless gains the CLI run, and the portability line from task 0.1 stays), `docs/decisions.md` (D-115 and D-116 rows get a pointer to the finished spec).
-  - Tests first: a test in `tests/dev-kit-docs.test.ts` asserts that the coverage table no longer lists Powers or the custom MCP server as `planned`, and that every phase has a BUILD_LOG entry that names credits spent.
+  - Files: `docs/kiro/BUILD_LOG.md` (one entry per phase A to F if missing, titled "dev-kit phase X"; the closing entry names the total credits spent, D-119), `docs/kiro/WRITEUP.md` (the feature coverage table: Powers moves from planned to used, the custom MCP server row lists the real tools, hooks gain the save trigger, headless gains the CLI run, and the portability line from task 0.1 stays), `docs/decisions.md` (D-115 and D-116 rows get a pointer to the finished spec).
+  - Tests first: a test in `tests/dev-kit-docs.test.ts` asserts that the coverage table no longer lists Powers or the custom MCP server as `planned`, and that every phase A to F has a BUILD_LOG entry titled "dev-kit phase X", and that the closing entry names credits spent.
   - Requirements: R14.4, R14.6.
 
 ## Notes
@@ -387,13 +398,14 @@ How to work these tasks:
 - Tests run once, headless in Node, never in watch mode. Commands that take more than 3 seconds go through background processes (`shell-command-usage.md`).
 - Commit after each task with Conventional Commits, for example `feat(devkit): add frozen-state step`, and put `Spec: dev-kit, task N.M` in the commit body.
 - The four `pnpm install` stops are tasks 1.2, 2.2, 3.2, and 4.2. Agents never install packages.
-- `[HUMAN]` tasks (installs, phase reviews, browser checks, the headless CLI run, the Power install, and the showcase builds and playtests) are skipped by every batch. A batch that reaches one stops and reports it.
-- `[DEFERRED]` tasks 7.1 to 7.4 are optional (`- [ ]*`) and skipped unless the human says "include deferred". Their rows are in `docs/deferred.md`.
-- Routing (`model-routing.md`, D-114): Sonnet 5.5 writes every test and Haiku 5.5 implements, two attempts each. Tasks 2.3 and 3.7 say `Implementer: Sonnet 5.5`, so they use the `-sonnet-impl` workflows.
+- `[HUMAN]` tasks (installs, the browser check, the headless CLI run, the Power install, the MCP panel check, the showcase builds with their playtests, and the final review) are skipped by every batch. A batch that reaches one stops and reports it.
+- `[DEFERRED]` tasks 7.1 to 7.4, the cut phase reviews (1.10, 2.4, 3.11, 5.4), 3.10, and the cut showcase tasks (6.5 to 6.8) are optional (`- [ ]*`) and skipped unless the human says "include deferred". Their rows are in `docs/deferred.md`. Task 6.4 (`crypt-shove`) is optional and conditional on credits (D-119).
+- Routing (`model-routing.md`, D-114, D-119): Sonnet 5.5 writes every test and Haiku 5.5 implements, two attempts each. Tasks 2.3 and 3.7 say `Implementer: Sonnet 5.5`, so they use the `-sonnet-impl` workflows. Tasks marked `Single agent` (1.1, 2.1, 3.1, 4.1) run as one agent (Path S).
+- Logging (D-119): one `BUILD_LOG.md` entry per phase, plus the exceptions in "Credit trim" above. The one-row-per-task log in `spec-task-runs.md` stays.
 - The property tasks are 2.3 (DK-P1), 4.5 (DK-P3), and 4.10 (DK-P2). A property task is done when its property passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
 - Never edited by agents: `packages/console`, `.kiro/steering/console-spec.md`, `.kiro/steering/ai-edit-rules.md`, `packages/schema`, `packages/engines`, `packages/cartridge`, `packages/genie`, and `templates/`. A task that needs a change outside the files it names stops and asks.
 ## Task Dependency Graph
-All tasks run one after another in file order, because most of them depend on the one before and several share files (`biome.json` in 3.3 and 3.4, `tests/cartridge-health.test.ts`, `docs/kiro/BUILD_LOG.md`). Key edges: tasks 1.3 to 1.9 need the install of 1.2, and 1.9 needs the parser of 1.8. Task 2.3 needs the install of 2.2 and the generators of 1.9. Task 3.5 needs the workspace of 3.2 and the helpers of 1.3 to 1.8. Task 3.7 needs the host of 2.3, the cartridge of 3.5, and the plugin of 3.6. Tasks 3.8, 3.9, and 3.10 need 3.7. Tasks 4.3 to 4.15 need the install of 4.2. Task 4.6 needs the PNG encoder of 4.5, and 4.9 needs the static checks of 4.7 and the execution engine of 4.8. Task 4.10 needs 4.9, 4.13 needs 4.5 and 4.8, and 4.15, 4.16, and 4.17 need 4.9. Task 5.2 needs the spike of 5.1 and the tools of 4.15. Task 6.1 needs 4.9, 6.2 needs the install of 5.3, and 6.3 to 6.5 need 6.1 and 6.2. Playtest 6.6 needs the build in 6.3, 6.7 needs 6.4, and 6.8 needs 6.5. Tasks 7.1 and 7.2 need 3.7, 7.3 needs 4.9, and 7.4 needs 5.2. Task 8.1 needs everything.
+All tasks run one after another in file order, because most of them depend on the one before and several share files (`biome.json` in 3.3 and 3.4, `tests/cartridge-health.test.ts`, `docs/kiro/BUILD_LOG.md`). Key edges: tasks 1.3 to 1.9 need the install of 1.2, and 1.9 needs the parser of 1.8. Task 2.3 needs the install of 2.2 and the generators of 1.9. Task 3.5 needs the workspace of 3.2 and the helpers of 1.3 to 1.8. Task 3.7 needs the host of 2.3, the cartridge of 3.5, and the plugin of 3.6. Tasks 3.8 and 3.9 need 3.7. Tasks 4.3 to 4.15 need the install of 4.2. Task 4.6 needs the PNG encoder of 4.5, and 4.9 needs the static checks of 4.7 and the execution engine of 4.8. Task 4.10 needs 4.9, 4.13 needs 4.5 and 4.8, and 4.15, 4.16, and 4.17 need 4.9. Task 5.2 needs the spike of 5.1 and the tools of 4.15. Task 6.1 needs 4.9, 6.2 needs the install of 5.3, and 6.3 and 6.4 need 6.1 and 6.2 (6.4 also needs 6.3 and the credit check). Task 6.9 needs 6.3. Tasks 7.1 and 7.2 need 3.7, 7.3 needs 4.9, and 7.4 needs 5.2. Task 8.1 needs everything.
 ```json
 {
   "waves": [

@@ -623,3 +623,11 @@ Tasks come in the order below, each with tests first. Properties get their own t
 - The Power's portability limit is stated in the design, the Power README, and `WRITEUP.md`, and an optional deferred task covers working outside the repo.
 - `snapshotState` rejects class instances; the unit-test list follows.
 - The hot-reload check and the cart route play are `[HUMAN]` tasks.
+
+## Amendment: credit trim (D-119, 2026-11-28)
+
+The design above is unchanged. `docs/decisions.md` D-119 narrows what the tasks build, and this note keeps the two documents from contradicting each other:
+- **DK-P2 live scope:** one clean base cartridge and one injection form per Bug_Class: F3 (`random`), F5 (`wall_clock`), F10 (`float_math`), F12 (`state_mutation`), F16 (`unstable_render`), F17 (`nondeterminism_unknown`). The table keeps all 17 forms and the known gaps KG-1 to KG-4; the other forms and KG-3, KG-4 have no live test (`docs/deferred.md`). The property statement holds for the six live forms.
+- **OD-4 showcase count:** `moon-drifter` is built first. `crypt-shove` is built only if credits allow. `ferryman-talk` is deferred.
+- **Testing layer:** `arbScript` is not built, and the lint self-test harnesses and the leak-test Vite config are not built. The R5.9 proof (each banned call fails Biome) lives in the lint-runner test of task 4.7, which builds its Biome config from the repo's `biome.json` at test time.
+- **Reviews:** one combined two-model review at the end (task 6.9) replaces the per-phase reviews.
