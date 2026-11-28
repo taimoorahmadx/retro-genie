@@ -80,12 +80,6 @@ TASKS = `/home/user/Desktop/retro-genie/.kiro/specs/<SPEC>/tasks.md`. Pass `spec
 6. Write the model line of the log from what you can observe. For each sub-agent, record the model name only if a tool result shows it; otherwise write `configured, unverified`.
 7. Do the steps in 'Logging every run' below, then call `task_update` with status `completed`. Use the full task title as `taskId`, because the short ID is rejected.
 
-## Path S: single-agent tasks (D-119, dev-kit)
-Applies only when the task's entry in TASKS contains the literal text `Single agent (D-119)` (dev-kit tasks 1.1, 2.1, 3.1, 4.1: manifests and config only). It replaces steps 2 to 4 of Path B and the two-agent workflows of Path A. Do not use it for any other task.
-1. Set the task `in_progress` as in Path B step 1.
-2. Invoke one `general-task-execution` sub-agent with "Spec: <SPEC>. Task ID: X. Read the task entry in TASKS. First write the test the entry names and commit it. Run it and confirm it fails. Then write the files the entry names and run it until it passes. Change only the files the entry names. Do not run `pnpm install`. Reply with both commit shas and the test output." If the agent asks a question, follow "Questions from the test writer or the implementer" (clarifier first).
-3. Run the step 5 checks of Path B yourself, then do "Logging every run" and call `task_update` with `completed`. Record both models as `configured, unverified` in the run log. One failed attempt may be retried once; after that, stop and report.
-
 ## Logging every run (both paths)
 Path A's `log_run` step does this, and path B does it in step 5.
 - Append one row to `/home/user/Desktop/retro-genie/docs/kiro/spec-task-runs.md` with the date, task (written `<SPEC>/X`, for example `game-schema-and-template-system/1.1`), path (`workflow` or `button`), run or session ID, test model, implementation model, attempts, escalation, test commit, implementation commit, and result.
