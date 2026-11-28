@@ -45,4 +45,3 @@ export function isCodeCartridge(x: unknown): x is CodeCartridge<unknown> {
     typeof x.simulation.hash === "function"
   );
 }
-
