@@ -34,6 +34,13 @@ function stripComments(text: string): string {
   return text.replace(/\/\*[\s\S]*?\*\//g, "").replace(/(^|[^:])\/\/.*$/gm, "$1");
 }
 
+function stripCommentsAndStrings(text: string): string {
+  return stripComments(text)
+    .replace(/"(?:\\.|[^"\\])*"/g, '""')
+    .replace(/'(?:\\.|[^'\\])*'/g, "''")
+    .replace(/`(?:\\.|[^`\\])*`/g, "``");
+}
+
 function importSpecifiers(text: string): string[] {
   const code = stripComments(text);
   const found: string[] = [];
@@ -133,20 +140,6 @@ describe("packages/devkit src purity", () => {
       }
     }
   });
-
-  function stripCommentsAndStrings(text: string): string {
-    return stripComments(text)
-      .replace(/"(?:\\.|[^"\\])*"/g, '""')
-      .replace(/'(?:\\.|[^'\\])*'/g, "''")
-      .replace(/`(?:\\.|[^`\\])*`/g, "``");
-  }
-
-function stripCommentsAndStrings(text: string): string {
-  return stripComments(text)
-    .replace(/"(?:\\.|[^"\\])*"/g, '""')
-    .replace(/'(?:\\.|[^'\\])*'/g, "''")
-    .replace(/`(?:\\.|[^`\\])*`/g, "``");
-}
 
   it("uses no DOM global in library sources", () => {
     for (const { file, text } of librarySources()) {
