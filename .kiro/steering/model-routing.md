@@ -47,3 +47,10 @@ This section replaces the line "Opus 5.5 is for specs 2 and 4 contracts" in the 
 - Phase 1 (the web shell) is vibe-coded in chat with Sonnet 5.5. Do not run it through the spec workflow.
 - Credit caps per phase and the cut order are in `docs/deferred.md`, section "Execution roadmap after specs 1 and 2". After each phase, log the credits actually spent in `docs/kiro/BUILD_LOG.md`.
 - The 2026-11-16 plan (showcase properties only, deferrals logged in `docs/deferred.md`) still applies.
+
+## Credit plan (2026-11-28, D-114)
+This section replaces the credit numbers in the two plans above. The model tiers, the 2-attempt rule, and the 2-strike escalation stay.
+- The D-86 cap is lifted. RetroGenie has a budget of 1,000 Kiro credits. Do not cut scope or skip checks to save credits or time.
+- Quality is the constraint: tests first, then vitest, tsc, and Biome green on every task, plus a two-model review at the end of each phase.
+- The Dev Kit spec (`dev-kit`, DK) follows the same tiers: Sonnet 5.5 writes the spec and the tests, Haiku 5.5 implements, and Sonnet 5.5 implements anything in the `apps/web` frame loop.
+- After each phase, log the credits actually spent in `docs/kiro/BUILD_LOG.md`.

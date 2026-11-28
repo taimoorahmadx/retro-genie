@@ -3,6 +3,7 @@
 Nothing here is dropped. Each item was postponed, not removed, and its text is kept. To resume an item, follow its "Resume" step, then delete its row.
 
 Three waves of deferral are recorded. The newest is the execution roadmap (2026-11-17), the first section below. It orders the remaining work and lists what each phase leaves out.
+- **2026-11-28, credit cap lifted (D-114):** the roadmap's credit caps and its credit-driven cut order no longer apply. The budget is 1,000 Kiro credits. The phase table stays as history. New work, the RetroGenie Dev Kit (D-115), is planned in spec `dev-kit`. Deferred rows below still need their own resume step; they are not resumed automatically.
 - **2026-11-17, execution roadmap after specs 1 and 2 (D-86):** the remaining work in five phases under a hard credit cap. Phase scopes and their cuts are in the next section.
 - **2026-11-16, credit plan:** work postponed to save Kiro credits (shared budget with a second project).
 - **2026-11-16, Arcade pivot (D-72 to D-77):** the product moved from four genre engines and a Link Cable to one composable Arcade Behavior Engine and a genie that composes whole games. The first revision of spec GS is archived in `docs/archive/gs-v1-four-engines/` (requirements, design, tasks). Everything shelved by the pivot is below.

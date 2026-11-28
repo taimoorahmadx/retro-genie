@@ -36,6 +36,8 @@ Say or type a wish to the genie (or start from a seed game) â†’ play instantly â
 
 The whole app wears a haunted retro skin: cursed templates, eerie cartridge labels. Spooky-cute, never gory.
 
+**Developer tier: the RetroGenie Dev Kit (D-115).** It is separate from the phone app: a Kiro Power plus the `retrogenie-mcp` MCP server that lets developers write TypeScript code cartridges on the same console, so they are not limited to the Arcade engine. Code cartridges are developer-only. They never travel in a share link or QR code and never ship in the phone app. Nothing in the phone app or its genie changes (spec `dev-kit`).
+
 ## Priority tiers
 - **Must work flawlessly:** installable mobile PWA with touch controls, console runtime, the Arcade engine with the Arcade Shelf, the genie composing a game from a voice or text wish, share link with QR code, and remix.
 - **Simple but solid:** gallery, haunted skin.

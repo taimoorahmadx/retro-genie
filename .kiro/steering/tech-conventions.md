@@ -31,9 +31,12 @@ packages/cartridge/     encode/decode, versioning, compression, remix lineage
 packages/genie/         AI edit pipeline core: prompt assembly, op parsing, presets, refusals
 packages/camera/        image → 4-shade sprite: dithering and palettes (pure functions)
 packages/link/          Link Cable protocol (deferred, D-73): sessions, turn log, deterministic replay
+packages/devkit/        Dev Kit helpers for code cartridges (proposed, spec dev-kit, D-115)
+cartridges/             developer code cartridges, one folder per game (proposed, spec dev-kit, D-115)
+powers/                 the RetroGenie Dev Kit Kiro Power (proposed, spec dev-kit, D-116)
 templates/              starter template recipes (JSON data, not code)
 assets/                 source art and sound data
-tools/retrogenie-mcp/   custom MCP server wrapping console, schema, engines, genie
+tools/retrogenie-mcp/   custom MCP server wrapping console, schema, engines, genie, and the Dev Kit
 docs/                   decisions register, architecture (docs/architecture.md), Kiro usage evidence (docs/kiro/)
 ideation/               original idea and hackathon guidelines (historical, read-only)
 ```
@@ -44,6 +47,7 @@ Cross-package test suites (template health, end-to-end) go in a top-level `tests
 - `schema` → `console` (hardware constants and data-format types only, never the runtime).
 - `engines` → `console`, `schema`. `cartridge` → `schema`. `genie` → `schema`, `cartridge`. `camera` → `console` (tile and palette formats). `link` → `engines`, `schema`.
 - `apps/*` and `tools/*` may import any package. Packages never import from `apps/` or `tools/`.
+- Dev Kit (D-115, proposed layout): `devkit` → `console`. Code cartridges in `cartridges/` → `console`, `devkit`. No package imports from `cartridges/`. `apps/web` may load cartridges only in the dev server, never in the production build. Code cartridges never travel in a `#c=` link or QR code. The determinism rules below apply to cartridges too.
 - Never redefine a schema type outside `packages/schema`.
 - The MCP server, hooks, and tests call the same package code the app uses. No parallel test-only implementations.
 
