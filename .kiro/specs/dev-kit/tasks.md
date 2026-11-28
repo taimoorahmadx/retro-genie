@@ -90,7 +90,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
     - A run of `frozenStep(simulation)` from `@retrogenie/engines` over 300 frames of the arcade state does not report a mutation (a regression guard for the typed `flags` array). `@retrogenie/engines` and `@retrogenie/schema` are test-only imports here (dev dependencies from task 1.1).
   - Requirements: R2.2, R2.3, R2.4, R2.5.
 
-- [ ] 1.5 Add the sprite helpers: `gridToTile`, `GridError`, and `TileBankBuilder`
+- [x] 1.5 Add the sprite helpers: `gridToTile`, `GridError`, and `TileBankBuilder`
   - Package: `packages/devkit`. File: `src/sprite.ts`.
   - Tests first: `src/sprite.test.ts`. A valid 8 by 8 grid packs to the same 16 bytes as `packTile` of the same pixels. A grid with 7 rows, a row of 9 characters, and a character `"4"` each give an error with the row and column of the first bad cell (`row: -1` for a wrong row count). `TileBankBuilder` returns the same index for an identical tile, builds bank bytes in index order, and returns an error without adding when the bank is full (the `tileBankMax` limit by name).
   - Requirements: R3.1, R3.2.

@@ -4,3 +4,4 @@ export {
   defineCartridge,
   isCodeCartridge,
 } from "./cartridge";
+export { type GridError, gridToTile, TileBankBuilder } from "./sprite";
