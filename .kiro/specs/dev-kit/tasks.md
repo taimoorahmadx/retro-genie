@@ -381,6 +381,88 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: a test in `tests/dev-kit-docs.test.ts` asserts that the coverage table no longer lists Powers or the custom MCP server as `planned`, and that every phase has a BUILD_LOG entry that names credits spent.
   - Requirements: R14.4, R14.6.
 
+## Notes
+How to work these tasks:
+- Do them in order. Each task ends with a check you can run. No separate checkpoint tasks: every task's verification line is its checkpoint, and the batch pipeline stops on the first failure.
+- Tests run once, headless in Node, never in watch mode. Commands that take more than 3 seconds go through background processes (`shell-command-usage.md`).
+- Commit after each task with Conventional Commits, for example `feat(devkit): add frozen-state step`, and put `Spec: dev-kit, task N.M` in the commit body.
+- The four `pnpm install` stops are tasks 1.2, 2.2, 3.2, and 4.2. Agents never install packages.
+- `[HUMAN]` tasks (installs, phase reviews, browser checks, the headless CLI run, the Power install, and the showcase builds and playtests) are skipped by every batch. A batch that reaches one stops and reports it.
+- `[DEFERRED]` tasks 7.1 to 7.4 are optional (`- [ ]*`) and skipped unless the human says "include deferred". Their rows are in `docs/deferred.md`.
+- Routing (`model-routing.md`, D-114): Sonnet 5.5 writes every test and Haiku 5.5 implements, two attempts each. Tasks 2.3 and 3.7 say `Implementer: Sonnet 5.5`, so they use the `-sonnet-impl` workflows.
+- The property tasks are 2.3 (DK-P1), 4.5 (DK-P3), and 4.10 (DK-P2). A property task is done when its property passes. If it finds a bug, keep the shrunk counterexample as a unit test and log it in `docs/kiro/pbt-catches.md`.
+- Never edited by agents: `packages/console`, `.kiro/steering/console-spec.md`, `.kiro/steering/ai-edit-rules.md`, `packages/schema`, `packages/engines`, `packages/cartridge`, `packages/genie`, and `templates/`. A task that needs a change outside the files it names stops and asks.
+## Task Dependency Graph
+All tasks run one after another in file order, because most of them depend on the one before and several share files (`biome.json` in 3.3 and 3.4, `tests/cartridge-health.test.ts`, `docs/kiro/BUILD_LOG.md`). Key edges: tasks 1.3 to 1.9 need the install of 1.2, and 1.9 needs the parser of 1.8. Task 2.3 needs the install of 2.2 and the generators of 1.9. Task 3.5 needs the workspace of 3.2 and the helpers of 1.3 to 1.8. Task 3.7 needs the host of 2.3, the cartridge of 3.5, and the plugin of 3.6. Tasks 3.8, 3.9, and 3.10 need 3.7. Tasks 4.3 to 4.15 need the install of 4.2. Task 4.6 needs the PNG encoder of 4.5, and 4.9 needs the static checks of 4.7 and the execution engine of 4.8. Task 4.10 needs 4.9, 4.13 needs 4.5 and 4.8, and 4.15, 4.16, and 4.17 need 4.9. Task 5.2 needs the spike of 5.1 and the tools of 4.15. Task 6.1 needs 4.9, 6.2 needs the install of 5.3, and 6.3 to 6.5 need 6.1 and 6.2. Playtest 6.6 needs the build in 6.3, 6.7 needs 6.4, and 6.8 needs 6.5. Tasks 7.1 and 7.2 need 3.7, 7.3 needs 4.9, and 7.4 needs 5.2. Task 8.1 needs everything.
+```json
+{
+  "waves": [
+    {"id": 0, "tasks": ["0.1"]},
+    {"id": 1, "tasks": ["1.1"]},
+    {"id": 2, "tasks": ["1.2"]},
+    {"id": 3, "tasks": ["1.3"]},
+    {"id": 4, "tasks": ["1.4"]},
+    {"id": 5, "tasks": ["1.5"]},
+    {"id": 6, "tasks": ["1.6"]},
+    {"id": 7, "tasks": ["1.7"]},
+    {"id": 8, "tasks": ["1.8"]},
+    {"id": 9, "tasks": ["1.9"]},
+    {"id": 10, "tasks": ["1.10"]},
+    {"id": 11, "tasks": ["2.1"]},
+    {"id": 12, "tasks": ["2.2"]},
+    {"id": 13, "tasks": ["2.3"]},
+    {"id": 14, "tasks": ["2.4"]},
+    {"id": 15, "tasks": ["3.1"]},
+    {"id": 16, "tasks": ["3.2"]},
+    {"id": 17, "tasks": ["3.3"]},
+    {"id": 18, "tasks": ["3.4"]},
+    {"id": 19, "tasks": ["3.5"]},
+    {"id": 20, "tasks": ["3.6"]},
+    {"id": 21, "tasks": ["3.7"]},
+    {"id": 22, "tasks": ["3.8"]},
+    {"id": 23, "tasks": ["3.9"]},
+    {"id": 24, "tasks": ["3.10"]},
+    {"id": 25, "tasks": ["3.11"]},
+    {"id": 26, "tasks": ["4.1"]},
+    {"id": 27, "tasks": ["4.2"]},
+    {"id": 28, "tasks": ["4.3"]},
+    {"id": 29, "tasks": ["4.4"]},
+    {"id": 30, "tasks": ["4.5"]},
+    {"id": 31, "tasks": ["4.6"]},
+    {"id": 32, "tasks": ["4.7"]},
+    {"id": 33, "tasks": ["4.8"]},
+    {"id": 34, "tasks": ["4.9"]},
+    {"id": 35, "tasks": ["4.10"]},
+    {"id": 36, "tasks": ["4.11"]},
+    {"id": 37, "tasks": ["4.12"]},
+    {"id": 38, "tasks": ["4.13"]},
+    {"id": 39, "tasks": ["4.14"]},
+    {"id": 40, "tasks": ["4.15"]},
+    {"id": 41, "tasks": ["4.16"]},
+    {"id": 42, "tasks": ["4.17"]},
+    {"id": 43, "tasks": ["4.18"]},
+    {"id": 44, "tasks": ["5.1"]},
+    {"id": 45, "tasks": ["5.2"]},
+    {"id": 46, "tasks": ["5.3"]},
+    {"id": 47, "tasks": ["5.4"]},
+    {"id": 48, "tasks": ["6.1"]},
+    {"id": 49, "tasks": ["6.2"]},
+    {"id": 50, "tasks": ["6.3"]},
+    {"id": 51, "tasks": ["6.4"]},
+    {"id": 52, "tasks": ["6.5"]},
+    {"id": 53, "tasks": ["6.6"]},
+    {"id": 54, "tasks": ["6.7"]},
+    {"id": 55, "tasks": ["6.8"]},
+    {"id": 56, "tasks": ["6.9"]},
+    {"id": 57, "tasks": ["7.1"]},
+    {"id": 58, "tasks": ["7.2"]},
+    {"id": 59, "tasks": ["7.3"]},
+    {"id": 60, "tasks": ["7.4"]},
+    {"id": 61, "tasks": ["8.1"]}
+  ]
+}
+```
+
 ## Requirement coverage
 
 | Requirement | Tasks |
