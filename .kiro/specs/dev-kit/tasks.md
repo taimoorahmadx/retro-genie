@@ -37,7 +37,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 0. Records
 
-- [ ] 0.1 Update the architecture doc and README diagrams, and write the deferral rows and the WRITEUP line
+- [x] 0.1 Update the architecture doc and README diagrams, and write the deferral rows and the WRITEUP line
   - Goal: the docs show the Dev Kit shape before code exists, and every optional task has a ledger row.
   - Package: documents only.
   - Files:
