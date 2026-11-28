@@ -3,5 +3,6 @@ packages:
   - "packages/*"
   - "tools/*"
   - "tests"
+  - "cartridges"
 allowBuilds:
   esbuild: true

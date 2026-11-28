@@ -147,7 +147,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 3. Phase C: cartridge workspace and the dev route
 
-- [ ] 3.1 Add the `cartridges` workspace, its tsconfig, and the root typecheck filter
+- [x] 3.1 Add the `cartridges` workspace, its tsconfig, and the root typecheck filter
   - Single agent (D-119): one agent writes the test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Goal: a place for code cartridges that resolves `@retrogenie/console` and `@retrogenie/devkit`.
   - Files: `cartridges/package.json` (private, `workspace:*` dependencies on `@retrogenie/console` and `@retrogenie/devkit`, no other dependency, `typecheck` script), `cartridges/tsconfig.json` (extends `tsconfig.base.json`, adds `resolveJsonModule`, `include` of `./*/**/*.ts`, `types: ["node"]` is not set: cartridges have no Node types), `cartridges/.gitkeep` is not needed, `pnpm-workspace.yaml` gains the single entry `cartridges`, root `package.json` `typecheck` script gains `--filter "./cartridges"`.
@@ -155,7 +155,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Needs `pnpm install` after: yes, task 3.2.
   - Requirements: R5.1.
 
-- [ ] 3.2 [HUMAN] Run `pnpm install`
+- [x] 3.2 [HUMAN] Run `pnpm install`
 
 - [ ] 3.3 Extend the determinism lint to `cartridges/**` and `packages/devkit/src/**`
   - Goal: both kinds of ban (the grit plugin and the denied globals) apply in cartridge and Devkit code. The self-test fixtures and guard scripts are cut (D-119); task 4.7 proves with real fixtures that each ban fires (R5.9).

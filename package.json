@@ -10,7 +10,7 @@
     "lint:guard-selftest": "node packages/console/lint-fixtures/guard-selftest.mjs",
     "lint:guard-selftest:engines": "node packages/engines/lint-fixtures/guard-selftest.mjs",
     "format": "biome format --write .",
-    "typecheck": "tsc -p tsconfig.json && pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" --filter \"./tools/**\" --if-present typecheck"
+    "typecheck": "tsc -p tsconfig.json && pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" --filter \"./tools/**\" --filter \"./cartridges\" --if-present typecheck"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",
