@@ -17,6 +17,13 @@ export {
   isCodeCartridge,
 } from "./cartridge";
 export {
+  diffState,
+  frozenStep,
+  StateMutationError,
+  snapshotState,
+  UnsupportedStateError,
+} from "./frozen-step";
+export {
   MAX_SCRIPT_FRAMES,
   parseScript,
   runScript,

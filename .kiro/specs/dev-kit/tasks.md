@@ -169,7 +169,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `tests/dev-kit-lint.test.ts` gains cases that parse `biome.json` and assert the three overrides exist with the banned specifiers, the `dev/**` and `main.tsx` exemption, and the test-file exemption. The dynamic `import()` in `main.tsx` is covered by the build scan in task 3.8, not by this lint.
   - Requirements: R1.1, R1.5.
 
-- [ ] 3.5 Write the `hello-ghost` starter cartridge
+- [x] 3.5 Write the `hello-ghost` starter cartridge
   - Goal: a small original game that uses the Devkit helpers and passes every check.
   - Files: `cartridges/hello-ghost/{index.ts,game.ts,art.ts,game.test.ts,README.md,tsconfig.json}`. A ghost moves with the D-pad, collects candles, and A opens a hint in a dialogue window (window helper); art comes from the asset library through a static JSON import and the loader; the score uses HUD text; randomness only from `rngNext` kept in state; only the 8 buttons; the state is plain data.
   - Tests first: `game.test.ts` (may use Node APIs): `initial(1)` is deterministic; moving changes the position; collecting a candle raises the score; the dialogue pages by state; 600 frames of `lcgLog` give the same hashes twice; `checkSimulationContract` returns no violation; `frozenStep` over 600 frames reports no mutation; the rendered frame is not blank; the module imports only `@retrogenie/console`, `@retrogenie/devkit`, and library JSON.
