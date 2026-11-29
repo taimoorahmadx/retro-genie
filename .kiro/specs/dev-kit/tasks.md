@@ -270,7 +270,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - If a form is not caught and is not a listed gap, the implementer fixes the guard or the mapping; if the fix needs a design change, it stops and asks (R8.5 requires a gap to be listed, never silently passed).
   - Requirements: R2.3, R8.3, R8.4, R8.5.
 
-- [ ] 4.11 Add `scaffold_cartridge`
+- [x] 4.11 Add `scaffold_cartridge`
   - Package: `tools/retrogenie-mcp`. File: `src/tools/scaffold-cartridge.ts`.
   - Tests first: `src/tools/scaffold-cartridge.test.ts`. A temp slug creates the same file set as `cartridges/hello-ghost` with the slug in its three casings replaced (kebab, title, pascal), writes to a temp folder first and renames in one step (a simulated write failure leaves no folder), and the result passes `verifyCartridge` with every check. A bad slug (not kebab-case, too long, with a separator), an existing folder, and a title over `titleLengthMax` characters create nothing and return an error with the reason. The test deletes its temp cartridge.
   - Requirements: R7.1, R7.2.
