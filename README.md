@@ -34,6 +34,14 @@ To use the genie locally, copy `.env.example` to `.env` and set `GEMINI_API_KEY`
 
 For the Dev Kit: `pnpm verify:cartridge <slug>` verifies a code cartridge, `pnpm devkit` starts the web dev server and prints the preview URL of each cartridge, and `?cart=<slug>` on the dev server plays it.
 
+## Try the Dev Kit Power in Kiro
+You need Kiro IDE and this checkout.
+1. Open this folder in Kiro and run `pnpm install` once.
+2. Open the Powers panel, choose **Add Custom Power**, then **Import power from a folder**, and select `powers/retrogenie-dev-kit`. In the Linux folder picker, press Ctrl+L and type the path.
+3. Open a new chat and say: "make a retrogenie code cartridge called blinky". Kiro scaffolds it, writes the test first, verifies it, and opens the preview. The dev server starts by itself.
+
+All 8 tools appear with no file edits. If they do not, set `RETROGENIE_ROOT` to this folder and reload the window. Details, and the manual check `pnpm verify:cartridge <slug>`, are in [`powers/retrogenie-dev-kit/README.md`](powers/retrogenie-dev-kit/README.md).
+
 ## Architecture
 The game runs entirely on the phone as a deterministic simulation. The only server code is one route that holds the Gemini key. The diagrams below are copied from [`docs/architecture.md`](docs/architecture.md), the full design and the source of truth. Choices marked D-xx are in [`docs/decisions.md`](docs/decisions.md).
 
