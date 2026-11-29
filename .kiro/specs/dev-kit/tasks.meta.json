@@ -141,6 +141,18 @@
         "chatSessionId": "sess_c280ada9-93f2-46dc-af8f-63397f7aa8dc",
         "timestamp": 1795933184853
       }
+    ],
+    "4.8 Add the isolated execution engine: guards, loader, and child process": [
+      {
+        "executionId": "7497b932-8ab1-4abe-b90a-c198df4d3571",
+        "chatSessionId": "sess_e5f9cf28-708a-4e1e-a334-fac2334ba0cd",
+        "timestamp": 1795934426096
+      },
+      {
+        "executionId": "7497b932-8ab1-4abe-b90a-c198df4d3571",
+        "chatSessionId": "sess_e5f9cf28-708a-4e1e-a334-fac2334ba0cd",
+        "timestamp": 1795935527760
+      }
     ]
   }
 }
