@@ -43,6 +43,8 @@ export interface ExecuteResult {
 
 export interface ExecuteOptions {
   readonly slugDir: string;
+  readonly seed?: number;
+  readonly log?: string;
   readonly onProgress?: (event: ProgressEvent) => void;
 }
 
@@ -103,12 +105,17 @@ export async function runChecks(options: ExecuteOptions): Promise<ExecuteResult>
         checks.push(skipped(name));
       }
     } else {
+      const seed = options.seed ?? GAME_SEED;
+      const logs =
+        options.log !== undefined
+          ? [Uint8Array.from(Buffer.from(options.log, "base64"), (b) => toSimMask(b))]
+          : fixedLogs();
       checks.push(
         await runCheck("contract", emit, h, () => {
           const failures: Failure[] = [];
-          for (const log of fixedLogs()) {
+          for (const log of logs) {
             h.stats.logs += 1;
-            failures.push(...contractFailures(h, cartridge, log, GAME_SEED));
+            failures.push(...contractFailures(h, cartridge, log, seed));
           }
           return failures;
         }),
@@ -116,8 +123,8 @@ export async function runChecks(options: ExecuteOptions): Promise<ExecuteResult>
       checks.push(
         await runCheck("frozen_step", emit, h, () => {
           const failures: Failure[] = [];
-          for (const log of fixedLogs()) {
-            failures.push(...frozenFailures(h, cartridge, log, GAME_SEED));
+          for (const log of logs) {
+            failures.push(...frozenFailures(h, cartridge, log, seed));
           }
           return failures;
         }),

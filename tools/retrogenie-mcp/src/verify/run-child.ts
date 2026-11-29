@@ -21,6 +21,8 @@ const TIMEOUT_HINT =
 export interface RunChildOptions {
   readonly slugDir: string;
   readonly timeoutMs: number;
+  readonly seed?: number;
+  readonly log?: string;
   readonly onProgress?: (event: ProgressEvent) => void;
 }
 
@@ -133,7 +135,12 @@ export function runChild(options: RunChildOptions): Promise<RunChildResult> {
     child.on("close", (code, signal) => settle(code, signal));
 
     try {
-      child.send({ slugDir: options.slugDir, timeoutMs: options.timeoutMs });
+      child.send({
+        slugDir: options.slugDir,
+        timeoutMs: options.timeoutMs,
+        ...(options.seed !== undefined ? { seed: options.seed } : {}),
+        ...(options.log !== undefined ? { log: options.log } : {}),
+      });
     } catch {
       // The child is gone already. Its close event settles the promise.
     }

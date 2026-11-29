@@ -24,3 +24,12 @@ export interface CheckResult {
   readonly failures: readonly Failure[];
   readonly ms: number;
 }
+
+export interface VerifyResult {
+  readonly slug: string;
+  readonly ok: boolean;
+  readonly checks: readonly CheckResult[];
+  readonly framesRun: number;
+  readonly logsRun: number;
+  readonly totalMs: number;
+}

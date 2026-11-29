@@ -6,6 +6,8 @@ import { type ProgressEvent, runChecks } from "./execute";
 interface StartMessage {
   readonly slugDir: string;
   readonly timeoutMs: number;
+  readonly seed?: number;
+  readonly log?: string;
 }
 
 function isStartMessage(value: unknown): value is StartMessage {
@@ -31,6 +33,8 @@ process.once("message", (raw: unknown) => {
   }
   runChecks({
     slugDir: raw.slugDir,
+    ...(raw.seed !== undefined ? { seed: raw.seed } : {}),
+    ...(raw.log !== undefined ? { log: raw.log } : {}),
     onProgress: (event: ProgressEvent) => send(event),
   }).then(
     (result) => send({ type: "result", ...result }, () => process.exit(0)),
