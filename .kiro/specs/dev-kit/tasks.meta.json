@@ -153,6 +153,18 @@
         "chatSessionId": "sess_e5f9cf28-708a-4e1e-a334-fac2334ba0cd",
         "timestamp": 1795935527760
       }
+    ],
+    "4.10 Test DK-P2: the Verify_Core reports every injected bug (trimmed to one form per Bug_Class, D-119)": [
+      {
+        "executionId": "d62605b7-0e63-44b5-83ee-d49ed22f3f17",
+        "chatSessionId": "sess_b7b2cedc-0d38-49af-80d9-0c33e66c8018",
+        "timestamp": 1795936204895
+      },
+      {
+        "executionId": "d62605b7-0e63-44b5-83ee-d49ed22f3f17",
+        "chatSessionId": "sess_b7b2cedc-0d38-49af-80d9-0c33e66c8018",
+        "timestamp": 1795937093365
+      }
     ]
   }
 }
