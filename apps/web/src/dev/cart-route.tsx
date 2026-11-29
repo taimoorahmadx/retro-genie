@@ -354,7 +354,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       </div>
       <style>
         {
-          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; }"
+          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; } .cart-fit .pad-row { zoom: 1.4; }"
         }
       </style>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
