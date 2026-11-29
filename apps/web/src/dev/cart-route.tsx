@@ -28,6 +28,8 @@ const SKINS = [
   { id: "stealth", body: "#2d313b", button: "#0fbf8a" },
   { id: "purple", body: "#3a2b52", button: "#5a437f" },
 ] as const;
+// Room for the skin column on the left, mirrored on the right so the console stays centred.
+const SIDE_WIDTH = 36;
 const SKIN_KEY = "retrogenie_skin";
 function readSkin(): string {
   try {
@@ -85,6 +87,22 @@ function PlayIcon() {
     </svg>
   );
 }
+function SoundOnIcon() {
+  return (
+    <svg {...svgProps}>
+      <title>Sound on</title>
+      <path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" />
+    </svg>
+  );
+}
+function SoundOffIcon() {
+  return (
+    <svg {...svgProps}>
+      <title>Sound off</title>
+      <path d="M4 9v6h4l5 4V5L8 9zM17 9.5l4 5M21 9.5l-4 5" />
+    </svg>
+  );
+}
 function RestartIcon() {
   return (
     <svg {...svgProps}>
@@ -129,7 +147,10 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   const [paused, setPaused] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [skin, setSkin] = useState(readSkin);
-  const [scale, setScale] = useState(() => fitScale(window.innerWidth, window.innerHeight));
+  const [muted, setMuted] = useState(false);
+  const [scale, setScale] = useState(() =>
+    fitScale(window.innerWidth - 2 * (SIDE_WIDTH + 8), window.innerHeight),
+  );
   const sessionRef = useRef<Session | null>(null);
   // Mirrors `paused` for code that runs after an await, when the React state is stale.
   const pausedRef = useRef(false);
@@ -231,7 +252,8 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   }, []);
 
   useEffect(() => {
-    const onResize = () => setScale(fitScale(window.innerWidth, window.innerHeight));
+    const onResize = () =>
+      setScale(fitScale(window.innerWidth - 2 * (SIDE_WIDTH + 8), window.innerHeight));
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
@@ -243,6 +265,10 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       // The skin still applies for this visit.
     }
   }, [skin]);
+  const toggleMute = () => {
+    synth.setMuted(!muted);
+    setMuted(!muted);
+  };
   const restart = () => {
     pausedRef.current = false;
     setPaused(false);
@@ -288,34 +314,24 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       <div
         className="dev-toolbar"
         style={{
-          display: "grid",
-          gridTemplateColumns: "1fr auto 1fr",
+          display: "flex",
+          justifyContent: "center",
           alignItems: "center",
           width: CONSOLE_WIDTH * scale,
           fontSize: 13,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          {SKINS.map(({ id, body, button }) => (
-            <button
-              key={id}
-              type="button"
-              title={`Skin: ${id}`}
-              aria-label={`Skin: ${id}`}
-              aria-pressed={skin === id}
-              onClick={() => setSkin(id)}
-              style={{
-                width: 20,
-                height: 20,
-                borderRadius: "50%",
-                background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
-                border: skin === id ? "2px solid #fff" : "2px solid transparent",
-                cursor: "pointer",
-              }}
-            />
-          ))}
-        </div>
         <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+          <button
+            type="button"
+            style={iconButton}
+            aria-label={muted ? "Sound off" : "Sound on"}
+            title={muted ? "Sound off" : "Sound on"}
+            aria-pressed={muted}
+            onClick={toggleMute}
+          >
+            {muted ? <SoundOffIcon /> : <SoundOnIcon />}
+          </button>
           <button
             type="button"
             style={iconButton}
@@ -335,47 +351,79 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
             <RestartIcon />
           </button>
         </div>
-        <span />
       </div>
       <style>{".cart-fit .screen-frame { width: calc(100% - 12px); }"}</style>
-      <div
-        className="cart-fit"
-        style={{ width: CONSOLE_WIDTH * scale, height: CONSOLE_HEIGHT * scale }}
-      >
-        <main
-          className="handheld"
+      <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
+        <div
+          className="skin-column"
           style={{
-            width: CONSOLE_WIDTH,
-            height: CONSOLE_HEIGHT,
-            transform: `scale(${scale})`,
-            transformOrigin: "top left",
+            width: SIDE_WIDTH,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 14,
+            paddingTop: 14,
           }}
         >
-          <section className="lens">
-            <div className="screen-frame">
-              <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
-              <div className="lcd-grid" aria-hidden="true" />
-              {paused && errorText === null && (
-                <div className="banner" role="status">
-                  <p className="banner-title">Paused</p>
-                  <button type="button" className="banner-button" onClick={togglePause}>
-                    Resume
-                  </button>
-                  <button
-                    type="button"
-                    className="banner-button banner-button-alt"
-                    onClick={restart}
-                  >
-                    Restart
-                  </button>
-                </div>
-              )}
-            </div>
-            <p className="cart-title">{slug}</p>
-          </section>
-          {errorText !== null && <CartErrorScreen text={errorText} />}
-          <Controls input={input} onStart={togglePause} />
-        </main>
+          {SKINS.map(({ id, body, button }) => (
+            <button
+              key={id}
+              type="button"
+              title={`Skin: ${id}`}
+              aria-label={`Skin: ${id}`}
+              aria-pressed={skin === id}
+              onClick={() => setSkin(id)}
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: "50%",
+                background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
+                border: skin === id ? "2px solid #fff" : "2px solid transparent",
+                cursor: "pointer",
+              }}
+            />
+          ))}
+        </div>
+        <div
+          className="cart-fit"
+          style={{ width: CONSOLE_WIDTH * scale, height: CONSOLE_HEIGHT * scale }}
+        >
+          <main
+            className="handheld"
+            style={{
+              width: CONSOLE_WIDTH,
+              height: CONSOLE_HEIGHT,
+              transform: `scale(${scale})`,
+              transformOrigin: "top left",
+            }}
+          >
+            <section className="lens">
+              <div className="screen-frame">
+                <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
+                <div className="lcd-grid" aria-hidden="true" />
+                {paused && errorText === null && (
+                  <div className="banner" role="status">
+                    <p className="banner-title">Paused</p>
+                    <button type="button" className="banner-button" onClick={togglePause}>
+                      Resume
+                    </button>
+                    <button
+                      type="button"
+                      className="banner-button banner-button-alt"
+                      onClick={restart}
+                    >
+                      Restart
+                    </button>
+                  </div>
+                )}
+              </div>
+              <p className="cart-title">{slug}</p>
+            </section>
+            {errorText !== null && <CartErrorScreen text={errorText} />}
+            <Controls input={input} onStart={togglePause} />
+          </main>
+        </div>
+        <div style={{ width: SIDE_WIDTH }} />
       </div>
       <div
         style={{

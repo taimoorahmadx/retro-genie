@@ -289,10 +289,19 @@ describe("cart route console shell", () => {
       expect(source.toLowerCase(), `${skin} button`).toContain(button);
     }
   });
-  it("scales the whole console with fitScale and puts the skin dots left, the icons in the middle", () => {
+  it("scales the whole console with fitScale and centres the pause, sound and restart icons", () => {
     expect(source).toContain("fitScale");
     expect(source).toContain("transform");
-    expect(source).toContain("gridTemplateColumns");
-    expect(source.indexOf("SKINS.map(")).toBeLessThan(source.indexOf('aria-label="Restart"'));
+  });
+  it("puts the skin dots in a vertical column beside the console, not in the toolbar", () => {
+    expect(source.indexOf("SKINS.map(")).toBeGreaterThan(source.indexOf('aria-label="Restart"'));
+    expect(source).toContain("skin-column");
+  });
+  it("has a sound toggle next to pause and restart that calls the synth's setMuted", () => {
+    expect(source).toContain("setMuted");
+    expect(source).toContain('aria-label={muted ? "Sound off" : "Sound on"}');
+    expect(source.indexOf("aria-label={muted ?")).toBeLessThan(
+      source.indexOf('aria-label="Restart"'),
+    );
   });
 });
