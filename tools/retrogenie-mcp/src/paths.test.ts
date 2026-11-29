@@ -92,4 +92,3 @@ describe("paths.ts", () => {
     fc.assert(fc.property(fc.string({ unit: "grapheme" }), assertAccepted), { numRuns: 300 });
   });
 });
-

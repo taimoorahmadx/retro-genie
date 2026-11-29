@@ -51,4 +51,3 @@ export function cartridgePath(slug: string, root: string = repoRoot()): string {
 
   return target;
 }
-
