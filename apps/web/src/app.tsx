@@ -27,6 +27,7 @@ import { loadPatternCatalog, loadSeedCatalog, loadShelfTemplates, type Seed } fr
 import { ShareModal } from "./share-modal";
 import { createSeedMatcher } from "./share-view";
 import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
+import { StartScreen } from "./start-screen";
 
 // Console skins, in the order the palette button cycles through them. Each one is a block of CSS
 // variables in styles.css, keyed by data-theme on the page.
@@ -291,18 +292,12 @@ export function App() {
 
   if (!started) {
     return (
-      <main className="start">
-        <button
-          type="button"
-          className="start-button"
-          onClick={() => {
-            void synth.unlock();
-            setStarted(true);
-          }}
-        >
-          Tap to Start
-        </button>
-      </main>
+      <StartScreen
+        onStart={() => {
+          void synth.unlock();
+          setStarted(true);
+        }}
+      />
     );
   }
 
