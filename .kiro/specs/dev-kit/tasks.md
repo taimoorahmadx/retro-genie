@@ -303,10 +303,10 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `tests/verify-hook.test.ts` parses the hook file and asserts: valid JSON in the shape the repo's other hooks use; the matcher matches `cartridges/hello-ghost/game.ts` and `cartridges\hello-ghost\game.ts` and does not match `cartridges/lint-fixtures/x.ts`, `packages/devkit/src/index.ts`, or `apps/web/src/main.tsx`; the action never names an MCP tool; the prompt or command contains no file-editing instruction; the agent variant has the cost note.
   - Requirements: R10.1, R10.2, R10.3.
 
-- [ ] 4.17 [HUMAN] Run one headless Kiro CLI verify and record it
+- [x] 4.17 [HUMAN] Run one headless Kiro CLI verify and record it
   - Run the Kiro CLI headless with a prompt that asks it to run `pnpm verify:cartridge hello-ghost`. Save the exact command, its flags, and its output in `docs/kiro/experiments/headless-verify.md`. If the CLI cannot start, write the cause in `BUILD_LOG.md` (R10.5). `screenshot needed: the terminal with the command and the passing table`.
 
-- [ ] 4.18 [HUMAN] Check that Kiro starts the server and lists the eight tools (no model review, D-119)
+- [x] 4.18 [HUMAN] Check that Kiro starts the server and lists the eight tools (no model review, D-119)
   - Confirm the server starts from `.kiro/settings/mcp.json` in Kiro and that Kiro lists the eight tools. Record it in the phase D `BUILD_LOG.md` entry with `screenshot needed: the MCP panel listing retrogenie-mcp and its tools`. The two-model review of phase D is folded into task 6.9.
 
 ### 5. Phase E: the Power

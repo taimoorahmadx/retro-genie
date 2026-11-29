@@ -1465,3 +1465,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The docs say File Save hooks fire only for saves Kiro makes. A save in the editor does not run the verify. The option was still built because the spec asks for the first working one. The matcher and the stdin shape are not yet proven in a running IDE. The spec's "(saved path, if substituted)" branch did not apply.
 - **Evidence:** `.kiro/hooks/verify-cartridge-on-save.json`, `docs/kiro/experiments/hook-types.md`, `tests/verify-hook.test.ts`. Screenshot needed: the Agent Hooks panel with the new hook, and one run after a Kiro save.
 - **Judge questions:** Q3, Q4
+
+### #139 · 2026-11-29 · dev-kit tasks 4.17–4.18: headless Kiro CLI verify and IDE MCP panel check (human)
+- **Surface:** `kiro-cli` 3.7.1 (Ubuntu terminal, `--no-interactive --trust-all-tools`) + Kiro IDE MCP Servers panel
+- **Features:** [cli] [mcp] [spec] [bug-caught]
+- **Goal:** Run one headless Kiro CLI verify of `hello-ghost` (4.17) and confirm Kiro IDE starts `retrogenie-mcp` from `.kiro/settings/mcp.json` and lists all 8 tools (4.18).
+- **What happened:** Installed `kiro-cli` 3.7.1 and ran `kiro-cli chat --no-interactive --trust-all-tools "Run pnpm verify:cartridge hello-ghost"`. After fixing `package.json`'s `verify:cartridge` script, `kiro-cli` ran `pnpm verify:cartridge hello-ghost` cleanly with exit code 0 (6,740 frames, 27 logs, 2,518 ms; all 6 checks `typecheck`, `lint`, `load`, `contract`, `frozen_step`, `random_logs` passed with 0 failures). In Kiro IDE, the MCP Servers panel showed `retrogenie-mcp Connected (8 tools)` with all 8 tools (`validate_cartridge`, `boot_cartridge`, `render_frame`, `scaffold_cartridge`, `list_console_assets`, `render_preview`, `open_playable_preview`, `verify_cartridge`).
+- **Went wrong / surprised us:** The first `kiro-cli` run caught a real bug in root `package.json`: `"verify:cartridge": "tsx tools/retrogenie-mcp/src/cli/verify.ts"` failed with `tsx: not found` because `tsx` is only a dependency of `tools/retrogenie-mcp`, not the root workspace. Updating root `package.json` to invoke `tools/retrogenie-mcp/node_modules/.bin/tsx` fixed both `pnpm verify:cartridge` and the save hook command.
+- **Evidence:** `docs/kiro/experiments/headless-verify.md`, `package.json`, `.kiro/settings/mcp.json`; screenshots captured for both the headless terminal run and Kiro's MCP Servers panel.
+- **Judge questions:** Q3, Q4, Q7
