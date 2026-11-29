@@ -274,4 +274,19 @@ describe("cart route console shell", () => {
     }
     expect(source).not.toContain("Move: arrows or WASD");
   });
+  it("draws each skin dot from that skin's own body and button colours in styles.css", () => {
+    const css = readSource("../styles.css");
+    const variable = (skin: string, name: string): string => {
+      const block = new RegExp(`\\[data-theme="${skin}"\\]\\s*\\{([^}]*)\\}`).exec(css);
+      const value = new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`).exec(block?.[1] ?? "");
+      return (value?.[1] ?? "").toLowerCase();
+    };
+    for (const skin of ["navy", "dmg", "stealth", "purple"]) {
+      const body = variable(skin, "--plastic-hi");
+      const button = variable(skin, "--btn-ab");
+      expect(body, `${skin} body colour`).not.toBe("");
+      expect(source.toLowerCase(), `${skin} body`).toContain(body);
+      expect(source.toLowerCase(), `${skin} button`).toContain(button);
+    }
+  });
 });

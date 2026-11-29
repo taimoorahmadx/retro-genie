@@ -20,11 +20,12 @@ import { parseCartParams } from "./cart-params";
 const WIDTH = 160;
 const HEIGHT = 144;
 // The same skins and storage key as the phone app, so a developer sees the console they ship to.
+// Each dot shows the skin's body colour and its A/B button colour, copied from styles.css.
 const SKINS = [
-  { id: "navy", color: "#27355c" },
-  { id: "dmg", color: "#9bbc0f" },
-  { id: "stealth", color: "#3a3a3f" },
-  { id: "purple", color: "#6b4fa0" },
+  { id: "navy", body: "#2b3a55", button: "#c8473f" },
+  { id: "dmg", body: "#a7acb6", button: "#a82046" },
+  { id: "stealth", body: "#2d313b", button: "#0fbf8a" },
+  { id: "purple", body: "#3a2b52", button: "#5a437f" },
 ] as const;
 const SKIN_KEY = "retrogenie_skin";
 function readSkin(): string {
@@ -289,7 +290,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
         }}
       >
         <span style={{ flex: 1 }} />
-        {SKINS.map(({ id, color }) => (
+        {SKINS.map(({ id, body, button }) => (
           <button
             key={id}
             type="button"
@@ -301,7 +302,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
               width: 20,
               height: 20,
               borderRadius: "50%",
-              background: color,
+              background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
               border: skin === id ? "2px solid #fff" : "2px solid transparent",
               cursor: "pointer",
             }}
