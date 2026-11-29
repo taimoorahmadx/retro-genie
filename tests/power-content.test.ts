@@ -7,10 +7,11 @@ import { describe, expect, it } from "vitest";
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const powerDir = resolve(repoRoot, "powers/retrogenie-dev-kit");
 
-/** The only URLs a Power file may hold: the docs link in the README and the manifest schema key. */
+/** The only URLs a Power file may hold: the docs link in the README and the schema keys of plugin.json and mcp.json. */
 const ALLOWED_URLS: Readonly<Record<string, readonly string[]>> = {
   "README.md": ["https://kiro.dev/docs/powers"],
   "plugin.json": ["https://agent-plugins.org/schemas/1.0.0/plugin.schema.json"],
+  "mcp.json": ["https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"],
 };
 
 const BUG_CLASSES = [
@@ -104,5 +105,27 @@ describe("Power content (task 5.2)", () => {
       .filter((block) => block.length > 0 && !block.startsWith("#"));
     expect(paragraphs.length).toBeGreaterThan(0);
     expect(paragraphs[0]).toContain("only inside a RetroGenie checkout");
+  });
+  it("the README install section has at most 3 numbered steps, no hand edit, and the manual verify line", () => {
+    const readme = read("README.md").replace(/\r\n/g, "\n");
+    const section = /## Install[^\n]*\n([\s\S]*?)(?=\n## |$)/.exec(readme);
+    expect(section, "README needs an Install section").not.toBeNull();
+    const body = (section as RegExpExecArray)[1] ?? "";
+    const steps = body.split("\n").filter((line) => /^\d+\.\s/.test(line));
+    expect(steps.length).toBeGreaterThanOrEqual(1);
+    expect(steps.length).toBeLessThanOrEqual(3);
+    expect(readme.toLowerCase(), "no hand edit of the installed copy").not.toContain(
+      "~/.kiro/powers/installed",
+    );
+    expect(readme).toContain("RETROGENIE_ROOT");
+    expect(readme).toMatch(/only on Kiro's own saves/);
+    expect(readme).toContain("pnpm verify:cartridge <slug>");
+  });
+  it("create-game and playtest-and-polish say the save hook fires only on Kiro's own saves and give the manual check", () => {
+    for (const skill of ["create-game", "playtest-and-polish"]) {
+      const text = read(`skills/${skill}/SKILL.md`);
+      expect(text, `${skill} must name the manual check`).toContain("pnpm verify:cartridge <slug>");
+      expect(text, `${skill} must say who triggers the hook`).toMatch(/only on Kiro's own saves/);
+    }
   });
 });

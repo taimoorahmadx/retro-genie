@@ -11,6 +11,7 @@
     "lint:guard-selftest:engines": "node packages/engines/lint-fixtures/guard-selftest.mjs",
     "format": "biome format --write .",
     "typecheck": "tsc -p tsconfig.json && pnpm -r --filter \"./apps/**\" --filter \"./packages/**\" --filter \"./tools/**\" --filter \"./cartridges\" --if-present typecheck",
+    "devkit": "tools/retrogenie-mcp/node_modules/.bin/tsx tools/retrogenie-mcp/src/cli/dev.ts",
     "verify:cartridge": "tools/retrogenie-mcp/node_modules/.bin/tsx tools/retrogenie-mcp/src/cli/verify.ts"
   },
   "devDependencies": {

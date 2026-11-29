@@ -1,9 +1,10 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "retrogenie-devkit": {
       "type": "stdio",
       "command": "node",
-      "args": ["tools/retrogenie-mcp/bin/retrogenie-mcp.mjs"]
+      "args": ["${PLUGIN_ROOT}/bin/launch.mjs"]
     }
   }
 }

@@ -14,7 +14,9 @@ A code cartridge is a TypeScript game that runs on the RetroGenie console. It li
 3. Write a test first in `game.test.ts`. Test the rules you are about to build, such as a movement, a score, or a win condition.
 4. Implement the game in `game.ts` until the test passes.
 5. Call `verify_cartridge` after every change. Fix each failure it reports before you change anything else. Each failure names a check and a Bug_Class.
-6. Call `open_playable_preview` with the slug. It returns the dev server URL with `?cart=<slug>`. Open that URL with `Browser: Open Integrated Browser`. If the dev server is not running, it returns the command that starts it. Run that command yourself.
+6. Call `open_playable_preview` with the slug. It returns the dev server URL with `?cart=<slug>`. Open that URL with `Browser: Open Integrated Browser`. The tool starts the dev server when none is running. If it cannot, run `pnpm devkit` yourself and call the tool again.
+
+After a save you make in the editor yourself, the save hook does not run: it fires only on Kiro's own saves, so check by hand with `pnpm verify:cartridge <slug>`.
 
 Art and sound come from the console library. Call `list_console_assets` to see the sprites, tilesets, and sounds with their names and tags. For a new sprite, use the `sprite-artist` skill in this Power.
 

@@ -1,3 +1,5 @@
+import { spawn } from "node:child_process";
+
 const DEFAULT_PORTS: readonly number[] = [
   5173, 5174, 5175, 5176, 5177, 5178, 5179, 5180, 5181, 5182, 5183,
 ];
@@ -74,4 +76,66 @@ export async function findDevServer(options?: FindDevServerOptions): Promise<Dev
     ports.map((port) => probeOrigin(`http://localhost:${port}`, timeoutMs)),
   );
   return results.find((entry): entry is DevServerInfo => entry !== null) ?? null;
+}
+
+/** What `start` returns: a way to hear that the start command failed, so waiting can stop early. */
+export interface StartedDevServer {
+  readonly onFailure: (callback: () => void) => void;
+}
+export interface EnsureDevServerOptions extends FindDevServerOptions {
+  /** Starts the dev server from the repo root. Tests inject this; the default runs pnpm. */
+  readonly start?: ((root: string) => StartedDevServer) | undefined;
+  /** How long to wait for the started server to answer the ping. Default 30 s. */
+  readonly waitMs?: number | undefined;
+  /** Time between pings while waiting. Default 500 ms. */
+  readonly pollMs?: number | undefined;
+}
+const DEFAULT_WAIT_MS = 30_000;
+const DEFAULT_POLL_MS = 500;
+/** The command that starts the `@retrogenie/web` dev server, shown when it cannot be started. */
+export const DEV_SERVER_COMMAND = "pnpm --filter @retrogenie/web dev";
+/** Starts the web dev server as a background process that outlives the MCP server. */
+export function startDevServerInBackground(root: string): StartedDevServer {
+  const child = spawn("pnpm", ["--filter", "@retrogenie/web", "dev"], {
+    cwd: root,
+    detached: true,
+    stdio: "ignore",
+    shell: process.platform === "win32",
+  });
+  child.unref();
+  return {
+    onFailure: (callback) => {
+      child.on("error", callback);
+      child.on("exit", (code) => {
+        if (code !== 0) callback();
+      });
+    },
+  };
+}
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+/**
+ * Returns the running dev server, or starts one from `root` and waits for it to answer the ping.
+ * Returns null when it does not answer in time or the start command fails.
+ */
+export async function ensureDevServer(
+  root: string,
+  options: EnsureDevServerOptions = {},
+): Promise<DevServerInfo | null> {
+  const running = await findDevServer(options);
+  if (running !== null) return running;
+  const handle = (options.start ?? startDevServerInBackground)(root);
+  let failed = false;
+  handle.onFailure(() => {
+    failed = true;
+  });
+  const deadline = Date.now() + (options.waitMs ?? DEFAULT_WAIT_MS);
+  const pollMs = options.pollMs ?? DEFAULT_POLL_MS;
+  while (!failed && Date.now() < deadline) {
+    await sleep(pollMs);
+    const found = await findDevServer(options);
+    if (found !== null) return found;
+  }
+  return null;
 }

@@ -1,7 +1,7 @@
 import { createServer, type RequestListener, type Server } from "node:http";
 import type { AddressInfo } from "node:net";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { findDevServer } from "./dev-server";
+import { ensureDevServer, findDevServer } from "./dev-server";
 
 const servers: Server[] = [];
 
@@ -118,5 +118,53 @@ describe("findDevServer", () => {
     const note = stderrSpy.mock.calls.map((c) => String(c[0])).join("");
     expect(note).toContain("RETROGENIE_DEV_URL");
     stderrSpy.mockRestore();
+  });
+});
+
+describe("ensureDevServer", () => {
+  it("returns a running server without starting another", async () => {
+    const { port } = await startServer((req, res) => {
+      res.writeHead(200, { "content-type": "application/json" });
+      res.end(
+        req.url === "/__retrogenie/ping"
+          ? JSON.stringify({ app: "retrogenie-web", cartridges: ["a"] })
+          : "{}",
+      );
+    });
+    const start = vi.fn();
+    const result = await ensureDevServer("/repo", { ports: [port], start });
+    expect(result?.origin).toBe(`http://localhost:${port}`);
+    expect(start).not.toHaveBeenCalled();
+  });
+  it("gives up after waitMs and returns null when the started server never answers", async () => {
+    const start = vi.fn(() => ({ onFailure: () => undefined }));
+    const began = Date.now();
+    const result = await ensureDevServer("/repo", {
+      ports: [],
+      start,
+      waitMs: 300,
+      pollMs: 50,
+      timeoutMs: 50,
+    });
+    expect(result).toBeNull();
+    expect(start).toHaveBeenCalledWith("/repo");
+    expect(Date.now() - began).toBeLessThan(3000);
+  });
+  it("stops waiting at once when the start command fails", async () => {
+    const start = vi.fn((_root: string) => ({
+      onFailure: (callback: () => void) => {
+        setTimeout(callback, 20);
+      },
+    }));
+    const began = Date.now();
+    const result = await ensureDevServer("/repo", {
+      ports: [],
+      start,
+      waitMs: 10_000,
+      pollMs: 50,
+      timeoutMs: 50,
+    });
+    expect(result).toBeNull();
+    expect(Date.now() - began).toBeLessThan(2000);
   });
 });

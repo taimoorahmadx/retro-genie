@@ -32,7 +32,7 @@ pnpm lint                             # Biome
 ```
 To use the genie locally, copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Without a key, the genie falls back to Workers AI (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`), and without either, preset wishes and the shelf games still work. Keys stay on the server side and are never sent to the browser.
 
-For the Dev Kit: `pnpm verify:cartridge <slug>` verifies a code cartridge, and `?cart=<slug>` on the dev server plays it.
+For the Dev Kit: `pnpm verify:cartridge <slug>` verifies a code cartridge, `pnpm devkit` starts the web dev server and prints the preview URL of each cartridge, and `?cart=<slug>` on the dev server plays it.
 
 ## Architecture
 The game runs entirely on the phone as a deterministic simulation. The only server code is one route that holds the Gemini key. The diagrams below are copied from [`docs/architecture.md`](docs/architecture.md), the full design and the source of truth. Choices marked D-xx are in [`docs/decisions.md`](docs/decisions.md).

@@ -33,7 +33,7 @@ Work through these once the cartridge passes verification:
 - Text: short lines that fit the 20-character width, and no text that is cut off.
 - Audio: a sound for the main actions, a sound for win and lose, and no sound that plays forever.
 
-After each polish change, run `verify_cartridge` again.
+After each polish change, run `verify_cartridge` again. After a save you make in the editor yourself, the save hook does not run: it fires only on Kiro's own saves, so check by hand with `pnpm verify:cartridge <slug>`.
 
 ## Sharing rule
 

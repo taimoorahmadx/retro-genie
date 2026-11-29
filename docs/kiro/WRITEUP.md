@@ -23,7 +23,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Headless mode | the headless verify run above (`--no-interactive --trust-all-tools`, exit code 0, 6 checks); CI use planned | in use | #139 |
 | Kiro Web | not used | not used | |
 | ACP | the first architecture run used Kiro through an ACP client (session metadata, human to confirm) | used once | #003 |
-| Powers | `retrogenie-dev-kit`: skills `create-game`, `playtest-and-polish`, `sprite-artist` plus the 8 MCP tools; built the `moon-drifter` code cartridge through it | in use | #142, #143 |
+| Powers | `retrogenie-dev-kit`: skills `create-game`, `playtest-and-polish`, `sprite-artist` plus the 8 MCP tools, started by a bundled launcher so a local-path import needs no hand edit; built the `moon-drifter` code cartridge through it | in use | #142, #143, #151 |
 | Kiro Crew | not part of this submission | not used | |
 
 The Dev Kit Power is for the RetroGenie repo; running it elsewhere is deferred (docs/deferred.md).
@@ -80,7 +80,7 @@ _What to show:_ entries from `pbt-catches.md` with shrunk counterexamples.
 ## Q8. Powers: which ones, and what did they bring?
 _What to show:_ the bundled best practices each Power added and where we used them.
 - One Power, built by us: `retrogenie-dev-kit` (Agent Plugins format, three skills, and `mcp.json`). A fresh-session test built a game with the Power alone (#142, #143).
-- Installing from a local path needed a hand edit of the installed `mcp.json` (#141, `experiments/power-install.md`).
+- Installing from a local path first needed a hand edit of the installed `mcp.json` (#141, #142, `experiments/power-install.md`). A review caught it, and the Power now carries `$schema`, `type: stdio`, and a launcher that finds the checkout, with a test that runs the server from a copied folder (#151).
 - A two-model review of the Dev Kit found 21 issues, and the demo-critical ones were fixed (#144).
 
 ## Kiro Crew app (bonus prize)
