@@ -1553,5 +1553,5 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 ### #149 · 2026-11-29 · dev-kit closing: spec finished
 - **Surface:** Kiro IDE · vibe · Sonnet 5.5 · **Features:** `[spec]` `[powers]` `[mcp]`
 - **What happened:** Task 8.1: `tests/dev-kit-docs.test.ts` gained checks for the coverage table, the phase entries and this entry. WRITEUP rows for the custom MCP server, Powers, Kiro CLI and headless mode now say "in use". D-115 and D-116 point at the spec.
-- **Credits spent:** about 3,360 of 4,000 for the whole project at this point (3,347.91 on the counter before the post-review fixes, which cost roughly 20 more). The two-model review in task 6.9 alone cost about 100 or more. Human should replace this with the exact counter value.
+- **Credits spent:** 3,360 of 4,000 for the whole project (human-reported counter at spec close). The two-model review in task 6.9 alone cost about 100 or more.
 - **Judge questions:** Q4, Q8.
