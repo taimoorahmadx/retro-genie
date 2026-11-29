@@ -354,7 +354,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       </div>
       <style>
         {
-          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; padding-bottom: 28px; } .cart-fit .pad-row { padding: 0 12px; } .cart-fit .dpad { width: 150px; } .cart-fit .ab-well { padding: 0; gap: 12px; background: none; box-shadow: none; transform: none; align-items: flex-start; } .cart-fit .ab-well .action { width: 60px; height: 60px; } .cart-fit .ab-well .action:first-child { margin-top: 38px; } .cart-fit .meta-row { gap: 22px; } .cart-fit .pill { width: 80px; height: 24px; }"
+          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; padding-bottom: 28px; } .cart-fit .pad-row { padding: 0 12px; } .cart-fit .dpad { width: 150px; } .cart-fit .ab-well { padding: 0; gap: 12px; background: none; box-shadow: none; transform: none; align-items: flex-start; } .cart-fit .ab-well .action { width: 60px; height: 60px; } .cart-fit .ab-well .action:first-child { margin-top: 38px; } .cart-fit .meta-row { gap: 22px; padding-top: 16px; } .cart-fit .pill { width: 80px; height: 24px; }"
         }
       </style>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
