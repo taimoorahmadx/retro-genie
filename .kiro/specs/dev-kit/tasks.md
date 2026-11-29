@@ -331,7 +331,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 6. Phase F: showcase proof
 
-- [ ] 6.1 Add the cartridge health test with a growing showcase list
+- [x] 6.1 Add the cartridge health test with a growing showcase list
   - Files: `tests/cartridge-health.test.ts`.
   - Tests first: the test calls `verifyCartridge(slug, { static: false })` for every folder in `cartridges/` and asserts `ok`; it asserts that the folders under `cartridges/` (excluding `lint-fixtures`) equal `EXPECTED_CARTRIDGES`, a list that starts as `["hello-ghost"]`; for each slug in `SHOWCASE` (starts empty) it asserts the `README.md` has the heading `## Beyond the Arcade engine` and the art and text pass the original-content check by name list (no Nintendo names). Each build task below adds its slug to both lists, so the test fails until the cartridge exists.
   - Requirements: R12.2, R12.3, R12.7.
