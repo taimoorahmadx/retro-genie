@@ -176,7 +176,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Verify: `cartridges` vitest, `tsc -p cartridges/hello-ghost/tsconfig.json`, Biome on `cartridges`.
   - Requirements: R5.1, R5.2.
 
-- [ ] 3.6 Add the dev-only Vite plugin: virtual cartridge module and the ping endpoint
+- [x] 3.6 Add the dev-only Vite plugin: virtual cartridge module and the ping endpoint
   - Files: `apps/web/vite-dev-cartridges.ts` (`devCartridgesPlugin`, `apply: "serve"`; virtual module `virtual:retrogenie-cartridges` that exports the `import.meta.glob("/cartridges/*/index.ts")` loader map and the slug list; `GET /__retrogenie/ping` returning `{ "app": "retrogenie-web", "cartridges": [...] }`), `apps/web/vite.config.ts` (registers the plugin), `apps/web/src/dev/cart-params.ts` (pure `parseCartParams(search): { slug, seed } | null`), `apps/web/src/virtual-modules.d.ts` if needed for the module type.
   - Tests first: `apps/web/src/dev/cart-params.test.ts` (slug must be kebab-case up to the id limit by name, seed a non-negative integer up to 4,294,967,295, default 1, bad values give an error value and never throw). `apps/web/vite-dev-cartridges.test.ts` calls the plugin's functions directly: `resolveId` and `load` for the virtual id, the plugin's `apply` is `"serve"`, the ping handler returns the folders that have an `index.ts` and nothing else, and the handler answers only `GET`.
   - Requirements: R5.3, R5.7, R7.4.

@@ -7,5 +7,12 @@
     "types": ["vite/client"],
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "src/**/*.tsx", "vite.config.ts", "vite-api-proxy.ts"]
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.tsx",
+    "vite.config.ts",
+    "vite-api-proxy.ts",
+    "vite-dev-cartridges.ts",
+    "vite-dev-cartridges.test.ts"
+  ]
 }

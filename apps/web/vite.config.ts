@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig, loadEnv } from "vite";
 import { apiProxy } from "./vite-api-proxy.ts";
+import { devCartridgesPlugin } from "./vite-dev-cartridges.ts";
 
 // The shared .env lives at the repo root, two levels up. Only CLOUDFLARE_ and GEMINI_ names are read, and
 // they are used by the dev proxy only (see vite-api-proxy.ts).
@@ -14,6 +15,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [
       react(),
+      devCartridgesPlugin(),
       apiProxy({
         repoRoot: REPO_ROOT,
         accountId: env.CLOUDFLARE_ACCOUNT_ID,
