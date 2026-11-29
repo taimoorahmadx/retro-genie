@@ -323,7 +323,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
     - `tests/power-content.test.ts`: no `/home/`, `/Users/`, `C:\`, or `http://`/`https://` in the Power files (one docs link in the README is allowed by an explicit allow-list entry); the `create-game` skill names `scaffold_cartridge`, `verify_cartridge`, `open_playable_preview`, `defineCartridge`, and the rule that code cartridges never go into a `#c=` link or QR code; the `playtest-and-polish` skill names `render_preview` and each Bug_Class; both skills state the determinism rules; the README's first paragraph contains the words "only inside a RetroGenie checkout".
   - Requirements: R11.1 to R11.8.
 
-- [ ] 5.3 [HUMAN] Install the Power from its local path and prove it activates
+- [x] 5.3 [HUMAN] Install the Power from its local path and prove it activates
   - In Kiro, install from `powers/retrogenie-dev-kit`, open a new chat, type a prompt that contains an activation keyword, and check that the Power activates and its tools are listed. Record the result in `BUILD_LOG.md` with `screenshot needed: the Powers panel with the Dev Kit installed, and the chat where it activates`, and record whether the install copied or referenced the folder.
 
 - [ ]* 5.4 [HUMAN] [DEFERRED] Phase E review (cut, D-119)

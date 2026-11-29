@@ -1482,3 +1482,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The test writer chose the skill wording its tests check (for example "QR", "fixed-point"), so those strings are not from the spec text. The content test also allows one `$schema` URL and one docs URL. Task 5.3 (install from local path) still has to prove the `mcp.json` relative path works from the installed location.
 - **Evidence:** commits 9375de9, 35adf63; `powers/retrogenie-dev-kit/`; `tests/power-*.test.ts`.
 - **Judge questions:** Q4, Q8
+
+### #141 · 2026-11-29 · dev-kit task 5.3: local-path Power install and activation check (human)
+- **Surface:** Kiro IDE · Powers panel + chat
+- **Features:** [powers] [mcp] [spec]
+- **Goal:** Install `powers/retrogenie-dev-kit` from its local path and confirm it appears under INSTALLED and activates in chat.
+- **What happened:** Imported `powers/retrogenie-dev-kit` via **Add Custom Power → Import power from a folder**; Kiro toasted `Power "retrogenie-dev-kit" installed successfully.` and listed it under **INSTALLED** (copying the folder into `~/.kiro/powers/installed/`, as established in task 5.1). In a new chat, mentioning `cartridge` surfaced the `create-game` skill, and asking to call `list_console_assets` executed cleanly via the workspace `retrogenie-mcp` server (259 total assets, 12 palettes).
+- **Went wrong / surprised us:** Because `.kiro/settings/mcp.json` still has `retrogenie-mcp` enabled, Kiro called the workspace MCP server directly and did not list a separate `retrogenie-devkit` server in the MCP panel. Disabling `retrogenie-mcp` in task 6.2 will isolate and verify the Power's own `mcp.json` server.
+- **Evidence:** `powers/retrogenie-dev-kit/`, `.kiro/settings/mcp.json`; screenshot needed: the Powers panel with `retrogenie-dev-kit` installed and the activation chat.
+- **Judge questions:** Q3, Q8
