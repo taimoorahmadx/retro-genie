@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "retrogenie-dev-kit",
+  "version": "0.1.0",
+  "description": "Write TypeScript code cartridges for the RetroGenie virtual console: scaffold, verify the console contract, preview the game, and polish it. Works only inside a RetroGenie checkout.",
+  "author": {
+    "name": "RetroGenie"
+  },
+  "keywords": [
+    "retrogenie",
+    "retro genie",
+    "code cartridge",
+    "game boy game",
+    "handheld game",
+    "verify cartridge",
+    "sprite"
+  ]
+}
