@@ -17,6 +17,7 @@
       "!.kiro",
       "!docs",
       "!ideation",
+      "!assets/source",
       "!**/lint-fixtures"
     ]
   },

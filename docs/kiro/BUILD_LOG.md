@@ -1528,3 +1528,8 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Credits:** 3,347.91 of 4,000 used when this entry was written, before the fixes.
 - **Evidence:** `.agents/reviews/semantic-review-multi-model/2026-11-29_15-35-12/final-report.md`.
 - **Judge questions:** Q4, Q6, Q8.
+
+### #145 · 2026-11-29 · GS-P5 teleport bug and lint cleanup
+- **Surface:** Kiro IDE · vibe · Sonnet 5.5 · **Features:** `[pbt]` `[bug-caught]`
+- **What happened:** The full test run found GS-P5 failing: `teleport` to a tile outside a non-wrapping level left an entity outside it. Fix in `packages/engines/src/rules.ts` queues such an entity for removal, the same rule spawns follow. Added a regression test; engines tests and tsc pass. Lint is green: 4 files formatted and `assets/source` excluded in `biome.json` (third-party Kenney files). The human approved the edit outside the Dev Kit packages.
+- **Judge questions:** Q7.

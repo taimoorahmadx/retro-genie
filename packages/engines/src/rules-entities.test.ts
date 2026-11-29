@@ -233,6 +233,19 @@ describe("teleport action", () => {
     expect(mustHave(end, 0).y).toBe(56 * PX);
   });
 
+  // Regression for the GS-P5 counterexample: a teleport past the level edge left an entity outside.
+  it("removes an entity that is teleported wholly outside the level", () => {
+    const start = fresh({
+      defs: [crate],
+      rules: [
+        rule("warp", pressed("a"), [{ type: "teleport", target: selDef("crate"), x: 120, y: 120 }]),
+      ],
+    });
+    put(start, "crate", 60, 60);
+    const end = lastOf(trace(start, [mask("a")]));
+    expect(end.entities).toHaveLength(0);
+  });
+
   it("moves the player to a tile position at once", () => {
     const start = fresh({
       rules: [rule("warp", pressed("a"), [{ type: "teleport", target: selPlayer, x: 10, y: 5 }])],

@@ -3,18 +3,9 @@
     {
       "id": "hero.frog",
       "label": "frog",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "frog",
-        "toad",
-        "amphibian",
-        "green",
-        "swamp",
-        "jump"
-      ],
+      "tags": ["frog", "toad", "amphibian", "green", "swamp", "jump"],
       "frames": [
         {
           "width": 16,
@@ -31,17 +22,9 @@
     {
       "id": "hero.ninja",
       "label": "ninja",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "ninja",
-        "shinobi",
-        "stealth",
-        "shadow",
-        "castle"
-      ],
+      "tags": ["ninja", "shinobi", "stealth", "shadow", "castle"],
       "frames": [
         {
           "width": 16,
@@ -58,18 +41,9 @@
     {
       "id": "hero.wizard",
       "label": "wizard",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "wizard",
-        "mage",
-        "sorcerer",
-        "magic",
-        "spell",
-        "castle"
-      ],
+      "tags": ["wizard", "mage", "sorcerer", "magic", "spell", "castle"],
       "frames": [
         {
           "width": 16,
@@ -86,18 +60,9 @@
     {
       "id": "hero.knight",
       "label": "knight",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "knight",
-        "paladin",
-        "armor",
-        "sword",
-        "shield",
-        "castle"
-      ],
+      "tags": ["knight", "paladin", "armor", "sword", "shield", "castle"],
       "frames": [
         {
           "width": 16,
@@ -114,17 +79,9 @@
     {
       "id": "hero.explorer",
       "label": "explorer",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "explorer",
-        "adventurer",
-        "kid",
-        "hero",
-        "hat"
-      ],
+      "tags": ["explorer", "adventurer", "kid", "hero", "hat"],
       "frames": [
         {
           "width": 16,
@@ -141,18 +98,9 @@
     {
       "id": "hero.puppy",
       "label": "puppy",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "puppy",
-        "dog",
-        "canine",
-        "pet",
-        "cute",
-        "snow"
-      ],
+      "tags": ["puppy", "dog", "canine", "pet", "cute", "snow"],
       "frames": [
         {
           "width": 16,
@@ -169,17 +117,9 @@
     {
       "id": "hero.cat",
       "label": "cat",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "cat",
-        "kitty",
-        "feline",
-        "pet",
-        "cute"
-      ],
+      "tags": ["cat", "kitty", "feline", "pet", "cute"],
       "frames": [
         {
           "width": 16,
@@ -196,18 +136,9 @@
     {
       "id": "hero.robot",
       "label": "robot",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "robot",
-        "cyborg",
-        "droid",
-        "metal",
-        "city",
-        "future"
-      ],
+      "tags": ["robot", "cyborg", "droid", "metal", "city", "future"],
       "frames": [
         {
           "width": 16,
@@ -224,17 +155,9 @@
     {
       "id": "hero.astronaut",
       "label": "astronaut",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "astronaut",
-        "spaceman",
-        "cosmonaut",
-        "space",
-        "suit"
-      ],
+      "tags": ["astronaut", "spaceman", "cosmonaut", "space", "suit"],
       "frames": [
         {
           "width": 16,
@@ -251,18 +174,9 @@
     {
       "id": "hero.ufo",
       "label": "ufo",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "ufo",
-        "saucer",
-        "spaceship",
-        "alien",
-        "space",
-        "fly"
-      ],
+      "tags": ["ufo", "saucer", "spaceship", "alien", "space", "fly"],
       "frames": [
         {
           "width": 16,
@@ -279,17 +193,9 @@
     {
       "id": "hero.penguin",
       "label": "penguin",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "penguin",
-        "bird",
-        "snow",
-        "ice",
-        "winter"
-      ],
+      "tags": ["penguin", "bird", "snow", "ice", "winter"],
       "frames": [
         {
           "width": 16,
@@ -306,18 +212,9 @@
     {
       "id": "hero.bunny",
       "label": "bunny",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "bunny",
-        "rabbit",
-        "hare",
-        "cute",
-        "fast",
-        "carrot"
-      ],
+      "tags": ["bunny", "rabbit", "hare", "cute", "fast", "carrot"],
       "frames": [
         {
           "width": 16,
@@ -334,17 +231,9 @@
     {
       "id": "hero.archer",
       "label": "archer",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "archer",
-        "ranger",
-        "hunter",
-        "bow",
-        "arrow"
-      ],
+      "tags": ["archer", "ranger", "hunter", "bow", "arrow"],
       "frames": [
         {
           "width": 16,
@@ -361,16 +250,9 @@
     {
       "id": "hero.warrior",
       "label": "warrior",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "warrior",
-        "fighter",
-        "brawler",
-        "combat"
-      ],
+      "tags": ["warrior", "fighter", "brawler", "combat"],
       "frames": [
         {
           "width": 16,
@@ -387,16 +269,9 @@
     {
       "id": "hero.cleric",
       "label": "cleric",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "cleric",
-        "priest",
-        "healer",
-        "holy"
-      ],
+      "tags": ["cleric", "priest", "healer", "holy"],
       "frames": [
         {
           "width": 16,
@@ -413,17 +288,9 @@
     {
       "id": "hero.king",
       "label": "king",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 16,
-      "tags": [
-        "king",
-        "queen",
-        "royalty",
-        "crown",
-        "ruler"
-      ],
+      "tags": ["king", "queen", "royalty", "crown", "ruler"],
       "frames": [
         {
           "width": 16,
@@ -440,17 +307,9 @@
     {
       "id": "hero.tiny_wizard",
       "label": "wizard",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 8,
-      "tags": [
-        "wizard",
-        "mage",
-        "tiny",
-        "magic",
-        "caster"
-      ],
+      "tags": ["wizard", "mage", "tiny", "magic", "caster"],
       "frames": [
         {
           "width": 8,
@@ -467,17 +326,9 @@
     {
       "id": "hero.tiny_frog",
       "label": "frog",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 8,
-      "tags": [
-        "frog",
-        "toad",
-        "tiny",
-        "amphibian",
-        "green"
-      ],
+      "tags": ["frog", "toad", "tiny", "amphibian", "green"],
       "frames": [
         {
           "width": 8,
@@ -494,17 +345,9 @@
     {
       "id": "hero.tiny_ufo",
       "label": "ufo",
-      "roles": [
-        "hero"
-      ],
+      "roles": ["hero"],
       "size": 8,
-      "tags": [
-        "ufo",
-        "saucer",
-        "tiny",
-        "space",
-        "fly"
-      ],
+      "tags": ["ufo", "saucer", "tiny", "space", "fly"],
       "frames": [
         {
           "width": 8,
@@ -521,18 +364,9 @@
     {
       "id": "enemy.slime",
       "label": "slime",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "slime",
-        "blob",
-        "ooze",
-        "jelly",
-        "green",
-        "dungeon"
-      ],
+      "tags": ["slime", "blob", "ooze", "jelly", "green", "dungeon"],
       "frames": [
         {
           "width": 16,
@@ -549,19 +383,9 @@
     {
       "id": "enemy.wasp",
       "label": "wasp",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "wasp",
-        "bee",
-        "hornet",
-        "bug",
-        "insect",
-        "fly",
-        "sting"
-      ],
+      "tags": ["wasp", "bee", "hornet", "bug", "insect", "fly", "sting"],
       "frames": [
         {
           "width": 16,
@@ -578,17 +402,9 @@
     {
       "id": "enemy.bat",
       "label": "bat",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "bat",
-        "vampire",
-        "flying",
-        "cave",
-        "spooky"
-      ],
+      "tags": ["bat", "vampire", "flying", "cave", "spooky"],
       "frames": [
         {
           "width": 16,
@@ -605,17 +421,9 @@
     {
       "id": "enemy.guard",
       "label": "guard",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "guard",
-        "soldier",
-        "sentry",
-        "armor",
-        "castle"
-      ],
+      "tags": ["guard", "soldier", "sentry", "armor", "castle"],
       "frames": [
         {
           "width": 16,
@@ -632,17 +440,9 @@
     {
       "id": "enemy.ghost",
       "label": "ghost",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "ghost",
-        "phantom",
-        "specter",
-        "spooky",
-        "haunted"
-      ],
+      "tags": ["ghost", "phantom", "specter", "spooky", "haunted"],
       "frames": [
         {
           "width": 16,
@@ -659,17 +459,9 @@
     {
       "id": "enemy.skeleton",
       "label": "skeleton",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "skeleton",
-        "bones",
-        "undead",
-        "skull",
-        "crypt"
-      ],
+      "tags": ["skeleton", "bones", "undead", "skull", "crypt"],
       "frames": [
         {
           "width": 16,
@@ -686,17 +478,9 @@
     {
       "id": "enemy.spider",
       "label": "spider",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "spider",
-        "arachnid",
-        "bug",
-        "web",
-        "cave"
-      ],
+      "tags": ["spider", "arachnid", "bug", "web", "cave"],
       "frames": [
         {
           "width": 16,
@@ -713,17 +497,9 @@
     {
       "id": "enemy.eyeball",
       "label": "eyeball",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "eyeball",
-        "eye",
-        "beholder",
-        "monster",
-        "stare"
-      ],
+      "tags": ["eyeball", "eye", "beholder", "monster", "stare"],
       "frames": [
         {
           "width": 16,
@@ -740,17 +516,9 @@
     {
       "id": "enemy.goblin",
       "label": "goblin",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "goblin",
-        "orc",
-        "monster",
-        "cave",
-        "dungeon"
-      ],
+      "tags": ["goblin", "orc", "monster", "cave", "dungeon"],
       "frames": [
         {
           "width": 16,
@@ -767,17 +535,9 @@
     {
       "id": "enemy.alien",
       "label": "alien",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "alien",
-        "invader",
-        "extraterrestrial",
-        "space",
-        "ship"
-      ],
+      "tags": ["alien", "invader", "extraterrestrial", "space", "ship"],
       "frames": [
         {
           "width": 16,
@@ -794,18 +554,9 @@
     {
       "id": "enemy.shark",
       "label": "shark",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "shark",
-        "predator",
-        "fish",
-        "ocean",
-        "sea",
-        "water"
-      ],
+      "tags": ["shark", "predator", "fish", "ocean", "sea", "water"],
       "frames": [
         {
           "width": 16,
@@ -822,17 +573,9 @@
     {
       "id": "enemy.wolf",
       "label": "wolf",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "wolf",
-        "hound",
-        "beast",
-        "forest",
-        "wild"
-      ],
+      "tags": ["wolf", "hound", "beast", "forest", "wild"],
       "frames": [
         {
           "width": 16,
@@ -849,17 +592,9 @@
     {
       "id": "enemy.mouse",
       "label": "mouse",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "mouse",
-        "rat",
-        "rodent",
-        "rival",
-        "small"
-      ],
+      "tags": ["mouse", "rat", "rodent", "rival", "small"],
       "frames": [
         {
           "width": 16,
@@ -876,17 +611,9 @@
     {
       "id": "enemy.mummy",
       "label": "mummy",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "mummy",
-        "undead",
-        "desert",
-        "pyramid",
-        "ancient"
-      ],
+      "tags": ["mummy", "undead", "desert", "pyramid", "ancient"],
       "frames": [
         {
           "width": 16,
@@ -903,17 +630,9 @@
     {
       "id": "enemy.scarab",
       "label": "scarab",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "scarab",
-        "beetle",
-        "desert",
-        "bug",
-        "egypt"
-      ],
+      "tags": ["scarab", "beetle", "desert", "bug", "egypt"],
       "frames": [
         {
           "width": 16,
@@ -930,17 +649,9 @@
     {
       "id": "enemy.dragon",
       "label": "dragon",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "dragon",
-        "drake",
-        "fire",
-        "boss",
-        "flying"
-      ],
+      "tags": ["dragon", "drake", "fire", "boss", "flying"],
       "frames": [
         {
           "width": 16,
@@ -957,17 +668,9 @@
     {
       "id": "enemy.fire_demon",
       "label": "demon",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "demon",
-        "fire",
-        "lava",
-        "devil",
-        "hell"
-      ],
+      "tags": ["demon", "fire", "lava", "devil", "hell"],
       "frames": [
         {
           "width": 16,
@@ -984,17 +687,9 @@
     {
       "id": "enemy.snowman_evil",
       "label": "snowman",
-      "roles": [
-        "enemy"
-      ],
+      "roles": ["enemy"],
       "size": 16,
-      "tags": [
-        "snowman",
-        "snow",
-        "frost",
-        "ice",
-        "winter"
-      ],
+      "tags": ["snowman", "snow", "frost", "ice", "winter"],
       "frames": [
         {
           "width": 16,
@@ -1011,18 +706,9 @@
     {
       "id": "prop.asteroid",
       "label": "asteroid",
-      "roles": [
-        "enemy",
-        "prop"
-      ],
+      "roles": ["enemy", "prop"],
       "size": 16,
-      "tags": [
-        "asteroid",
-        "meteor",
-        "rock",
-        "stone",
-        "space"
-      ],
+      "tags": ["asteroid", "meteor", "rock", "stone", "space"],
       "frames": [
         {
           "width": 16,
@@ -1034,17 +720,9 @@
     {
       "id": "prop.snowman",
       "label": "snowman",
-      "roles": [
-        "prop"
-      ],
+      "roles": ["prop"],
       "size": 16,
-      "tags": [
-        "snowman",
-        "snow",
-        "winter",
-        "cute",
-        "frost"
-      ],
+      "tags": ["snowman", "snow", "winter", "cute", "frost"],
       "frames": [
         {
           "width": 16,
@@ -1056,18 +734,9 @@
     {
       "id": "prop.spikes",
       "label": "spikes",
-      "roles": [
-        "enemy",
-        "prop"
-      ],
+      "roles": ["enemy", "prop"],
       "size": 16,
-      "tags": [
-        "spikes",
-        "trap",
-        "hazard",
-        "sharp",
-        "danger"
-      ],
+      "tags": ["spikes", "trap", "hazard", "sharp", "danger"],
       "frames": [
         {
           "width": 16,
@@ -1079,17 +748,9 @@
     {
       "id": "prop.chest",
       "label": "chest",
-      "roles": [
-        "prop"
-      ],
+      "roles": ["prop"],
       "size": 16,
-      "tags": [
-        "chest",
-        "treasure",
-        "box",
-        "loot",
-        "gold"
-      ],
+      "tags": ["chest", "treasure", "box", "loot", "gold"],
       "frames": [
         {
           "width": 16,
@@ -1101,17 +762,9 @@
     {
       "id": "pickup.fly",
       "label": "fly",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 8,
-      "tags": [
-        "fly",
-        "bug",
-        "insect",
-        "food",
-        "small"
-      ],
+      "tags": ["fly", "bug", "insect", "food", "small"],
       "frames": [
         {
           "width": 8,
@@ -1128,18 +781,9 @@
     {
       "id": "pickup.ruby",
       "label": "ruby",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "ruby",
-        "gem",
-        "jewel",
-        "red",
-        "treasure",
-        "crystal"
-      ],
+      "tags": ["ruby", "gem", "jewel", "red", "treasure", "crystal"],
       "frames": [
         {
           "width": 16,
@@ -1151,18 +795,9 @@
     {
       "id": "pickup.gem",
       "label": "gem",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "gem",
-        "diamond",
-        "jewel",
-        "treasure",
-        "crystal",
-        "shiny"
-      ],
+      "tags": ["gem", "diamond", "jewel", "treasure", "crystal", "shiny"],
       "frames": [
         {
           "width": 16,
@@ -1174,17 +809,9 @@
     {
       "id": "pickup.bone",
       "label": "bone",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "bone",
-        "dog",
-        "treat",
-        "skeleton",
-        "white"
-      ],
+      "tags": ["bone", "dog", "treat", "skeleton", "white"],
       "frames": [
         {
           "width": 16,
@@ -1196,18 +823,9 @@
     {
       "id": "pickup.star",
       "label": "star",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "star",
-        "bonus",
-        "gold",
-        "score",
-        "sparkle",
-        "space"
-      ],
+      "tags": ["star", "bonus", "gold", "score", "sparkle", "space"],
       "frames": [
         {
           "width": 16,
@@ -1219,17 +837,9 @@
     {
       "id": "pickup.key",
       "label": "key",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "key",
-        "lock",
-        "door",
-        "gold",
-        "dungeon"
-      ],
+      "tags": ["key", "lock", "door", "gold", "dungeon"],
       "frames": [
         {
           "width": 16,
@@ -1241,17 +851,9 @@
     {
       "id": "pickup.coin",
       "label": "coin",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "coin",
-        "gold",
-        "money",
-        "score",
-        "treasure"
-      ],
+      "tags": ["coin", "gold", "money", "score", "treasure"],
       "frames": [
         {
           "width": 16,
@@ -1263,18 +865,9 @@
     {
       "id": "pickup.potion",
       "label": "potion",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "potion",
-        "flask",
-        "bottle",
-        "health",
-        "magic",
-        "heal"
-      ],
+      "tags": ["potion", "flask", "bottle", "health", "magic", "heal"],
       "frames": [
         {
           "width": 16,
@@ -1286,17 +879,9 @@
     {
       "id": "pickup.heart",
       "label": "heart",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "heart",
-        "life",
-        "health",
-        "love",
-        "vitality"
-      ],
+      "tags": ["heart", "life", "health", "love", "vitality"],
       "frames": [
         {
           "width": 16,
@@ -1308,17 +893,9 @@
     {
       "id": "pickup.fish",
       "label": "fish",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "fish",
-        "seafood",
-        "food",
-        "ocean",
-        "river"
-      ],
+      "tags": ["fish", "seafood", "food", "ocean", "river"],
       "frames": [
         {
           "width": 16,
@@ -1330,17 +907,9 @@
     {
       "id": "pickup.cheese",
       "label": "cheese",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "cheese",
-        "food",
-        "snack",
-        "mouse",
-        "yellow"
-      ],
+      "tags": ["cheese", "food", "snack", "mouse", "yellow"],
       "frames": [
         {
           "width": 16,
@@ -1352,17 +921,9 @@
     {
       "id": "pickup.carrot",
       "label": "carrot",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "carrot",
-        "vegetable",
-        "food",
-        "bunny",
-        "orange"
-      ],
+      "tags": ["carrot", "vegetable", "food", "bunny", "orange"],
       "frames": [
         {
           "width": 16,
@@ -1374,17 +935,9 @@
     {
       "id": "pickup.meat",
       "label": "meat",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "meat",
-        "ham",
-        "drumstick",
-        "food",
-        "bone"
-      ],
+      "tags": ["meat", "ham", "drumstick", "food", "bone"],
       "frames": [
         {
           "width": 16,
@@ -1396,17 +949,9 @@
     {
       "id": "pickup.flower",
       "label": "flower",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "flower",
-        "blossom",
-        "nature",
-        "plant",
-        "garden"
-      ],
+      "tags": ["flower", "blossom", "nature", "plant", "garden"],
       "frames": [
         {
           "width": 16,
@@ -1418,17 +963,9 @@
     {
       "id": "pickup.candlestick",
       "label": "candlestick",
-      "roles": [
-        "pickup"
-      ],
+      "roles": ["pickup"],
       "size": 16,
-      "tags": [
-        "candlestick",
-        "candle",
-        "light",
-        "fire",
-        "crypt"
-      ],
+      "tags": ["candlestick", "candle", "light", "fire", "crypt"],
       "frames": [
         {
           "width": 16,
@@ -1440,18 +977,9 @@
     {
       "id": "projectile.fireball",
       "label": "fireball",
-      "roles": [
-        "projectile"
-      ],
+      "roles": ["projectile"],
       "size": 8,
-      "tags": [
-        "fireball",
-        "flame",
-        "fire",
-        "magic",
-        "shot",
-        "burn"
-      ],
+      "tags": ["fireball", "flame", "fire", "magic", "shot", "burn"],
       "frames": [
         {
           "width": 8,
@@ -1468,18 +996,9 @@
     {
       "id": "projectile.laser",
       "label": "laser",
-      "roles": [
-        "projectile"
-      ],
+      "roles": ["projectile"],
       "size": 8,
-      "tags": [
-        "laser",
-        "beam",
-        "energy",
-        "shot",
-        "blaster",
-        "space"
-      ],
+      "tags": ["laser", "beam", "energy", "shot", "blaster", "space"],
       "frames": [
         {
           "width": 8,
@@ -1496,17 +1015,9 @@
     {
       "id": "projectile.arrow",
       "label": "arrow",
-      "roles": [
-        "projectile"
-      ],
+      "roles": ["projectile"],
       "size": 8,
-      "tags": [
-        "arrow",
-        "dart",
-        "shot",
-        "flying",
-        "projectile"
-      ],
+      "tags": ["arrow", "dart", "shot", "flying", "projectile"],
       "frames": [
         {
           "width": 8,
@@ -1518,17 +1029,9 @@
     {
       "id": "projectile.magic_missile",
       "label": "magic_missile",
-      "roles": [
-        "projectile"
-      ],
+      "roles": ["projectile"],
       "size": 8,
-      "tags": [
-        "magic",
-        "missile",
-        "orb",
-        "spark",
-        "shot"
-      ],
+      "tags": ["magic", "missile", "orb", "spark", "shot"],
       "frames": [
         {
           "width": 8,
@@ -1546,601 +1049,369 @@
   "tilesets": [
     {
       "id": "swamp",
-      "tags": [
-        "swamp",
-        "mud",
-        "marsh",
-        "water"
-      ],
+      "tags": ["swamp", "mud", "marsh", "water"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "swamp",
-            "ground",
-            "mud"
-          ],
+          "tags": ["swamp", "ground", "mud"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAPn6+//5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAAAAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "swamp",
-            "platform",
-            "wood"
-          ],
+          "tags": ["swamp", "platform", "wood"],
           "rgba": "+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/AAAAAPn6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "swamp",
-            "wall",
-            "root"
-          ],
+          "tags": ["swamp", "wall", "root"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "swamp",
-            "hazard",
-            "slime",
-            "water"
-          ],
+          "tags": ["swamp", "hazard", "slime", "water"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "swamp",
-            "sky",
-            "fog"
-          ],
+          "tags": ["swamp", "sky", "fog"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "space",
-      "tags": [
-        "space",
-        "cosmos",
-        "stars",
-        "tech"
-      ],
+      "tags": ["space", "cosmos", "stars", "tech"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "space",
-            "ground",
-            "hull",
-            "metal"
-          ],
+          "tags": ["space", "ground", "hull", "metal"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/w=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "space",
-            "platform",
-            "girder"
-          ],
+          "tags": ["space", "platform", "girder"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/wAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAD5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAD5+vv/+fr7/wAAAAD5+vv/AAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAA+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAD5+vv/AAAAAPn6+/8AAAAA+fr7/w=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "space",
-            "wall",
-            "bulkhead"
-          ],
+          "tags": ["space", "wall", "bulkhead"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "space",
-            "hazard",
-            "laser",
-            "void"
-          ],
+          "tags": ["space", "hazard", "laser", "void"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "space",
-            "sky",
-            "stars"
-          ],
+          "tags": ["space", "sky", "stars"],
           "rgba": "+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAA+fr7//n6+/8AAAAA+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/AAAAAPn6+/8AAAAA+fr7/wAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAA+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/w=="
         }
       ]
     },
     {
       "id": "lava",
-      "tags": [
-        "lava",
-        "volcano",
-        "fire",
-        "magma"
-      ],
+      "tags": ["lava", "volcano", "fire", "magma"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "lava",
-            "ground",
-            "basalt",
-            "rock"
-          ],
+          "tags": ["lava", "ground", "basalt", "rock"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAD5+vv/AAAAAAAAAAD5+vv/AAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "lava",
-            "platform",
-            "stone"
-          ],
+          "tags": ["lava", "platform", "stone"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "lava",
-            "wall",
-            "magma"
-          ],
+          "tags": ["lava", "wall", "magma"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAPn6+/8AAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAA+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "lava",
-            "hazard",
-            "fire",
-            "lava"
-          ],
+          "tags": ["lava", "hazard", "fire", "lava"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "lava",
-            "sky",
-            "ash"
-          ],
+          "tags": ["lava", "sky", "ash"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "snow",
-      "tags": [
-        "snow",
-        "ice",
-        "winter",
-        "frozen"
-      ],
+      "tags": ["snow", "ice", "winter", "frozen"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "snow",
-            "ground",
-            "drift"
-          ],
+          "tags": ["snow", "ground", "drift"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAPn6+/8AAAAAAAAAAAAAAAD5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "snow",
-            "platform",
-            "ice"
-          ],
+          "tags": ["snow", "platform", "ice"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/AAAAAPn6+/8AAAAAAAAAAPn6+/8AAAAA+fr7//n6+//5+vv/AAAAAPn6+//5+vv/AAAAAPn6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "snow",
-            "wall",
-            "glacier"
-          ],
+          "tags": ["snow", "wall", "glacier"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+//5+vv/+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/wAAAAD5+vv/AAAAAAAAAAD5+vv/AAAAAPn6+//5+vv/+fr7/wAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "snow",
-            "hazard",
-            "spikes",
-            "water"
-          ],
+          "tags": ["snow", "hazard", "spikes", "water"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "snow",
-            "sky",
-            "blizzard"
-          ],
+          "tags": ["snow", "sky", "blizzard"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "castle",
-      "tags": [
-        "castle",
-        "dungeon",
-        "stone",
-        "crypt"
-      ],
+      "tags": ["castle", "dungeon", "stone", "crypt"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "castle",
-            "ground",
-            "floor"
-          ],
+          "tags": ["castle", "ground", "floor"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7/wAAAAD5+vv/AAAAAPn6+//5+vv/AAAAAPn6+//5+vv/AAAAAPn6+/8AAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAA+fr7/wAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7/wAAAAD5+vv/AAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "castle",
-            "platform",
-            "stone"
-          ],
+          "tags": ["castle", "platform", "stone"],
           "rgba": "+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "castle",
-            "wall",
-            "brick"
-          ],
+          "tags": ["castle", "wall", "brick"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "castle",
-            "hazard",
-            "spikes"
-          ],
+          "tags": ["castle", "hazard", "spikes"],
           "rgba": "+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "castle",
-            "sky",
-            "dark"
-          ],
+          "tags": ["castle", "sky", "dark"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "ocean",
-      "tags": [
-        "ocean",
-        "sea",
-        "water",
-        "beach"
-      ],
+      "tags": ["ocean", "sea", "water", "beach"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "ocean",
-            "ground",
-            "sand"
-          ],
+          "tags": ["ocean", "ground", "sand"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+//5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAA+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "ocean",
-            "platform",
-            "wood"
-          ],
+          "tags": ["ocean", "platform", "wood"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "ocean",
-            "wall",
-            "coral"
-          ],
+          "tags": ["ocean", "wall", "coral"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "ocean",
-            "hazard",
-            "abyss",
-            "water"
-          ],
+          "tags": ["ocean", "hazard", "abyss", "water"],
           "rgba": "AAAAAPn6+/8AAAAA+fr7//n6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/AAAAAAAAAAAAAAAA+fr7//n6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/AAAAAPn6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+/8AAAAA+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/AAAAAA=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "ocean",
-            "sky",
-            "blue"
-          ],
+          "tags": ["ocean", "sky", "blue"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "desert",
-      "tags": [
-        "desert",
-        "sand",
-        "pyramid",
-        "dune"
-      ],
+      "tags": ["desert", "sand", "pyramid", "dune"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "desert",
-            "ground",
-            "dune"
-          ],
+          "tags": ["desert", "ground", "dune"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "desert",
-            "platform",
-            "stone"
-          ],
+          "tags": ["desert", "platform", "stone"],
           "rgba": "+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/+fr7/w=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "desert",
-            "wall",
-            "pyramid"
-          ],
+          "tags": ["desert", "wall", "pyramid"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "desert",
-            "hazard",
-            "cactus"
-          ],
+          "tags": ["desert", "hazard", "cactus"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "desert",
-            "sky",
-            "sun"
-          ],
+          "tags": ["desert", "sky", "sun"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "candy",
-      "tags": [
-        "candy",
-        "sweet",
-        "cake",
-        "sugar"
-      ],
+      "tags": ["candy", "sweet", "cake", "sugar"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "candy",
-            "ground",
-            "wafer"
-          ],
+          "tags": ["candy", "ground", "wafer"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAPn6+//5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAAAAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/AAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "candy",
-            "platform",
-            "cookie"
-          ],
+          "tags": ["candy", "platform", "cookie"],
           "rgba": "+fr7/wAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/AAAAAAAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/+fr7/w=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "candy",
-            "wall",
-            "gingerbread"
-          ],
+          "tags": ["candy", "wall", "gingerbread"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/AAAAAPn6+//5+vv/+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "candy",
-            "hazard",
-            "syrup"
-          ],
+          "tags": ["candy", "hazard", "syrup"],
           "rgba": "+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/w=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "candy",
-            "sky",
-            "pink"
-          ],
+          "tags": ["candy", "sky", "pink"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]
     },
     {
       "id": "city",
-      "tags": [
-        "city",
-        "urban",
-        "street",
-        "modern"
-      ],
+      "tags": ["city", "urban", "street", "modern"],
       "tiles": [
         {
           "name": "ground",
           "role": "ground",
           "solid": true,
-          "tags": [
-            "city",
-            "ground",
-            "sidewalk"
-          ],
+          "tags": ["city", "ground", "sidewalk"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "platform",
           "role": "platform",
           "solid": true,
-          "tags": [
-            "city",
-            "platform",
-            "grate"
-          ],
+          "tags": ["city", "platform", "grate"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         },
         {
           "name": "wall",
           "role": "wall",
           "solid": true,
-          "tags": [
-            "city",
-            "wall",
-            "concrete"
-          ],
+          "tags": ["city", "wall", "concrete"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7//n6+/8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD5+vv/+fr7//n6+//5+vv/+fr7/wAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAAAAAAA+fr7//n6+/8AAAAA+fr7//n6+/8AAAAAAAAAAAAAAAD5+vv/+fr7/wAAAAD5+vv/+fr7/w=="
         },
         {
           "name": "hazard",
           "role": "hazard",
           "solid": false,
-          "tags": [
-            "city",
-            "hazard",
-            "wire"
-          ],
+          "tags": ["city", "hazard", "wire"],
           "rgba": "+fr7/wAAAAD5+vv/+fr7//n6+//5+vv/AAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA+fr7/wAAAAD5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/AAAAAAAAAAAAAAAAAAAAAPn6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+//5+vv/+fr7//n6+/8AAAAAAAAAAPn6+//5+vv/+fr7//n6+/8AAAAAAAAAAA=="
         },
         {
           "name": "sky",
           "role": "sky",
           "solid": false,
-          "tags": [
-            "city",
-            "sky",
-            "smog"
-          ],
+          "tags": ["city", "sky", "smog"],
           "rgba": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
         }
       ]

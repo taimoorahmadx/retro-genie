@@ -66,4 +66,3 @@ self.addEventListener("fetch", (event) => {
     }),
   );
 });
-

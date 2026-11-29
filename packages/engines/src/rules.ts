@@ -8,7 +8,7 @@
 // 11.1, 11.2, 11.6, 11.7.
 import { BUTTON, type ButtonName, fxFloor, rngInt } from "@retrogenie/console";
 import { ABILITIES, ENTITY_KINDS, type ValidRecipe } from "@retrogenie/schema";
-import { type Pair, PLAYER, pairKey } from "./collide";
+import { type Pair, PLAYER, pairKey, wrapsY } from "./collide";
 import type { CompiledEntityDef } from "./compile";
 import {
   cloneState,
@@ -260,6 +260,18 @@ function findEntity(state: GameState, index: number) {
   return state.entities.find((entity) => entity.index === index);
 }
 
+// A teleported entity that lands wholly outside a non-wrapping level is removed this frame, the
+// same rule spawns follow. Without it the frame would end with an entity outside the level.
+function teleportLandsOutside(state: GameState, def: number, tx: number, ty: number): boolean {
+  const level = state.def.levels[state.levelIndex];
+  const size = state.def.entityDefs[def]?.size;
+  if (!level || size === undefined) return false;
+  const px = tx * 8;
+  const py = ty * 8;
+  const outX = !state.def.wrap && (px >= level.width * 8 || px + size <= 0);
+  const outY = !wrapsY(state) && (py >= level.height * 8 || py + size <= 0);
+  return outX || outY;
+}
 function queueDestroy(state: GameState, index: number): void {
   if (!state.destroyQueue.includes(index)) state.destroyQueue.push(index);
 }
@@ -455,6 +467,9 @@ function applyAction(
         if (!entity) continue;
         entity.x = action.x * TILE_UNITS;
         entity.y = action.y * TILE_UNITS;
+        if (teleportLandsOutside(state, entity.def, action.x, action.y)) {
+          queueDestroy(state, entity.index);
+        }
       }
       return;
     case "show_text":
