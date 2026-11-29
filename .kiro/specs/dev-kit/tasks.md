@@ -232,7 +232,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Test seam (decided by the human): `server.ts` exports `startServer(tools = allTools)` and auto-starts only when run as the CLI entrypoint. The smoke test uses fake tools through `startServer` for the bad-arguments and throwing-tool cases, and runs `node bin/retrogenie-mcp.mjs` for the protocol checks.
   - Requirements: R6.1, R6.2, R6.6, R6.7, R6.8, R6.10.
 
-- [ ] 4.5 Add the PNG encoder and the ASCII renderer, and test DK-P3
+- [x] 4.5 Add the PNG encoder and the ASCII renderer, and test DK-P3
   - Package: `tools/retrogenie-mcp`. Files: `src/png.ts` (`encodePng`), `src/ascii.ts` (`framebufferToAscii`), `src/scale.ts` (nearest-neighbor scale of RGBA), test helper `src/png-decode.ts` (inside the test folder: signature, chunk CRC check, `inflateSync`, the five PNG filters, color type 6 only).
   - Property: **DK-P3** (PNG output decodes to the framebuffer's pixels).
   - Tests first: `src/png.prop.test.ts`, test name starts `DK-P3:`. For any framebuffer (`fc.uint8Array` of exactly the framebuffer size, so values above 3 are covered), any palette from `PALETTES`, and any scale 1 to 8, `decodePng(encodePng(...))` equals `toRgba(fb, palette)` at scale 1 and equals the exact `k` by `k` pixel repeat at scale `k`. Example tests: the encoder is byte-stable (two calls, same bytes), rejects a buffer of the wrong length, and the output starts with the PNG signature; `framebufferToAscii` maps shades 0 to 3 to `.`, `-`, `+`, `#`, `"half"` gives 80 by 72 characters using the darkest shade of each 2 by 2 block, `"full"` gives 160 by 144, one newline per row.
