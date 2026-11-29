@@ -152,4 +152,3 @@ describe("static-checks", () => {
     expect(timeoutRes.timedOut).toBe(true);
   });
 });
-
