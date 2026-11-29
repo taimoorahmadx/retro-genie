@@ -289,4 +289,10 @@ describe("cart route console shell", () => {
       expect(source.toLowerCase(), `${skin} button`).toContain(button);
     }
   });
+  it("scales the whole console with fitScale and puts the skin dots left, the icons in the middle", () => {
+    expect(source).toContain("fitScale");
+    expect(source).toContain("transform");
+    expect(source).toContain("gridTemplateColumns");
+    expect(source.indexOf("SKINS.map(")).toBeLessThan(source.indexOf('aria-label="Restart"'));
+  });
 });

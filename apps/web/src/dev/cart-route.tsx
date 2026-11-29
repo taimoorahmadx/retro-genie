@@ -14,6 +14,7 @@ import { Controls } from "../controls";
 import { createInputSource, type InputSource } from "../input-source";
 import { createSimHost } from "../sim-host";
 import { CartErrorScreen, type CartProblem, describeCartProblem } from "./cart-error-screen";
+import { CONSOLE_HEIGHT, CONSOLE_WIDTH, fitScale } from "./cart-fit";
 import { createCartLoop } from "./cart-loop";
 import { parseCartParams } from "./cart-params";
 
@@ -128,6 +129,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   const [paused, setPaused] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
   const [skin, setSkin] = useState(readSkin);
+  const [scale, setScale] = useState(() => fitScale(window.innerWidth, window.innerHeight));
   const sessionRef = useRef<Session | null>(null);
   // Mirrors `paused` for code that runs after an await, when the React state is stale.
   const pausedRef = useRef(false);
@@ -229,6 +231,11 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   }, []);
 
   useEffect(() => {
+    const onResize = () => setScale(fitScale(window.innerWidth, window.innerHeight));
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+  useEffect(() => {
     document.documentElement.setAttribute("data-theme", skin);
     try {
       window.localStorage.setItem(SKIN_KEY, skin);
@@ -281,74 +288,95 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       <div
         className="dev-toolbar"
         style={{
-          display: "flex",
+          display: "grid",
+          gridTemplateColumns: "1fr auto 1fr",
           alignItems: "center",
-          gap: 8,
-          width: "min(100%, 420px)",
-          padding: "0 8px",
+          width: CONSOLE_WIDTH * scale,
           fontSize: 13,
         }}
       >
-        <span style={{ flex: 1 }} />
-        {SKINS.map(({ id, body, button }) => (
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          {SKINS.map(({ id, body, button }) => (
+            <button
+              key={id}
+              type="button"
+              title={`Skin: ${id}`}
+              aria-label={`Skin: ${id}`}
+              aria-pressed={skin === id}
+              onClick={() => setSkin(id)}
+              style={{
+                width: 20,
+                height: 20,
+                borderRadius: "50%",
+                background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
+                border: skin === id ? "2px solid #fff" : "2px solid transparent",
+                cursor: "pointer",
+              }}
+            />
+          ))}
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
           <button
-            key={id}
             type="button"
-            title={`Skin: ${id}`}
-            aria-label={`Skin: ${id}`}
-            aria-pressed={skin === id}
-            onClick={() => setSkin(id)}
-            style={{
-              width: 20,
-              height: 20,
-              borderRadius: "50%",
-              background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
-              border: skin === id ? "2px solid #fff" : "2px solid transparent",
-              cursor: "pointer",
-            }}
-          />
-        ))}
-        <button
-          type="button"
-          style={iconButton}
-          aria-label={paused ? "Resume" : "Pause"}
-          title={paused ? "Resume" : "Pause"}
-          onClick={togglePause}
-        >
-          {paused ? <PlayIcon /> : <PauseIcon />}
-        </button>
-        <button
-          type="button"
-          style={iconButton}
-          aria-label="Restart"
-          title="Restart"
-          onClick={restart}
-        >
-          <RestartIcon />
-        </button>
+            style={iconButton}
+            aria-label={paused ? "Resume" : "Pause"}
+            title={paused ? "Resume" : "Pause"}
+            onClick={togglePause}
+          >
+            {paused ? <PlayIcon /> : <PauseIcon />}
+          </button>
+          <button
+            type="button"
+            style={iconButton}
+            aria-label="Restart"
+            title="Restart"
+            onClick={restart}
+          >
+            <RestartIcon />
+          </button>
+        </div>
+        <span />
       </div>
-      <main className="handheld" style={{ flex: 1, minHeight: 0, height: "auto" }}>
-        <section className="lens">
-          <div className="screen-frame">
-            <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
-            <div className="lcd-grid" aria-hidden="true" />
-            {paused && errorText === null && (
-              <div className="banner" role="status">
-                <p className="banner-title">Paused</p>
-                <button type="button" className="banner-button" onClick={togglePause}>
-                  Resume
-                </button>
-                <button type="button" className="banner-button banner-button-alt" onClick={restart}>
-                  Restart
-                </button>
-              </div>
-            )}
-          </div>
-          <p className="cart-title">{slug}</p>
-        </section>
-        {errorText !== null && <CartErrorScreen text={errorText} />}
-        <Controls input={input} onStart={togglePause} />
-      </main>
+      <style>{".cart-fit .screen-frame { width: calc(100% - 12px); }"}</style>
+      <div
+        className="cart-fit"
+        style={{ width: CONSOLE_WIDTH * scale, height: CONSOLE_HEIGHT * scale }}
+      >
+        <main
+          className="handheld"
+          style={{
+            width: CONSOLE_WIDTH,
+            height: CONSOLE_HEIGHT,
+            transform: `scale(${scale})`,
+            transformOrigin: "top left",
+          }}
+        >
+          <section className="lens">
+            <div className="screen-frame">
+              <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
+              <div className="lcd-grid" aria-hidden="true" />
+              {paused && errorText === null && (
+                <div className="banner" role="status">
+                  <p className="banner-title">Paused</p>
+                  <button type="button" className="banner-button" onClick={togglePause}>
+                    Resume
+                  </button>
+                  <button
+                    type="button"
+                    className="banner-button banner-button-alt"
+                    onClick={restart}
+                  >
+                    Restart
+                  </button>
+                </div>
+              )}
+            </div>
+            <p className="cart-title">{slug}</p>
+          </section>
+          {errorText !== null && <CartErrorScreen text={errorText} />}
+          <Controls input={input} onStart={togglePause} />
+        </main>
+      </div>
       <div
         style={{
           display: "flex",
