@@ -226,6 +226,30 @@ describe("startServer with fake tools", () => {
     expect(textOf(after)).toContain("count=1");
   });
 
+  it("calls verify_cartridge and render_preview on hello-ghost over the real stdio server", async () => {
+    const client = await connect(REAL_SERVER_ARGS);
+
+    const verifyRes = await client.callTool({
+      name: "verify_cartridge",
+      arguments: { slug: "hello-ghost" },
+    });
+    expect(verifyRes.isError).toBeFalsy();
+    const verifyPayload = JSON.parse(textOf(verifyRes)) as { ok: boolean; slug: string };
+    expect(verifyPayload.ok).toBe(true);
+    expect(verifyPayload.slug).toBe("hello-ghost");
+
+    const previewRes = await client.callTool({
+      name: "render_preview",
+      arguments: { slug: "hello-ghost", frame: 0, scale: 1 },
+    });
+    expect(previewRes.isError).toBeFalsy();
+    const blocks = previewRes.content as Array<{ type: string; mimeType?: string; text?: string }>;
+    expect(blocks[0]?.type).toBe("image");
+    expect(blocks[0]?.mimeType).toBe("image/png");
+    expect(blocks[1]?.type).toBe("text");
+    expect((blocks[1]?.text ?? "").length).toBeGreaterThan(0);
+  }, 60_000);
+
   it("sends console.log output from a tool to stderr, not stdout", async () => {
     const result = await rawSession(
       FAKE_SERVER_ARGS,

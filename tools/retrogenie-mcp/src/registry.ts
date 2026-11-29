@@ -1,4 +1,12 @@
 import type { z } from "zod";
+import { bootCartridgeTool } from "./tools/boot-cartridge";
+import { listConsoleAssetsTool } from "./tools/list-console-assets";
+import { openPlayablePreviewTool } from "./tools/open-playable-preview";
+import { renderFrameTool } from "./tools/render-frame";
+import { renderPreviewTool } from "./tools/render-preview";
+import { scaffoldCartridgeTool } from "./tools/scaffold-cartridge";
+import { validateCartridgeTool } from "./tools/validate-cartridge";
+import { verifyCartridgeTool } from "./tools/verify-cartridge";
 
 /** Content the server maps to MCP result blocks. Text and PNG images are the only kinds tools return. */
 export type ContentBlock =
@@ -25,5 +33,14 @@ export interface ToolDef<I extends z.ZodObject = z.ZodObject> {
   run(args: z.infer<I>, ctx: ToolContext): Promise<ToolResult>;
 }
 
-/** Every tool the stdio server registers. Tool tasks add entries here. */
-export const allTools: ToolDef[] = [];
+/** Every tool the stdio server registers. */
+export const allTools: ToolDef[] = [
+  validateCartridgeTool as unknown as ToolDef,
+  bootCartridgeTool as unknown as ToolDef,
+  renderFrameTool as unknown as ToolDef,
+  scaffoldCartridgeTool as unknown as ToolDef,
+  listConsoleAssetsTool as unknown as ToolDef,
+  renderPreviewTool as unknown as ToolDef,
+  openPlayablePreviewTool as unknown as ToolDef,
+  verifyCartridgeTool as unknown as ToolDef,
+];

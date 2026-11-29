@@ -47,6 +47,19 @@ describe("registry.ts", () => {
     expect(Array.isArray(allTools)).toBe(true);
   });
 
+  it("registers exactly the eight Dev Kit and recipe tools", () => {
+    expect(allTools.map((t) => t.name).sort()).toEqual([
+      "boot_cartridge",
+      "list_console_assets",
+      "open_playable_preview",
+      "render_frame",
+      "render_preview",
+      "scaffold_cartridge",
+      "validate_cartridge",
+      "verify_cartridge",
+    ]);
+  });
+
   it("every registered tool has a unique snake_case name, a description, a Zod object input, and run", () => {
     expect(toolListProblems(allTools)).toEqual([]);
   });
