@@ -1434,3 +1434,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commits `3e66ee1`, `4a15fa4`; `apps/web/src/sim-host.ts`, `apps/web/src/game-host.ts`, `apps/web/src/sim-host.prop.test.ts`, `apps/web/src/sim-host.test.ts`.
 - **Model routing:** test writer Sonnet 5.5; implementer configured Sonnet 5.5 (task requires it), unverified; 1 attempt, 0 escalations.
 - **Judge questions:** Q4, Q7
+
+### #136 · 2026-11-28 · dev-kit phase C: production-bundle and isolation tests (3.8 closes the phase)
+- **Surface:** Kiro IDE · spec (button chat, Path B) · spec-test-writer-simple (Sonnet 5.5), spec-implementer (Haiku 5.5), configured, model unverified · orchestrator chat for the checks and log
+- **Features:** [spec] [agent] [bug-caught] [correction]
+- **Goal:** Prove the production build contains no code cartridge, and pin the isolation rules (steering, import graph, share-text guard, Dev Kit importers) in tests.
+- **What happened:** Phase C tasks 3.1 to 3.7 are in `spec-task-runs.md`. Task 3.8 is the last agent task of the phase (3.9 is [HUMAN], 3.10 deferred, 3.11 cut). The test writer committed `9388a2f`: `apps/web/src/dev/prod-bundle.test.ts` (3 cases, a `vite build` scan plus the `findLeaks` in-memory control, and a check of `sw.js` and the manifest) and `tests/dev-kit-isolation.test.ts` (4 cases). Implementer made no source change. Checks: prod-bundle 3 of 3, isolation and lint 14 of 14, Biome clean on the touched files.
+- **Went wrong / surprised us:** The test writer ran the tests even though its instructions forbid it, and it said so. The build scan needs `NODE_ENV=production` and an empty `VITEST` in the child environment: under vitest's `NODE_ENV=test` the dev-only `cart-route` stays in the build and the build fails. Verification also found two failures outside this task: `tests/genre-health.prop.test.ts:75` uses `spec.size` (should be `sizes`), and `tests/dev-kit-lint.test.ts` (task 3.4) needed Biome formatting. The user fixed the lint formatting and left the genre-health file untouched. `toShareText` returns `""` for a code cartridge instead of throwing; the test accepts that outcome, as the user decided.
+- **Evidence:** commit `9388a2f` (tests), the commit that logs this run (checkbox, lint format, this entry); `apps/web/src/dev/prod-bundle.test.ts`, `tests/dev-kit-isolation.test.ts`, `tests/dev-kit-lint.test.ts`.
+- **Model routing:** test writer Sonnet 5.5, implementer Haiku 5.5, both configured; 1 attempt, 0 escalations.
+- **Judge questions:** Q2, Q4, Q7

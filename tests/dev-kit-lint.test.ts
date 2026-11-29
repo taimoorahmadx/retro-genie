@@ -187,8 +187,7 @@ describe("Task 3.4: phone code cannot import Dev Kit or dev/cartridge modules", 
   it("bans @retrogenie/devkit, cartridges/, and ./dev/* in apps/web/src/**", () => {
     const config = readBiomeConfig();
     const webOverride = config.overrides?.find(
-      (entry) =>
-        entry.includes?.length === 1 && entry.includes.includes("apps/web/src/**"),
+      (entry) => entry.includes?.length === 1 && entry.includes.includes("apps/web/src/**"),
     );
     expect(webOverride).toBeDefined();
 
@@ -234,4 +233,3 @@ describe("Task 3.4: phone code cannot import Dev Kit or dev/cartridge modules", 
     }
   });
 });
-

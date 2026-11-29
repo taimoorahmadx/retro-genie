@@ -190,7 +190,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Verify: `apps/web` vitest, `tsc`, Biome on `apps/web/src` (the isolation lint of task 3.4 must pass).
   - Requirements: R4.6, R5.3, R5.4, R5.5, R5.6, R5.7.
 
-- [ ] 3.8 Prove the production build has no code cartridge, and test the isolation rules
+- [x] 3.8 Prove the production build has no code cartridge, and test the isolation rules
   - Implementer: Haiku 5.5 (the default).
   - Goal: the build-output scan, and the steering and import-graph checks (isolation layers L1, L3, L4). The leak-test Vite config is cut (D-119).
   - Files: `apps/web/src/dev/prod-bundle.test.ts`, `tests/dev-kit-isolation.test.ts`.

@@ -80,6 +80,18 @@
         "chatSessionId": "sess_e2969c7a-1ee7-4b71-8b0a-dc52e6b2d509",
         "timestamp": 1795927270665
       }
+    ],
+    "3.8 Prove the production build has no code cartridge, and test the isolation rules": [
+      {
+        "executionId": "ab43d17b-4f4e-4056-a061-93645dcaa96b",
+        "chatSessionId": "sess_82dc8873-92c7-4fb2-9230-6b856ee02a13",
+        "timestamp": 1795927572660
+      },
+      {
+        "executionId": "e66c0ee7-6679-4790-b744-e0cf7cdcc1bc",
+        "chatSessionId": "sess_82dc8873-92c7-4fb2-9230-6b856ee02a13",
+        "timestamp": 1795928211431
+      }
     ]
   }
 }
