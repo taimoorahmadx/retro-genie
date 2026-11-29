@@ -147,8 +147,11 @@ function parseFrames(stdout: string): Array<Record<string, unknown>> {
   });
 }
 
-function textOf(result: { content?: unknown }): string {
-  const blocks = (result.content ?? []) as Array<{ type: string; text?: string }>;
+// The SDK's callTool result is a union (one member has `toolResult` instead of
+// `content`), so the parameter is `object` and `content` is read after a cast.
+function textOf(result: object): string {
+  const content = (result as { content?: unknown }).content;
+  const blocks = (content ?? []) as Array<{ type: string; text?: string }>;
   return blocks
     .filter((block) => block.type === "text")
     .map((block) => block.text ?? "")
