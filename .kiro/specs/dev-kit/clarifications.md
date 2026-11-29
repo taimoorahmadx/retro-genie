@@ -1,0 +1,3 @@
+# Clarifications: dev-kit
+
+- Task 4.5: `src/scale.ts` exports `scaleRgba(rgba: Uint8ClampedArray, width: number, height: number, k: number): Uint8ClampedArray` (new name), returning `(width*k)*(height*k)*4` bytes by nearest-neighbor repeat; `src/ascii.ts` exports `framebufferToAscii(fb: Framebuffer, mode: "half" | "full" = "half"): string` with a newline after every row (72 newlines for half, 144 for full); `encodePng(width: number, height: number, rgba: Uint8ClampedArray | Uint8Array): Uint8Array` throws an `Error` when `rgba.length !== width * height * 4`. The spec does not say how `framebufferToAscii` treats values above 3, so tests must not assert on it.
