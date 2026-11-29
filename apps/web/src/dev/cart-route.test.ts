@@ -260,11 +260,18 @@ describe("cart route console shell", () => {
       expect(source, `skin ${skin}`).toContain(`"${skin}"`);
     }
   });
-  it("shows a toolbar with restart and pause, and a key legend for the eight buttons", () => {
+  it("shows icon-only pause and restart buttons with accessible names, and no slug text in the toolbar", () => {
     expect(source).toContain("dev-toolbar");
-    expect(source).toContain("Restart");
-    expect(source).toMatch(/Enter/);
-    expect(source).toMatch(/Shift/);
-    expect(source).toMatch(/WASD|arrows/i);
+    expect(source).toContain('aria-label={paused ? "Resume" : "Pause"}');
+    expect(source).toContain('aria-label="Restart"');
+    expect(source).toContain("<svg");
+    expect(source).not.toContain("<strong");
+  });
+  it("shows the key guide as keycaps, one per button, with no sentence of help text", () => {
+    expect(source).toContain("<kbd");
+    for (const cap of ["Enter", "Shift", "X", "Z", "WASD"]) {
+      expect(source, `keycap ${cap}`).toContain(cap);
+    }
+    expect(source).not.toContain("Move: arrows or WASD");
   });
 });

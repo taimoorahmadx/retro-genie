@@ -35,15 +35,74 @@ function readSkin(): string {
     return "navy";
   }
 }
-const toolbarButton = {
-  padding: "4px 10px",
-  border: "1px solid rgba(255,255,255,0.35)",
+const iconButton = {
+  display: "grid",
+  placeItems: "center",
+  width: 30,
+  height: 30,
+  padding: 0,
+  border: 0,
   borderRadius: 4,
-  background: "rgba(0,0,0,0.35)",
+  background: "transparent",
   color: "inherit",
-  font: "inherit",
   cursor: "pointer",
 } as const;
+const keycap = {
+  padding: "1px 6px",
+  border: "1px solid rgba(255,255,255,0.4)",
+  borderBottomWidth: 2,
+  borderRadius: 4,
+  background: "rgba(255,255,255,0.08)",
+  font: "inherit",
+  fontSize: 12,
+} as const;
+const svgProps = {
+  width: 20,
+  height: 20,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+  "aria-hidden": true,
+} as const;
+function PauseIcon() {
+  return (
+    <svg {...svgProps}>
+      <title>Pause</title>
+      <path d="M9 5v14M15 5v14" />
+    </svg>
+  );
+}
+function PlayIcon() {
+  return (
+    <svg {...svgProps}>
+      <title>Play</title>
+      <path d="M8 5l11 7-11 7z" fill="currentColor" />
+    </svg>
+  );
+}
+function RestartIcon() {
+  return (
+    <svg {...svgProps}>
+      <title>Restart</title>
+      <path d="M4 12a8 8 0 1 0 3-6.2M4 4v5h5" />
+    </svg>
+  );
+}
+function Keys({ caps, label }: { caps: readonly string[]; label: string }) {
+  return (
+    <span style={{ display: "inline-flex", alignItems: "center", gap: 4 }}>
+      {caps.map((cap) => (
+        <kbd key={cap} style={keycap}>
+          {cap}
+        </kbd>
+      ))}
+      <span style={{ opacity: 0.75 }}>{label}</span>
+    </span>
+  );
+}
 
 interface Session {
   pause(): void;
@@ -229,7 +288,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
           fontSize: 13,
         }}
       >
-        <strong style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis" }}>{slug}</strong>
+        <span style={{ flex: 1 }} />
         {SKINS.map(({ id, color }) => (
           <button
             key={id}
@@ -248,11 +307,23 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
             }}
           />
         ))}
-        <button type="button" style={toolbarButton} onClick={togglePause}>
-          {paused ? "Resume" : "Pause"}
+        <button
+          type="button"
+          style={iconButton}
+          aria-label={paused ? "Resume" : "Pause"}
+          title={paused ? "Resume" : "Pause"}
+          onClick={togglePause}
+        >
+          {paused ? <PlayIcon /> : <PauseIcon />}
         </button>
-        <button type="button" style={toolbarButton} onClick={restart}>
-          Restart
+        <button
+          type="button"
+          style={iconButton}
+          aria-label="Restart"
+          title="Restart"
+          onClick={restart}
+        >
+          <RestartIcon />
         </button>
       </div>
       <main className="handheld" style={{ flex: 1, minHeight: 0, height: "auto" }}>
@@ -277,9 +348,22 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
         {errorText !== null && <CartErrorScreen text={errorText} />}
         <Controls input={input} onStart={togglePause} />
       </main>
-      <p style={{ margin: 0, fontSize: 12, opacity: 0.75 }}>
-        Move: arrows or WASD · A: X or K · B: Z or J · Start: Enter · Select: Shift
-      </p>
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "center",
+          gap: "6px 14px",
+          padding: "0 8px",
+          fontSize: 12,
+        }}
+      >
+        <Keys caps={["←", "↑", "↓", "→", "WASD"]} label="Move" />
+        <Keys caps={["X", "K"]} label="A" />
+        <Keys caps={["Z", "J"]} label="B" />
+        <Keys caps={["Enter"]} label="Start" />
+        <Keys caps={["Shift"]} label="Select" />
+      </div>
     </div>
   );
 }
