@@ -81,4 +81,3 @@ describe("open_playable_preview tool", () => {
     expect(execSpy).not.toHaveBeenCalled();
   });
 });
-

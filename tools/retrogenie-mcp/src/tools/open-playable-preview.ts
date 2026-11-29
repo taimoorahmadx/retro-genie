@@ -56,4 +56,3 @@ export const openPlayablePreviewTool: ToolDef<typeof OpenPlayablePreviewInput> =
   input: OpenPlayablePreviewInput,
   run: (args, ctx) => openPlayablePreview(args, ctx),
 };
-
