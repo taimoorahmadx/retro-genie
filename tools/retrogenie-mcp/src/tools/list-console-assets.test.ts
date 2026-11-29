@@ -84,4 +84,3 @@ describe("list_console_assets tool", () => {
     expect(payload.total).toBe(0);
   });
 });
-
