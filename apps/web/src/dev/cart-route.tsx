@@ -354,7 +354,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
       </div>
       <style>
         {
-          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; } .cart-fit .pad-row { zoom: 1.4; }"
+          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; } .cart-fit .pad-row { padding: 0 12px; } .cart-fit .dpad { width: 150px; } .cart-fit .ab-well { padding: 0; gap: 12px; background: none; box-shadow: none; transform: none; align-items: flex-start; } .cart-fit .ab-well .action { width: 60px; height: 60px; } .cart-fit .ab-well .action:first-child { margin-top: 38px; } .cart-fit .meta-row { gap: 22px; } .cart-fit .pill { width: 80px; height: 24px; }"
         }
       </style>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
@@ -382,7 +382,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
                 height: 24,
                 borderRadius: "50%",
                 background: `linear-gradient(135deg, ${body} 55%, ${button} 55%)`,
-                border: skin === id ? "2px solid #fff" : "2px solid transparent",
+                border: skin === id ? "2px solid #fff" : "2px solid #4a4f5c",
                 cursor: "pointer",
               }}
             />

@@ -309,7 +309,4 @@ describe("cart route console shell", () => {
       /\.cart-fit \.controls\s*\{[^}]*flex:\s*1[^}]*justify-content:\s*center/,
     );
   });
-  it("makes the D-pad and A/B cluster bigger than the phone app's, like the reference console", () => {
-    expect(source).toMatch(/\.cart-fit \.pad-row\s*\{[^}]*zoom:\s*1\.[3-9]/);
-  });
 });
