@@ -82,4 +82,3 @@ describe("boot_cartridge tool", () => {
     expect(badPath.isError).toBe(true);
   });
 });
-
