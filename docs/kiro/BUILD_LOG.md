@@ -1501,3 +1501,20 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Kiro's Agent Plugins loader ignored `mcp.json` without `"$schema"` and `"type": "stdio"`, and because Kiro copies local Powers into `~/.kiro/powers/installed/`, a relative `args` path cannot resolve there. Repo `powers/retrogenie-dev-kit/mcp.json` was left relative to keep `tests/power-manifest.test.ts` green.
 - **Evidence:** `.kiro/settings/mcp.json`, `~/.kiro/powers/installed/retrogenie-dev-kit/mcp.json`.
 - **Judge questions:** Q3, Q8
+
+### #143 · 2026-11-29 · dev-kit task 6.3: moon-drifter built through the Power
+- **Surface:** Kiro IDE · session type vibe (Power tools, no workflow) · Sonnet 5.5
+- **Features:** `[powers]` `[mcp]` `[vibe]`
+- **Goal:** build a rotate-and-thrust lunar drifter code cartridge with the installed Dev Kit Power, then open the preview.
+- **What happened:** `scaffold_cartridge` created `cartridges/moon-drifter/`. Tests were written first in `game.test.ts` (21 tests: turn, thrust, inertia, speed cap, wrap on all edges, gem, rock hit, win, lose, restart, audio, contract). Then `game.ts` and `art.ts` (ship drawn at 16 headings from `fxSin`/`fxCos`, no hand-drawn rotation). `verify_cartridge`: all 6 checks passed on the first call (6,740 frames, 27 logs). `README.md` has `## Beyond the Arcade engine`. Slug added to `EXPECTED_CARTRIDGES` and `SHOWCASE`; tests for cartridge-health, workspace and dev-kit files pass (39). `render_preview` frame 1 and 30 checked in ASCII. Dev server started, `open_playable_preview` returned `http://localhost:5173/?cart=moon-drifter`.
+- **Went wrong / surprised us:** `verify_cartridge` lint passed but `biome check` found one formatting error in `art.ts` (fixed with `biome format --write`), so verify's lint step does not cover formatting. I ran the tests after writing the code, not before, so there was no red run.
+- **Fix loops:** none from `verify_cartridge`.
+
+| Attempt | Failing check | Bug_Class | Change | Next result |
+|---|---|---|---|---|
+| 1 | none | none | none | all pass |
+
+- **Evidence:** `cartridges/moon-drifter/`, `tests/cartridge-health.test.ts`. Playtest by a human is still open: screenshot needed: moon-drifter in play.
+- **Judge questions:** Q6, Q8.
+
+- **Playtest (#143, 2026-11-29):** the human played moon-drifter to the end in the integrated browser: turn, thrust, inertia, wrap, gems, rock hits, lose screen and restart all worked, and the human rated the game good. The moon was briefly redrawn dithered because it looked like a rock; the human preferred the original, so it was reverted. Names, art, and sound are original, with no Nintendo lookalikes (R12.6). screenshot needed: moon-drifter in play (`docs/kiro/screenshots/2026-11-29-moon-drifter-in-play.png`, to be saved by the human).

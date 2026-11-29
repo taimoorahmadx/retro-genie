@@ -339,7 +339,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [x] 6.2 [HUMAN] Prepare the fresh-session setup
   - In `.kiro/settings/mcp.json`, set the `retrogenie-mcp` entry to `"disabled": true` so the tools can come only from the installed Power. Confirm in a new chat that the Dev Kit tools are listed through the Power. Record the setup in `BUILD_LOG.md`.
 
-- [ ] 6.3 [HUMAN] Build `moon-drifter` in a fresh session with only the Power, and play it (first showcase)
+- [x] 6.3 [HUMAN] Build `moon-drifter` in a fresh session with only the Power, and play it (first showcase)
   - Rotate and thrust with inertia and screen wrap, using the fixed-point trig table from the console. The human gives one short game idea. Kiro builds it through `scaffold_cartridge`, tests first, `verify_cartridge` after each change, and `open_playable_preview`. Record every fix loop in `BUILD_LOG.md` as a table: attempt, failing check, Bug_Class, the change, the next result. The cartridge ends with a passing `verify_cartridge`, a `README.md` with `## Beyond the Arcade engine`, original names, art, and sound, and its slug added to `EXPECTED_CARTRIDGES` and `SHOWCASE` in `tests/cartridge-health.test.ts`.
   - Playtest (merged from the old 6.6 to 6.8, D-119): the human plays it to the end in the integrated browser, records the result and `screenshot needed: moon-drifter in play` in `BUILD_LOG.md`, and checks names, art, and sound against `art-style.md` and for Nintendo lookalikes (R12.6).
   - Requirements: R12.1 to R12.6.

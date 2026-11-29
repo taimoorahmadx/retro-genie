@@ -13,10 +13,10 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const cartridgesDir = join(repoRoot, "cartridges");
 
 /** Every cartridge that must exist under cartridges/. Add a slug when its build task starts. */
-const EXPECTED_CARTRIDGES: readonly string[] = ["hello-ghost"];
+const EXPECTED_CARTRIDGES: readonly string[] = ["hello-ghost", "moon-drifter"];
 
-/** Showcase cartridges built through the installed Power (R12.1). Starts empty. */
-const SHOWCASE: readonly string[] = [];
+/** Showcase cartridges built through the installed Power (R12.1). */
+const SHOWCASE: readonly string[] = ["moon-drifter"];
 
 const SHOWCASE_HEADING = "## Beyond the Arcade engine";
 
