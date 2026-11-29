@@ -53,4 +53,3 @@ export function parseCartParams(search: string): CartParamsResult | null {
     };
   }
 }
-
