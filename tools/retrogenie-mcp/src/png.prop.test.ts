@@ -16,6 +16,15 @@ const arbFramebuffer = fc.uint8Array({
 const arbPalette = fc.constantFrom(...PALETTES);
 const arbScale = fc.integer({ min: 1, max: 8 });
 
+// A plain loop over the bytes: toEqual on Array.from copies is too slow for
+// 92 160 to 5.9 million bytes per run.
+function firstMismatch(a: ArrayLike<number>, b: ArrayLike<number>): number {
+  for (let i = 0; i < a.length; i++) {
+    if (a[i] !== b[i]) return i;
+  }
+  return -1;
+}
+
 describe("PNG encoder", () => {
   it("DK-P3: decoding the PNG of a framebuffer gives back toRgba of that framebuffer", () => {
     fc.assert(
@@ -24,7 +33,8 @@ describe("PNG encoder", () => {
         const decoded = decodePng(encodePng(WIDTH, HEIGHT, rgba));
         expect(decoded.width).toBe(WIDTH);
         expect(decoded.height).toBe(HEIGHT);
-        expect(Array.from(decoded.rgba)).toEqual(Array.from(rgba));
+        expect(decoded.rgba.length).toBe(rgba.length);
+        expect(firstMismatch(decoded.rgba, rgba)).toBe(-1);
       }),
       { numRuns: 25 },
     );
@@ -49,7 +59,8 @@ describe("PNG encoder", () => {
             }
           }
         }
-        expect(Array.from(decoded.rgba)).toEqual(Array.from(expected));
+        expect(decoded.rgba.length).toBe(expected.length);
+        expect(firstMismatch(decoded.rgba, expected)).toBe(-1);
       }),
       { numRuns: 8 },
     );
