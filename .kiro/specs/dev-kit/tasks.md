@@ -295,7 +295,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/tools/verify-cartridge.test.ts` (the tool returns the same JSON as `verifyCartridge`; a timeout still returns a normal result and the server keeps answering the next call; `timeoutMs` outside 1000 to 120000 is a tool error). `src/server.smoke.test.ts` gains a call of `verify_cartridge` on `hello-ghost` and `render_preview` over the real stdio server. A registry test asserts that exactly the eight Dev Kit and recipe tools are registered.
   - Requirements: R6.1, R6.2, R8.1, R8.10.
 
-- [ ] 4.16 Add the save hook (spike first)
+- [x] 4.16 Add the save hook (spike first)
   - Goal: verify a cartridge on save without an agent turn where Kiro allows it (design "Hook and headless run").
   - Files: `.kiro/hooks/verify-cartridge-on-save.json` and, if the spike requires it, `docs/kiro/experiments/hook-types.md`.
   - Step 1 (spike): find out whether Kiro hooks support a shell-command action, a saved-path substitution, and a manual or user-triggered trigger. Record what was found, with the source, in the task notes and in `BUILD_LOG.md`.

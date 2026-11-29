@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Verify cartridge on save",
+      "trigger": "PostFileSave",
+      "description": "Option (a) of spec dev-kit task 4.16: a shell command, so no agent turn is started. After Kiro saves a file under cartridges/ (not cartridges/lint-fixtures/), runs pnpm verify:cartridge --changed, which verifies each cartridge folder with uncommitted changes. Kiro docs say this trigger fires only for saves Kiro itself makes, not for saves in the editor. The command does not use the saved path: Kiro passes it on stdin, and the CLI finds the changed folders from git.",
+      "matcher": "^cartridges[\\\\/](?!lint-fixtures[\\\\/])[^\\\\/]+[\\\\/]",
+      "timeout": 300,
+      "action": {
+        "type": "command",
+        "command": "pnpm verify:cartridge --changed"
+      }
+    }
+  ]
+}

@@ -11,7 +11,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Steering | 10 files, all four inclusion modes; two files double as the genie's system prompt; goal ids, label styles, and limits synced to the schema by test | in use | #001, #072 |
 | Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (GS built through task 6.2, its last task; CR drafted, in review; AI requirements and design written) | #005, #054, #072, #078, #079 |
 | Vibe coding | one feature built by vibe coding for the spec vs vibe experiment; the genie pivot (Director, genre functions, genie metadata) was vibe-coded in four phases after a measured failure | in use | #001, #125 to #128 |
-| Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003 |
+| Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003, #138 (shell-command hook on PostFileSave) |
 | Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
 | Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | in use (GS-P1 to GS-P6 live; GS-P5 caught a spawn-outside-level bug; CF-P1 round trip and CF-P2 total decode live, neither found a bug) | #071, #104, #105, `docs/kiro/pbt-catches.md` |
