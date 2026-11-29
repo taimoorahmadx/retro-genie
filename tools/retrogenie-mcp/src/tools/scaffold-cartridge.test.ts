@@ -158,4 +158,3 @@ describe("scaffold_cartridge tool", () => {
     expect(existsSync(targetDir)).toBe(false);
   });
 });
-

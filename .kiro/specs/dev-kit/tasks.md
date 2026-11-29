@@ -275,7 +275,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/tools/scaffold-cartridge.test.ts`. A temp slug creates the same file set as `cartridges/hello-ghost` with the slug in its three casings replaced (kebab, title, pascal), writes to a temp folder first and renames in one step (a simulated write failure leaves no folder), and the result passes `verifyCartridge` with every check. A bad slug (not kebab-case, too long, with a separator), an existing folder, and a title over `titleLengthMax` characters create nothing and return an error with the reason. The test deletes its temp cartridge.
   - Requirements: R7.1, R7.2.
 
-- [ ] 4.12 Add `list_console_assets`
+- [x] 4.12 Add `list_console_assets`
   - Package: `tools/retrogenie-mcp`. File: `src/tools/list-console-assets.ts`.
   - Tests first: `src/tools/list-console-assets.test.ts`. Output has `limits` from `LIMITS` (by name), the palette ids, and assets with id, kind, size, tags; filters by `kind` and `tag` work; the default limit is 50 and the maximum 200; `total` is the unfiltered match count; a tag with no match returns an empty list, not an error.
   - Requirements: R7.3.
