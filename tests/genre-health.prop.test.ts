@@ -72,7 +72,7 @@ const pick = (spec: SlotSpec, index: number): string => {
     const sprite = LIBRARY.sprites.get(id);
     return (
       sprite !== undefined &&
-      sprite.size === spec.size &&
+      sprite.size === spec.sizes[0] &&
       (sprite.roles.length === 0 || sprite.roles.some((role) => spec.roles.includes(role)))
     );
   });
