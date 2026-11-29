@@ -80,6 +80,25 @@ const GRIDS = {
     ".#######.",
     ".#.#.#.#.",
   ],
+  close: [
+    "##....##",
+    "###..###",
+    ".##..##.",
+    "..####..",
+    "..####..",
+    ".##..##.",
+    "###..###",
+    "##....##",
+  ],
+  send: [
+    "....#...",
+    "....##..",
+    "#######.",
+    "########",
+    "#######.",
+    "....##..",
+    "....#...",
+  ],
 } as const;
 export type PixelIconName = keyof typeof GRIDS;
 export function PixelIcon({ name, size = 24 }: { name: PixelIconName; size?: number }) {
@@ -231,6 +250,58 @@ export function GenieMascot({ size = 88 }: { size?: number }) {
     >
       {MASCOT_RECTS.map((r) => (
         <rect key={`${r.x}:${r.y}`} x={r.x} y={r.y} width={r.w} height="1" fill={r.color} />
+      ))}
+    </svg>
+  );
+}
+
+// One side of the stepped pixel-art spiral that frames the floating genie at the top of the drawer.
+// The right side mirrors it horizontally, leaving an open gap in the middle.
+const SWIRL_LEFT = [
+  "....########...",
+  "...#........#..",
+  "..#...#####.#..",
+  "..#..#....#.#..",
+  "..#..##...#.#..",
+  "..#.......#.#..",
+  "...#######..#..",
+  "...........#...",
+  "........###....",
+  ".....###.......",
+  "#####..........",
+] as const;
+
+function swirlCells(rows: readonly string[], mirror: boolean): { x: number; y: number }[] {
+  const width = rows[0]?.length ?? 0;
+  const cells: { x: number; y: number }[] = [];
+  rows.forEach((row, y) => {
+    [...row].forEach((ch, x) => {
+      if (ch === "#") cells.push({ x: mirror ? width - 1 - x : x, y });
+    });
+  });
+  return cells;
+}
+
+const SWIRL_LEFT_CELLS = swirlCells(SWIRL_LEFT, false);
+const SWIRL_RIGHT_CELLS = swirlCells(SWIRL_LEFT, true);
+
+export function GenieBorderSwirl({ side }: { side: "left" | "right" }) {
+  const width = SWIRL_LEFT[0].length;
+  const height = SWIRL_LEFT.length;
+  const cells = side === "left" ? SWIRL_LEFT_CELLS : SWIRL_RIGHT_CELLS;
+  return (
+    <svg
+      className={`genie-swirl genie-swirl-${side}`}
+      width={width * 2}
+      height={height * 2}
+      viewBox={`0 0 ${width} ${height}`}
+      shapeRendering="crispEdges"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+    >
+      {cells.map((c) => (
+        <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width="1" height="1" />
       ))}
     </svg>
   );

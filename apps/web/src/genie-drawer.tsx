@@ -2,8 +2,9 @@
 // The slide-up genie sheet: a wish box, a send button, six preset chips, and the genie's line.
 // It only runs wishes through the runner and reports applied recipes. The app owns the host.
 import type { ValidRecipe } from "@retrogenie/schema";
-import { type FormEvent, useState } from "react";
+import { type FormEvent, useRef, useState } from "react";
 import { canSend, type GenieReplyMeta, type WishOutcome, type WishRunner } from "./genie-client";
+import { GenieBorderSwirl, GenieMascot, PixelIcon } from "./pixel-icon";
 
 // Each chip sends its label as the wish, so every label must work offline (see genie-chips.test.ts).
 export const PRESET_CHIPS = [
@@ -58,6 +59,7 @@ export function GenieDrawer({
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const [reply, setReply] = useState<Reply | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const send = async (typed: string) => {
     const wish = compose && typed.trim() !== "" ? COMPOSE_PREFIX + typed.trim() : typed;
@@ -84,50 +86,89 @@ export function GenieDrawer({
   const lineText = pending ? SUMMONING_LINE : (reply?.say ?? "");
 
   return (
-    <section
-      id="genie-drawer"
-      className={open ? "genie-drawer open" : "genie-drawer"}
-      aria-label="Genie"
-      aria-hidden={!open}
-      inert={!open}
-    >
-      <div className="genie-head">
-        <h2 className="genie-title">{compose ? "New game" : "Genie"}</h2>
-        <button type="button" className="genie-close" onClick={onClose}>
-          Close
-        </button>
-      </div>
-      <form className="genie-form" onSubmit={onSubmit}>
-        <input
-          className="genie-input"
-          type="text"
-          value={text}
-          maxLength={compose ? COMPOSE_LENGTH_MAX : WISH_LENGTH_MAX}
-          placeholder={compose ? "Describe your game" : "Make a wish"}
-          aria-label="Your wish"
-          autoComplete="off"
-          autoCapitalize="sentences"
-          enterKeyHint="send"
-          onChange={(event) => setText(event.target.value)}
-          onFocus={() => window.scrollTo(0, 0)}
-        />
-        <button type="submit" className="genie-send" disabled={!sendable}>
-          Send
-        </button>
-      </form>
-      <div className="genie-chips">
-        {chips.map((label) => (
-          <button key={label} type="button" className="genie-chip" onClick={() => void send(label)}>
-            {label}
+    <>
+      <div
+        className={open ? "genie-backdrop open" : "genie-backdrop"}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <section
+        id="genie-drawer"
+        className={open ? "genie-drawer open" : "genie-drawer"}
+        aria-label="Genie"
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <div className="genie-crest" aria-hidden="true">
+          <span className="genie-crest-wing genie-crest-wing-left" />
+          <GenieBorderSwirl side="left" />
+          <div className="genie-crest-gap">
+            <GenieMascot size={66} />
+          </div>
+          <GenieBorderSwirl side="right" />
+          <span className="genie-crest-wing genie-crest-wing-right" />
+        </div>
+        <div className="genie-head">
+          <h2 className="genie-title">MAKE A WISH</h2>
+          <button
+            type="button"
+            className="genie-close"
+            aria-label="Close"
+            title="Close"
+            onClick={onClose}
+          >
+            <PixelIcon name="close" size={16} />
           </button>
-        ))}
-      </div>
-      <div className="genie-reply">
-        <p className="genie-line" role="status" aria-live="polite">
-          {lineText}
-        </p>
-        {reply?.offer && !pending ? <p className="genie-offer">{reply.offer}</p> : null}
-      </div>
-    </section>
+        </div>
+        <form className="genie-form" onSubmit={onSubmit}>
+          <input
+            ref={inputRef}
+            className="genie-input"
+            type="text"
+            value={text}
+            maxLength={compose ? COMPOSE_LENGTH_MAX : WISH_LENGTH_MAX}
+            placeholder={compose ? "Describe your game..." : "Add a twist to this game..."}
+            aria-label="Your wish"
+            autoComplete="off"
+            autoCapitalize="sentences"
+            enterKeyHint="send"
+            onChange={(event) => setText(event.target.value)}
+            onFocus={() => window.scrollTo(0, 0)}
+          />
+          <button
+            type="submit"
+            className="genie-send"
+            aria-label="Send"
+            title="Send"
+            disabled={!sendable}
+          >
+            <PixelIcon name="send" size={16} />
+          </button>
+        </form>
+        <div className="genie-chips">
+          {chips.map((label) => (
+            <button
+              key={label}
+              type="button"
+              className="genie-chip"
+              onClick={() => {
+                setText(label);
+                inputRef.current?.focus();
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {pending || reply ? (
+          <div className="genie-reply">
+            <p className="genie-line" role="status" aria-live="polite">
+              {lineText}
+            </p>
+            {reply?.offer && !pending ? <p className="genie-offer">{reply.offer}</p> : null}
+          </div>
+        ) : null}
+      </section>
+    </>
   );
 }
