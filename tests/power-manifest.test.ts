@@ -3,15 +3,17 @@ import { spawn, spawnSync } from "node:child_process";
 import {
   cpSync,
   existsSync,
+  mkdirSync,
   mkdtempSync,
   readdirSync,
   readFileSync,
   rmSync,
   statSync,
+  writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -190,12 +192,33 @@ describe("Power launcher from an installed copy (review item 1)", () => {
     });
     expect(result.tools).toEqual(EXPECTED_TOOLS);
   });
+  it("falls back to the workspace folder Kiro records when the working directory is the installed copy", async () => {
+    // Kiro starts a Power server inside the installed copy, so neither RETROGENIE_ROOT nor the cwd helps.
+    const home = mkdtempSync(join(tmpdir(), "retrogenie-home-"));
+    try {
+      const storageDir = join(home, ".config", "Kiro", "User", "globalStorage");
+      mkdirSync(storageDir, { recursive: true });
+      writeFileSync(
+        join(storageDir, "storage.json"),
+        JSON.stringify({
+          backupWorkspaces: { folders: [{ folderUri: pathToFileURL(repoRoot).href }] },
+        }),
+      );
+      const result = await mcpSession(serverArgs(), installed, {
+        PLUGIN_ROOT: installed,
+        HOME: home,
+      });
+      expect(result.tools).toEqual(EXPECTED_TOOLS);
+    } finally {
+      rmSync(home, { recursive: true, force: true });
+    }
+  });
   it("exits with one line that names RETROGENIE_ROOT when no checkout is found", () => {
     const outside = mkdtempSync(join(tmpdir(), "retrogenie-none-"));
     try {
       const run = spawnSync(process.execPath, serverArgs(), {
         cwd: outside,
-        env: { PATH: process.env.PATH ?? "", PLUGIN_ROOT: installed },
+        env: { PATH: process.env.PATH ?? "", PLUGIN_ROOT: installed, HOME: outside },
         encoding: "utf8",
         timeout: 20_000,
       });
@@ -212,7 +235,7 @@ describe("Power launcher from an installed copy (review item 1)", () => {
     try {
       const run = spawnSync(process.execPath, serverArgs(), {
         cwd: outside,
-        env: { PATH: process.env.PATH ?? "", RETROGENIE_ROOT: outside },
+        env: { PATH: process.env.PATH ?? "", RETROGENIE_ROOT: outside, HOME: outside },
         encoding: "utf8",
         timeout: 20_000,
       });

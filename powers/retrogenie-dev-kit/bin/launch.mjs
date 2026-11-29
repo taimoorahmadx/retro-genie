@@ -1,10 +1,13 @@
 // Starts the RetroGenie MCP server from an installed copy of this Power.
 // Kiro copies a local-path Power away from the checkout, so the server cannot be
 // found by a relative path. Look for the checkout instead: RETROGENIE_ROOT first,
-// then upward from the working directory and the other places Kiro may start us.
+// then upward from the working directory and the other places Kiro may start us,
+// then the workspace folders Kiro has recorded.
 import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
+import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 
 const SERVER = path.join("tools", "retrogenie-mcp", "bin", "retrogenie-mcp.mjs");
 
@@ -20,6 +23,41 @@ function walkUp(start) {
     if (parent === dir) return null;
     dir = parent;
   }
+}
+
+// Kiro starts a Power server inside the installed copy, so the working directory says nothing
+// about the project. Kiro does record the folders of its open windows; use them as a last resort.
+function kiroWorkspaceFolders() {
+  const home = os.homedir();
+  const storage =
+    process.platform === "darwin"
+      ? path.join(home, "Library", "Application Support", "Kiro")
+      : process.platform === "win32"
+        ? path.join(process.env.APPDATA ?? home, "Kiro")
+        : path.join(home, ".config", "Kiro");
+  let state;
+  try {
+    state = JSON.parse(
+      readFileSync(path.join(storage, "User", "globalStorage", "storage.json"), "utf8"),
+    );
+  } catch {
+    return [];
+  }
+  const raw = [
+    state?.windowsState?.lastActiveWindow?.folder,
+    ...(state?.windowsState?.openedWindows ?? []).map((window) => window?.folder),
+    ...(state?.backupWorkspaces?.folders ?? []).map((entry) => entry?.folderUri),
+  ];
+  const folders = [];
+  for (const value of raw) {
+    if (typeof value !== "string") continue;
+    try {
+      folders.push(value.startsWith("file:") ? fileURLToPath(value) : value);
+    } catch {
+      // A malformed entry is skipped; the next one may be fine.
+    }
+  }
+  return folders;
 }
 
 function fail(message) {
@@ -40,6 +78,10 @@ function findRoot() {
   for (const start of starts) {
     if (!start) continue;
     const found = walkUp(start);
+    if (found) return found;
+  }
+  for (const folder of kiroWorkspaceFolders()) {
+    const found = walkUp(folder);
     if (found) return found;
   }
   return null;
