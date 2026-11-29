@@ -1,2 +1,3 @@
 lint-fixtures/**/.generated
 
+lint-fixtures/exec/
