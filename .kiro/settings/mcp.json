@@ -6,7 +6,16 @@
     },
     "sprite-smith": {
       "command": "node",
-      "args": ["tools/sprite-smith-mcp/index.mjs"],
+      "args": [
+        "tools/sprite-smith-mcp/index.mjs"
+      ],
+      "disabled": false
+    },
+    "retrogenie-mcp": {
+      "command": "node",
+      "args": [
+        "tools/retrogenie-mcp/bin/retrogenie-mcp.mjs"
+      ],
       "disabled": false
     }
   }
