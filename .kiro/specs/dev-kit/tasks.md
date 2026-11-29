@@ -212,14 +212,14 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 4. Phase D: `tools/retrogenie-mcp`
 
-- [ ] 4.1 Scaffold the `tools/retrogenie-mcp` manifests and the launcher
+- [x] 4.1 Scaffold the `tools/retrogenie-mcp` manifests and the launcher
   - Single agent (D-119): one agent writes the shape test, runs it red, writes the files, and runs the checks. No separate test writer or implementer.
   - Files: `tools/retrogenie-mcp/package.json` (`private`, `type: module`; dependencies `@retrogenie/console`, `schema`, `engines`, `cartridge`, `devkit` as `workspace:*`; `zod` 4.6.7, `@modelcontextprotocol/sdk` 1.32.2, `tsx` 4.23.15, `fast-check` 4.10.2, `@types/node` 26.6.6, all exact pins; scripts `test`, `typecheck`), `tsconfig.json` (like `packages/engines`), `bin/retrogenie-mcp.mjs` (registers `tsx/esm/api`, then imports `src/server.ts`; resolves the repo root from `import.meta.url`), `src/server.ts` as a stub that exits with a clear message, `.gitignore` for `lint-fixtures/**/.generated`.
   - Tests first: `src/package-shape.test.ts`: every version is an exact pin and matches D-117 and D-118 (zod equals the version in `packages/schema/package.json`), no dependency outside the list, the launcher file exists and contains no absolute path.
   - Needs `pnpm install` after: yes, task 4.2.
   - Requirements: R6.1, R6.2.
 
-- [ ] 4.2 [HUMAN] Run `pnpm install`
+- [x] 4.2 [HUMAN] Run `pnpm install`
 
 - [ ] 4.3 Add `parseSlug` and the cartridge path guard
   - Package: `tools/retrogenie-mcp`. File: `src/paths.ts` (`parseSlug`, `cartridgePath`, `repoRoot`).

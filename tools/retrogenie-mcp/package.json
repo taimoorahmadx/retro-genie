@@ -1,0 +1,24 @@
+{
+  "name": "@retrogenie/retrogenie-mcp",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "RetroGenie Dev Kit MCP server, cartridge verifier, and headless preview tools.",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@retrogenie/cartridge": "workspace:*",
+    "@retrogenie/console": "workspace:*",
+    "@retrogenie/devkit": "workspace:*",
+    "@retrogenie/engines": "workspace:*",
+    "@retrogenie/schema": "workspace:*",
+    "@types/node": "26.6.6",
+    "fast-check": "4.10.2",
+    "tsx": "4.23.15",
+    "zod": "4.6.7"
+  }
+}
+
