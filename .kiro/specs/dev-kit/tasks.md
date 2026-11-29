@@ -201,7 +201,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Verify: both test files, `tsc`, Biome.
   - Requirements: R1.1 to R1.5, R1.7, R5.6, R5.7.
 
-- [ ] 3.9 [HUMAN] Check hot reload and play `hello-ghost` in the integrated browser (one session, merged with 3.10)
+- [x] 3.9 [HUMAN] Check hot reload and play `hello-ghost` in the integrated browser (one session, merged with 3.10)
   - Start `pnpm --filter @retrogenie/web dev`, run `Browser: Open Integrated Browser`, open `http://localhost:5173/?cart=hello-ghost`. Edit and save a visible value in `cartridges/hello-ghost/game.ts`. Then play with the keyboard and with the on-screen controls: move, collect a candle, open the dialogue, pause with Start, and open `?cart=nope` to see the error screen. Open the normal app URL and confirm the phone app is unchanged. Record in `docs/kiro/BUILD_LOG.md`: whether the page updated without a full reload and restarted from `initial` (R5.4), what happened with a syntax error, and `screenshot needed: the cart route before and after the edit, and the error screen`. If hot reload falls back to a full reload, record it; that still meets R5.4.
 
 - [ ]* 3.10 [HUMAN] [DEFERRED] Play `hello-ghost` on the cart route (merged into 3.9, D-119)

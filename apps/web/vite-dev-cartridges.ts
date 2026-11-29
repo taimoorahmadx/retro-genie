@@ -73,9 +73,14 @@ export function devCartridgesPlugin(options: DevCartridgesOptions = {}): Plugin 
         return undefined;
       }
       const slugs = listCartridgeSlugs(cartridgesDir);
+      const loaderEntries = slugs.map((slug) => {
+        const entryPath = path.join(cartridgesDir, slug, "index.ts").split(path.sep).join("/");
+        const importTarget = entryPath.startsWith("/") ? `/@fs${entryPath}` : entryPath;
+        return `  ${JSON.stringify(slug)}: () => import(${JSON.stringify(importTarget)}),`;
+      });
       return [
         `export const cartridgeSlugs = ${JSON.stringify(slugs)};`,
-        `export const cartridgeLoaders = import.meta.glob("/cartridges/*/index.ts");`,
+        `export const cartridgeLoaders = {\n${loaderEntries.join("\n")}\n};`,
       ].join("\n");
     },
     configureServer(server) {
@@ -83,4 +88,3 @@ export function devCartridgesPlugin(options: DevCartridgesOptions = {}): Plugin 
     },
   };
 }
-

@@ -1444,3 +1444,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** commit `9388a2f` (tests), the commit that logs this run (checkbox, lint format, this entry); `apps/web/src/dev/prod-bundle.test.ts`, `tests/dev-kit-isolation.test.ts`, `tests/dev-kit-lint.test.ts`.
 - **Model routing:** test writer Sonnet 5.5, implementer Haiku 5.5, both configured; 1 attempt, 0 escalations.
 - **Judge questions:** Q2, Q4, Q7
+
+### #137 · 2026-11-29 · dev-kit task 3.9: playtest of `hello-ghost` and hot reload (human)
+- **Surface:** Kiro IDE · integrated browser · human playtest, then the orchestrator chat for the log
+- **Features:** [spec] [correction] [bug-caught]
+- **Goal:** Play `?cart=hello-ghost` on the dev server, check hot reload, the error screen, and that the phone app is unchanged.
+- **What happened:** `?cart=hello-ghost` ran: D-pad move, candle collection, the A dialogue, and the Start pause overlay with Resume and Restart. Hot reload worked: editing the HUD label `A:HINT` to `A:TALK` in `cartridges/hello-ghost/game.ts` updated the page live. `?cart=nop` showed the error screen. `/` loaded the phone app unchanged. The temporary edit was reverted afterwards.
+- **Went wrong / surprised us:** The playtest found a bug in the dev plugin: `apps/web/vite-dev-cartridges.ts` used `import.meta.glob("/cartridges/*/index.ts")`, which did not work. The human changed it to emit slug-keyed `/@fs/.../index.ts` dynamic imports and updated `vite-dev-cartridges.test.ts`. The unit tests had not caught it, because only a real browser shows the glob failure. Biome then needed formatting and import order fixes in those two files. Not reported by the human, so not recorded here: the syntax-error behavior, and whether the reload restarted from `initial` (R5.4).
+- **Evidence:** `apps/web/vite-dev-cartridges.ts`, `apps/web/vite-dev-cartridges.test.ts`. Screenshot needed: the cart route before and after the edit, and the error screen.
+- **Judge questions:** Q4 (the human check found a bug the tests missed), Q1

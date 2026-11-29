@@ -1,4 +1,4 @@
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -50,9 +50,10 @@ describe("devCartridgesPlugin", () => {
     expect(resolveId("some-other-id")).toBeUndefined();
 
     const code = load(resolved as string);
-    expect(code).toContain('import.meta.glob("/cartridges/*/index.ts")');
-    expect(code).toContain('"alpha-cart"');
-    expect(code).toContain('"hello-ghost"');
+    expect(code).toContain("export const cartridgeLoaders =");
+    expect(code).toContain('"alpha-cart": () => import(');
+    expect(code).toContain('"hello-ghost": () => import(');
+    expect(code).toContain("hello-ghost/index.ts");
     expect(code).not.toContain("empty-folder");
   });
 
