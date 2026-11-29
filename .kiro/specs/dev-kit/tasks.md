@@ -221,7 +221,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 - [x] 4.2 [HUMAN] Run `pnpm install`
 
-- [ ] 4.3 Add `parseSlug` and the cartridge path guard
+- [x] 4.3 Add `parseSlug` and the cartridge path guard
   - Package: `tools/retrogenie-mcp`. File: `src/paths.ts` (`parseSlug`, `cartridgePath`, `repoRoot`).
   - Tests first: `src/paths.test.ts`. Accepted: `hello-ghost`, `a1`. Rejected: empty, uppercase, a leading digit or hyphen, a trailing hyphen, a slash, a backslash, a dot, `..`, a NUL, a space, a name longer than the id limit (read by name from `SCHEMA_LIMITS`), and a symlink inside `cartridges/` that points outside (the test creates the symlink in a temp copy and expects rejection through the `realpath` check). A fast-check run over arbitrary strings (`fc.string` and `fc.fullUnicodeString`) asserts that every accepted slug has no character outside `[a-z0-9-]` and that `cartridgePath` of an accepted slug is inside the cartridges directory. This is an example test with a generator, not a numbered property.
   - Requirements: R6.9, R7.2.

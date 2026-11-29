@@ -74,4 +74,3 @@ describe("tools/retrogenie-mcp manifest and launcher", () => {
     expect(source).not.toMatch(/[A-Za-z]:\\/);
   });
 });
-

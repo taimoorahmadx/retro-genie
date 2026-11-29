@@ -9,4 +9,3 @@ if (!process.env.RETROGENIE_ROOT) {
 }
 
 await import(new URL("../src/server.ts", import.meta.url).href);
-
