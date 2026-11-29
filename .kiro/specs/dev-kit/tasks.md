@@ -280,7 +280,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: `src/tools/list-console-assets.test.ts`. Output has `limits` from `LIMITS` (by name), the palette ids, and assets with id, kind, size, tags; filters by `kind` and `tag` work; the default limit is 50 and the maximum 200; `total` is the unfiltered match count; a tag with no match returns an empty list, not an error.
   - Requirements: R7.3.
 
-- [ ] 4.13 Add `render_preview`
+- [x] 4.13 Add `render_preview`
   - Package: `tools/retrogenie-mcp`. Files: `src/tools/render-preview.ts`, `src/verify/preview-child.ts` (runs the cartridge in the child to the frame and returns the framebuffer bytes and the palette id).
   - Tests first: `src/tools/render-preview.test.ts`. Test cap (D-119): about 10 cases; the list is a menu. Rendering `hello-ghost` at frame 0 twice returns identical PNG bytes and identical ASCII; frame 60 with a script differs from frame 60 without it; the PNG decodes (with the test decoder of task 4.5) to `toRgba` of the child's framebuffer at scale 1; scale 3 gives a 480 by 432 image; a negative frame, a fractional frame, and a frame above the maximum are tool errors that render nothing; a script with an error returns its line and column; a cartridge that loops forever is killed and returns a tool error; a cartridge that throws at frame N reports N.
   - Requirements: R9.1, R9.5, R9.6, R9.7.
