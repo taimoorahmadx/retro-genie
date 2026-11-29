@@ -1397,7 +1397,7 @@ flowchart LR
 |---|---|
 | Steering | Always-included files keep the limits and conventions in every session. `console-spec.md` and `ai-edit-rules.md` also become the genie's system prompt through the build step in section 10. |
 | Specs | Seven specs in dependency order (spec-conventions.md). Each design lists its correctness properties; each property becomes a task and a test. |
-| MCP server | `tools/retrogenie-mcp`, stdio transport. Tools: `validate_cartridge`, `boot_cartridge` (runs N headless frames through `engines`), `render_frame` (returns a PNG of frame N), `render_ascii_preview` (frame N as text, one character per shade, optional 2× downscale to save tokens), `apply_edit`, `list_vocabulary`. Tool input schemas are JSON Schema generated from the same Zod types. |
+| MCP server | `tools/retrogenie-mcp`, stdio transport. Tools: `validate_cartridge`, `boot_cartridge` (runs N headless frames through `engines`), `render_frame` (returns a PNG of frame N), `render_preview` (PNG and ASCII, one character per shade), `scaffold_cartridge`, `verify_cartridge`, `list_console_assets`, `open_playable_preview` (Dev Kit, D-115). Tool input schemas are JSON Schema generated from the same Zod types. |
 | Custom agents (planned) | Template Smith (write, validate, boot, render, fix loop), Cartridge Doctor (reads failures, proposes fixes), Sprite Smith (assets and art rules only), Spec Reviewer (checks specs against console limits). |
 | Hooks (planned) | Property tests on schema save; template boot test on save in `templates/`; asset validation on save in `assets/`; console-spec sync check (constants in `packages/console` and vocabulary in `packages/schema` must match `console-spec.md`). Logging hooks exist today. |
 

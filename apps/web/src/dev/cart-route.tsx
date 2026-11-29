@@ -216,7 +216,14 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
           </div>
         )}
       </div>
-      {errorText !== null && <CartErrorScreen text={errorText} />}
+      {errorText !== null && (
+        <>
+          <CartErrorScreen text={errorText} />
+          <button type="button" onClick={restart}>
+            Restart
+          </button>
+        </>
+      )}
       <Controls input={input} onStart={togglePause} />
     </div>
   );

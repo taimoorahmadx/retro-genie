@@ -1518,3 +1518,13 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Judge questions:** Q6, Q8.
 
 - **Playtest (#143, 2026-11-29):** the human played moon-drifter to the end in the integrated browser: turn, thrust, inertia, wrap, gems, rock hits, lose screen and restart all worked, and the human rated the game good. The moon was briefly redrawn dithered because it looked like a rock; the human preferred the original, so it was reverted. Names, art, and sound are original, with no Nintendo lookalikes (R12.6). screenshot needed: moon-drifter in play (`docs/kiro/screenshots/2026-11-29-moon-drifter-in-play.png`, to be saved by the human).
+
+### #144 · 2026-11-29 · dev-kit task 6.9: final review and demo-critical fixes
+- **Surface:** Kiro IDE · workflow (`bundled://semantic-review-multi-model`, Opus 5 and GPT-5.6-sol at xhigh) then vibe fixes · Sonnet 5.5
+- **Features:** `[workflow]` `[bug-caught]` `[correction]`
+- **Goal:** restore `retrogenie-mcp`, run the gates and the one combined review.
+- **What happened:** `packages/console` diff empty (R1.6), `game-host.test.ts` unedited, typecheck green. Lint fails only on files outside the Dev Kit (`apps/web/public/*`, `apps/web/vercel.json`, `assets/source/*`). One engines test, GS-P5, fails on a `teleport` past the level edge (engines never touched by the Dev Kit). The review returned NEEDS_CHANGES with 21 issues (2 High, 8 Medium, 11 Low). Fixed the demo-critical ones: verify now runs `biome check`, health test no longer breaks on scaffolding, dev cartridge list refreshes on scaffold, error screen has Restart, moon-drifter collisions cross the wrap seam, WRITEUP and architecture updated, Power README explains the install path. The rest are in `docs/deferred.md`.
+- **Went wrong / surprised us:** I launched the review without telling the human it ran two xhigh models, and it used about 100 credits or more of a 4,000 budget (3,347.91 used at the time). The human was right to be upset. Next time: ask before any workflow, and name the models.
+- **Credits:** 3,347.91 of 4,000 used when this entry was written, before the fixes.
+- **Evidence:** `.agents/reviews/semantic-review-multi-model/2026-11-29_15-35-12/final-report.md`.
+- **Judge questions:** Q4, Q6, Q8.

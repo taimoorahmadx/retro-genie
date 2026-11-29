@@ -131,6 +131,12 @@ function scale(a: number, b: number): number {
   return Math.trunc((a * b) / FX_ONE);
 }
 
+// Shortest distance on one wrapped axis, so things on both sides of the seam still touch.
+function wrapDelta(a: number, b: number, span: number): number {
+  const d = Math.abs(a - b);
+  return Math.min(d, span - d);
+}
+
 function justPressed(input: number, prevInput: number, button: ButtonName): boolean {
   return isDown(input, button) && !isDown(prevInput, button);
 }
@@ -264,7 +270,7 @@ function step(state: DrifterState, rawInput: number): StepResult<DrifterState> {
 
   const px = x >> 8;
   const py = y >> 8;
-  if (Math.abs(px - gemX) < GEM_PICKUP && Math.abs(py - gemY) < GEM_PICKUP) {
+  if (wrapDelta(px, gemX, SCREEN_W) < GEM_PICKUP && wrapDelta(py, gemY, PLAY_SPAN) < GEM_PICKUP) {
     score += 1;
     const gem = nextGem(rng);
     gemX = gem.x;
@@ -283,7 +289,9 @@ function step(state: DrifterState, rawInput: number): StepResult<DrifterState> {
 
   if (phase === "play" && invuln === 0) {
     const hit = rocks.some(
-      (r) => Math.abs(px - (r.x >> 8)) < ROCK_HIT && Math.abs(py - (r.y >> 8)) < ROCK_HIT,
+      (r) =>
+        wrapDelta(px, r.x >> 8, SCREEN_W) < ROCK_HIT &&
+        wrapDelta(py, r.y >> 8, PLAY_SPAN) < ROCK_HIT,
     );
     if (hit) {
       lives -= 1;

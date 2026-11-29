@@ -362,7 +362,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 - [ ]* 6.8 [HUMAN] [DEFERRED] Playtest `ferryman-talk` (cut with 6.5, D-119)
   - No separate step.
 
-- [ ] 6.9 [HUMAN] Restore the workspace setting and run the one combined final review (D-119)
+- [x] 6.9 [HUMAN] Restore the workspace setting and run the one combined final review (D-119)
   - Set the `retrogenie-mcp` entry in `.kiro/settings/mcp.json` back to `"disabled": false`.
   - Cheap gates first, covering the cut phase reviews: the whole suite, `pnpm typecheck`, and `pnpm lint` are green; `git diff --stat <commit before task 1.1> -- packages/console` is empty (R1.6); the whole `apps/web` suite is green and `game-host.test.ts` is unedited (R4.8); `git diff <commit before task 2.3> -- apps/web/src/game-host.ts` shows no new behavior on the phone path.
   - Then the orchestrator runs the two-model review workflow (`bundled://semantic-review-multi-model`) once, on the whole Dev Kit diff against R1 to R12 and the injection table in `design.md`, plus the showcase cartridges and the fix-loop log. The human reads the verdict.

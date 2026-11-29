@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "retrogenie-devkit": {
+      "type": "stdio",
       "command": "node",
       "args": ["tools/retrogenie-mcp/bin/retrogenie-mcp.mjs"]
     }

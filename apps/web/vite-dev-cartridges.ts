@@ -85,6 +85,19 @@ export function devCartridgesPlugin(options: DevCartridgesOptions = {}): Plugin 
     },
     configureServer(server) {
       server.middlewares.use(createPingMiddleware(cartridgesDir));
+      // A cartridge scaffolded while the server runs must show up without a restart.
+      server.watcher.add(cartridgesDir);
+      const refresh = (file: string) => {
+        const rel = path.relative(cartridgesDir, file);
+        if (rel.startsWith("..") || rel.split(path.sep).length > 2) return;
+        const mod = server.moduleGraph.getModuleById(RESOLVED_VIRTUAL_CARTRIDGES_ID);
+        if (mod) server.moduleGraph.invalidateModule(mod);
+        server.ws.send({ type: "full-reload" });
+      };
+      server.watcher.on("add", refresh);
+      server.watcher.on("unlink", refresh);
+      server.watcher.on("addDir", refresh);
+      server.watcher.on("unlinkDir", refresh);
     },
   };
 }

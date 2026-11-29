@@ -12,7 +12,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Specs | 7 specs in dependency order, EARS requirements, correctness properties | in use (GS built through task 6.2, its last task; CR drafted, in review; AI requirements and design written) | #005, #054, #072, #078, #079 |
 | Vibe coding | one feature built by vibe coding for the spec vs vibe experiment; the genie pivot (Director, genre functions, genie metadata) was vibe-coded in four phases after a measured failure | in use | #001, #125 to #128 |
 | Hooks | logging now; later: property tests on schema save, asset validation, template boot test, pre-share gate | in use | #001, #003, #138 (shell-command hook on PostFileSave) |
-| Custom MCP server | `retrogenie-mcp`: `validate_cartridge`, `boot_cartridge`, `render_frame`, `apply_edit`, `list_vocabulary` | planned | |
+| Custom MCP server | `retrogenie-mcp` (stdio): `scaffold_cartridge`, `verify_cartridge`, `validate_cartridge`, `boot_cartridge`, `render_frame`, `render_preview`, `list_console_assets`, `open_playable_preview` | in use | #142, #143 |
 | Third-party MCP | one off-the-shelf server (GitHub, docs, or deploy target) | planned | |
 | Property-based testing | round-trip, constraint closure, atomicity, boot safety, dither output, determinism, remix lineage | in use (GS-P1 to GS-P6 live; GS-P5 caught a spawn-outside-level bug; CF-P1 round trip and CF-P2 total decode live, neither found a bug) | #071, #104, #105, `docs/kiro/pbt-catches.md` |
 | Custom agents | `spec-test-writer` (Opus), `spec-test-writer-simple` (Sonnet), `spec-implementer` (Haiku) and `spec-clarifier` (Sonnet, answers the test writer's spec questions) run spec tasks from the task button; planned: Template Smith, Cartridge Doctor, Sprite Smith, Spec Reviewer | in use (button run untested) | #018, #040 |
@@ -23,7 +23,7 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Headless mode | the same batch jobs unattended, possibly in CI | planned | |
 | Kiro Web | try at least once and compare | planned | |
 | ACP | use Kiro from an ACP client and compare | planned | |
-| Powers | 1–2 that match the stack | planned | |
+| Powers | `retrogenie-dev-kit`: skills `create-game`, `playtest-and-polish`, `sprite-artist` plus the 8 MCP tools; built the `moon-drifter` code cartridge through it | in use | #142, #143 |
 | Kiro Crew | separate app: game idea in, validated cartridge JSON out (own public repo) | stretch | |
 
 The Dev Kit Power is for the RetroGenie repo; running it elsewhere is deferred (docs/deferred.md).

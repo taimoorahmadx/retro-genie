@@ -24,3 +24,6 @@ The Power docs are at https://kiro.dev/docs/powers.
 - Code cartridges are for developers. They never go into a `#c=` link, a QR code, or the phone app.
 - Games must be deterministic. Do not use `Math.random`, `Date`, or float trig in game logic.
 - The Power never contains secrets or user paths. Keep it that way.
+
+## After installing from a local path
+Kiro copies the Power to `~/.kiro/powers/installed/retrogenie-dev-kit/`, so the relative server path in `mcp.json` no longer resolves. In that copy, set `args` to the absolute path of `tools/retrogenie-mcp/bin/retrogenie-mcp.mjs` in your checkout, add the `"$schema"` line recorded in `docs/kiro/BUILD_LOG.md` entry #142, and reload the window. Without the schema and `"type": "stdio"`, Kiro's loader ignores the file.

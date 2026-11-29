@@ -102,8 +102,8 @@ function showcaseSection(readme: string): string | null {
 }
 
 describe("cartridge health (task 6.1)", () => {
-  it("the folders under cartridges/ equal EXPECTED_CARTRIDGES", () => {
-    expect(listCartridgeFolders()).toEqual([...EXPECTED_CARTRIDGES].sort());
+  it("every EXPECTED_CARTRIDGES slug exists (new cartridges may be added freely, R12.7)", () => {
+    expect(listCartridgeFolders()).toEqual(expect.arrayContaining([...EXPECTED_CARTRIDGES]));
   });
 
   it("every showcase slug is also an expected cartridge", () => {

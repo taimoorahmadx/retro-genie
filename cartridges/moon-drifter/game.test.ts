@@ -137,6 +137,17 @@ describe("moon-drifter cartridge", () => {
     expect(again.score).toBe(0);
   });
 
+  it("a gem and a rock count as touching across the screen seam", () => {
+    const gem = sim.step({ ...empty({ gemX: 2, gemY: 68 }), x: 158 * FX_ONE, y: 68 * FX_ONE }, 0);
+    expect(gem.state.score).toBe(1);
+    const rock = { x: 2 * FX_ONE, y: 68 * FX_ONE, vx: 0, vy: 0 };
+    const hit = sim.step(
+      { ...fresh(), rocks: [rock], x: 158 * FX_ONE, y: 68 * FX_ONE, gemX: 60, gemY: 100 },
+      0,
+    );
+    expect(hit.state.lives).toBe(STARTING_LIVES - 1);
+  });
+
   it("rocks drift and wrap too", () => {
     const rock = { x: (SCREEN_W - 1) * FX_ONE, y: 100 * FX_ONE, vx: 2 * FX_ONE, vy: 0 };
     const s = sim.step({ ...fresh(), rocks: [rock], x: 8 * FX_ONE, y: 30 * FX_ONE }, 0).state;

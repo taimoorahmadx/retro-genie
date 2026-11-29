@@ -277,7 +277,8 @@ export async function runLint(
   const cwd = opts.cwd ?? defaultRepoRoot();
   const biomeBin = opts.biomeBin ?? path.join(cwd, "node_modules", ".bin", "biome");
   const timeoutMs = opts.timeoutMs ?? DEFAULT_TIMEOUT_MS;
-  const args = ["lint", "--reporter=json"];
+  // `check` covers formatting too, so a verified cartridge also passes the repo gate.
+  const args = ["check", "--reporter=json"];
   if (opts.configPath) {
     args.push("--config-path", opts.configPath);
   }
