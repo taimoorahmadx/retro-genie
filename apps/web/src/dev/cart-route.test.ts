@@ -305,6 +305,8 @@ describe("cart route console shell", () => {
     );
   });
   it("centres the buttons in the space below the screen instead of pushing them up", () => {
-    expect(source).toMatch(/\.cart-fit \.controls\s*\{[^}]*flex:\s*1[^}]*justify-content:\s*center/);
+    expect(source).toMatch(
+      /\.cart-fit \.controls\s*\{[^}]*flex:\s*1[^}]*justify-content:\s*center/,
+    );
   });
 });

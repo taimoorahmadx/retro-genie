@@ -352,7 +352,11 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
           </button>
         </div>
       </div>
-      <style>{".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; }"}</style>
+      <style>
+        {
+          ".cart-fit .screen-frame { width: calc(100% - 12px); } .cart-fit .controls { flex: 1; justify-content: center; }"
+        }
+      </style>
       <div style={{ display: "flex", alignItems: "flex-start", gap: 8 }}>
         <div
           className="skin-column"
