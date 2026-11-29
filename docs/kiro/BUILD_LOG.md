@@ -1474,3 +1474,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first `kiro-cli` run caught a real bug in root `package.json`: `"verify:cartridge": "tsx tools/retrogenie-mcp/src/cli/verify.ts"` failed with `tsx: not found` because `tsx` is only a dependency of `tools/retrogenie-mcp`, not the root workspace. Updating root `package.json` to invoke `tools/retrogenie-mcp/node_modules/.bin/tsx` fixed both `pnpm verify:cartridge` and the save hook command.
 - **Evidence:** `docs/kiro/experiments/headless-verify.md`, `package.json`, `.kiro/settings/mcp.json`; screenshots captured for both the headless terminal run and Kiro's MCP Servers panel.
 - **Judge questions:** Q3, Q4, Q7
+### #140 · 2026-11-29 · dev-kit phase E: the Power files (task 5.2)
+- **Surface:** Kiro IDE · spec (button chat, Path B: spec-test-writer-simple, spec-implementer) · Sonnet 5.5 writes tests, Haiku 5.5 implements (configured, unverified)
+- **Features:** [spec] [agent] [powers]
+- **Goal:** Write the `retrogenie-dev-kit` Power files and prove the manifest, the sprite-artist sync, and the no-secrets rules with tests.
+- **What happened:** Tests first in `tests/power-manifest.test.ts`, `tests/power-sync.test.ts`, `tests/power-content.test.ts` (11 cases, commit 9375de9). The implementer wrote `powers/retrogenie-dev-kit/` (plugin.json, mcp.json, README, two skills, byte copy of `.kiro/skills/sprite-artist`) in commit 35adf63, first attempt PASSED. The orchestrator reran the three files: 11 of 11 passed, exit 0.
+- **Went wrong / surprised us:** The test writer chose the skill wording its tests check (for example "QR", "fixed-point"), so those strings are not from the spec text. The content test also allows one `$schema` URL and one docs URL. Task 5.3 (install from local path) still has to prove the `mcp.json` relative path works from the installed location.
+- **Evidence:** commits 9375de9, 35adf63; `powers/retrogenie-dev-kit/`; `tests/power-*.test.ts`.
+- **Judge questions:** Q4, Q8
