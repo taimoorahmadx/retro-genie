@@ -19,8 +19,31 @@ import { parseCartParams } from "./cart-params";
 
 const WIDTH = 160;
 const HEIGHT = 144;
-// Integer scale keeps the pixels sharp on a desktop browser.
-const SCALE = 3;
+// The same skins and storage key as the phone app, so a developer sees the console they ship to.
+const SKINS = [
+  { id: "navy", color: "#27355c" },
+  { id: "dmg", color: "#9bbc0f" },
+  { id: "stealth", color: "#3a3a3f" },
+  { id: "purple", color: "#6b4fa0" },
+] as const;
+const SKIN_KEY = "retrogenie_skin";
+function readSkin(): string {
+  try {
+    const saved = window.localStorage.getItem(SKIN_KEY);
+    return SKINS.find((skin) => skin.id === saved)?.id ?? "navy";
+  } catch {
+    return "navy";
+  }
+}
+const toolbarButton = {
+  padding: "4px 10px",
+  border: "1px solid rgba(255,255,255,0.35)",
+  borderRadius: 4,
+  background: "rgba(0,0,0,0.35)",
+  color: "inherit",
+  font: "inherit",
+  cursor: "pointer",
+} as const;
 
 interface Session {
   pause(): void;
@@ -44,6 +67,7 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   const [attempt, setAttempt] = useState(0);
   const [paused, setPaused] = useState(false);
   const [errorText, setErrorText] = useState<string | null>(null);
+  const [skin, setSkin] = useState(readSkin);
   const sessionRef = useRef<Session | null>(null);
   // Mirrors `paused` for code that runs after an await, when the React state is stale.
   const pausedRef = useRef(false);
@@ -144,6 +168,14 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
     else sessionRef.current?.resume();
   }, []);
 
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", skin);
+    try {
+      window.localStorage.setItem(SKIN_KEY, skin);
+    } catch {
+      // The skin still applies for this visit.
+    }
+  }, [skin]);
   const restart = () => {
     pausedRef.current = false;
     setPaused(false);
@@ -177,58 +209,80 @@ function CartRoute({ slug, seed }: { slug: string; seed: number }) {
   return (
     <div
       onPointerDown={() => void synth.unlock()}
-      style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        height: "100%",
+        gap: 8,
+        padding: "8px 0",
+      }}
     >
-      <div style={{ position: "relative" }}>
-        <canvas
-          ref={canvasRef}
-          width={WIDTH}
-          height={HEIGHT}
-          style={{
-            width: WIDTH * SCALE,
-            height: HEIGHT * SCALE,
-            imageRendering: "pixelated",
-            display: "block",
-          }}
-        />
-        {paused && errorText === null && (
-          <div
-            role="status"
+      <div
+        className="dev-toolbar"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
+          width: "min(100%, 420px)",
+          padding: "0 8px",
+          fontSize: 13,
+        }}
+      >
+        <strong style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis" }}>{slug}</strong>
+        {SKINS.map(({ id, color }) => (
+          <button
+            key={id}
+            type="button"
+            title={`Skin: ${id}`}
+            aria-label={`Skin: ${id}`}
+            aria-pressed={skin === id}
+            onClick={() => setSkin(id)}
             style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              background: "rgba(0, 0, 0, 0.6)",
-              color: "#fff",
+              width: 20,
+              height: 20,
+              borderRadius: "50%",
+              background: color,
+              border: skin === id ? "2px solid #fff" : "2px solid transparent",
+              cursor: "pointer",
             }}
-          >
-            <p style={{ margin: 0, fontWeight: "bold" }}>Paused</p>
-            <button type="button" onClick={togglePause}>
-              Resume
-            </button>
-            <button type="button" onClick={restart}>
-              Restart
-            </button>
-          </div>
-        )}
+          />
+        ))}
+        <button type="button" style={toolbarButton} onClick={togglePause}>
+          {paused ? "Resume" : "Pause"}
+        </button>
+        <button type="button" style={toolbarButton} onClick={restart}>
+          Restart
+        </button>
       </div>
-      {errorText !== null && (
-        <>
-          <CartErrorScreen text={errorText} />
-          <button type="button" onClick={restart}>
-            Restart
-          </button>
-        </>
-      )}
-      <Controls input={input} onStart={togglePause} />
+      <main className="handheld" style={{ flex: 1, minHeight: 0, height: "auto" }}>
+        <section className="lens">
+          <div className="screen-frame">
+            <canvas ref={canvasRef} className="screen" width={WIDTH} height={HEIGHT} />
+            <div className="lcd-grid" aria-hidden="true" />
+            {paused && errorText === null && (
+              <div className="banner" role="status">
+                <p className="banner-title">Paused</p>
+                <button type="button" className="banner-button" onClick={togglePause}>
+                  Resume
+                </button>
+                <button type="button" className="banner-button banner-button-alt" onClick={restart}>
+                  Restart
+                </button>
+              </div>
+            )}
+          </div>
+          <p className="cart-title">{slug}</p>
+        </section>
+        {errorText !== null && <CartErrorScreen text={errorText} />}
+        <Controls input={input} onStart={togglePause} />
+      </main>
+      <p style={{ margin: 0, fontSize: 12, opacity: 0.75 }}>
+        Move: arrows or WASD · A: X or K · B: Z or J · Start: Enter · Select: Shift
+      </p>
     </div>
   );
 }
-
 let mounted: { readonly record: MountRecord; readonly reactRoot: Root } | null = null;
 
 function unmountCartRoute(): void {

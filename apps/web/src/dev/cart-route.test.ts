@@ -245,3 +245,26 @@ describe("main.tsx dev branch", () => {
     expect(rest).toContain("createRoot(root).render( <StrictMode> <App /> </StrictMode>, );");
   });
 });
+describe("cart route console shell", () => {
+  const source = readSource("./cart-route.tsx");
+  it("wraps the screen in the phone app's handheld shell, lens, and LCD grid", () => {
+    for (const name of ["handheld", "lens", "screen-frame", "lcd-grid", "cart-title"]) {
+      expect(source, `class ${name}`).toContain(name);
+    }
+    expect(source).not.toContain("SCALE");
+  });
+  it("lets the developer switch the console skin and shares the app's saved choice", () => {
+    expect(source).toContain("retrogenie_skin");
+    expect(source).toContain("data-theme");
+    for (const skin of ["navy", "dmg", "stealth", "purple"]) {
+      expect(source, `skin ${skin}`).toContain(`"${skin}"`);
+    }
+  });
+  it("shows a toolbar with restart and pause, and a key legend for the eight buttons", () => {
+    expect(source).toContain("dev-toolbar");
+    expect(source).toContain("Restart");
+    expect(source).toMatch(/Enter/);
+    expect(source).toMatch(/Shift/);
+    expect(source).toMatch(/WASD|arrows/i);
+  });
+});
