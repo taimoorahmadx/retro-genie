@@ -4,7 +4,7 @@ The RetroGenie virtual console runtime: display, palette, tiles, sprites, audio 
 
 - **Owning spec:** `console-runtime` (CR), in `.kiro/specs/console-runtime/`.
 - **Depends on:** nothing inside the repo.
-- **Status:** public API in place (task 12.1). Limit sync test (task 12.2) still to come.
+- **Status:** shipped. It runs every game in the app, the tests, and the MCP server. It has 12 palettes, a built-in 8 × 8 font, and 4 audio channels.
 
 ## Entry points
 

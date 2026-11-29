@@ -1,62 +1,78 @@
 # RetroGenie
-
 > Make a retro game by talking to a genie, then share it like a cartridge.
 
-RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-inspired games. Say or type a wish to the genie, and play the result right away. It builds a whole game from your wish. Starter games are there if you want a head start. Save it as a cartridge, send the link to a friend, and they can play it or remix it. You can also turn a selfie into a four-shade pixel sprite and drop it into your game.
+RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-style games. Type a wish to the genie, play the result at once, save it as a cartridge, and send the link or QR code to a friend. A selfie can become your hero. The same virtual console also runs TypeScript games written by developers, with a Kiro Power that scaffolds, verifies, and previews them.
 
-The genie never writes code. Every game is data built from blocks the console understands, and the genie edits that data through validated, all-or-nothing changes. Generated games can't break, and when a wish is out of reach, the genie says so and offers the closest thing it can make.
+Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 
-Built for the **Kiroween Hackathon 2026** (category: Resurrection).
+- **How we used Kiro, with a map from each judging question to the evidence:** [`docs/kiro/JUDGES.md`](docs/kiro/JUDGES.md)
 
-## Status
-Planning and design. No application code yet. The architecture and system design are in [`docs/architecture.md`](docs/architecture.md).
+## Two ways in
+| You are | What you do |
+|---|---|
+| A player (a kid with a phone) | Open the app, pick a game or wish for one, play, save, and share a link. |
+| A developer | Import the Dev Kit Power into Kiro, ask for a game, and Kiro scaffolds, tests, verifies, and previews a TypeScript game on the same console. See [`powers/retrogenie-dev-kit/README.md`](powers/retrogenie-dev-kit/README.md). |
+
+## What it does
+- **Wish a game.** The genie fills a small form (what kind of game, where, who the hero is) and code builds a playable game from it, with art from a bundled CC0 sprite library. A headless play check runs scripted button presses and rejects a game that is won or lost in its first seconds, such as a hero over a pit. Six preset wishes (haunted forest, double jump, low gravity, faster enemies, more coins, spooky palette) work offline.
+- **The genie never writes code.** A game is a recipe: JSON made only of blocks the console understands. Every change is an edit operation that is validated and applied all or nothing, so a generated game cannot break.
+- **Arcade Shelf.** Six ready games (Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher).
+- **Share as a cartridge.** The game is compressed to at most 64 KB and travels in the link (`#c=...`). The share sheet draws a QR code too when the link is short enough. A friend opens it, plays, can change it with their own wish, and saves it. No account and no cartridge server.
+- **Camera hero maker.** Snap or pick a photo and it becomes a four-shade, 16 × 16 sprite with a two-frame walk, on your phone. The photo never leaves the device.
+- **Four console skins**, touch controls with multi-touch, keyboard controls, and a service worker so the app shell works offline.
+
+## Quick start
+You need Node 26 (`.nvmrc`) and pnpm 12.
+```bash
+pnpm install
+pnpm --filter @retrogenie/web dev     # the app, with /api/genie served by the dev proxy
+pnpm test                             # all tests, headless
+pnpm typecheck
+pnpm lint                             # Biome
+```
+To use the genie locally, copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Without a key, the genie falls back to Workers AI (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`), and without either, preset wishes and the shelf games still work. Keys stay on the server side and are never sent to the browser.
+
+For the Dev Kit: `pnpm verify:cartridge <slug>` verifies a code cartridge, and `?cart=<slug>` on the dev server plays it.
 
 ## Architecture
-The game runs entirely on the phone as a deterministic simulation. A single Cloudflare Worker serves the app and a small API: the genie route and cartridge storage. The Link Cable relay is deferred. These are the main diagrams. Each is copied from the full design doc, which is the source of truth. Choices marked D-xx are tracked in [`docs/decisions.md`](docs/decisions.md).
+The game runs entirely on the phone as a deterministic simulation. The only server code is one route that holds the Gemini key. The diagrams below are copied from [`docs/architecture.md`](docs/architecture.md), the full design and the source of truth. Choices marked D-xx are in [`docs/decisions.md`](docs/decisions.md).
 
 ### System overview
-The phone does almost all the work. The server only does what needs a secret key, shared storage, or a meeting point for two phones.
-
-<!-- Source: docs/architecture.md, section 4. Keep this copy identical. -->
+<!-- Source: docs/architecture.md, section 3. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
-flowchart TD
-    subgraph appPhone["Phone: installed PWA"]
-        appUi["React studio UI"]
-        appHost["Game host loop and console runtime"]
-        appSw["Service worker"]
-        appIdb[("IndexedDB: shelf and drafts")]
-        appCache[("Cache Storage: shell, templates, cartridges")]
+flowchart LR
+    ctxPlayer(("Player"))
+    ctxFriend(("Friend"))
+    subgraph ctxPhone["Phone browser"]
+        ctxPwa["RetroGenie web app"]
+        ctxCaps["Camera, Web Audio, Web Share, clipboard"]
     end
-    subgraph appCf["Cloudflare, D-04 D-05 D-06"]
-        appAssets["Workers static assets: PWA files"]
-        appWorker["API Worker: /api routes"]
-        appRl["Rate Limiting binding"]
-        appBudget["Budget Durable Object"]
-        appKv[("Workers KV: published cartridges")]
-        appRoom["Room Durable Object, one per Link room"]
+    subgraph ctxHost["Hosting"]
+        ctxStatic["Vercel: static app files"]
+        ctxApi["Genie route in apps/api"]
     end
-    subgraph appExt["External"]
-        appLlm["LLM provider, D-07"]
+    ctxGemini["Gemini: Director and embeddings"]
+    subgraph ctxDev["Dev time"]
+        ctxKiro["Kiro, custom agents, Dev Kit Power"]
+        ctxMcp["retrogenie-mcp server"]
+        ctxRepo[("Git repo: packages, templates, steering, specs")]
     end
 
-    appUi -->|"starts and controls"| appHost
-    appUi -->|"save and load"| appIdb
-    appUi -->|"fetch"| appSw
-    appSw -->|"cache first"| appCache
-    appSw -->|"HTTPS, same origin"| appAssets
-    appSw -->|"HTTPS, network only for genie"| appWorker
-    appUi -->|"WebSocket upgrade"| appWorker
-    appWorker -->|"per-IP soft limit"| appRl
-    appWorker -->|"strict daily cost cap"| appBudget
-    appWorker -->|"put and get by id"| appKv
-    appWorker -->|"route by room code"| appRoom
-    appWorker -->|"genie call with secret key"| appLlm
+    ctxPlayer -->|"wishes, plays, shares"| ctxPwa
+    ctxFriend -->|"opens a link, plays, changes it"| ctxPwa
+    ctxPwa -->|"feature-detected"| ctxCaps
+    ctxPwa -->|"loads"| ctxStatic
+    ctxPwa -->|"POST /api/genie"| ctxApi
+    ctxApi -->|"form request with a secret key"| ctxGemini
+    ctxKiro -->|"stdio tool calls"| ctxMcp
+    ctxMcp -->|"imports the same packages"| ctxRepo
+    ctxKiro -->|"reads steering, writes code and data"| ctxRepo
+    ctxRepo -.->|"build and deploy"| ctxStatic
 ```
 
 ### Packages and dependency rules
-Solid arrows are the only imports allowed between packages. The `link` package is deferred (D-73) and stays empty. `console` has no dependencies and no DOM access, so the app, tests, hooks, and the MCP server all run the same code.
-
+Solid arrows are the only imports allowed between packages. `console` has no dependencies and no DOM access, so the app, tests, hooks, and the MCP server all run the same code.
 <!-- Source: docs/architecture.md, section 5. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
@@ -67,7 +83,6 @@ flowchart TD
         depMcp["tools/retrogenie-mcp"]
     end
     subgraph depPkgs["Packages"]
-        depLink["link, deferred"]
         depGenie["genie"]
         depEngines["engines, arcade"]
         depCartridge["cartridge"]
@@ -87,8 +102,6 @@ flowchart TD
     depGenie --> depSchema
     depGenie --> depCartridge
     depCamera -->|"tile and palette formats"| depConsole
-    depLink --> depEngines
-    depLink --> depSchema
     depDevkit -->|"console types only"| depConsole
 
     depWeb -.-> depConsole
@@ -97,16 +110,14 @@ flowchart TD
     depWeb -.-> depCartridge
     depWeb -.-> depGenie
     depWeb -.-> depCamera
-    depWeb -.-> depLink
     depApi -.-> depSchema
-    depApi -.-> depCartridge
+    depApi -.-> depEngines
     depApi -.-> depGenie
-    depApi -.-> depLink
+    depApi -.-> depCamera
     depMcp -.-> depConsole
     depMcp -.-> depSchema
     depMcp -.-> depEngines
     depMcp -.-> depCartridge
-    depMcp -.-> depGenie
     depTpl -.->|"bundled as catalog"| depWeb
     depTpl -.->|"bundled as catalog"| depApi
     depTpl -.->|"read as catalog"| depMcp
@@ -118,184 +129,124 @@ flowchart TD
     depPower -.->|"runs tools from"| depMcp
 ```
 
-### A wish becomes a game edit
-Preset wishes work offline. Model replies are checked on the server and again on the phone, and an edit that fails any check leaves the game unchanged.
-
-<!-- Source: docs/architecture.md, section 10. Keep this copy identical. -->
+### A wish becomes a game
+Preset wishes work offline. For any other wish, the model only fills a form, and code builds and play-checks the game. The server checks the result, and the phone checks it again before the game changes.
+<!-- Source: docs/architecture.md, section 9. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 sequenceDiagram
     actor Player
-    participant Web as PWA studio
-    participant Api as API Worker
-    participant Pipe as genie package in Worker
-    participant Llm as LLM provider
-    Player->>Web: speak or type a wish
-    Web->>Web: transcript lands in the text box
+    participant Web as Web app
+    participant Api as Genie route
+    participant Pipe as genie package
+    participant Gem as Gemini
+    Player->>Web: type a wish
     Web->>Web: preset matcher
     alt preset matched
         Web->>Web: applyOps with preset ops
     else no preset
-        Web->>Api: POST /api/genie with wish and recipe JSON
-        Api->>Api: size, length, rate limit, recipe schema check
-        Api->>Pipe: input filter on the wish (deferred)
-        Api->>Pipe: runGenie with recipe as data
-        loop until valid, at most 3 model calls in total
-            Pipe->>Pipe: daily budget check (deferred)
-            Pipe->>Llm: prompt plus JSON Schema
-            Llm-->>Pipe: JSON reply
-            Pipe->>Pipe: parse with Zod, applyOps on server copy
-        end
-        Pipe->>Pipe: output check on visible text (deferred)
-        Pipe-->>Api: level, ops, say, refusal
-        Api-->>Web: 200 with genie response
+        Web->>Api: POST /api/genie with wish and recipe
+        Api->>Api: method, size, rate limit, schema, recipe check
+        Api->>Pipe: runWish
+        Pipe->>Gem: Director fills the form
+        Gem-->>Pipe: form, or refuse
+        Pipe->>Gem: embed nouns, match library art
+        Pipe->>Pipe: genre function builds the recipe
+        Pipe->>Pipe: headless play check
+        Pipe-->>Api: compose op, say line, genie metadata
+        Api-->>Web: 200 with the genie response
         Web->>Web: applyOps again on the device
     end
-    Web-->>Player: game reboots, genie says its line
+    Web-->>Player: game boots, genie says its line
 ```
 
-### Share and remix a cartridge
-Cartridge ids are content hashes, so a published cartridge never changes. The friend's phone treats it as untrusted and validates it before playing.
-
-<!-- Source: docs/architecture.md, section 11. Keep this copy identical. -->
+### Share a cartridge
+The link carries the whole cartridge in its fragment, so no server stores anything.
+<!-- Source: docs/architecture.md, section 10, the sequence diagram. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 sequenceDiagram
     actor Maker
-    participant MakerPwa as Maker PWA
-    participant Api as API Worker
-    participant Kv as Workers KV
-    participant FriendPwa as Friend PWA
+    participant MakerWeb as Maker's web app
+    participant FriendWeb as Friend's web app
     actor Friend
-    Maker->>MakerPwa: tap Save, then Share
-    MakerPwa->>MakerPwa: encode, store on the shelf in IndexedDB
-    MakerPwa->>Api: POST /api/cartridges with the envelope
-    Api->>Api: rate limit, decode, validate
-    Api->>Kv: put under the cartridge id
-    Kv-->>Api: write done
-    Api-->>MakerPwa: 201 with id and delete token
-    MakerPwa-->>Maker: short link, QR, Web Share
-    Maker->>Friend: link by chat app or QR
-    Friend->>FriendPwa: open the short link
-    FriendPwa->>Api: GET /api/cartridges/id
-    alt visible in this location
-        Api->>Kv: get by id
-        Kv-->>Api: envelope
-        Api-->>FriendPwa: 200, private cache for one day
-    else not visible yet
-        Api-->>FriendPwa: 404
-        FriendPwa->>Api: retry with backoff for about 70 s
-    end
-    FriendPwa->>FriendPwa: decode guards, validate, id check
-    FriendPwa-->>Friend: play
-    Friend->>FriendPwa: Remix with the genie
-    FriendPwa->>FriendPwa: new cartridge with parent, root, generation
-    FriendPwa->>Api: POST /api/cartridges for the remix
+    Maker->>MakerWeb: tap Share
+    MakerWeb->>MakerWeb: encode the cartridge, build the link
+    MakerWeb-->>Maker: link, QR code if short enough, Web Share
+    Maker->>Friend: send the link or show the QR code
+    Friend->>FriendWeb: open the link
+    FriendWeb->>FriendWeb: decode guards, validate, check the id
+    FriendWeb-->>Friend: preview with Play and Save
+    Friend->>FriendWeb: Play
+    Friend->>FriendWeb: change it with a wish
+    FriendWeb->>FriendWeb: save the new game to the shelf
 ```
 
-### Link Cable battle (deferred)
-> The Link Cable is deferred (D-73): no battle, trade, or relay in the demo. Sharing is a short link and a QR code of that link. This diagram is kept as the design to resume from.
-
-Both phones run the same deterministic battle from the same seed and turn log. The relay orders turns and compares state hashes to catch a desync.
-
-<!-- Source: docs/architecture.md, section 13. Keep this copy identical. -->
-<!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
-```mermaid
-sequenceDiagram
-    participant Host as Host phone
-    participant Room as Room Durable Object
-    participant Guest as Guest phone
-    Host->>Room: create room, get a 6-character code and a seat token
-    Guest->>Room: join with the code, get a seat token
-    Room-->>Host: a friend wants to join
-    Host->>Room: hello with versions, battle cartridge, fighter
-    Room-->>Guest: host hello
-    Guest->>Guest: decode and validate the battle cartridge
-    Guest->>Room: hello with versions, cartridge id, fighter
-    Room->>Room: protocol versions and cartridge id match
-    Room-->>Host: guest hello
-    Host->>Room: confirm the guest
-    Room-->>Host: start with seed and first player
-    Room-->>Guest: start with seed and first player
-    loop each turn
-        Note over Host,Guest: the active player alternates, the host is shown here
-        Host->>Room: turn with index and action
-        Room->>Room: check turn order, append to the log
-        Room-->>Guest: turn with index and action
-        Host->>Host: battle engine applies the turn
-        Guest->>Guest: battle engine applies the turn
-        Host->>Room: hash for this turn
-        Guest->>Room: hash for this turn
-        Room->>Room: compare hashes
-    end
-    Room-->>Host: result
-    Room-->>Guest: result
-```
-
-### How Kiro checks the build
-Steering and specs guide Kiro. Hooks, property tests, and our own MCP server check what it writes, using the same packages the app ships.
-
-<!-- Source: docs/architecture.md, section 18. Keep this copy identical. -->
+### Dev Kit: code cartridges
+Developers write a game as TypeScript against the same console. Each run happens in a child process that is killed on timeout. Code cartridges never reach the phone app, a link, or a QR code.
+<!-- Source: docs/architecture.md, section 15. Keep this copy identical. -->
 <!-- mermaid-checked: no \n, no em-dash/en-dash, no {} in labels, subgraphs are id["label"], edge labels quoted as |"label"|, all subgraphs closed by end, ids unique -->
 ```mermaid
 flowchart LR
-    subgraph kiroSteer["Steering in .kiro/steering"]
-        kiroAlways["Always: product, tech, console spec, logging"]
-        kiroMatch["File match: genie rules, art, templates, specs"]
+    dkKiro["Kiro with the Dev Kit Power"]
+    subgraph dkTools["tools/retrogenie-mcp"]
+        dkScaffold["scaffold_cartridge"]
+        dkVerify["verify_cartridge"]
+        dkPreview["render_preview and render_frame"]
+        dkOpen["open_playable_preview"]
     end
-    subgraph kiroSpecs["Specs in .kiro/specs"]
-        kiroReq["requirements.md"]
-        kiroDes["design.md with properties"]
-        kiroTasks["tasks.md"]
-    end
-    kiroAgent["Kiro and custom agents"]
-    subgraph kiroChecks["Checks"]
-        kiroHooks["Hooks: property tests, boot, assets, spec sync"]
-        kiroMcp["retrogenie-mcp over stdio"]
-    end
-    kiroPkgs["packages and apps"]
-    kiroTpl["templates and assets"]
-    kiroPrompt["Genie prompt build step"]
-    kiroLog[("docs/kiro: BUILD_LOG, WRITEUP")]
+    dkChild["Child process per run, killed on timeout"]
+    dkCart[("cartridges/slug")]
+    dkDevkit["packages/devkit"]
+    dkConsole["packages/console"]
+    dkRoute["Dev server route with cart=slug"]
 
-    kiroAlways --> kiroAgent
-    kiroMatch --> kiroAgent
-    kiroReq --> kiroDes
-    kiroDes --> kiroTasks
-    kiroTasks --> kiroAgent
-    kiroAgent -->|"writes code"| kiroPkgs
-    kiroAgent -->|"writes data"| kiroTpl
-    kiroPkgs -.->|"on save"| kiroHooks
-    kiroTpl -.->|"on save"| kiroHooks
-    kiroHooks -->|"failures"| kiroAgent
-    kiroAgent -->|"tool calls"| kiroMcp
-    kiroMcp -->|"imports"| kiroPkgs
-    kiroMcp -->|"errors and rendered frames"| kiroAgent
-    kiroAlways -->|"console-spec.md body"| kiroPrompt
-    kiroMatch -->|"ai-edit-rules.md body"| kiroPrompt
-    kiroPrompt -->|"system prompt for packages/genie"| kiroPkgs
-    kiroAgent -->|"logs Kiro moments"| kiroLog
+    dkKiro -->|"stdio tool calls"| dkScaffold
+    dkKiro --> dkVerify
+    dkKiro --> dkPreview
+    dkKiro --> dkOpen
+    dkScaffold -->|"copies hello-ghost"| dkCart
+    dkVerify --> dkChild
+    dkPreview --> dkChild
+    dkChild -->|"runs"| dkCart
+    dkCart -->|"imports"| dkDevkit
+    dkCart -->|"imports"| dkConsole
+    dkDevkit --> dkConsole
+    dkOpen -->|"returns the URL"| dkRoute
+    dkRoute -->|"dev only, never in production"| dkCart
 ```
 
-The [full design](docs/architecture.md) also covers the frame loop and determinism rules, the recipe data model, the single edit path, the cartridge format and decode guards, camera to sprite, Link Cable states and trades, screens and offline behavior, the API, security and kid safety, testing, capacity and cost, failure modes, and open questions.
+The [full design](docs/architecture.md) also covers the frame loop and determinism rules, the recipe model, the single edit path, the cartridge format and decode guards, the camera pipeline, security and kid safety, testing, and how Kiro plugs in.
 
 ## Repository layout
 | Path | What lives there |
 |---|---|
-| `.kiro/` | Kiro steering, specs, hooks, custom agents, MCP settings |
-| `apps/web/` | the PWA |
-| `apps/api/` | serverless routes (the Link Cable relay is deferred) |
-| `packages/` | console runtime, schema, the Arcade engine, cartridge format, genie, camera (Link Cable deferred) |
-| `templates/` | the Arcade Shelf games (`shelf/`) and pattern recipes (`patterns/`) as JSON data |
-| `assets/` | original art and sound data |
-| `tools/retrogenie-mcp/` | custom MCP server so Kiro can validate, boot, and see cartridges |
-| `cartridges/` | developer code cartridges, one folder per game (dev only, never in the phone app) |
+| `.kiro/` | Kiro steering, specs, hooks, custom agents, workflows, MCP settings |
+| `apps/web/` | the web app (Vite and React), with the dev-only code cartridge route |
+| `apps/api/` | the genie route (`/api/genie`) and the avatar route |
+| `packages/console/` | the virtual console: display, palettes, tiles, sprites, audio, input |
+| `packages/schema/` | the recipe schema, vocabulary, edit operations, and validator |
+| `packages/engines/` | the Arcade Behavior Engine |
+| `packages/cartridge/` | encode and decode, share links, size limits, lineage |
+| `packages/genie/` | the wish pipeline: Director form, genre functions, art matching, presets |
+| `packages/camera/` | photo to four-shade sprite |
+| `packages/devkit/` | helpers for developer code cartridges |
+| `packages/link/` | empty placeholder for the deferred Link Cable |
+| `templates/` | the Arcade Shelf games (`shelf/`) and pattern recipes (`patterns/`), as JSON data |
+| `assets/` | the CC0 sprite, tile, and sound library and its sources |
+| `cartridges/` | developer code cartridges, one folder per game (dev only) |
 | `powers/` | the RetroGenie Dev Kit Kiro Power (dev only) |
-| `docs/` | architecture and system design, decision register, Kiro usage evidence |
-| `ideation/` | the original idea and hackathon notes |
+| `tools/retrogenie-mcp/` | the MCP server that lets Kiro validate, boot, verify, and see cartridges |
+| `tools/` (others) | art import, sprite embedding, and sprite drawing helpers |
+| `tests/` | cross-package tests: template health, Dev Kit isolation, cartridge health, docs |
+| `docs/` | architecture, decision register, deferred work, and Kiro usage evidence |
+| `ideation/` | the original idea and hackathon notes (historical) |
+
+## Not built yet
+The Link Cable (battle and trade between two phones), a cartridge server with short links, speech input, a remix button, and running the Dev Kit outside this repo are designed but not built. See [`docs/deferred.md`](docs/deferred.md).
 
 ## How we use Kiro
-See [`docs/kiro/`](docs/kiro/README.md): the build log, the write-up draft, property-test catches, and experiments.
+See [`docs/kiro/`](docs/kiro/README.md): the build log, the write-up, property-test catches, and experiments. [`docs/kiro/JUDGES.md`](docs/kiro/JUDGES.md) maps each judging question to the files and commits that answer it.
 
 ## License
-[MIT](LICENSE)
+[MIT](LICENSE). Notices for third-party material are in [`NOTICE.md`](NOTICE.md).

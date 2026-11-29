@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "RetroGenie web shell: canvas display, touch input, and the game host loop.",
+  "description": "RetroGenie web app: handheld display, touch input, genie drawer, share sheet, and camera hero maker.",
   "scripts": {
     "dev": "vite",
     "build": "VITE_PLAYTEST_BUILD=1 vite build",

@@ -15,15 +15,9 @@ A custom MCP server (`stdio`) that lets Kiro use the same console, schema, engin
 | `render_preview` | active | runs a code cartridge headlessly in a child process and returns a scaled PNG and ASCII preview |
 | `open_playable_preview` | active | discovers the running `@retrogenie/web` dev server and returns `?cart=<slug>` or the start command |
 
-## Planned Tools (not yet implemented)
-
-| Tool | Status | Does |
-|---|---|---|
-| `render_ascii_preview` | planned (subsumed by `render_preview` ASCII block) | returns frame N as text, one character per shade |
-| `apply_edit` | planned | runs the app's edit pipeline on a cartridge |
-| `list_vocabulary` | planned | returns the current triggers, conditions, and actions |
-
-- **Depends on:** `console`, `schema`, `engines`, `cartridge`, `devkit`.
+- **Depends on:** `console`, `schema`, `engines`, `cartridge`, `devkit`, the MCP SDK, `zod`, and `tsx` (to run TypeScript cartridges).
 - **Registration:** `.kiro/settings/mcp.json` (`node tools/retrogenie-mcp/bin/retrogenie-mcp.mjs`).
 - **Folder name:** D-20.
-- **Status:** active (all eight Dev Kit and recipe tools registered).
+- **Status:** active. All eight tools are registered. `apply_edit`, `list_vocabulary`, and `render_ascii_preview` were planned early and never built: `render_preview` returns the ASCII block itself.
+- **CLI:** `pnpm verify:cartridge <slug>` (or `--all`, `--changed`) runs the same checks as `verify_cartridge`. The save hook in `.kiro/hooks/verify-cartridge-on-save.json` calls `--changed` after Kiro saves a file under `cartridges/`. The hook does not fire on a save you make in the editor yourself, so run the command by hand then.
+- **Used by:** Kiro through `.kiro/settings/mcp.json`, and the Dev Kit Power in `powers/retrogenie-dev-kit/`. The Power's `mcp.json` needs an absolute server path after install (see its README).

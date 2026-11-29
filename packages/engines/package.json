@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "RetroGenie game engines: platformer, top_down, catcher_runner, battle. Deterministic.",
+  "description": "RetroGenie game engine: the Arcade Behavior Engine that runs recipes. Deterministic.",
   "sideEffects": false,
   "exports": {
     ".": {

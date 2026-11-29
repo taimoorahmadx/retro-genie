@@ -10,7 +10,7 @@ The single source of truth for game data: the recipe schema, the rule vocabulary
 - `@retrogenie/schema` (`src/index.ts`): named re-exports only. The validator and edit path (`validateRecipe`, `applyOps`), the error codes, `SCHEMA_LIMITS`, and the vocabulary lists and types. Every export is listed by name there on purpose; there is no `export *`.
 - `@retrogenie/schema/vocabulary` (`src/vocabulary.ts`): lists, support matrix, and the freeze helper. No Zod import, so the engines and the phone bundle can load it without the validator.
 - `@retrogenie/schema/testing` (`src/testing/index.ts`): fast-check generators (`arbRecipe`, `arbEditOps`, `arbMalformedOps`, `arbHostile`). Not part of the runtime API.
-- `@retrogenie/schema/stand-in` (`src/stand-in.ts`): stand-in size functions, used until the cartridge format ships.
+- `@retrogenie/schema/stand-in` (`src/stand-in.ts`): stand-in size functions. The web app uses the real `cartridgeSizeFns` from `@retrogenie/cartridge`. `apps/api` still uses the stand-in (`docs/deferred.md`).
 - `@retrogenie/schema/json-schema` (`src/json-schema.ts`): generated JSON Schema data for the genie and the MCP server, read from `src/generated/json-schema.json`. Importing it calls no Zod.
 
 ## The one edit path
@@ -25,7 +25,7 @@ op list (any source) -> parseOps (shape, paths, limits) -> applyOps
 - `validateRecipe(input, ctx)` checks an unknown value against the recipe schema and returns `{ ok: true, value: ValidRecipe }` or the list of errors. Input is untrusted: call it at every boundary (cartridge decode, genie reply, MCP input).
 - `applyOps(recipe, ops, ctx)` applies a list of edit operations atomically. Either every op and the final validation pass, or the result is an error and no recipe. The input recipe is never modified.
 - Use the `value` from an ok result. Never write a recipe any other way.
-- `ctx` is an `EditContext`: the template catalog and the size functions. The stand-in size functions are in `@retrogenie/schema/stand-in`.
+- `ctx` is an `EditContext`: the template catalog, the limits, and the size functions.
 
 ## Limits and vocabulary
 `SCHEMA_LIMITS` holds every numeric limit, and `console-spec.md` and `ai-edit-rules.md` list the same values. `vocabulary-sync.test.ts` fails when the lists or limits drift from the steering files.

@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "RetroGenie serverless routes: the genie route on Cloudflare Workers.",
+  "description": "RetroGenie server routes: the genie route (Gemini) and the avatar route.",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"

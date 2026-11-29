@@ -1,64 +1,59 @@
-# Pitch script (revised 2026-11-16 for the Arcade pivot)
-
+# Pitch script (rewritten to match the shipped build)
 Tagline (D-74): **We resurrected the Game Boy.**
 
-The demo has three moments (D-72, D-73): a wish becomes a game, a selfie becomes the hero, and a QR code puts the cartridge on a friend's phone. The Link Cable battle from the first script is deferred (`docs/deferred.md`), so nothing below mentions it. Items marked [CHECK] need a real build before recording.
+The demo has four moments: a wish becomes a game, a selfie becomes the hero, a link or QR code puts the cartridge on a friend's phone, and Kiro builds a game on the same console through the Dev Kit. Everything below is in the app. The Link Cable, speech input, a Remix button, and short links are not built (`docs/deferred.md`), so the script never mentions them.
+
+**Verify before recording** (these depend on the live model and a real phone, and nobody has timed them):
+- Time from wish to playable game, and what the genie says for the wishes you use.
+- That each wish you say on camera builds the game you show. Run it twice. The same wish always gives the same game.
+- That the cartridge link you share is short enough for the QR code (at most 1,800 characters). A game with a selfie sprite may be too long, and then the share sheet shows only the link.
+- That the second phone opens the link, shows the preview, and plays.
 
 ### Hook & Intro
 [Visual: You talking to camera. In the corner of the screen, a clean 3D render of an original 1989 Game Boy floats and slowly rotates. Show some vintage nostalgic images of handhelds and cartridges.]
 In 1989 the coolest thing to own was a Game Boy.
-
 Technology at the time was so fun and simple, sometimes we wish to go back in time to relive those days.
-You collected those plastic cartridges, each one a tiny world you could hold and trade with a friend. 
+You collected those plastic cartridges, each one a tiny world you could hold and trade with a friend.
 35 years later, gaming is still huge and modern games look incredible, but we've lost that simplicity, that tactile joy of living in tiny worlds and sharing them.
-
 Today games are 100-gigabyte downloads and long static missions. Everyone plays the same thing. I wish there was something I could put my own taste into, something I can own.
 
 ### The Reveal
-[Visual: Cut to your phone held in your hand (portrait). Open RetroGenie. The app has a retro handheld frame, and the shelf holds a few animated cartridge labels: 'Haunted Forest', 'Crypt Crawler', 'Falling Pumpkins', 'Cat Pizza Race'.]
+[Visual: Cut to your phone held in your hand (portrait). Open RetroGenie. The app has a retro handheld frame, and the rack shows the six shelf games: Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher.]
 So I built RetroGenie. We resurrected the Game Boy.
-
 It's an installable pocket studio in your mobile browser. It has a shelf of playable retro games, and here's the cool part: you can make a brand new game from scratch just by telling an AI genie what you want.
 
 ### The Wish
-[Visual: Tap 'Make a game'. The genie lamp appears. Hold the mic button.]
-(Spoken naturally to the phone)
-"Hey Genie, make me a game where two cats race to eat pizza, first to ten wins!"
-
-[Visual: A cute 8-bit genie animation for a few seconds. A cartridge slides in. The game boots on the 160×144 screen: your cat, a rival cat chasing the pizza, a score for each. The genie says: "Only one cat is yours, so your rival is a ghost cat who steals the pizza!" Play for 10 seconds with the on-screen buttons. [CHECK: end-to-end time from wish to playable, and what the genie really says.]]
-
-While the genie works, here's the architectural secret: the AI never writes code.
-
-In RetroGenie a game is a structured data recipe. The genie builds the recipe from blocks our virtual console understands, and every change is validated and all-or-nothing. That means it is impossible for the genie to hallucinate broken code or crash your game. If a wish is out of reach, it builds the nearest game it can and tells you what it changed.
-
-[Visual: Quick second wish: "Make it a Halloween flappy ghost that can dash through walls." The game reboots as a flappy ghost game. [CHECK: this wish must work in the build before it goes in the video.]]
+[Visual: Tap the genie lamp. Type the wish, for example "frog catching flies near a swamp".]
+(Read the wish aloud as you type it.)
+[Visual: The genie works for a few seconds. The game boots on the 160×144 screen: a frog, flies, a swamp palette. The genie says its line. Play for 10 seconds with the on-screen buttons.]
+While the genie works, here's the architectural secret: the AI never writes code, and it doesn't even write the game.
+In RetroGenie a game is a structured data recipe. The AI only fills in a small form: what kind of game, where, who the hero is. Our code builds the game from that form, picks the art from a library of free pixel sprites, and runs the game headless with scripted button presses to reject one that ends in the first few seconds, before you ever see it. Every change is validated and all-or-nothing. If a wish is out of reach, it builds the nearest game it can and tells you.
+[Visual: Quick second wish, such as "make it snowy" or "add double jump". The game changes and keeps its layout. The "Genie-made" badge stays.]
 
 ### The Camera
 [Visual: Tap the camera icon.]
 Now my favorite part: resurrecting the Game Boy Camera. I wish I was actually in the game. Watch this.
-
-I tap the camera and snap a selfie right here...
-
-[Visual: The camera snaps your face. The dithering algorithm turns the photo into a 4-shade, 16×16 pixel sprite. [CHECK: the claimed speed. Measure it; the first script said "under 50 ms".]]
-
-...and boom. My face is the hero, in living pixel art.
+I snap a selfie right here...
+[Visual: The camera takes the photo. The dither turns it into a four-shade, 16×16 pixel sprite, and the hero in the game becomes your face.]
+...and boom. My face is the hero, in living pixel art. The photo never leaves the phone.
 
 ### The Cartridge
-[Visual: Tap 'Save'. A cartridge label is generated with a QR code. A second phone enters the frame.]
-Now let's share it. I hit Save, which packs the whole game into a tiny cartridge of at most 64 kilobytes. The QR code on the label holds a short link to it. My friend scans it with their camera...
+[Visual: Tap Share. The share sheet shows the link, Copy and Share buttons, and a QR code when the link is short enough. A second phone enters the frame.]
+Now let's share it. A cartridge is the whole game packed into at most 64 kilobytes, and it travels inside the link itself. There is no account and no server holding it. My friend scans the QR code with their camera...
+[Visual: The second phone opens the link and shows a preview with Play and Save. Tap Play. Then the friend types a wish to change the game.]
+...and they're playing it right away. They can change it with their own wish, and save their version to their own shelf.
 
-[Visual: The second phone loads the game instantly in the browser and starts playing my cat game with my face on it. Tap 'Remix' on the second phone: the wish screen opens with the game ready to change. The friend says "make the pizza fall from the sky" and the game changes. The label shows "Remixed from ...".]
-
-...and they're playing it right away. They can remix it with their own wish, and the cartridge remembers where it came from.
+### The Developer Tier
+[Visual: Kiro IDE. The Dev Kit Power is installed. Ask Kiro for a game, for example the moon-drifter prompt. Show scaffold_cartridge, the tests, verify_cartridge passing, then render_preview showing the ship, then the dev server playing it at ?cart=moon-drifter.]
+The same console is open to developers. Our Kiro Power gives Kiro eight tools, so it can scaffold a game in TypeScript, verify it runs the same way every time, look at its own rendered frames, and fix what it sees. This game, Moon Drifter, a rotate-and-thrust spaceship the Arcade engine can't express, passed all six checks on the first run. Code cartridges stay on the developer side. They never travel in a link or ship in the phone app.
 
 ### The Kiro Engineering Flex & Outro
-[Visual: Cut to your monitor showing Kiro IDE: specs open, the terminal running fast-check tests, and the MCP tool output. Show the Arcade pivot in the build log: the spec rewrite from four engines to one. [CHECK: use real numbers from BUILD_LOG.]]
-
+[Visual: Cut to your monitor showing Kiro IDE: specs open, the terminal running fast-check tests, and the MCP tool output. Show the genie redesign in the build log.]
 "We built this entire system using Kiro's deepest capabilities:
-
-Spec-Driven Development: requirements, design, and task lists for every package, written test-first, with property-based tests from fast-check to prove our fixed-point math, the validator, and the edit path are indestructible. [CHECK: final property count.] When the product direction was wrong, we rewrote the spec and archived the old one instead of patching code.
-Custom MCP Server: we built retrogenie-mcp so Kiro can headless-boot cartridges in Node and inspect rendered pixel art frames before committing code. [CHECK: only if the server is built.]
-Dual-Use Steering: our console spec steering doc doubles as the runtime system prompt for the in-app genie."
+Spec-Driven Development: seven specs with requirements, design, and test-first tasks, and property-based tests from fast-check. One of them caught the same engine bug twice, a spawn and a teleport that ended outside the level. When the model wrote whole games, six of six test wishes failed. We measured that, rewrote the design so the model only fills a form, and archived the old one instead of patching it.
+Custom agents and workflows: a test writer, an implementer, and a clarifier run every task in a tests-first pipeline.
+Custom MCP Server and a Power: retrogenie-mcp lets Kiro boot cartridges headless and look at the pixels before it commits, and the Dev Kit Power packages that for other developers.
+Dual-Use Steering: our console spec doubles as the genie's system prompt."
 
 ### Conclusion
 I can't wait to see what you wish for. Thanks!
