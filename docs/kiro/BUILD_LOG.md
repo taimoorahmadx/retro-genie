@@ -1533,3 +1533,25 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Surface:** Kiro IDE · vibe · Sonnet 5.5 · **Features:** `[pbt]` `[bug-caught]`
 - **What happened:** The full test run found GS-P5 failing: `teleport` to a tile outside a non-wrapping level left an entity outside it. Fix in `packages/engines/src/rules.ts` queues such an entity for removal, the same rule spawns follow. Added a regression test; engines tests and tsc pass. Lint is green: 4 files formatted and `assets/source` excluded in `biome.json` (third-party Kenney files). The human approved the edit outside the Dev Kit packages.
 - **Judge questions:** Q7.
+
+### #146 · 2026-11-29 · dev-kit phase A: `packages/devkit`
+- **Surface:** Kiro IDE · workflow (spec-task-tdd, Sonnet 5.5 tests, Haiku 5.5 implementation) · **Features:** `[spec]` `[pbt]` `[workflow]`
+- **What happened:** Tasks 1.1 to 1.9 built the `devkit` package: `defineCartridge`, fixed-point and window helpers, sprite and asset loaders, `frozenStep`, and the input-script parser. Written at spec close from the git history (the per-phase hook entry was missing), so no per-task timings.
+- **Went wrong / surprised us:** the phase A entry did not exist until task 8.1 asked for it.
+- **Judge questions:** Q2, Q4, Q7.
+
+### #147 · 2026-11-29 · dev-kit phase D: `tools/retrogenie-mcp`
+- **Surface:** Kiro IDE and Kiro CLI · workflow and human checks · **Features:** `[mcp]` `[spec]` `[bug-caught]` `[cli]`
+- **What happened:** Tasks 4.1 to 4.18 built the stdio MCP server with 8 tools (`scaffold_cartridge`, `verify_cartridge`, `validate_cartridge`, `boot_cartridge`, `render_frame`, `render_preview`, `list_console_assets`, `open_playable_preview`), the isolated child-process checks, the DK-P2 injection property, the save hook (#138) and the headless CLI run (#139). Written at spec close.
+- **Judge questions:** Q3, Q6, Q7.
+
+### #148 · 2026-11-29 · dev-kit phase F: showcase proof
+- **Surface:** Kiro IDE · Power tools only · **Features:** `[powers]` `[mcp]` `[bug-caught]`
+- **What happened:** Task 6.2 (#142) set up the Power-only session. Task 6.3 built `moon-drifter` through the Power (#143). Task 6.9 ran the two-model review (#144). The `crypt-shove` showcase (6.4) was skipped to protect the credit reserve. Fixes after the review: verify formatting, health test, stale cartridge list, error-screen Restart, wrap-seam collisions, GS-P5 teleport bug (#145).
+- **Judge questions:** Q6, Q8.
+
+### #149 · 2026-11-29 · dev-kit closing: spec finished
+- **Surface:** Kiro IDE · vibe · Sonnet 5.5 · **Features:** `[spec]` `[powers]` `[mcp]`
+- **What happened:** Task 8.1: `tests/dev-kit-docs.test.ts` gained checks for the coverage table, the phase entries and this entry. WRITEUP rows for the custom MCP server, Powers, Kiro CLI and headless mode now say "in use". D-115 and D-116 point at the spec.
+- **Credits spent:** about 3,360 of 4,000 for the whole project at this point (3,347.91 on the counter before the post-review fixes, which cost roughly 20 more). The two-model review in task 6.9 alone cost about 100 or more. Human should replace this with the exact counter value.
+- **Judge questions:** Q4, Q8.

@@ -388,7 +388,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 8. Closing
 
-- [ ] 8.1 Log the spec, update the write-up coverage table, and record the credits
+- [x] 8.1 Log the spec, update the write-up coverage table, and record the credits
   - Files: `docs/kiro/BUILD_LOG.md` (one entry per phase A to F if missing, titled "dev-kit phase X"; the closing entry names the total credits spent, D-119), `docs/kiro/WRITEUP.md` (the feature coverage table: Powers moves from planned to used, the custom MCP server row lists the real tools, hooks gain the save trigger, headless gains the CLI run, and the portability line from task 0.1 stays), `docs/decisions.md` (D-115 and D-116 rows get a pointer to the finished spec).
   - Tests first: a test in `tests/dev-kit-docs.test.ts` asserts that the coverage table no longer lists Powers or the custom MCP server as `planned`, and that every phase A to F has a BUILD_LOG entry titled "dev-kit phase X", and that the closing entry names credits spent.
   - Requirements: R14.4, R14.6.

@@ -19,8 +19,8 @@ One console spec and game schema is the source of truth, and every Kiro feature 
 | Workflows | design-and-review run for the architecture; later multi-step implement-and-review runs | in use | #003 |
 | Kiro IDE | spec and steering work | in use | #001 |
 | Agent skills | `architecture-diagram` from `microsoft/github-copilot-modernization`, installed project-scoped; its Mermaid rules shape every diagram in `docs/architecture.md` | in use | #002, #003 |
-| Kiro CLI | batch jobs: generate templates, fuzz cartridges, regenerate labels | planned | |
-| Headless mode | the same batch jobs unattended, possibly in CI | planned | |
+| Kiro CLI | `kiro-cli chat --no-interactive` ran `pnpm verify:cartridge hello-ghost` and caught a real bug in the root `package.json` script; more batch jobs (templates, labels) planned | in use | #139 |
+| Headless mode | the headless verify run above (`--no-interactive --trust-all-tools`, exit code 0, 6 checks); CI use planned | in use | #139 |
 | Kiro Web | try at least once and compare | planned | |
 | ACP | use Kiro from an ACP client and compare | planned | |
 | Powers | `retrogenie-dev-kit`: skills `create-game`, `playtest-and-polish`, `sprite-artist` plus the 8 MCP tools; built the `moon-drifter` code cartridge through it | in use | #142, #143 |

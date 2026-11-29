@@ -109,3 +109,52 @@ describe("dev-kit docs: docs/kiro/WRITEUP.md", () => {
     );
   });
 });
+
+// Spec dev-kit, task 8.1: the write-up and the log must show the finished Dev Kit.
+describe("dev-kit docs: closing records (task 8.1)", () => {
+  const writeup = readDoc("docs/kiro/WRITEUP.md");
+  const buildLog = readDoc("docs/kiro/BUILD_LOG.md");
+  function tableRow(name: string): string {
+    const row = writeup.split("\n").find((line) => line.startsWith(`| ${name} |`));
+    expect(row, `WRITEUP row "${name}" not found`).toBeDefined();
+    return row ?? "";
+  }
+
+  it("the Powers and custom MCP server rows are no longer planned", () => {
+    expect(tableRow("Powers")).not.toMatch(/\| planned \|/);
+    expect(tableRow("Custom MCP server")).not.toMatch(/\| planned \|/);
+  });
+
+  it("the custom MCP server row lists the real tools and no removed ones", () => {
+    const row = tableRow("Custom MCP server");
+    expect(row).toContain("verify_cartridge");
+    expect(row).toContain("scaffold_cartridge");
+    expect(row).not.toContain("apply_edit");
+    expect(row).not.toContain("list_vocabulary");
+  });
+
+  it("the CLI and headless rows cite the headless verify run", () => {
+    expect(tableRow("Kiro CLI")).not.toMatch(/\| planned \|/);
+    expect(tableRow("Headless mode")).not.toMatch(/\| planned \|/);
+  });
+
+  it("every phase A to F has a BUILD_LOG entry titled dev-kit phase X", () => {
+    for (const phase of ["A", "B", "C", "D", "E", "F"]) {
+      expect(buildLog, `phase ${phase}`).toMatch(
+        new RegExp(`^### #\\d+ · .* · dev-kit phase ${phase}\\b`, "m"),
+      );
+    }
+  });
+
+  it("the closing entry names the credits spent", () => {
+    expect(buildLog).toMatch(/dev-kit closing[\s\S]*Credits spent/i);
+  });
+
+  it("decisions D-115 and D-116 point at the finished spec", () => {
+    const decisions = readDoc("docs/decisions.md");
+    for (const id of ["D-115", "D-116"]) {
+      const row = decisions.split("\n").find((line) => line.startsWith(`| ${id} |`)) ?? "";
+      expect(row, id).toContain(".kiro/specs/dev-kit");
+    }
+  });
+});
