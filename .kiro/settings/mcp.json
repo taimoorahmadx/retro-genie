@@ -16,7 +16,7 @@
       "args": [
         "tools/retrogenie-mcp/bin/retrogenie-mcp.mjs"
       ],
-      "disabled": false
+      "disabled": true
     }
   }
 }

@@ -336,7 +336,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
   - Tests first: the test calls `verifyCartridge(slug, { static: false })` for every folder in `cartridges/` and asserts `ok`; it asserts that the folders under `cartridges/` (excluding `lint-fixtures`) equal `EXPECTED_CARTRIDGES`, a list that starts as `["hello-ghost"]`; for each slug in `SHOWCASE` (starts empty) it asserts the `README.md` has the heading `## Beyond the Arcade engine` and the art and text pass the original-content check by name list (no Nintendo names). Each build task below adds its slug to both lists, so the test fails until the cartridge exists.
   - Requirements: R12.2, R12.3, R12.7.
 
-- [ ] 6.2 [HUMAN] Prepare the fresh-session setup
+- [x] 6.2 [HUMAN] Prepare the fresh-session setup
   - In `.kiro/settings/mcp.json`, set the `retrogenie-mcp` entry to `"disabled": true` so the tools can come only from the installed Power. Confirm in a new chat that the Dev Kit tools are listed through the Power. Record the setup in `BUILD_LOG.md`.
 
 - [ ] 6.3 [HUMAN] Build `moon-drifter` in a fresh session with only the Power, and play it (first showcase)

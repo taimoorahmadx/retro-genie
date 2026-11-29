@@ -1492,3 +1492,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Evidence:** `powers/retrogenie-dev-kit/`, `.kiro/settings/mcp.json`; screenshot needed: the Powers panel with `retrogenie-dev-kit` installed and the activation chat.
 - **Judge questions:** Q3, Q8
 - 2026-11-29 | clarifier | spec dev-kit task 6.1 | model: claude-sonnet-5.5 | question: tests/tsconfig.json typecheck fails on tests/genre-health.prop.test.ts:75 (spec.size) vs SlotSpec.sizes in packages/genie | answer: type is right (D-113, commit 81ef768 renamed size to sizes); the test is stale and predates 6.1; fix is a separate test-only commit, 6.1 files stay untouched | source: docs/decisions.md D-113; packages/genie/src/genres/types.ts:18 | spec gap: tasks.md 6.1 Verify does not say tests/tsconfig.json may already fail on unrelated files
+
+### #142 · 2026-11-29 · dev-kit task 6.2: fresh-session Power-only setup (human)
+- **Surface:** Kiro IDE · Powers panel + new chat (`retrogenie-mcp` disabled in `.kiro/settings/mcp.json`)
+- **Features:** [powers] [mcp] [spec] [bug-caught]
+- **Goal:** Disable `retrogenie-mcp` in `.kiro/settings/mcp.json` and confirm a fresh Kiro chat lists all 8 Dev Kit tools solely through the installed `retrogenie-dev-kit` Power.
+- **What happened:** With `retrogenie-mcp` set to `"disabled": true`, a fresh Kiro chat initially saw only the 3 skills (`create-game`, `playtest-and-polish`, `sprite-artist`) and 0 tools from `retrogenie-dev-kit`. Adding `"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json"` and `"type": "stdio"` plus the absolute checkout path `/home/user/Desktop/retro-genie/tools/retrogenie-mcp/bin/retrogenie-mcp.mjs` to `~/.kiro/powers/installed/retrogenie-dev-kit/mcp.json` and reloading the window resolved it: Kiro's new chat listed all 8 `plugin::retrogenie-dev-kit::tool::retrogenie-devkit::*` tools (`boot_cartridge`, `list_console_assets`, `open_playable_preview`, `render_frame`, `render_preview`, `scaffold_cartridge`, `validate_cartridge`, `verify_cartridge`).
+- **Went wrong / surprised us:** Kiro's Agent Plugins loader ignored `mcp.json` without `"$schema"` and `"type": "stdio"`, and because Kiro copies local Powers into `~/.kiro/powers/installed/`, a relative `args` path cannot resolve there. Repo `powers/retrogenie-dev-kit/mcp.json` was left relative to keep `tests/power-manifest.test.ts` green.
+- **Evidence:** `.kiro/settings/mcp.json`, `~/.kiro/powers/installed/retrogenie-dev-kit/mcp.json`.
+- **Judge questions:** Q3, Q8
