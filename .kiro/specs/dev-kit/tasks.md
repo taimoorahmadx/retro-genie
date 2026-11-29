@@ -311,7 +311,7 @@ Three correctness properties are live, each with its own task: **DK-P1** (task 2
 
 ### 5. Phase E: the Power
 
-- [ ] 5.1 [HUMAN] Spike: read the Powers docs and test a local-path install
+- [x] 5.1 [HUMAN] Spike: read the Powers docs and test a local-path install
   - Open kiro.dev/docs/powers (updated 2026-11-12). Write into `docs/kiro/experiments/power-install.md`: the real `plugin.json` key names (name, description, activation keywords, skills folder, MCP file), whether Kiro copies or references a folder installed from a local path (look for a copy under the Kiro user folder), the working directory of a server started from the Power's `mcp.json`, and whether a second server with the same tool names as a workspace entry conflicts. These facts decide task 5.2 and the fallback in `design.md` (relative path versus `RETROGENIE_ROOT`).
 
 - [ ] 5.2 Write the Power files, with the manifest, sync, and secrets tests
