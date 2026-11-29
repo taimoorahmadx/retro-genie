@@ -1,0 +1,247 @@
+// Pure parts of the dev cart route (task 3.7, R4.6, R5.3 to R5.7): error text, the loop controller,
+// and source scans. No DOM: the loop runs against a fake host and a fake scheduler.
+import { readFileSync } from "node:fs";
+import { createFramebuffer, type Framebuffer } from "@retrogenie/console";
+import { describe, expect, it } from "vitest";
+import { describeCartProblem } from "./cart-error-screen";
+import { type CartLoopHost, createCartLoop } from "./cart-loop";
+
+const KNOWN = ["hello-ghost", "maze-runner"];
+
+function readSource(relativeToDev: string): string {
+  return readFileSync(new URL(relativeToDev, import.meta.url), "utf8");
+}
+
+describe("describeCartProblem", () => {
+  it("names the slug, the missing folder, and every known slug for an unknown slug", () => {
+    const text = describeCartProblem({ kind: "unknown_slug" }, "nope", KNOWN);
+    expect(text).toContain("nope");
+    expect(text).toContain("no folder cartridges/nope");
+    for (const known of KNOWN) expect(text).toContain(known);
+  });
+
+  it("names the slug and the problem for a module without cartridge, a bad initial, and an import error", () => {
+    const cases = [
+      { problem: { kind: "missing_cartridge" } as const, phrase: 'export "cartridge" is missing' },
+      { problem: { kind: "bad_initial" } as const, phrase: "initial is not a function" },
+      {
+        problem: { kind: "import_error", message: "Unexpected token '}'" } as const,
+        phrase: "Unexpected token '}'",
+      },
+    ];
+    for (const { problem, phrase } of cases) {
+      const text = describeCartProblem(problem, "hello-ghost", KNOWN);
+      expect(text).toContain("hello-ghost");
+      expect(text).toContain(phrase);
+      expect(text).toContain("maze-runner");
+    }
+  });
+
+  it("still gives readable text when no cartridge is known", () => {
+    const text = describeCartProblem({ kind: "unknown_slug" }, "nope", []);
+    expect(text).toContain("nope");
+    expect(text.length).toBeGreaterThan(0);
+  });
+});
+
+interface FakeHostLog {
+  readonly elapsed: number[];
+  renders: number;
+}
+
+function makeHost(opts: { throwStepAt?: number; throwRenderAt?: number }): {
+  host: CartLoopHost;
+  log: FakeHostLog;
+  frame: Framebuffer;
+} {
+  const frame = createFramebuffer();
+  const log: FakeHostLog = { elapsed: [], renders: 0 };
+  const host: CartLoopHost = {
+    framebuffer: frame,
+    advance(elapsedMs) {
+      log.elapsed.push(elapsedMs);
+      if (opts.throwStepAt === log.elapsed.length) throw new Error("step boom");
+      return 1;
+    },
+    render() {
+      log.renders += 1;
+      if (opts.throwRenderAt === log.renders) throw new Error("render boom");
+      return frame;
+    },
+  };
+  return { host, log, frame };
+}
+
+function makeScheduler() {
+  let next = 1;
+  const pending = new Map<number, (now: number) => void>();
+  const cancelled: number[] = [];
+  return {
+    schedule(cb: (now: number) => void): number {
+      const id = next++;
+      pending.set(id, cb);
+      return id;
+    },
+    cancel(id: number): void {
+      cancelled.push(id);
+      pending.delete(id);
+    },
+    pendingCount: () => pending.size,
+    cancelled,
+    // Runs the oldest pending callback at the given fake time.
+    fire(now: number): void {
+      const first = pending.entries().next();
+      if (first.done) throw new Error("nothing scheduled");
+      const [id, cb] = first.value;
+      pending.delete(id);
+      cb(now);
+    },
+  };
+}
+
+describe("createCartLoop", () => {
+  it("advances with the elapsed time, draws each frame, and keeps scheduling", () => {
+    const { host, log, frame } = makeHost({});
+    const sched = makeScheduler();
+    const drawn: Framebuffer[] = [];
+    const loop = createCartLoop({
+      slug: "hello-ghost",
+      host,
+      sampleInput: () => 0,
+      schedule: sched.schedule,
+      cancel: sched.cancel,
+      draw: (fb) => drawn.push(fb),
+    });
+    loop.start();
+    expect(sched.pendingCount()).toBe(1);
+    sched.fire(1000);
+    sched.fire(1017);
+    sched.fire(1033);
+    // The first tick has no earlier timestamp, so it adds no time.
+    expect(log.elapsed).toEqual([0, 17, 16]);
+    expect(drawn).toEqual([frame, frame, frame]);
+    expect(sched.pendingCount()).toBe(1);
+    expect(loop.error()).toBeNull();
+  });
+
+  it("stops on the first thrown step, keeps the last frame, and exposes the error text", () => {
+    const { host, log } = makeHost({ throwStepAt: 3 });
+    const sched = makeScheduler();
+    const drawn: Framebuffer[] = [];
+    const errors: string[] = [];
+    const loop = createCartLoop({
+      slug: "hello-ghost",
+      host,
+      sampleInput: () => 0,
+      schedule: sched.schedule,
+      cancel: sched.cancel,
+      draw: (fb) => drawn.push(fb),
+      onError: (text) => errors.push(text),
+    });
+    loop.start();
+    sched.fire(0);
+    sched.fire(16);
+    sched.fire(33);
+    expect(drawn).toHaveLength(2);
+    expect(sched.pendingCount()).toBe(0);
+    expect(log.renders).toBe(2);
+    const text = loop.error();
+    expect(text).toContain("hello-ghost");
+    expect(text).toContain("step");
+    expect(text).toContain("step boom");
+    expect(errors).toEqual([text]);
+    // A stopped loop ignores a late start-less tick: nothing more is scheduled.
+    expect(loop.running()).toBe(false);
+  });
+
+  it("stops on the first thrown render and does not draw that frame", () => {
+    const { host } = makeHost({ throwRenderAt: 2 });
+    const sched = makeScheduler();
+    const drawn: Framebuffer[] = [];
+    const loop = createCartLoop({
+      slug: "hello-ghost",
+      host,
+      sampleInput: () => 0,
+      schedule: sched.schedule,
+      cancel: sched.cancel,
+      draw: (fb) => drawn.push(fb),
+    });
+    loop.start();
+    sched.fire(0);
+    sched.fire(16);
+    expect(drawn).toHaveLength(1);
+    expect(sched.pendingCount()).toBe(0);
+    const text = loop.error();
+    expect(text).toContain("hello-ghost");
+    expect(text).toContain("render");
+    expect(text).toContain("render boom");
+  });
+
+  it("stop() cancels the pending tick and nothing runs afterwards", () => {
+    const { host, log } = makeHost({});
+    const sched = makeScheduler();
+    const loop = createCartLoop({
+      slug: "hello-ghost",
+      host,
+      sampleInput: () => 0,
+      schedule: sched.schedule,
+      cancel: sched.cancel,
+      draw: () => {},
+    });
+    loop.start();
+    sched.fire(0);
+    loop.stop();
+    expect(sched.cancelled).toHaveLength(1);
+    expect(sched.pendingCount()).toBe(0);
+    expect(loop.running()).toBe(false);
+    expect(log.elapsed).toHaveLength(1);
+  });
+});
+
+describe("cart route sources", () => {
+  it("render error text with textContent and never as HTML", () => {
+    const screen = readSource("./cart-error-screen.tsx");
+    expect(screen).toContain("textContent");
+    for (const file of ["./cart-error-screen.tsx", "./cart-route.tsx", "./cart-loop.ts"]) {
+      const source = readSource(file);
+      expect(source).not.toMatch(/innerHTML|outerHTML|insertAdjacentHTML|dangerouslySetInnerHTML/);
+    }
+  });
+});
+
+describe("main.tsx dev branch", () => {
+  const main = readSource("../main.tsx");
+
+  it("guards the cart route with import.meta.env.DEV and loads it only by dynamic import", () => {
+    expect(main).toContain("import.meta.env.DEV");
+    expect(main).not.toMatch(/^\s*import\b[^;]*from\s*["']\.\/dev\//m);
+    expect(main).not.toMatch(/^\s*import\s*["']\.\/dev\//m);
+    expect(main).toMatch(/import\(\s*["']\.\/dev\/cart-route["']\s*\)/);
+    expect(main.indexOf("import.meta.env.DEV")).toBeLessThan(main.indexOf("./dev/cart-route"));
+  });
+
+  it("leaves the phone mount path unchanged outside the guarded branch", () => {
+    const start = main.indexOf("if (import.meta.env.DEV");
+    expect(start).toBeGreaterThanOrEqual(0);
+    const open = main.indexOf("{", start);
+    let depth = 0;
+    let end = open;
+    for (let i = open; i < main.length; i++) {
+      if (main[i] === "{") depth++;
+      if (main[i] === "}") depth--;
+      if (depth === 0) {
+        end = i + 1;
+        break;
+      }
+    }
+    const rest = (main.slice(0, start) + main.slice(end)).replace(/\s+/g, " ");
+    expect(rest).not.toMatch(/cart/i);
+    expect(rest).not.toContain("./dev");
+    expect(rest).toContain('import { App } from "./app";');
+    expect(rest).toContain('import "./styles.css";');
+    expect(rest).toContain(
+      'if (import.meta.env.PROD && "serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("/sw.js").catch(() => {}); }); }',
+    );
+    expect(rest).toContain("createRoot(root).render( <StrictMode> <App /> </StrictMode>, );");
+  });
+});
