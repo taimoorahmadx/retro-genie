@@ -92,6 +92,33 @@
         "chatSessionId": "sess_82dc8873-92c7-4fb2-9230-6b856ee02a13",
         "timestamp": 1795928211431
       }
+    ],
+    "4.4 Add the tool registry, the stdio server, and the registration": [
+      {
+        "executionId": "249933cb-4e9c-439b-b945-b33e9c37d488",
+        "chatSessionId": "sess_341618dd-b566-40fc-b40f-ec02c0f9d3c8",
+        "timestamp": 1795930412671
+      },
+      {
+        "executionId": "249933cb-4e9c-439b-b945-b33e9c37d488",
+        "chatSessionId": "sess_341618dd-b566-40fc-b40f-ec02c0f9d3c8",
+        "timestamp": 1795930626654
+      },
+      {
+        "executionId": "d28d2fa6-b534-4ee7-8b92-8b437389aed1",
+        "chatSessionId": "sess_341618dd-b566-40fc-b40f-ec02c0f9d3c8",
+        "timestamp": 1795930959518
+      },
+      {
+        "executionId": "d28d2fa6-b534-4ee7-8b92-8b437389aed1",
+        "chatSessionId": "sess_341618dd-b566-40fc-b40f-ec02c0f9d3c8",
+        "timestamp": 1795931349883
+      },
+      {
+        "executionId": "7d287fe3-2f2a-49ab-8116-e7c328528898",
+        "chatSessionId": "sess_341618dd-b566-40fc-b40f-ec02c0f9d3c8",
+        "timestamp": 1795931516357
+      }
     ]
   }
 }
