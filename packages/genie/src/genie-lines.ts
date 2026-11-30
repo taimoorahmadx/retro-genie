@@ -32,3 +32,7 @@ export const EMPTY_WISH_LINE = "Whisper me a wish first!";
 // Used when the pipeline gives up after a reply came back, with no model refusal (design C7).
 export const PIPELINE_REFUSAL_REASON = "My powers fizzled on that one.";
 export const PIPELINE_REFUSAL_OFFER = "Try asking in a different way?";
+// Shown when a wish made inside an open game asks for a different game. The drawer only remixes
+// the game on screen; a new game is wished from the home screen (D-125).
+export const REMIX_REFUSAL_REASON = "That's a whole new game! I only remix in here.";
+export const REMIX_REFUSAL_OFFER = "Wish a new one from the home screen.";

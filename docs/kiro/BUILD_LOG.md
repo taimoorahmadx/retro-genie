@@ -1582,3 +1582,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** Kiro's first preview showed the Dev Kit's own scaffold as a flat canvas because the cart route skipped the shell on purpose when it was built (it reused only `Controls`). Nobody compared it with the app visually until the human did.
 - **Evidence:** `docs/kiro/screenshots/2026-11-29-dev-cart-handheld-shell.png`, `apps/web/src/dev/cart-route.tsx`.
 - **Judge questions:** Q4.
+
+### #153 · 2026-11-30 · Genie split: Compose on home, Remix inside a game (D-125)
+- **Surface:** Kiro IDE · vibe (no workflow, human asked for tests first then code) · Sonnet 5.5
+- **Features:** `[vibe]` `[correction]` `[bug-caught]` `[steering]`
+- **Goal:** "put a ufo in it" inside an open game must only change that game, not compose a new genre.
+- **What happened:** Read `run-wish.ts`, `genie-client.ts`, `director-prompt.ts`, `genie-drawer.tsx`. Root cause: the client always sent `maxLevel: 3`, and the Director prompt says "no PREVIOUS_FORM means new_game", so every shelf-game wish became a compose. Tests first (RM-P1 in `run-wish.test.ts`, client mode tests, remix lines), then code: client sends 1 in the drawer and 3 on home; `runWish` below level 3 skips the Director for games with no form and sends them to `runGenie`; for Director games the archetype is locked and another genre gets `REMIX_REFUSAL_*`. Decision D-125 and an `ai-edit-rules.md` dev note added.
+- **Went wrong / surprised us:** An outside review (Gemini) said `maxLevel: 1` alone guarantees a remix and that the sprite menu is missing at level 1. Both were false on reading the code: a Genie-made game with intent `edit` still reached `buildGame` and emitted `compose`, and `run-genie.ts` already sends sprites at every level. One genie property test failed once under parallel load and passed on rerun (not identified). Biome reports 5 errors in `styles.css`, `pixel-icon.tsx`, `start-screen.tsx`, none from this change.
+- **Evidence:** `packages/genie/src/run-wish.test.ts` ("runWish remix mode"), `apps/web/src/genie-client.test.ts` ("remix mode"), `docs/decisions.md` D-125.
+- **Judge questions:** Q4, Q5.

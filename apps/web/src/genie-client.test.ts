@@ -134,9 +134,9 @@ describe("handleWish: offline", () => {
 });
 
 describe("handleWish: request", () => {
-  it("posts the wish, the recipe, and maxLevel 3 as JSON with an abort signal", async () => {
+  it("posts the wish, the recipe, and maxLevel 3 in compose mode, with an abort signal", async () => {
     const post = vi.fn<Post>().mockResolvedValue(reply(200, okBody(goodOps)));
-    await handleWish("make it floaty please", recipe, makeDeps(post));
+    await handleWish("make it floaty please", recipe, makeDeps(post), undefined, "compose");
     expect(post).toHaveBeenCalledTimes(1);
     const [body, signal] = post.mock.calls[0] ?? [];
     expect(signal).toBeInstanceOf(AbortSignal);
@@ -148,6 +148,23 @@ describe("handleWish: request", () => {
   });
 });
 
+describe("handleWish: remix mode (D-125)", () => {
+  it("posts maxLevel 1 by default and in edit mode, so a wish never composes a new game", async () => {
+    for (const mode of [undefined, "edit" as const]) {
+      const post = vi.fn<Post>().mockResolvedValue(reply(200, okBody(goodOps)));
+      await handleWish("put a ufo in it", recipe, makeDeps(post), undefined, mode);
+      const [body] = post.mock.calls[0] ?? [];
+      expect(JSON.parse(String(body)).maxLevel).toBe(1);
+    }
+  });
+  it("passes the mode through the runner", async () => {
+    const post = vi.fn<Post>().mockResolvedValue(reply(200, okBody(goodOps)));
+    const runner = createWishRunner(makeDeps(post));
+    await runner.run("a castle in the sky", recipe, undefined, "compose");
+    const [body] = post.mock.calls[0] ?? [];
+    expect(JSON.parse(String(body)).maxLevel).toBe(3);
+  });
+});
 describe("handleWish: status codes", () => {
   it.each([
     [429, RATE_LINE],

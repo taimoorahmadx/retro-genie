@@ -9,8 +9,10 @@ import {
 } from "@retrogenie/genie";
 import { applyOps, type EditContext, type ValidRecipe } from "@retrogenie/schema";
 
-// Fixed in the request body: the device always lets the route use level 3 when the wish allows.
-const GENIE_MAX_LEVEL: GenieLevel = 3;
+// The level the request allows (D-125). Compose is the home screen's "Wish a Game": the genie may
+// build a whole new game. Edit is the drawer inside an open game: it only remixes that game.
+export type WishMode = "edit" | "compose";
+const MAX_LEVEL: Readonly<Record<WishMode, GenieLevel>> = { edit: 1, compose: 3 };
 
 // These lines are not exported from @retrogenie/genie (only GENIE_DONE_LINE is), so the web app
 // keeps its own copies. They match genie-lines.ts and design C9 word for word.
@@ -78,7 +80,12 @@ export type WishOutcome =
     };
 
 export interface WishRunner {
-  run(wish: string, recipe: ValidRecipe, genie?: GenieReplyMeta): Promise<WishOutcome | null>;
+  run(
+    wish: string,
+    recipe: ValidRecipe,
+    genie?: GenieReplyMeta,
+    mode?: WishMode,
+  ): Promise<WishOutcome | null>;
   isPending(): boolean;
 }
 
@@ -104,6 +111,7 @@ async function runWish(
   recipe: ValidRecipe,
   deps: WishDeps,
   genie: GenieReplyMeta | undefined,
+  mode: WishMode,
 ): Promise<WishOutcome> {
   if (wish.trim() === "") return unchanged(recipe, "empty", EMPTY_WISH_LINE);
 
@@ -128,7 +136,7 @@ async function runWish(
   const body = JSON.stringify({
     wish,
     recipe,
-    maxLevel: GENIE_MAX_LEVEL,
+    maxLevel: MAX_LEVEL[mode],
     ...(genie === undefined ? {} : { genie }),
   });
 
@@ -181,9 +189,10 @@ export async function handleWish(
   recipe: ValidRecipe,
   deps: WishDeps,
   genie?: GenieReplyMeta,
+  mode: WishMode = "edit",
 ): Promise<WishOutcome> {
   try {
-    return await runWish(wish, recipe, deps, genie);
+    return await runWish(wish, recipe, deps, genie, mode);
   } catch {
     return unchanged(recipe, "failed", FAILED_LINE);
   }
@@ -195,11 +204,11 @@ export function createWishRunner(deps: WishDeps): WishRunner {
   let pending = false;
   return {
     isPending: () => pending,
-    async run(wish, recipe, genie) {
+    async run(wish, recipe, genie, mode) {
       if (pending) return null;
       pending = true;
       try {
-        return await handleWish(wish, recipe, deps, genie);
+        return await handleWish(wish, recipe, deps, genie, mode);
       } finally {
         pending = false;
       }

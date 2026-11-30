@@ -1,7 +1,7 @@
 import { applyOps, type EditOp } from "@retrogenie/schema";
 import { describe, expect, it } from "vitest";
 import type { DirectorForm } from "./director";
-import { PIPELINE_REFUSAL_REASON } from "./genie-lines";
+import { PIPELINE_REFUSAL_REASON, REMIX_REFUSAL_OFFER, REMIX_REFUSAL_REASON } from "./genie-lines";
 import {
   type GenieMeta,
   runWish,
@@ -377,5 +377,96 @@ describe("wishSeed", () => {
     expect(wishSeed("Frog")).toBe(wishSeed("frog"));
     expect(wishSeed("frog")).not.toBe(wishSeed("toad"));
     expect(Number.isInteger(wishSeed("héllo ☃"))).toBe(true);
+  });
+});
+
+// Remix mode (D-125): inside an open game the genie only edits that game. It never composes a new
+// one, and it never changes the genre of a game the Director made.
+describe("runWish remix mode (maxLevel below 3)", () => {
+  const LEVEL1_REPLY = JSON.stringify({
+    level: 1,
+    ops: [{ type: "set", path: ["title"], value: "Retitled" }],
+    say: "Retitled!",
+    refusal: null,
+  });
+  const catcher = SIX[0]?.[1] as DirectorForm;
+  const previous = { form: catcher, seed: 4242 };
+  const hasCompose = (result: WishResult): boolean =>
+    result.kind === "ops" && result.ops.some((op) => op.type === "compose");
+
+  it("RM-P1: with no previous game, never emits compose or switch_template, whatever the Director says", async () => {
+    for (const [wish, form] of SIX) {
+      for (const intent of ["new_game", "edit"] as const) {
+        const h = harness([{ ...form, intent }], LEVEL1_REPLY);
+        const result = await run(h, wish, { maxLevel: 1 });
+        expect(hasCompose(result), `${wish} as ${intent}`).toBe(false);
+        expect(result.kind === "ops" && result.genie, wish).toBeFalsy();
+        if (result.kind === "ops") {
+          expect(result.ops.some((op) => op.type === "switch_template")).toBe(false);
+        }
+      }
+    }
+  });
+  it("sends a remix with no previous game straight to the game model at level 1, with no Director call", async () => {
+    const h = harness([SIX[1]?.[1] as DirectorForm], LEVEL1_REPLY);
+    const result = await run(h, "put a ufo in it", { maxLevel: 1 });
+    expect(h.directorCalls).toHaveLength(0);
+    expect(h.llmCalls).toHaveLength(1);
+    expect(h.llmCalls[0]?.user).toContain("Highest level allowed: 1");
+    expect(result.kind).toBe("ops");
+    if (result.kind === "ops") expect(result.level).toBe(1);
+  });
+  it("RM-P1: with a previous game, an edit keeps the archetype and rebuilds at level 1", async () => {
+    const h = harness([makeForm({ ...catcher, intent: "edit", hero: "ufo" })]);
+    const result = await run(h, "put a ufo in it", { maxLevel: 1, previous });
+    expect(result.kind).toBe("ops");
+    if (result.kind !== "ops") return;
+    expect(result.level).toBe(1);
+    expect(result.genie?.form.archetype).toBe(catcher.archetype);
+    expect(result.genie?.form.hero).toBe("ufo");
+    expect(result.genie?.seed).toBe(4242);
+  });
+  it("RM-P1: with a previous game, no Director form ever changes the archetype", async () => {
+    for (const [wish, form] of SIX) {
+      for (const intent of ["new_game", "edit"] as const) {
+        const h = harness([{ ...form, intent }]);
+        const result = await run(h, wish, { maxLevel: 1, previous });
+        if (result.kind === "ops") {
+          expect(result.genie?.form.archetype, `${wish} as ${intent}`).toBe(catcher.archetype);
+        } else {
+          expect(result.kind, `${wish} as ${intent}`).toBe("refusal");
+        }
+      }
+    }
+  });
+  it("refuses in the haunted voice when the Director picks another genre", async () => {
+    const h = harness([makeForm({ ...(SIX[1]?.[1] as DirectorForm), intent: "new_game" })]);
+    const result = await run(h, "make me a space game", { maxLevel: 1, previous });
+    expect(result.kind).toBe("refusal");
+    if (result.kind !== "refusal") return;
+    expect(result.reason).toBe(REMIX_REFUSAL_REASON);
+    expect(result.offer).toBe(REMIX_REFUSAL_OFFER);
+    expect(h.llmCalls).toHaveLength(0);
+  });
+  it("treats new_game with the same archetype as an edit", async () => {
+    const h = harness([makeForm({ ...catcher, intent: "new_game", bad: "bat" })]);
+    const result = await run(h, "bats instead", { maxLevel: 1, previous });
+    expect(result.kind).toBe("ops");
+    if (result.kind !== "ops") return;
+    expect(result.level).toBe(1);
+    expect(result.genie?.form.intent).toBe("edit");
+    expect(result.genie?.form.archetype).toBe(catcher.archetype);
+  });
+  it("tells the Director to keep the game type, outside the data blocks", async () => {
+    const h = harness([makeForm({ ...catcher, intent: "edit" })]);
+    await run(h, "make it faster", { maxLevel: 1, previous });
+    const user = h.directorCalls[0]?.prompt.user ?? "";
+    expect(user).toContain("REMIX MODE");
+    expect(user.indexOf("REMIX MODE")).toBeGreaterThan(user.indexOf("<<<END WISH>>>"));
+  });
+  it("leaves compose mode alone: level 3 still gets no remix hint", async () => {
+    const h = harness([SIX[1]?.[1] as DirectorForm]);
+    await run(h, "UFO in space");
+    expect(h.directorCalls[0]?.prompt.user).not.toContain("REMIX MODE");
   });
 });

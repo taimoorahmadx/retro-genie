@@ -67,7 +67,7 @@ export function GenieDrawer({
     if (!canSend(wish, runner.isPending())) return;
     setPending(true);
     try {
-      const outcome = await runner.run(wish, recipe, genie);
+      const outcome = await runner.run(wish, recipe, genie, compose ? "compose" : "edit");
       if (outcome === null) return;
       if (outcome.changed) onApply(outcome.recipe, outcome);
       setReply({ say: outcome.say, offer: outcome.changed ? undefined : outcome.offer });
@@ -109,7 +109,7 @@ export function GenieDrawer({
           <span className="genie-crest-wing genie-crest-wing-right" />
         </div>
         <div className="genie-head">
-          <h2 className="genie-title">MAKE A WISH</h2>
+          <h2 className="genie-title">{compose ? "MAKE A WISH" : "REMIX THIS GAME"}</h2>
           <button
             type="button"
             className="genie-close"

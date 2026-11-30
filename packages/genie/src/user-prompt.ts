@@ -27,7 +27,7 @@ export interface PatternExample {
 export interface UserPromptInput {
   readonly recipe: Recipe;
   readonly catalog: TemplateCatalog;
-  // null below level 3: the menu is omitted.
+  // Sprites at every level, tiles too at level 3 (run-genie builds the menu).
   readonly library: LibraryMenu | null;
   readonly wish: string;
   readonly maxLevel: GenieLevel;

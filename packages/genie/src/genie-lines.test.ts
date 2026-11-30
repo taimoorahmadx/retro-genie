@@ -36,6 +36,8 @@ const DESIGN_TABLE = [
   "Whisper me a wish first!",
   "My powers fizzled on that one.",
   "Try asking in a different way?",
+  "That's a whole new game! I only remix in here.",
+  "Wish a new one from the home screen.",
 ] as const;
 
 const codePoints = (text: string): number => [...text].length;
@@ -62,6 +64,14 @@ describe("genie-lines: named constants", () => {
   });
 });
 
+describe("genie-lines: remix refusal", () => {
+  it("the remix refusal tells the player to wish a new game from home", () => {
+    expect(lines.REMIX_REFUSAL_REASON).toBe("That's a whole new game! I only remix in here.");
+    expect(lines.REMIX_REFUSAL_OFFER).toBe("Wish a new one from the home screen.");
+    expect(pkg.REMIX_REFUSAL_REASON).toBe(lines.REMIX_REFUSAL_REASON);
+    expect(pkg.REMIX_REFUSAL_OFFER).toBe(lines.REMIX_REFUSAL_OFFER);
+  });
+});
 describe("genie-lines: the fixed line table", () => {
   it("exports every line of the design table", () => {
     for (const line of DESIGN_TABLE) expect(ALL).toContain(line);

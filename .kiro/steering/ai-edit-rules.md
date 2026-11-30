@@ -8,6 +8,7 @@ DEV NOTES (stripped before this file is used as a prompt):
 - Write the body as instructions to the genie. Dev-only notes go in HTML comments.
 - Pivot (D-72, D-76, 2026-11-16): composing a whole game is now the core power, not a stretch. The `compose` op is new. How a reply stays short enough for one model call (a compact form, a sprite library) is decided by spec AI.
 - The output shape and operation names were finalized by the ai-edit-pipeline spec, task 1.2. The schema in packages/schema is the real contract; this file must match it.
+- Modes (D-125): the app sends `maxLevel` 3 from the home screen (Compose) and `maxLevel` 1 from the drawer inside an open game (Remix). Levels 2 and 3 stay described below for the pipeline, but inside a game the genie only edits that game.
 - Preset wishes are matched in the app without calling the model, so the demo works offline. They should produce the same ops the model would.
 -->
 

@@ -16,7 +16,12 @@ import {
   sanitizeForm,
 } from "./director";
 import { buildDirectorUser, DIRECTOR_SYSTEM_PROMPT } from "./director-prompt";
-import { PIPELINE_REFUSAL_OFFER, PIPELINE_REFUSAL_REASON } from "./genie-lines";
+import {
+  PIPELINE_REFUSAL_OFFER,
+  PIPELINE_REFUSAL_REASON,
+  REMIX_REFUSAL_OFFER,
+  REMIX_REFUSAL_REASON,
+} from "./genie-lines";
 import { genreFor } from "./genres/index";
 import type { ArtNote, GenreDef, SlotName } from "./genres/types";
 import { wishWords } from "./pattern-select";
@@ -298,8 +303,18 @@ export async function runWish(rawInput: WishInput, deps: WishDeps): Promise<Wish
   const codes: GenieErrorCode[] = [];
   let calls = 0;
   const meta = (): RunMeta => ({ calls, codes: [...codes] });
+  // Remix mode (D-125): below level 3 the genie only edits the open game. It never composes.
+  const remix = input.maxLevel < 3;
 
   try {
+    // A game with no Director form (a shelf game, a shared link) is remixed by the game model at
+    // level 1. The Director would only call it a new game.
+    if (remix && input.previous === undefined) {
+      return await runGenie(
+        { ...input, maxLevel: Math.min(input.maxLevel, 2) as GenieLevel },
+        deps,
+      );
+    }
     let form: DirectorForm | null = null;
     while (form === null && calls < DIRECTOR_CALLS_MAX) {
       const remaining = input.deadlineAt - deps.now();
@@ -312,6 +327,7 @@ export async function runWish(rawInput: WishInput, deps: WishDeps): Promise<Wish
             user: buildDirectorUser({
               wish: input.wish,
               previousForm: input.previous?.form ?? null,
+              remix,
             }),
           },
           directorJsonSchema(),
@@ -326,14 +342,22 @@ export async function runWish(rawInput: WishInput, deps: WishDeps): Promise<Wish
 
     if (form === null) return await offline(input, deps, meta());
 
-    const sanitized = sanitizeForm(form);
+    let sanitized = sanitizeForm(form);
     const clean = sanitized.form;
     if (clean.intent === "refuse") {
       const reason = clean.refusalReason === "" ? PIPELINE_REFUSAL_REASON : clean.refusalReason;
       const offer = clean.refusalOffer === "" ? PIPELINE_REFUSAL_OFFER : clean.refusalOffer;
       return refusal(reason, offer, 2, meta());
     }
-    const isEdit = clean.intent === "edit";
+    // Remix of a Director game: the genre is fixed. Another genre is a new game, which is wished
+    // from the home screen. The same genre is an edit, whatever intent the Director chose.
+    if (remix && input.previous !== undefined) {
+      if (clean.archetype !== input.previous.form.archetype) {
+        return refusal(REMIX_REFUSAL_REASON, REMIX_REFUSAL_OFFER, 1, meta());
+      }
+      sanitized = { ...sanitized, form: { ...clean, intent: "edit" } };
+    }
+    const isEdit = sanitized.form.intent === "edit";
     if ((isEdit && input.previous === undefined) || (!isEdit && input.maxLevel < 3)) {
       return await runGenie(
         { ...input, maxLevel: Math.min(input.maxLevel, 2) as GenieLevel },
