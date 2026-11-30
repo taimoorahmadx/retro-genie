@@ -4,6 +4,8 @@
 import type { ValidRecipe } from "@retrogenie/schema";
 import { type FormEvent, useRef, useState } from "react";
 import { canSend, type GenieReplyMeta, type WishOutcome, type WishRunner } from "./genie-client";
+import { GenieReplyArea, type ReplyView as Reply, SendGlyph } from "./genie-drawer-parts";
+import { shouldRestoreWish } from "./genie-drawer-state";
 import { GenieBorderSwirl, GenieMascot, PixelIcon } from "./pixel-icon";
 
 // Each chip sends its label as the wish, so every label must work offline (see genie-chips.test.ts).
@@ -27,7 +29,6 @@ export const COMPOSE_CHIPS = [
 ] as const;
 const WISH_LENGTH_MAX = 280;
 const COMPOSE_LENGTH_MAX = WISH_LENGTH_MAX - COMPOSE_PREFIX.length;
-const SUMMONING_LINE = "Summoning…";
 
 interface GenieDrawerProps {
   readonly open: boolean;
@@ -38,11 +39,6 @@ interface GenieDrawerProps {
   readonly genie?: GenieReplyMeta | undefined;
   readonly onApply: (recipe: ValidRecipe, outcome: Extract<WishOutcome, { changed: true }>) => void;
   readonly onClose: () => void;
-}
-
-interface Reply {
-  readonly say: string;
-  readonly offer?: string | undefined;
 }
 
 export function GenieDrawer({
@@ -59,23 +55,32 @@ export function GenieDrawer({
   const [text, setText] = useState("");
   const [pending, setPending] = useState(false);
   const [reply, setReply] = useState<Reply | null>(null);
+  // The wish that was sent, shown above the genie's line once the box is cleared.
+  const [sent, setSent] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
   const send = async (typed: string) => {
     const wish = compose && typed.trim() !== "" ? COMPOSE_PREFIX + typed.trim() : typed;
     // The runner's own flag is set synchronously, so a second tap in the same tick is refused here too.
     if (!canSend(wish, runner.isPending())) return;
+    // Clear the box at once so it is clear the wish left. A wish that never reached the genie goes
+    // back in below.
+    const typedWish = typed.trim();
+    setSent(typedWish);
+    setText("");
+    setReply(null);
     setPending(true);
+    let outcome: WishOutcome | null = null;
     try {
-      const outcome = await runner.run(wish, recipe, genie, compose ? "compose" : "edit");
+      outcome = await runner.run(wish, recipe, genie, compose ? "compose" : "edit");
       if (outcome === null) return;
       if (outcome.changed) onApply(outcome.recipe, outcome);
       setReply({ say: outcome.say, offer: outcome.changed ? undefined : outcome.offer });
     } finally {
+      if (shouldRestoreWish(outcome)) setText((current) => (current === "" ? typedWish : current));
       setPending(false);
     }
   };
-
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     void send(text);
@@ -83,7 +88,6 @@ export function GenieDrawer({
 
   // iOS scrolls the page when the keyboard opens. The input's focus handler pins it back to the top.
   const sendable = canSend(text, pending);
-  const lineText = pending ? SUMMONING_LINE : (reply?.say ?? "");
 
   return (
     <>
@@ -141,16 +145,19 @@ export function GenieDrawer({
             aria-label="Send"
             title="Send"
             disabled={!sendable}
+            aria-busy={pending}
           >
-            <PixelIcon name="send" size={16} />
+            <SendGlyph pending={pending} />
           </button>
         </form>
-        <div className="genie-chips">
+        <GenieReplyArea pending={pending} wish={sent} reply={reply} />
+        <div className={pending ? "genie-chips pending" : "genie-chips"}>
           {chips.map((label) => (
             <button
               key={label}
               type="button"
               className="genie-chip"
+              disabled={pending}
               onClick={() => {
                 setText(label);
                 inputRef.current?.focus();
@@ -160,14 +167,6 @@ export function GenieDrawer({
             </button>
           ))}
         </div>
-        {pending || reply ? (
-          <div className="genie-reply">
-            <p className="genie-line" role="status" aria-live="polite">
-              {lineText}
-            </p>
-            {reply?.offer && !pending ? <p className="genie-offer">{reply.offer}</p> : null}
-          </div>
-        ) : null}
       </section>
     </>
   );
