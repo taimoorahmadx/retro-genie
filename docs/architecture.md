@@ -291,7 +291,7 @@ The language model never writes a game. It fills a small form, and code builds t
 
 ### On the device
 1. **Preset chips and `matchPreset`:** six preset wishes (haunted forest, double jump, low gravity, faster enemies, more coins, spooky palette) are matched on normalized text and applied with no network call. The genie's line for a preset comes from a table in `genie-client.ts`.
-2. **Everything else** is posted to `/api/genie` with the wish (at most 280 characters), the current recipe, `maxLevel` 3, and, when the game was made by the genie, its stored form and seed (D-112).
+2. **Everything else** is posted to `/api/genie` with the wish (at most 280 characters), the current recipe, `maxLevel` (3 from "Wish a Game" on home, 1 from the drawer inside an open game, D-125), and, when the game was made by the genie, its stored form and seed (D-112).
 3. **Offline** (`navigator.onLine` false), the drawer says "The genie is napping" and offers the preset chips. The browser gives up after 90 s.
 4. The device runs `applyOps` again on the returned ops. The server check guards quality, and the device check guards integrity, because the device is the only writer of the recipe.
 
@@ -444,7 +444,7 @@ Index 0 is transparent (D-09), so a sprite has three visible shades. Only the 2-
 | Start screen | A "tap to start" button that unlocks audio (iOS needs a tap). |
 | Home (the rack) | The six Arcade Shelf games and the player's saved cartridges. Opening a game goes to play. |
 | Play (the handheld) | The 160 × 144 screen, on-screen D-pad, A, B, Start, Select, and a row of icon buttons: Home, Sound, Genie, Share, Console skin, Camera. Start pauses. |
-| Genie drawer | A text box, preset chips, and the genie's reply line. A new composed game closes the drawer and boots at once. |
+| Genie drawer | A text box, preset chips, and the genie's reply line. From home ("Wish a Game") it composes a new game, which closes the drawer and boots at once. Inside a game it is "Remix This Game": it only edits the open game and refuses a different genre (D-125). |
 | Share modal | The link, Copy or Web Share, and the QR code when the link is short enough. |
 | Link sheet | The preview of an opened link: Play, Save to shelf, Close. A bad link shows one kind line and a Close button. |
 | Camera modal | Section 11. |
