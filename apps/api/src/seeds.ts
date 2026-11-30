@@ -20,6 +20,7 @@ import ghostFlap from "../../../templates/shelf/ghost-flap.json";
 import graveyardDash from "../../../templates/shelf/graveyard-dash.json";
 import hauntedForest from "../../../templates/shelf/haunted-forest.json";
 import pumpkinPatch from "../../../templates/shelf/pumpkin-patch.json";
+import starBlaster from "../../../templates/shelf/star-blaster.json";
 
 // Spec: arcade-shelf, task 4.1 (design C7). The genie catalog is the Pattern_Catalog: the 11
 // pattern recipes, in `_index.json` order. The imports are static, so the bundle holds exactly
@@ -39,7 +40,7 @@ const PATTERN_FILES: readonly { readonly id: string; readonly file: unknown }[] 
   { id: "power-candy-chase", file: powerCandyChase },
 ];
 
-// The six Arcade Shelf games, which level 2 of the genie switches to (D-109). The files are never
+// The seven Arcade Shelf games, which level 2 of the genie switches to (D-109). The files are never
 // changed: applyOps copies a catalog recipe before it edits it, so a retheme leaves the shelf alone.
 const SHELF_FILES: readonly { readonly id: string; readonly file: unknown }[] = [
   { id: "haunted-forest", file: hauntedForest },
@@ -48,6 +49,7 @@ const SHELF_FILES: readonly { readonly id: string; readonly file: unknown }[] = 
   { id: "ghost-flap", file: ghostFlap },
   { id: "graveyard-dash", file: graveyardDash },
   { id: "candy-muncher", file: candyMuncher },
+  { id: "star-blaster", file: starBlaster },
 ];
 let cached: EditContext | undefined;
 

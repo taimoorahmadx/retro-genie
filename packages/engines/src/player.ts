@@ -90,15 +90,29 @@ function applyShoot(state: GameState): void {
   const p = state.def.player;
   if (!pressed(state, "b") || !hasAbility(state, "shoot")) return;
   if (body.shotCooldown !== 0 || p.projectileDef < 0) return;
-  state.spawnQueue.push({
-    def: p.projectileDef,
-    x: body.x + body.facing * PROJECTILE_OFFSET_PX * PX,
-    y: body.y,
-    vx: body.facing * p.projectileSpeed,
-    vy: 0,
-    owner: 1,
-    dir: body.facing,
-  });
+  const shotDef = state.def.entityDefs[p.projectileDef];
+  if (p.aim === "up" && shotDef !== undefined) {
+    // Straight up from the top edge, centered on the ship, so the laser never overlaps it.
+    state.spawnQueue.push({
+      def: p.projectileDef,
+      x: body.x + (state.def.playerSize - shotDef.size) * (PX / 2),
+      y: body.y - PROJECTILE_OFFSET_PX * PX,
+      vx: 0,
+      vy: 0 - p.projectileSpeed,
+      owner: 1,
+      dir: body.facing,
+    });
+  } else {
+    state.spawnQueue.push({
+      def: p.projectileDef,
+      x: body.x + body.facing * PROJECTILE_OFFSET_PX * PX,
+      y: body.y,
+      vx: body.facing * p.projectileSpeed,
+      vy: 0,
+      owner: 1,
+      dir: body.facing,
+    });
+  }
   body.shotCooldown = SHOOT_COOLDOWN_FRAMES;
 }
 

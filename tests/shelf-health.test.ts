@@ -35,6 +35,7 @@ const EXPECTED_SHELF: readonly string[] = [
   "ghost-flap",
   "graveyard-dash",
   "candy-muncher",
+  "star-blaster",
 ];
 
 // One row per expected game: the control style, the level count (each game picks its own, 1 to 8), and a mechanic probe that
@@ -45,6 +46,34 @@ interface Wave1Row {
   readonly probe: (recipe: ValidRecipe) => void;
 }
 const WAVE1: Readonly<Record<string, Wave1Row>> = {
+  // Star Blaster (spec star-blaster, D-126): a fixed-screen vertical shooter. The ship fires
+  // straight up, aliens shoot down, and level 3 ends with a six-health Mothership.
+  "star-blaster": {
+    control: "platform",
+    levels: 3,
+    probe: (recipe) => {
+      expect(recipe.player.aim).toBe("up");
+      expect(recipe.player.abilities).toEqual(["shoot"]);
+      expect(recipe.world.gravity).toBe(0);
+      const boss = recipe.entityDefs.find((def) => def.id === "mothership");
+      expect(boss?.health).toBe(6);
+      expect(boss?.role).toBe("hazard");
+      const shooters = recipe.entityDefs.filter((def) =>
+        def.behaviors.some((b) => b.type === "shoot" && b.dir === "down"),
+      );
+      expect(shooters.length, "aliens that shoot down").toBeGreaterThanOrEqual(2);
+      const lastLevel = recipe.levels[2];
+      expect(lastLevel?.placements.some((p) => p.def === "mothership")).toBe(true);
+      expect(
+        recipe.rules.some(
+          (rule) =>
+            rule.trigger.type === "entity_destroyed" &&
+            rule.actions.some((action) => action.type === "win"),
+        ),
+        "destroying the boss wins",
+      ).toBe(true);
+    },
+  },
   // R3.2: a feather item whose touch rule turns double_jump on; the player starts with jump only.
   "haunted-forest": {
     control: "platform",
@@ -564,9 +593,9 @@ describe("arcade shelf: the expected set", () => {
     expect(Object.keys(WAVE1).sort()).toEqual([...EXPECTED_SHELF].sort());
   });
 
-  it("EXPECTED_SHELF has no duplicate id and no more than the six Wave 1 games", () => {
+  it("EXPECTED_SHELF has no duplicate id and no more than the six Wave 1 games and star-blaster", () => {
     expect(new Set(EXPECTED_SHELF).size).toBe(EXPECTED_SHELF.length);
-    expect(EXPECTED_SHELF.length).toBeLessThanOrEqual(6);
+    expect(EXPECTED_SHELF.length).toBeLessThanOrEqual(7);
   });
 
   it("the player art keys of the games present are pairwise different (R2.4)", () => {

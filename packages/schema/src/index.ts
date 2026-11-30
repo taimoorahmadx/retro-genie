@@ -22,6 +22,8 @@ export {
   type Ability,
   ACTIONS,
   type Action,
+  AIM_MODES,
+  type AimMode,
   BEHAVIORS,
   type Behavior,
   CONDITIONS,

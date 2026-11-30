@@ -40,6 +40,7 @@ interface Options {
   dashFrames?: number;
   projectileSpeed?: number;
   projectile?: boolean;
+  aim?: "facing" | "up";
   start?: { x: number; y: number };
   // thick: every row from FLOOR_ROW down; thin: only FLOOR_ROW; none: no floor.
   floor?: "thick" | "thin" | "none";
@@ -81,6 +82,7 @@ function build(options: Options = {}): ValidRecipe {
       dashFrames: options.dashFrames ?? 4,
       projectileSpeed: options.projectileSpeed ?? 512,
       projectileDef: options.projectile ? "bolt" : null,
+      ...(options.aim === undefined ? {} : { aim: options.aim }),
     },
     counters: [{ id: "score", label: "SCORE", start: 0, max: 100 }],
     entityDefs: [
@@ -531,6 +533,31 @@ describe("shoot (R9.8)", () => {
     expect(bolt?.owner).toBe(1);
   });
 
+  it("aim up: the shot starts above the ship, centered, and flies straight up on the first frame (SB-R1)", () => {
+    const start = shooter(["shoot"], { aim: "up", size: 16 });
+    const after = at(trace(start, [mask("b")]), 1);
+    const bolt = after.entities[0];
+    expect(bolt?.owner).toBe(1);
+    expect(bolt?.vx).toBe(0);
+    expect(bolt?.vy).toBe(-512);
+    // Bolt is 8 px, the ship 16 px: centered is 4 px in. Its bottom edge touches the ship's top edge.
+    expect(bolt?.x).toBe(after.player.x + 4 * PX);
+    expect(bolt?.y).toBe(after.player.y - 8 * PX);
+    expect(bolt?.age).toBe(0);
+  });
+  it("aim up ignores the way the ship faces", () => {
+    const after = lastOf(
+      trace(shooter(["shoot"], { aim: "up" }), [...hold(mask("left"), 2), mask("b")]),
+    );
+    expect(after.entities[0]?.vx).toBe(0);
+    expect(after.entities[0]?.vy).toBe(-512);
+  });
+  it("aim facing, or no aim, matches the old horizontal shot", () => {
+    const plain = lastOf(trace(shooter(), [mask("b")]));
+    const facing = lastOf(trace(shooter(["shoot"], { aim: "facing" }), [mask("b")]));
+    expect(facing.entities[0]).toEqual(plain.entities[0]);
+    expect(facing.entities[0]?.vy).toBe(0);
+  });
   it("needs a new press: holding B shoots once", () => {
     const states = trace(shooter(), hold(mask("b"), 40));
     expect(lastOf(states).nextIndex).toBe(1);

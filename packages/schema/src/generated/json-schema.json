@@ -1650,6 +1650,13 @@
                       },
                       "type": "array"
                     },
+                    "aim": {
+                      "enum": [
+                        "facing",
+                        "up"
+                      ],
+                      "type": "string"
+                    },
                     "artSlot": {
                       "type": "string"
                     },
@@ -4442,6 +4449,13 @@
               "type": "string"
             },
             "type": "array"
+          },
+          "aim": {
+            "enum": [
+              "facing",
+              "up"
+            ],
+            "type": "string"
           },
           "artSlot": {
             "type": "string"

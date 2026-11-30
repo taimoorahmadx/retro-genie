@@ -678,6 +678,7 @@ const SHELF_IDS = [
   "ghost-flap",
   "graveyard-dash",
   "candy-muncher",
+  "star-blaster",
 ] as const;
 const templatesBlock = (prompt: string): string =>
   prompt.slice(
@@ -722,13 +723,13 @@ describe("production wiring switches to the shelf games (D-109)", () => {
       ...SHELF_IDS,
     ]);
   });
-  it("TEMPLATES lists the 6 shelf games with a blurb, and no pattern", async () => {
+  it("TEMPLATES lists the 7 shelf games, 6 of them with a blurb, and no pattern", async () => {
     const run = await runProduction([GOOD_REPLY], "make it spooky", 1);
     expect(run.response.status).toBe(200);
     const templates = templatesBlock(run.prompts[0] ?? "");
     expect(templates).not.toBe("");
     for (const id of SHELF_IDS) expect(templates).toContain(`"id":"${id}"`);
-    expect(templates.match(/"about":/g)).toHaveLength(SHELF_IDS.length);
+    expect(templates.match(/"about":/g)).toHaveLength(SHELF_IDS.length - 1);
     for (const id of PATTERN_IDS) expect(templates).not.toContain(`"id":"${id}"`);
     for (const id of ["haunted-forest-runner", "falling-pumpkins", "cat-pizza-race"]) {
       expect(templates).not.toContain(`"id":"${id}"`);

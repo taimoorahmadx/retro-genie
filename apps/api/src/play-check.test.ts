@@ -11,6 +11,7 @@ const SHELF = [
   "ghost-flap",
   "graveyard-dash",
   "candy-muncher",
+  "star-blaster",
 ] as const;
 const catalog = seedEditContext().catalog;
 const recipeOf = (id: string) => {

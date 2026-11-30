@@ -9,6 +9,7 @@ import { FIXED_RANGES, LIMIT_CODES, SCHEMA_LIMITS } from "./limits";
 import { id, intIn, templateId, text } from "./primitives";
 import {
   ABILITIES,
+  AIM_MODES,
   CONTROL_STYLES,
   ENGINE_IDS,
   ENTITY_KINDS,
@@ -216,6 +217,8 @@ export const PlayerSchema = z.strictObject({
   dashFrames: limited(1, "dashFramesMax"),
   projectileSpeed: inRange(0, FIXED_RANGES.velocity.max),
   projectileDef: z.nullable(id()),
+  // Optional, not defaulted: a default would write the key into every recipe and change cartridge ids.
+  aim: z.enum(AIM_MODES).optional(),
 });
 
 // `start` must not exceed `max`, so a counter never begins above its own limit.

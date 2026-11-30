@@ -64,6 +64,7 @@ A game is a recipe made of these parts and nothing else:
 - **Engine:** `arcade`, the one engine ID in the table above.
 - **Controls:** how the player is steered, pick one: `platform` (left and right, gravity, jumping), `four_way` (up, down, left, right, no gravity), `flap` (flies right by itself, A flaps against gravity), `auto_run` (runs right by itself, A jumps).
 - **Player:** abilities that rules can switch on or off: `jump`, `double_jump`, `dash`, `phase`, `shoot`. Dash and shoot both use B, so a player has only one of them. Phase lets the player pass through walls.
+- **Aim:** which way the player's shot flies, optional: `facing` (the way the player faces, the default) or `up` (straight up from the top of the ship, for vertical shooters).
 - **Entities:** `enemy`, `coin`, `door`, `key`, `ghost`, `wall`, `projectile`, `item`.
 - **Roles:** what touching an entity does by default: `hazard` (hurts the player), `collectible` (is picked up), `solid` (blocks), `neutral` (nothing; rules decide).
 - **Behaviors:** up to 3 on each entity: `drift`, `patrol`, `wander`, `seek`, `flee`, `bounce`, `shoot`, `lifetime`.

@@ -10,6 +10,9 @@ export type EngineId = (typeof ENGINE_IDS)[number];
 
 export const CONTROL_STYLES = Object.freeze(["platform", "four_way", "flap", "auto_run"] as const);
 export type ControlStyle = (typeof CONTROL_STYLES)[number];
+// Which way a player shot flies: along the way the player faces, or straight up (SB, D-126).
+export const AIM_MODES = Object.freeze(["facing", "up"] as const);
+export type AimMode = (typeof AIM_MODES)[number];
 
 export const ABILITIES = Object.freeze(["jump", "double_jump", "dash", "phase", "shoot"] as const);
 export type Ability = (typeof ABILITIES)[number];

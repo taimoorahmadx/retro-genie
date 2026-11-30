@@ -129,6 +129,7 @@ Use `compose` only at level 3, and only as the first op of the reply. Send the c
 - `sounds`: a list of `{ "id", "preset" }`, where `preset` is one of these console sound preset ids: `pickup_coin`, `jump`, `laser`, `explosion`, `hit`, `power_up`, `blip`. Use only these ids.
 - Level `legend[].tile` and `solidTiles` take tile ids from menu lines whose second word is `tile`; a line with `tile solid` names a solid tile. Tags tell you what each piece of art shows. Use only ids from the menu.
 - `title` and `skin.labelStyle` are optional. Leave them out to keep the current title and label style.
+- `player.aim` is optional: `"facing"` (the default) or `"up"`, which fires the player's shot straight up for vertical shooters. A recipe without `aim` cannot be edited at `["player","aim"]`; set it in a `compose`.
 - Every other field (world, player, counters, entity definitions, rules, win and lose goals, level rows, placements, spawners, starting items) follows the recipe schema and the limits above.
 - When a pattern fits the wish, copy its shape (controls, abilities, and rule patterns) and change what the wish asks for.
 - The reply holds only the `compose` op, plus any `set` ops that follow it. Carry-over keeps the title and label style unless the reply sets them.

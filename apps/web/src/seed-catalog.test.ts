@@ -220,7 +220,7 @@ describe("loadShelfTemplates (D-109)", () => {
     expect(catalog.map((entry) => entry.id)).not.toContain("broken");
     expect(catalog).toHaveLength(5);
   });
-  it("loads the six real shelf games", () => {
+  it("loads the seven real shelf games", () => {
     expect(
       loadShelfTemplates()
         .map((entry) => entry.id)
@@ -232,6 +232,7 @@ describe("loadShelfTemplates (D-109)", () => {
       "graveyard-dash",
       "haunted-forest",
       "pumpkin-patch",
+      "star-blaster",
     ]);
   });
   it("shares no id with the pattern catalog", () => {

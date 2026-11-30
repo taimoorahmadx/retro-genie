@@ -7,6 +7,7 @@ import * as schemaIndex from "./index";
 
 const EXPECTED_RUNTIME_EXPORTS = [
   "ABILITIES",
+  "AIM_MODES",
   "ACTIONS",
   "BEHAVIORS",
   "CONDITIONS",

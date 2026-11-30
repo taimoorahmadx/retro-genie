@@ -1,0 +1,1595 @@
+{
+  "schemaVersion": 1,
+  "engine": "arcade",
+  "engineVersion": 1,
+  "templateId": "star-blaster",
+  "title": "Star Blaster",
+  "world": {
+    "gravity": 0,
+    "wrap": false
+  },
+  "player": {
+    "control": "platform",
+    "abilities": ["shoot"],
+    "health": 5,
+    "size": 16,
+    "artSlot": "ship_art",
+    "walkSpeed": 384,
+    "runSpeed": 384,
+    "jumpStrength": 0,
+    "flapStrength": 0,
+    "dashSpeed": 0,
+    "dashFrames": 1,
+    "projectileSpeed": 640,
+    "projectileDef": "bolt",
+    "aim": "up"
+  },
+  "counters": [
+    {
+      "id": "score",
+      "label": "score",
+      "start": 0,
+      "max": 999
+    },
+    {
+      "id": "wave",
+      "label": "wave",
+      "start": 0,
+      "max": 99
+    }
+  ],
+  "entityDefs": [
+    {
+      "id": "bolt",
+      "kind": "projectile",
+      "role": "neutral",
+      "size": 8,
+      "artSlot": "bolt_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 0,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "lifetime",
+          "frames": 70
+        }
+      ]
+    },
+    {
+      "id": "plasma",
+      "kind": "projectile",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "goo_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "lifetime",
+          "frames": 140
+        }
+      ]
+    },
+    {
+      "id": "rock_1",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "rock_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "drift",
+          "vx": 0,
+          "vy": 150
+        }
+      ]
+    },
+    {
+      "id": "rock_2",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 8,
+      "artSlot": "rock_art",
+      "gravity": false,
+      "health": 1,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "drift",
+          "vx": 50,
+          "vy": 130
+        }
+      ]
+    },
+    {
+      "id": "ufo_a",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 16,
+      "artSlot": "ufo_art",
+      "gravity": false,
+      "health": 2,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "patrol",
+          "axis": "x",
+          "speed": 96,
+          "ledgeTurn": false
+        },
+        {
+          "type": "shoot",
+          "def": "plasma",
+          "everyFrames": 100,
+          "dir": "down",
+          "speed": 192
+        }
+      ]
+    },
+    {
+      "id": "ufo_b",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 16,
+      "artSlot": "ufo_art",
+      "gravity": false,
+      "health": 2,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "patrol",
+          "axis": "x",
+          "speed": 128,
+          "ledgeTurn": false
+        },
+        {
+          "type": "shoot",
+          "def": "plasma",
+          "everyFrames": 130,
+          "dir": "down",
+          "speed": 192
+        }
+      ]
+    },
+    {
+      "id": "mothership",
+      "kind": "enemy",
+      "role": "hazard",
+      "size": 16,
+      "artSlot": "boss_art",
+      "gravity": false,
+      "health": 6,
+      "damage": 1,
+      "reward": null,
+      "behaviors": [
+        {
+          "type": "patrol",
+          "axis": "x",
+          "speed": 160,
+          "ledgeTurn": false
+        },
+        {
+          "type": "shoot",
+          "def": "plasma",
+          "everyFrames": 45,
+          "dir": "down",
+          "speed": 224
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "music_start",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "music_slot"
+        }
+      ]
+    },
+    {
+      "id": "story_1",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "story_moved",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "show_text",
+          "text": "Blast the space rocks!"
+        }
+      ]
+    },
+    {
+      "id": "story_2",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "on_star_2",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "show_text",
+          "text": "Aliens shoot back. Dodge!"
+        }
+      ]
+    },
+    {
+      "id": "story_3",
+      "trigger": {
+        "type": "game_start"
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "on_star_3",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "show_text",
+          "text": "The Mothership! Hit it 6 times."
+        }
+      ]
+    },
+    {
+      "id": "shoot_sound",
+      "trigger": {
+        "type": "button_pressed",
+        "button": "b"
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "shoot_snd"
+        }
+      ]
+    },
+    {
+      "id": "laser_hit",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "def",
+          "def": "bolt"
+        },
+        "b": {
+          "match": "kind",
+          "kind": "enemy"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "add_counter",
+          "counter": "score",
+          "amount": 10
+        },
+        {
+          "type": "add_counter",
+          "counter": "wave",
+          "amount": 1
+        },
+        {
+          "type": "play_sound",
+          "slot": "hit_snd"
+        }
+      ]
+    },
+    {
+      "id": "rock_hits_ship",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "def",
+          "def": "rock_1"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        },
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "event_entity"
+          }
+        },
+        {
+          "type": "screen_shake",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "rock2_hits_ship",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "def",
+          "def": "rock_2"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        },
+        {
+          "type": "destroy",
+          "target": {
+            "ref": "event_entity"
+          }
+        },
+        {
+          "type": "screen_shake",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "enemy_hits_ship",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "kind",
+          "kind": "enemy"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        }
+      ]
+    },
+    {
+      "id": "plasma_hits_ship",
+      "trigger": {
+        "type": "touch",
+        "a": {
+          "match": "player"
+        },
+        "b": {
+          "match": "def",
+          "def": "plasma"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "hurt_snd"
+        },
+        {
+          "type": "screen_shake",
+          "frames": 8
+        }
+      ]
+    },
+    {
+      "id": "clear_1",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "wave",
+        "value": 8
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "story_moved",
+        "value": false
+      },
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "story_moved",
+          "value": true
+        },
+        {
+          "type": "set_flag",
+          "flag": "on_star_2",
+          "value": true
+        },
+        {
+          "type": "set_counter",
+          "counter": "wave",
+          "value": 0
+        },
+        {
+          "type": "play_sound",
+          "slot": "door_snd"
+        },
+        {
+          "type": "change_level",
+          "level": "star_2"
+        }
+      ]
+    },
+    {
+      "id": "clear_2",
+      "trigger": {
+        "type": "counter_reached",
+        "counter": "wave",
+        "value": 12
+      },
+      "condition": {
+        "type": "flag_is",
+        "flag": "on_star_2",
+        "value": true
+      },
+      "actions": [
+        {
+          "type": "set_flag",
+          "flag": "story_moved",
+          "value": true
+        },
+        {
+          "type": "set_flag",
+          "flag": "on_star_3",
+          "value": true
+        },
+        {
+          "type": "set_flag",
+          "flag": "on_star_2",
+          "value": false
+        },
+        {
+          "type": "set_counter",
+          "counter": "wave",
+          "value": 0
+        },
+        {
+          "type": "play_sound",
+          "slot": "door_snd"
+        },
+        {
+          "type": "change_level",
+          "level": "star_3"
+        }
+      ]
+    },
+    {
+      "id": "boss_down",
+      "trigger": {
+        "type": "entity_destroyed",
+        "who": {
+          "match": "def",
+          "def": "mothership"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "win_snd"
+        },
+        {
+          "type": "show_text",
+          "text": "Mothership down! You win!"
+        },
+        {
+          "type": "win"
+        }
+      ]
+    },
+    {
+      "id": "lose_ship",
+      "trigger": {
+        "type": "health_zero",
+        "who": {
+          "match": "player"
+        }
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "play_sound",
+          "slot": "lose_snd"
+        },
+        {
+          "type": "show_text",
+          "text": "Ship lost in space..."
+        },
+        {
+          "type": "lose"
+        }
+      ]
+    }
+  ],
+  "winGoals": [],
+  "loseGoals": [],
+  "levels": [
+    {
+      "id": "star_1",
+      "width": 20,
+      "height": 18,
+      "legend": [
+        {
+          "ch": ".",
+          "tile": "sky"
+        },
+        {
+          "ch": "*",
+          "tile": "sky2"
+        }
+      ],
+      "rows": [
+        ".....*..............",
+        "...............*....",
+        "....................",
+        "..*.................",
+        "..................*.",
+        "....................",
+        ".......*............",
+        "..............*.....",
+        "....................",
+        ".................*..",
+        "..........*.........",
+        "....................",
+        "....*...............",
+        "....................",
+        "............*.......",
+        "........*...........",
+        ".*..................",
+        "...................."
+      ],
+      "solidTiles": [],
+      "start": {
+        "x": 9,
+        "y": 16
+      },
+      "areas": [],
+      "placements": [],
+      "spawners": [
+        {
+          "id": "rocks",
+          "def": "rock_1",
+          "startFrames": 30,
+          "everyFrames": 60,
+          "x": 0,
+          "y": 0,
+          "spreadX": 19,
+          "maxAlive": 6
+        },
+        {
+          "id": "rocks_diag",
+          "def": "rock_2",
+          "startFrames": 200,
+          "everyFrames": 110,
+          "x": 0,
+          "y": 0,
+          "spreadX": 9,
+          "maxAlive": 3
+        }
+      ]
+    },
+    {
+      "id": "star_2",
+      "width": 20,
+      "height": 18,
+      "legend": [
+        {
+          "ch": ".",
+          "tile": "sky"
+        },
+        {
+          "ch": "*",
+          "tile": "sky2"
+        }
+      ],
+      "rows": [
+        ".....*..............",
+        "...............*....",
+        "....................",
+        "..*.................",
+        "..................*.",
+        "....................",
+        ".......*............",
+        "..............*.....",
+        "....................",
+        ".................*..",
+        "..........*.........",
+        "....................",
+        "....*...............",
+        "....................",
+        "............*.......",
+        "........*...........",
+        ".*..................",
+        "...................."
+      ],
+      "solidTiles": [],
+      "start": {
+        "x": 9,
+        "y": 16
+      },
+      "areas": [],
+      "placements": [
+        {
+          "id": "ufo_1",
+          "def": "ufo_a",
+          "x": 3,
+          "y": 1
+        },
+        {
+          "id": "ufo_2",
+          "def": "ufo_b",
+          "x": 9,
+          "y": 3
+        },
+        {
+          "id": "ufo_3",
+          "def": "ufo_a",
+          "x": 14,
+          "y": 5
+        }
+      ],
+      "spawners": [
+        {
+          "id": "rocks",
+          "def": "rock_1",
+          "startFrames": 60,
+          "everyFrames": 90,
+          "x": 0,
+          "y": 0,
+          "spreadX": 19,
+          "maxAlive": 4
+        },
+        {
+          "id": "rocks_diag",
+          "def": "rock_2",
+          "startFrames": 300,
+          "everyFrames": 140,
+          "x": 0,
+          "y": 0,
+          "spreadX": 9,
+          "maxAlive": 2
+        }
+      ]
+    },
+    {
+      "id": "star_3",
+      "width": 20,
+      "height": 18,
+      "legend": [
+        {
+          "ch": ".",
+          "tile": "sky"
+        },
+        {
+          "ch": "*",
+          "tile": "sky2"
+        }
+      ],
+      "rows": [
+        ".....*..............",
+        "...............*....",
+        "....................",
+        "..*.................",
+        "..................*.",
+        "....................",
+        ".......*............",
+        "..............*.....",
+        "....................",
+        ".................*..",
+        "..........*.........",
+        "....................",
+        "....*...............",
+        "....................",
+        "............*.......",
+        "........*...........",
+        ".*..................",
+        "...................."
+      ],
+      "solidTiles": [],
+      "start": {
+        "x": 9,
+        "y": 16
+      },
+      "areas": [],
+      "placements": [
+        {
+          "id": "boss_1",
+          "def": "mothership",
+          "x": 7,
+          "y": 1
+        },
+        {
+          "id": "ufo_1",
+          "def": "ufo_b",
+          "x": 3,
+          "y": 4
+        },
+        {
+          "id": "ufo_2",
+          "def": "ufo_a",
+          "x": 13,
+          "y": 6
+        }
+      ],
+      "spawners": [
+        {
+          "id": "rocks",
+          "def": "rock_1",
+          "startFrames": 60,
+          "everyFrames": 50,
+          "x": 0,
+          "y": 0,
+          "spreadX": 19,
+          "maxAlive": 4
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "ship_tl_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000033",
+        "00000321",
+        "00003211",
+        "00003211",
+        "00032133",
+        "00032233"
+      ]
+    },
+    {
+      "id": "ship_tr_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "30000000",
+        "23000000",
+        "23000000",
+        "22300000",
+        "22300000"
+      ]
+    },
+    {
+      "id": "ship_bl_a",
+      "kind": "tile",
+      "rows": [
+        "00332222",
+        "00323222",
+        "00323333",
+        "00330322",
+        "00000311",
+        "00000033",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ship_br_a",
+      "kind": "tile",
+      "rows": [
+        "22330000",
+        "23230000",
+        "33230000",
+        "30330000",
+        "30000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ship_tl_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000033",
+        "00000311",
+        "00003111",
+        "00003211",
+        "00032133",
+        "00032233"
+      ]
+    },
+    {
+      "id": "ship_tr_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "30000000",
+        "23000000",
+        "23000000",
+        "22300000",
+        "22300000"
+      ]
+    },
+    {
+      "id": "ship_bl_b",
+      "kind": "tile",
+      "rows": [
+        "00332222",
+        "00323222",
+        "00323333",
+        "00330311",
+        "00003111",
+        "00000311",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ship_br_b",
+      "kind": "tile",
+      "rows": [
+        "22330000",
+        "23230000",
+        "33230000",
+        "30330000",
+        "13000000",
+        "30000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ufo_tl_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000033",
+        "00000321",
+        "00003222",
+        "00033333",
+        "00322222"
+      ]
+    },
+    {
+      "id": "ufo_tr_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "33000000",
+        "12300000",
+        "22130000",
+        "33333000",
+        "22222300"
+      ]
+    },
+    {
+      "id": "ufo_bl_a",
+      "kind": "tile",
+      "rows": [
+        "00331321",
+        "00322222",
+        "00033333",
+        "00000332",
+        "00000031",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ufo_br_a",
+      "kind": "tile",
+      "rows": [
+        "32133300",
+        "22222300",
+        "33333000",
+        "23300000",
+        "13000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ufo_tl_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000033",
+        "00000311",
+        "00003222",
+        "00033333",
+        "00322222",
+        "00332132"
+      ]
+    },
+    {
+      "id": "ufo_tr_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "33000000",
+        "22300000",
+        "22130000",
+        "33333000",
+        "22222300",
+        "13213300"
+      ]
+    },
+    {
+      "id": "ufo_bl_b",
+      "kind": "tile",
+      "rows": [
+        "00322222",
+        "00033333",
+        "00000332",
+        "00000311",
+        "00003211",
+        "00000333",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "ufo_br_b",
+      "kind": "tile",
+      "rows": [
+        "22222300",
+        "33333000",
+        "23300000",
+        "11300000",
+        "11230000",
+        "33300000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "boss_tl_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000033",
+        "00003321",
+        "00032112",
+        "00321131",
+        "00322311",
+        "00322233"
+      ]
+    },
+    {
+      "id": "boss_tr_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "33000000",
+        "12330000",
+        "22223000",
+        "13222300",
+        "11322300",
+        "33222300"
+      ]
+    },
+    {
+      "id": "boss_bl_a",
+      "kind": "tile",
+      "rows": [
+        "00332221",
+        "00032322",
+        "00313032",
+        "00330003",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "boss_br_a",
+      "kind": "tile",
+      "rows": [
+        "12223300",
+        "22323000",
+        "23031300",
+        "30003300",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "boss_tl_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000033",
+        "00003321",
+        "00032112",
+        "00321131",
+        "00322311",
+        "00322233"
+      ]
+    },
+    {
+      "id": "boss_tr_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "33000000",
+        "12330000",
+        "22223000",
+        "13222300",
+        "11322300",
+        "33222300"
+      ]
+    },
+    {
+      "id": "boss_bl_b",
+      "kind": "tile",
+      "rows": [
+        "00332211",
+        "00032312",
+        "00031303",
+        "00003300",
+        "00000300",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "boss_br_b",
+      "kind": "tile",
+      "rows": [
+        "11223300",
+        "21323000",
+        "30313000",
+        "00330000",
+        "00300000",
+        "00000000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "bolt_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00003000",
+        "00002000",
+        "00001000",
+        "00031300",
+        "00021200",
+        "00033300",
+        "00000000"
+      ]
+    },
+    {
+      "id": "bolt_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00002000",
+        "00001000",
+        "00031300",
+        "00011100",
+        "00032300",
+        "00003000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "goo_a",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00033000",
+        "00312300",
+        "00312230",
+        "00322230",
+        "00322300",
+        "00033000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "goo_b",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00000000",
+        "00333300",
+        "03112230",
+        "03222230",
+        "00333300",
+        "00000000"
+      ]
+    },
+    {
+      "id": "rock_a",
+      "kind": "tile",
+      "rows": [
+        "00333000",
+        "03222300",
+        "32212230",
+        "32222233",
+        "32122223",
+        "03222230",
+        "00333330",
+        "00000000"
+      ]
+    },
+    {
+      "id": "rock_b",
+      "kind": "tile",
+      "rows": [
+        "00333300",
+        "03222330",
+        "32221223",
+        "32222223",
+        "32212223",
+        "03222330",
+        "00333300",
+        "00000000"
+      ]
+    },
+    {
+      "id": "sky",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "01000000",
+        "00000000",
+        "00000010",
+        "00000000",
+        "00100000",
+        "00000000",
+        "00000000"
+      ]
+    },
+    {
+      "id": "sky2",
+      "kind": "tile",
+      "rows": [
+        "00000000",
+        "00000000",
+        "00010000",
+        "00000000",
+        "00000000",
+        "00000000",
+        "00000100",
+        "00000000"
+      ]
+    },
+    {
+      "id": "star_theme",
+      "kind": "music",
+      "rowFrames": 8,
+      "rows": 32,
+      "tracks": [
+        {
+          "instrument": {
+            "volume": 9,
+            "envelope": {
+              "dir": -1,
+              "period": 10
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            1104, 1104, 1152, 1104, 1184, 1104, 1152, 1104, 1072, 1072, 1136, 1072, 1152, 1072,
+            1136, 1072, 1104, 1104, 1152, 1104, 1184, 1216, 1232, 1216, 1184, 1152, 1136, 1104,
+            1088, 1104, 1136, -2
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 6,
+            "envelope": {
+              "dir": 0,
+              "period": 0
+            },
+            "duty": 1,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            912, -1, 912, -1, 960, -1, 960, -1, 880, -1, 880, -1, 944, -1, 944, -1, 912, -1, 912,
+            -1, 960, -1, 960, -1, 832, -1, 832, -1, 896, -1, 896, -1
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 12,
+            "envelope": {
+              "dir": 0,
+              "period": 0
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            528, -1, 720, -1, 528, -1, 720, -1, 496, -1, 688, -1, 496, -1, 688, -1, 528, -1, 720,
+            -1, 528, -1, 720, -1, 448, -1, 640, -1, 448, -1, 640, -1
+          ]
+        },
+        {
+          "instrument": {
+            "volume": 7,
+            "envelope": {
+              "dir": -1,
+              "period": 1
+            },
+            "duty": 2,
+            "wave": [
+              0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7,
+              6, 5, 4, 3, 2, 1, 0
+            ],
+            "noiseMode": 0,
+            "sweep": {
+              "delta": 0,
+              "period": 0
+            }
+          },
+          "cells": [
+            2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228,
+            2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228, 2047, 1228,
+            2047, 1228, 2047, 1228
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoot_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 9,
+        "envelope": {
+          "dir": -1,
+          "period": 2
+        },
+        "duty": 1,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 16,
+          "period": 1
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1000,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "hit_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 3
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1328,
+          "frames": 4
+        },
+        {
+          "pitch": 1408,
+          "frames": 12
+        }
+      ]
+    },
+    {
+      "id": "hurt_sfx",
+      "kind": "sfx",
+      "channel": 3,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 1
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 1,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 800,
+          "frames": 6
+        }
+      ]
+    },
+    {
+      "id": "clear_sfx",
+      "kind": "sfx",
+      "channel": 2,
+      "instrument": {
+        "volume": 15,
+        "envelope": {
+          "dir": 0,
+          "period": 0
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 900,
+          "frames": 5
+        },
+        {
+          "pitch": 1100,
+          "frames": 5
+        },
+        {
+          "pitch": 1300,
+          "frames": 10
+        }
+      ]
+    },
+    {
+      "id": "win_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 5
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 6
+        },
+        {
+          "pitch": 1400,
+          "frames": 6
+        },
+        {
+          "pitch": 1600,
+          "frames": 6
+        },
+        {
+          "pitch": 1900,
+          "frames": 20
+        }
+      ]
+    },
+    {
+      "id": "lose_sfx",
+      "kind": "sfx",
+      "channel": 0,
+      "instrument": {
+        "volume": 12,
+        "envelope": {
+          "dir": -1,
+          "period": 4
+        },
+        "duty": 2,
+        "wave": [
+          0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 15, 14, 13, 12, 11, 10, 9, 8, 7, 6,
+          5, 4, 3, 2, 1, 0
+        ],
+        "noiseMode": 0,
+        "sweep": {
+          "delta": 0,
+          "period": 0
+        }
+      },
+      "steps": [
+        {
+          "pitch": 1200,
+          "frames": 8
+        },
+        {
+          "pitch": 1000,
+          "frames": 8
+        },
+        {
+          "pitch": 800,
+          "frames": 8
+        },
+        {
+          "pitch": 600,
+          "frames": 20
+        }
+      ]
+    }
+  ],
+  "artSlots": [
+    {
+      "id": "ship_art",
+      "frames": [
+        ["ship_tl_a", "ship_tr_a", "ship_bl_a", "ship_br_a"],
+        ["ship_tl_b", "ship_tr_b", "ship_bl_b", "ship_br_b"]
+      ]
+    },
+    {
+      "id": "ufo_art",
+      "frames": [
+        ["ufo_tl_a", "ufo_tr_a", "ufo_bl_a", "ufo_br_a"],
+        ["ufo_tl_b", "ufo_tr_b", "ufo_bl_b", "ufo_br_b"]
+      ]
+    },
+    {
+      "id": "boss_art",
+      "frames": [
+        ["boss_tl_a", "boss_tr_a", "boss_bl_a", "boss_br_a"],
+        ["boss_tl_b", "boss_tr_b", "boss_bl_b", "boss_br_b"]
+      ]
+    },
+    {
+      "id": "bolt_art",
+      "frames": [["bolt_a"], ["bolt_b"]]
+    },
+    {
+      "id": "goo_art",
+      "frames": [["goo_a"], ["goo_b"]]
+    },
+    {
+      "id": "rock_art",
+      "frames": [["rock_a"], ["rock_b"]]
+    }
+  ],
+  "audioSlots": [
+    {
+      "id": "music_slot",
+      "asset": "star_theme",
+      "preset": null
+    },
+    {
+      "id": "shoot_snd",
+      "asset": "shoot_sfx",
+      "preset": null
+    },
+    {
+      "id": "hit_snd",
+      "asset": "hit_sfx",
+      "preset": null
+    },
+    {
+      "id": "hurt_snd",
+      "asset": "hurt_sfx",
+      "preset": null
+    },
+    {
+      "id": "door_snd",
+      "asset": "clear_sfx",
+      "preset": null
+    },
+    {
+      "id": "win_snd",
+      "asset": "win_sfx",
+      "preset": null
+    },
+    {
+      "id": "lose_snd",
+      "asset": "lose_sfx",
+      "preset": null
+    }
+  ],
+  "skin": {
+    "palette": "deep_space",
+    "labelStyle": "plain_cart"
+  },
+  "startingItems": []
+}

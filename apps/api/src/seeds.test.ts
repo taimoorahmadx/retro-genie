@@ -30,6 +30,7 @@ const WAVE_1_SHELF_IDS: readonly string[] = [
   "ghost-flap",
   "graveyard-dash",
   "candy-muncher",
+  "star-blaster",
 ];
 // The four legacy seeds. Their files stay as fixtures, but the app no longer loads them (R8.4).
 const LEGACY_SEED_IDS: readonly string[] = [
@@ -44,9 +45,9 @@ describe("seedEditContext catalog (R8.1, D-109)", () => {
     const ids = seedEditContext().catalog.map((entry) => entry.id);
     expect(ids.slice(0, INDEX_IDS.length)).toEqual(INDEX_IDS);
   });
-  it("holds the 11 patterns and then the 6 shelf games", () => {
+  it("holds the 11 patterns and then the 7 shelf games", () => {
     const ids = seedEditContext().catalog.map((entry) => entry.id);
-    expect(ids).toHaveLength(17);
+    expect(ids).toHaveLength(18);
     expect(ids.slice(INDEX_IDS.length)).toEqual(WAVE_1_SHELF_IDS);
   });
 

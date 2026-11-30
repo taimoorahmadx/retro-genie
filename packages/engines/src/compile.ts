@@ -112,6 +112,7 @@ export interface CompiledPlayer {
   readonly dashSpeed: number;
   readonly dashFrames: number;
   readonly projectileSpeed: number;
+  readonly aim: "facing" | "up";
   // Index into entityDefIds, or -1 when the recipe has no projectile.
   readonly projectileDef: number;
   // Index into CompiledGame.artSlots.
@@ -344,6 +345,7 @@ function compilePlayer(recipe: ValidRecipe): CompiledPlayer {
     dashSpeed: p.dashSpeed,
     dashFrames: p.dashFrames,
     projectileSpeed: p.projectileSpeed,
+    aim: p.aim ?? "facing",
     projectileDef,
     artSlot: artSlotIndex(recipe, p.artSlot),
   });
