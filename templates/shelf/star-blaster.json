@@ -9,7 +9,7 @@
     "wrap": false
   },
   "player": {
-    "control": "platform",
+    "control": "four_way",
     "abilities": ["shoot"],
     "health": 5,
     "size": 16,
@@ -215,7 +215,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Blast the space rocks!"
+          "text": "Blast the rocks!"
         }
       ]
     },
@@ -232,7 +232,7 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "Aliens shoot back. Dodge!"
+          "text": "Aliens shoot back!"
         }
       ]
     },
@@ -249,7 +249,22 @@
       "actions": [
         {
           "type": "show_text",
-          "text": "The Mothership! Hit it 6 times."
+          "text": "Hit the Mothership!"
+        }
+      ]
+    },
+    {
+      "id": "clear_text",
+      "trigger": {
+        "type": "timer",
+        "frames": 150,
+        "repeat": false
+      },
+      "condition": null,
+      "actions": [
+        {
+          "type": "show_text",
+          "text": " "
         }
       ]
     },
@@ -500,7 +515,7 @@
         },
         {
           "type": "show_text",
-          "text": "Mothership down! You win!"
+          "text": "Mothership is down!"
         },
         {
           "type": "win"
@@ -523,7 +538,7 @@
         },
         {
           "type": "show_text",
-          "text": "Ship lost in space..."
+          "text": "Ship lost in space"
         },
         {
           "type": "lose"

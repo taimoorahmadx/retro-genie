@@ -49,7 +49,7 @@ const WAVE1: Readonly<Record<string, Wave1Row>> = {
   // Star Blaster (spec star-blaster, D-126): a fixed-screen vertical shooter. The ship fires
   // straight up, aliens shoot down, and level 3 ends with a six-health Mothership.
   "star-blaster": {
-    control: "platform",
+    control: "four_way",
     levels: 3,
     probe: (recipe) => {
       expect(recipe.player.aim).toBe("up");

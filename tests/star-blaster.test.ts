@@ -57,6 +57,21 @@ describe("star-blaster", () => {
     expect(shot?.vy).toBeLessThan(0);
     expect(shot?.y).toBe(after.player.y - 8 * PX);
   });
+  it("the ship moves up and down as well as left and right", () => {
+    const start = createGame(recipe, 1);
+    const up = stepGame(start, BUTTON.up).state;
+    const down = stepGame(up, BUTTON.down).state;
+    expect(up.player.y).toBeLessThan(start.player.y);
+    expect(down.player.y).toBeGreaterThan(up.player.y);
+  });
+  it("the story line fits one row and is cleared, so it never covers the ship for long", () => {
+    for (const rule of recipe.rules) {
+      for (const action of rule.actions) {
+        if (action.type === "show_text") expect(action.text.length).toBeLessThanOrEqual(20);
+      }
+    }
+    expect(recipe.rules.some((rule) => rule.id === "clear_text")).toBe(true);
+  });
   it("a bot that aims and taps B clears all three levels and wins", () => {
     let state = createGame(recipe, 7);
     let deepest = 0;
