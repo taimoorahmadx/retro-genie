@@ -1591,3 +1591,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** An outside review (Gemini) said `maxLevel: 1` alone guarantees a remix and that the sprite menu is missing at level 1. Both were false on reading the code: a Genie-made game with intent `edit` still reached `buildGame` and emitted `compose`, and `run-genie.ts` already sends sprites at every level. One genie property test failed once under parallel load and passed on rerun (not identified). Biome reports 5 errors in `styles.css`, `pixel-icon.tsx`, `start-screen.tsx`, none from this change.
 - **Evidence:** `packages/genie/src/run-wish.test.ts` ("runWish remix mode"), `apps/web/src/genie-client.test.ts` ("remix mode"), `docs/decisions.md` D-125.
 - **Judge questions:** Q4, Q5.
+### #154 · 2026-11-30 · Spec star-blaster: the `aim` player field and a seventh shelf game (D-126)
+- **Surface:** Kiro IDE · workflow step (requirements-and-design authoring subagent) · model not shown
+- **Features:** `[spec]` `[workflow]` `[steering]` `[pbt]`
+- **Goal:** Turn an outside idea list (Gemini) and the human's decision into a lean spec: the optional player field `aim` (`facing` or `up`) and the shelf game `star-blaster`.
+- **What happened:** Read the steering, the arcade-shelf spec, `player.ts`, `entities.ts`, `rules.ts`, `compile.ts`, the schema, the ops walker, the Health_Suite, and the pinned catalog tests before writing. Wrote `.kiro/specs/star-blaster/{requirements,design,tasks}.md` (9 requirements, 5 live properties SB-P1 to SB-P5, 12 tasks: 10 automated, 1 deferred, 1 human). Added D-126, the spec map row 10, and the deferred rows.
+- **Went wrong / surprised us:** Reading the code changed the plan in four places. `counter_reached` re-arms on every level entry, so progress rules need flag conditions. `entity_destroyed` also fires when an asteroid drifts off screen, so the score counts laser hits instead. `defHash` covers the recipe text, so "absent equals facing" cannot be compared by hash. `set` cannot add a missing optional key, so `aim` is schema-only for ops (deferred).
+- **Evidence:** `.kiro/specs/star-blaster/`, `docs/decisions.md` D-126, `docs/deferred.md` "Star Blaster deferrals".
+- **Judge questions:** Q4, Q5, Q7.

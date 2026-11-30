@@ -19,6 +19,7 @@ Build in this order. A spec starts only when the specs it depends on have approv
 | 7 | `studio-ui-and-haunted-skin` | UI | `apps/web` | all of the above |
 | 8 | `arcade-shelf` | AS | `templates/shelf`, `templates/patterns`, `assets/library`, pattern selection in `packages/genie` | GS, CF, AI |
 | 9 | `dev-kit` | DK | `packages/devkit`, `cartridges/`, `tools/retrogenie-mcp`, `powers/`, the dev-only cartridge route and generic host in `apps/web` (D-115) | CR, GS |
+| 10 | `star-blaster` | SB | `packages/schema`, `packages/engines`, `templates/shelf` (the optional player field `aim` and the seventh shelf game `star-blaster`, D-126) | GS, AS |
 
 The PWA shell (manifest, service worker, on-screen controls, portrait layout) is needed in week 1. Whether it is its own small spec or the first slice of spec 7 is open (D-17).
 
