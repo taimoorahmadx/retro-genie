@@ -90,15 +90,7 @@ const GRIDS = {
     "###..###",
     "##....##",
   ],
-  send: [
-    "....#...",
-    "....##..",
-    "#######.",
-    "########",
-    "#######.",
-    "....##..",
-    "....#...",
-  ],
+  send: ["....#...", "....##..", "#######.", "########", "#######.", "....##..", "....#..."],
 } as const;
 export type PixelIconName = keyof typeof GRIDS;
 export function PixelIcon({ name, size = 24 }: { name: PixelIconName; size?: number }) {

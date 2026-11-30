@@ -191,18 +191,90 @@ function LibrarySprite({
 }
 
 const CHASE_CAST: readonly (SpriteDrawSpec & { readonly bobClass: string })[] = [
-  { id: "hero.chibi_cat", paletteId: "snow_white", alt: "Chibi cat", sizePx: 42, bobClass: "chase-bob-a" },
-  { id: "enemy.skater_skull", paletteId: "bone_white", alt: "Skater skull", sizePx: 44, bobClass: "chase-bob-b" },
-  { id: "ghost.chaser", paletteId: "ocean_blue", alt: "Ghost", sizePx: 44, bobClass: "chase-float-a" },
-  { id: "enemy.slime_blob", paletteId: "swamp_green", alt: "Slime", sizePx: 40, bobClass: "chase-bob-a" },
-  { id: "enemy.vampire_bat", paletteId: "haunted_purple", alt: "Vampire bat", sizePx: 42, bobClass: "chase-float-b" },
-  { id: "enemy.spooky_jack", paletteId: "pumpkin_dusk", alt: "Spooky jack", sizePx: 44, bobClass: "chase-bob-b" },
-  { id: "hero.fire_dragon", paletteId: "lava_red", alt: "Fire dragon", sizePx: 44, bobClass: "chase-bob-a" },
-  { id: "enemy.wrapped_mummy", paletteId: "desert_gold", alt: "Mummy", sizePx: 44, bobClass: "chase-bob-b" },
-  { id: "hero.retro_ufo", paletteId: "ocean_blue", alt: "Retro UFO", sizePx: 44, bobClass: "chase-float-a" },
-  { id: "enemy.horned_imp", paletteId: "lava_red", alt: "Horned imp", sizePx: 42, bobClass: "chase-bob-a" },
-  { id: "enemy.skeleton_guard", paletteId: "bone_white", alt: "Skeleton", sizePx: 44, bobClass: "chase-bob-b" },
-  { id: "enemy.shadow_reaper", paletteId: "mystic_purple", alt: "Shadow reaper", sizePx: 44, bobClass: "chase-float-b" },
+  {
+    id: "hero.chibi_cat",
+    paletteId: "snow_white",
+    alt: "Chibi cat",
+    sizePx: 42,
+    bobClass: "chase-bob-a",
+  },
+  {
+    id: "enemy.skater_skull",
+    paletteId: "bone_white",
+    alt: "Skater skull",
+    sizePx: 44,
+    bobClass: "chase-bob-b",
+  },
+  {
+    id: "ghost.chaser",
+    paletteId: "ocean_blue",
+    alt: "Ghost",
+    sizePx: 44,
+    bobClass: "chase-float-a",
+  },
+  {
+    id: "enemy.slime_blob",
+    paletteId: "swamp_green",
+    alt: "Slime",
+    sizePx: 40,
+    bobClass: "chase-bob-a",
+  },
+  {
+    id: "enemy.vampire_bat",
+    paletteId: "haunted_purple",
+    alt: "Vampire bat",
+    sizePx: 42,
+    bobClass: "chase-float-b",
+  },
+  {
+    id: "enemy.spooky_jack",
+    paletteId: "pumpkin_dusk",
+    alt: "Spooky jack",
+    sizePx: 44,
+    bobClass: "chase-bob-b",
+  },
+  {
+    id: "hero.fire_dragon",
+    paletteId: "lava_red",
+    alt: "Fire dragon",
+    sizePx: 44,
+    bobClass: "chase-bob-a",
+  },
+  {
+    id: "enemy.wrapped_mummy",
+    paletteId: "desert_gold",
+    alt: "Mummy",
+    sizePx: 44,
+    bobClass: "chase-bob-b",
+  },
+  {
+    id: "hero.retro_ufo",
+    paletteId: "ocean_blue",
+    alt: "Retro UFO",
+    sizePx: 44,
+    bobClass: "chase-float-a",
+  },
+  {
+    id: "enemy.horned_imp",
+    paletteId: "lava_red",
+    alt: "Horned imp",
+    sizePx: 42,
+    bobClass: "chase-bob-a",
+  },
+  {
+    id: "enemy.skeleton_guard",
+    paletteId: "bone_white",
+    alt: "Skeleton",
+    sizePx: 44,
+    bobClass: "chase-bob-b",
+  },
+  {
+    id: "enemy.shadow_reaper",
+    paletteId: "mystic_purple",
+    alt: "Shadow reaper",
+    sizePx: 44,
+    bobClass: "chase-float-b",
+  },
 ];
 
 const CHASE_HALF_TRACK = [...CHASE_CAST, ...CHASE_CAST];
@@ -238,6 +310,7 @@ export function StartScreen({ onStart }: StartScreenProps) {
   });
 
   return (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: the window keydown listener above starts the game for keyboard users
     <main className="start" onClick={triggerStart}>
       <div className="start-stars" aria-hidden="true">
         <span className="start-star s1" />
@@ -295,4 +368,3 @@ export function StartScreen({ onStart }: StartScreenProps) {
     </main>
   );
 }
-

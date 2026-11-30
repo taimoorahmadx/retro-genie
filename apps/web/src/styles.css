@@ -150,7 +150,6 @@ body,
 }
 
 @keyframes screen-shake {
-
   0%,
   100% {
     transform: translate(0, 0);
@@ -199,16 +198,20 @@ body,
   inset: 0;
   pointer-events: none;
   background:
-    repeating-linear-gradient(to bottom,
+    repeating-linear-gradient(
+      to bottom,
       transparent 0,
       transparent calc(100% / 144 - 1px),
       rgba(20, 32, 20, 0.14) calc(100% / 144 - 1px),
-      rgba(20, 32, 20, 0.14) calc(100% / 144)),
-    repeating-linear-gradient(to right,
+      rgba(20, 32, 20, 0.14) calc(100% / 144)
+    ),
+    repeating-linear-gradient(
+      to right,
       transparent 0,
       transparent calc(100% / 160 - 1px),
       rgba(20, 32, 20, 0.14) calc(100% / 160 - 1px),
-      rgba(20, 32, 20, 0.14) calc(100% / 160));
+      rgba(20, 32, 20, 0.14) calc(100% / 160)
+    );
 }
 
 .cart-title {
@@ -326,23 +329,27 @@ body,
   border: 0;
   min-width: 0;
   touch-action: none;
-  background: linear-gradient(145deg,
-      color-mix(in srgb, var(--bezel), white 16%),
-      var(--bezel) 60%,
-      color-mix(in srgb, var(--bezel), black 22%));
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--bezel), white 16%),
+    var(--bezel) 60%,
+    color-mix(in srgb, var(--bezel), black 22%)
+  );
   /* The plus shape. Touches outside the arms do not reach the pad. */
-  clip-path: polygon(33% 0,
-      67% 0,
-      67% 33%,
-      100% 33%,
-      100% 67%,
-      67% 67%,
-      67% 100%,
-      33% 100%,
-      33% 67%,
-      0 67%,
-      0 33%,
-      33% 33%);
+  clip-path: polygon(
+    33% 0,
+    67% 0,
+    67% 33%,
+    100% 33%,
+    100% 67%,
+    67% 67%,
+    67% 100%,
+    33% 100%,
+    33% 67%,
+    0 67%,
+    0 33%,
+    33% 33%
+  );
 }
 
 .arrow {
@@ -394,9 +401,11 @@ body,
   height: 32%;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 60% 65%,
-      color-mix(in srgb, var(--bezel), black 20%),
-      color-mix(in srgb, var(--bezel), black 65%));
+  background: radial-gradient(
+    circle at 60% 65%,
+    color-mix(in srgb, var(--bezel), black 20%),
+    color-mix(in srgb, var(--bezel), black 65%)
+  );
   box-shadow:
     inset 0 3px 5px rgba(0, 0, 0, 0.6),
     0 1px 0 rgba(255, 255, 255, 0.1);
@@ -410,9 +419,11 @@ body,
   padding: 12px 16px;
   border-radius: 999px;
   transform: rotate(-25deg);
-  background: linear-gradient(180deg,
-      color-mix(in srgb, var(--plastic), black 62%),
-      color-mix(in srgb, var(--plastic), black 42%));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--plastic), black 62%),
+    color-mix(in srgb, var(--plastic), black 42%)
+  );
   box-shadow:
     inset 0 4px 8px rgba(0, 0, 0, 0.65),
     0 1px 0 rgba(255, 255, 255, 0.09);
@@ -423,10 +434,12 @@ body,
   height: clamp(50px, 8.2dvh, 62px);
   border: 0;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 28%,
-      color-mix(in srgb, var(--btn-ab), white 28%),
-      var(--btn-ab) 55%,
-      color-mix(in srgb, var(--btn-ab), black 22%));
+  background: radial-gradient(
+    circle at 35% 28%,
+    color-mix(in srgb, var(--btn-ab), white 28%),
+    var(--btn-ab) 55%,
+    color-mix(in srgb, var(--btn-ab), black 22%)
+  );
   color: rgba(20, 12, 32, 0.75);
   font-size: 20px;
   font-weight: 800;
@@ -560,7 +573,6 @@ body,
 }
 
 @keyframes star-twinkle {
-
   0%,
   100% {
     opacity: 0.16;
@@ -658,7 +670,6 @@ body,
 }
 
 @keyframes tap-pulse {
-
   0%,
   100% {
     opacity: 1;
@@ -718,6 +729,7 @@ body,
 .start-sprite {
   display: block;
   image-rendering: pixelated;
+  /* biome-ignore lint/suspicious/noDuplicateProperties: fallback for browsers without pixelated */
   image-rendering: crisp-edges;
   filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.65));
 }
@@ -749,7 +761,6 @@ body,
 }
 
 @keyframes sprite-hop {
-
   0%,
   100% {
     transform: translateY(0);
@@ -761,7 +772,6 @@ body,
 }
 
 @keyframes sprite-float {
-
   0%,
   100% {
     transform: translateY(-6px);
@@ -791,7 +801,6 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .start-star,
   .start-button,
   .start-chase-track,
@@ -894,9 +903,11 @@ body,
   height: 72px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: radial-gradient(circle,
-      color-mix(in srgb, var(--genie-accent), transparent 84%),
-      transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--genie-accent), transparent 84%),
+    transparent 70%
+  );
   pointer-events: none;
 }
 
@@ -906,7 +917,6 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .genie-backdrop,
   .genie-drawer {
     transition: none;
@@ -971,7 +981,10 @@ body,
   font: inherit;
   font-size: 11.5px;
   cursor: pointer;
-  transition: color 120ms ease, border-color 120ms ease, background 120ms ease;
+  transition:
+    color 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
 }
 
 .genie-chip:hover {
@@ -1050,12 +1063,7 @@ body,
 }
 /* While the wish is out: a shimmer sweeps the line, and the dots count up. */
 .genie-line.pending {
-  background: linear-gradient(
-    90deg,
-    var(--paper) 0%,
-    var(--genie-accent) 45%,
-    var(--paper) 90%
-  );
+  background: linear-gradient(90deg, var(--paper) 0%, var(--genie-accent) 45%, var(--paper) 90%);
   background-size: 200% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -1160,7 +1168,6 @@ body,
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .camera-modal,
   .camera-modal.open {
     transition: none;
@@ -1746,7 +1753,7 @@ body,
   contain-intrinsic-size: auto 170px;
 }
 
-.shelf-row>.tile-wrap {
+.shelf-row > .tile-wrap {
   flex: 0 0 calc((100% - 24px) / 2.3);
   scroll-snap-align: start;
 }
@@ -1848,9 +1855,11 @@ body,
   margin-left: auto;
   width: 30px;
   height: 2px;
-  background: repeating-linear-gradient(90deg,
-      color-mix(in srgb, var(--plastic-ink) 50%, transparent) 0 8px,
-      transparent 8px 11px);
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--plastic-ink) 50%, transparent) 0 8px,
+    transparent 8px 11px
+  );
 }
 
 .tile-foot {
@@ -1910,7 +1919,6 @@ body,
 }
 
 @keyframes genie-float {
-
   0%,
   100% {
     transform: translateY(0);
