@@ -16,7 +16,7 @@ import { runGenie } from "./run-genie";
 import { SHELF_GAMES } from "./shelf-games";
 import { DEFAULT_LIMITS, type GenieDeps } from "./types";
 
-// Genie fix 2: level 2 switches to the six Arcade Shelf games, and swap_art rethemes them with
+// Genie fix 2: level 2 switches to the seven Arcade Shelf games, and swap_art rethemes them with
 // library sprites. These tests use the real shelf files and the real generated library.
 const fromHere = (relative: string): string => fileURLToPath(new URL(relative, import.meta.url));
 const readJson = (path: string): unknown => JSON.parse(readFileSync(fromHere(path), "utf8"));
@@ -46,7 +46,7 @@ const applyAll = (current: ValidRecipe, ops: readonly unknown[]): ValidRecipe =>
 };
 
 describe("shelf games known to the genie", () => {
-  it("has a blurb for each of the six shelf files, and no other id", () => {
+  it("has a blurb for each of the seven shelf files, and no other id", () => {
     expect([...SHELF_IDS].sort()).toEqual(
       [
         "candy-muncher",
@@ -55,6 +55,7 @@ describe("shelf games known to the genie", () => {
         "graveyard-dash",
         "haunted-forest",
         "pumpkin-patch",
+        "star-blaster",
       ].sort(),
     );
   });
@@ -351,7 +352,7 @@ describe("runGenie: steering toward the shelf", () => {
 
   it("gives no hint when one keyword or none matches", async () => {
     const seen: string[] = [];
-    await runGenie(input("a cat chasing lasers in space"), depsWith([good], {}, seen));
+    await runGenie(input("a cat chasing lasers"), depsWith([good], {}, seen));
     expect(seen[0]).not.toContain("ready-made game");
   });
 

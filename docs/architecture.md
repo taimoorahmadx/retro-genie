@@ -87,7 +87,7 @@ flowchart LR
 | Kiro and the MCP server | Dev time only. The MCP server wraps the same packages the app ships. |
 
 ## 4. Runtime and hosting
-- **App:** Vite and React, client side only, no server rendering (D-02). `apps/web` builds to static files. The production build script sets `VITE_PLAYTEST_BUILD=1`, so every Arcade Shelf game is listed with a "Not play-tested" badge (D-102, `apps/web/README.md`).
+- **App:** Vite and React, client side only, no server rendering (D-02). `apps/web` builds to static files. The production build lists the Arcade Shelf games that have a `ship` verdict in `templates/PLAYTESTS.md`, all seven today. Building with `VITE_PLAYTEST_BUILD=1` lists every game with a "Not play-tested" badge (D-102, `apps/web/README.md`).
 - **PWA:** a web manifest (`public/manifest.webmanifest`) and a hand-written service worker (`public/sw.js`). The worker precaches the app shell and answers navigations from the cache when offline. It never caches `/api/*`, so a wish is always a live request.
 - **Genie route:** `apps/api/src/worker.ts` exports a `fetch(request, env)` handler that serves `/api/genie` (and `/api/avatar`, section 13). The deployed app calls the same-origin path `/api/genie`. The Gemini key is a server-side secret named `GEMINI_API_KEY`, never in the client bundle. `.env.example` lists the variable names only.
 - **Local development:** `vite dev` serves `/api/genie` through `apps/web/vite-api-proxy.ts`, which loads the same handler code and wires the models the same way (`genieDepsFromEnv`). The proxy also raises the model time limits, because a local connection is slower. `vite preview` does not serve `/api`.
@@ -235,11 +235,11 @@ The engine evaluates, in order: input, player movement, entity movement, spawner
 
 ### Shelf games, patterns, and the asset library
 Three layers of JSON data (D-94, spec `arcade-shelf`):
-- **Arcade Shelf** (`templates/shelf/`): six playable games with 5 to 8 levels each: Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, and Candy Muncher. They are the games on the home rack.
+- **Arcade Shelf** (`templates/shelf/`): seven playable games: Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher, and Star Blaster (a three-level space shooter that uses the player `aim: "up"` field, D-126). They are the games on the home rack.
 - **Pattern recipes** (`templates/patterns/`, indexed by `_index.json`): 11 small single-screen recipes, one mechanic each. Players never see them. The genie uses them as examples when it composes.
 - **Asset library** (`assets/library/`): tagged sprites (226 in the generated library), tile sets for 13 settings, sound effects, and music. The genie finds art here by tag, then by embedding.
 
-Every shelf game passes schema validation and a headless 600-frame boot in the template health suite (`tests/`). A game is listed in production only after a `ship` verdict in `templates/PLAYTESTS.md`, unless the build sets `VITE_PLAYTEST_BUILD=1`.
+Every shelf game passes schema validation and a headless 600-frame boot in the template health suite (`tests/`). A game is listed in production only after a `ship` verdict in `templates/PLAYTESTS.md`, unless the build sets `VITE_PLAYTEST_BUILD=1` for play tests.
 
 ## 8. One edit path
 Every change to a recipe, from any source, goes through the same function, so "an edit can never break a game" is enforced in one place.
@@ -442,7 +442,7 @@ Index 0 is transparent (D-09), so a sprite has three visible shades. Only the 2-
 | Part | What it does |
 |---|---|
 | Start screen | A "tap to start" button that unlocks audio (iOS needs a tap). |
-| Home (the rack) | The six Arcade Shelf games and the player's saved cartridges. Opening a game goes to play. |
+| Home (the rack) | The seven Arcade Shelf games and the player's saved cartridges. Opening a game goes to play. |
 | Play (the handheld) | The 160 × 144 screen, on-screen D-pad, A, B, Start, Select, and a row of icon buttons: Home, Sound, Genie, Share, Console skin, Camera. Start pauses. |
 | Genie drawer | A text box, preset chips, and the genie's reply line. From home ("Wish a Game") it composes a new game, which closes the drawer and boots at once. Inside a game it is "Remix This Game": it only edits the open game and refuses a different genre (D-125). |
 | Share modal | The link, Copy or Web Share, and the QR code when the link is short enough. |

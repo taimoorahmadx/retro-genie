@@ -73,7 +73,7 @@ describe("production bundle isolation", () => {
     expect(findLeaks([files[0] as EmittedFile], NEEDLES)).toEqual([]);
   });
 
-  it("DK-ISO vite build with VITE_PLAYTEST_BUILD=1 emits no code cartridge, loader, or cart route", () => {
+  it("DK-ISO vite build emits no code cartridge, loader, or cart route", () => {
     const outDir = mkdtempSync(path.join(tmpdir(), "rg-prod-bundle-"));
     tempDirs.push(outDir);
     execFileSync(
@@ -83,7 +83,7 @@ describe("production bundle isolation", () => {
         cwd: webDir,
         // Vitest sets NODE_ENV=test, which makes Vite keep import.meta.env.DEV true and so keeps the
         // dev-only cart route. The build script runs without it, so the test must too.
-        env: { ...process.env, NODE_ENV: "production", VITEST: "", VITE_PLAYTEST_BUILD: "1" },
+        env: { ...process.env, NODE_ENV: "production", VITEST: "" },
         stdio: "pipe",
         timeout: 170_000,
       },

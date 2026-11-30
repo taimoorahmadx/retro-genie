@@ -6,7 +6,7 @@
   "description": "RetroGenie web app: handheld display, touch input, genie drawer, share sheet, and camera hero maker.",
   "scripts": {
     "dev": "vite",
-    "build": "VITE_PLAYTEST_BUILD=1 vite build",
+    "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json"

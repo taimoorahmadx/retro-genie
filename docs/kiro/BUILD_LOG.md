@@ -1607,3 +1607,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first recipe failed `role_fields_mismatch`: only hazard-role entities may carry damage, so the alien shot is a `hazard` projectile (it also means the player's laser shoots it down). Level 3 tuning is unplayed: the bot wins with 4 to 5 health left, so the boss may be too easy. The workflow was launched without asking whether the human wanted that much process.
 - **Evidence:** `templates/shelf/star-blaster.json`, `tests/star-blaster.test.ts`, `packages/engines/src/player.test.ts` ("aim up"), `.kiro/specs/star-blaster/` (kept, not run).
 - **Judge questions:** Q4, Q5.
+### #156 · 2026-11-30 · All seven shelf games ship (human play test), Star Blaster fixes (D-126)
+- **Surface:** Kiro IDE · vibe (orchestrator chat, no workflow) · Sonnet 5.5
+- **Features:** `[vibe]` `[correction]` `[bug-caught]`
+- **Goal:** Fix two Star Blaster problems the human saw on a phone-shaped screen, then ship the shelf.
+- **What happened:** A screenshot showed the story text covering the ship and the ship moving only left and right. Cause 1: `show_text` stays on the bottom rows until another text replaces it, and my lines were longer than 20 characters so they wrapped to two rows. Fix: lines of 20 characters or fewer plus a `clear_text` timer rule at 150 frames. Cause 2: I had picked `platform` with gravity 0. Fix: `four_way`. Then the human played all seven games and asked for `ship` rows in `templates/PLAYTESTS.md` (2026-11-30, Taimoor, `pass`). The agent wrote them on the human's explicit request. `VITE_PLAYTEST_BUILD=1` was removed from the web build script so production lists the seven games with no badge. The genie got a `star-blaster` blurb and keywords. Docs say seven.
+- **Went wrong / surprised us:** The first Star Blaster was only bot-tested, so the text overlap and the missing vertical movement reached the human. A bot cannot see the screen. The `PLAYTESTS.md` rule ("humans add rows, not agents") was overridden once, by the human's own request.
+- **Evidence:** `templates/PLAYTESTS.md`, `apps/web/package.json`, `packages/genie/src/shelf-games.ts`, commit 8be61bf.
+- **Judge questions:** Q4, Q5.

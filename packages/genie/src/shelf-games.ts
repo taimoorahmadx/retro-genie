@@ -1,7 +1,7 @@
 import type { Archetype } from "./director";
 import { wishWords } from "./pattern-select";
 
-// What the genie knows about the six Arcade Shelf games it may switch to (level 2). `about` goes
+// What the genie knows about the seven Arcade Shelf games it may switch to (level 2). `about` goes
 // to the model in the TEMPLATES block, so it can pick the nearest game for a wish. `keywords` let
 // plain code pick one when the model gives no usable reply. A game with no entry here still works
 // as a switch target: it just has no blurb and is never picked by the fallback.
@@ -139,6 +139,31 @@ export const SHELF_GAMES: readonly ShelfGameInfo[] = [
       "apples",
     ],
   },
+  {
+    id: "star-blaster",
+    about:
+      "Space shooter. Fly the ship in four directions, press B to fire up, blast rocks and aliens, beat the Mothership.",
+    keywords: [
+      "space",
+      "spaceship",
+      "ship",
+      "rocket",
+      "star",
+      "stars",
+      "galaxy",
+      "alien",
+      "aliens",
+      "ufo",
+      "asteroid",
+      "asteroids",
+      "mothership",
+      "invader",
+      "invaders",
+      "galaga",
+      "starship",
+      "cosmos",
+    ],
+  },
 ];
 
 const infoOf = (id: string): ShelfGameInfo | undefined =>
@@ -182,8 +207,8 @@ export function pickShelfGame(wish: string, ids: readonly string[]): string | nu
   return rankShelfGame(wish, ids)?.id ?? null;
 }
 
-// The archetype that each shelf game stands for (D-111). The Arcade Shelf has no shooter, so the
-// shooter has keywords of its own and no game.
+// The archetype that each shelf game stands for (D-111). Star Blaster is a shelf game but has no
+// archetype here: the shooter keeps its own keywords and the shooter genre builds its games.
 const ARCHETYPE_OF: Readonly<Record<string, Archetype>> = {
   "pumpkin-patch": "catcher",
   "graveyard-dash": "runner",

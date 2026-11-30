@@ -19,7 +19,7 @@ The RetroGenie web app (Vite and React, client side only). It adapts the console
 ## Commands
 From the repo root:
 - `pnpm --filter @retrogenie/web dev`: the dev server. `vite-api-proxy.ts` serves `/api/genie` and `/api/avatar` with the same handler code as `apps/api`. Put `GEMINI_API_KEY` in the repo-root `.env` (see `.env.example`). Without it, the genie falls back to Workers AI when `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` are set, and otherwise answers 503, so the drawer shows preset chips.
-- `pnpm --filter @retrogenie/web build`: the production build. The script sets `VITE_PLAYTEST_BUILD=1`, so every Arcade Shelf game is listed with a "Not play-tested" badge. Without that variable, only games with a `ship` verdict in `templates/PLAYTESTS.md` appear.
+- `pnpm --filter @retrogenie/web build`: the production build. Only Arcade Shelf games with a `ship` verdict and a `pass` content review in `templates/PLAYTESTS.md` appear, with no "Not play-tested" badge. All seven have one. Set `VITE_PLAYTEST_BUILD=1` to list every game with the badge, for example to try a new game before its verdict.
 - `pnpm --filter @retrogenie/web test` and `pnpm --filter @retrogenie/web typecheck`.
 - `vite preview` serves the built files only. It has no `/api`.
 

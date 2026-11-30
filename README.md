@@ -16,7 +16,7 @@ Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 ## What it does
 - **Wish a game.** The genie fills a small form (what kind of game, where, who the hero is) and code builds a playable game from it, with art from a bundled CC0 sprite library. A headless play check runs scripted button presses and rejects a game that is won or lost in its first seconds, such as a hero over a pit. Six preset wishes (haunted forest, double jump, low gravity, faster enemies, more coins, spooky palette) work offline.
 - **The genie never writes code.** A game is a recipe: JSON made only of blocks the console understands. Every change is an edit operation that is validated and applied all or nothing, so a generated game cannot break.
-- **Arcade Shelf.** Six ready games (Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher).
+- **Arcade Shelf.** Seven ready games (Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher, Star Blaster).
 - **Share as a cartridge.** The game is compressed to at most 64 KB and travels in the link (`#c=...`). The share sheet draws a QR code too when the link is short enough. A friend opens it, plays, can change it with their own wish, and saves it. No account and no cartridge server.
 - **Camera hero maker.** Snap or pick a photo and it becomes a four-shade, 16 × 16 sprite with a two-frame walk, on your phone. The photo never leaves the device.
 - **Four console skins**, touch controls with multi-touch, keyboard controls, and a service worker so the app shell works offline.

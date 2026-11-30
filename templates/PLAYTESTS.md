@@ -14,3 +14,10 @@ Content review: original names, art, and sound (no Nintendo names, characters, o
 | crypt-crawler |  |  | pending |  |  |
 | falling-pumpkins |  |  | pending |  |  |
 | cat-pizza-race |  |  | pending |  |  |
+| candy-muncher | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| crypt-crawler | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| ghost-flap | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| graveyard-dash | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| haunted-forest | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| pumpkin-patch | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
+| star-blaster | 2026-11-30 | Taimoor | ship | Played by hand: fun, clear, kid-safe. | pass |
