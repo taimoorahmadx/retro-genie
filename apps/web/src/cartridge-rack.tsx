@@ -71,7 +71,6 @@ interface CartridgeRackProps {
   readonly onPlaySaved: (cartridge: Cartridge<ValidRecipe>) => void;
   readonly onRemoveSaved: (id: string) => void;
   readonly onCreate: () => void;
-  readonly onCycleSkin: () => void;
 }
 function Tile({
   recipe,
@@ -115,7 +114,6 @@ export function CartridgeRack({
   onPlaySaved,
   onRemoveSaved,
   onCreate,
-  onCycleSkin,
 }: CartridgeRackProps) {
   // Removing takes two taps, so a stray tap never deletes a kid's game.
   const [armed, setArmed] = useState<string | null>(null);
@@ -148,15 +146,6 @@ export function CartridgeRack({
           </h1>
         </div>
         <div className="home-actions">
-          <button
-            type="button"
-            className="skin-toggle"
-            aria-label="Change console skin"
-            title="Change console skin"
-            onClick={onCycleSkin}
-          >
-            <PixelIcon name="palette" size={22} />
-          </button>
           <button type="button" className="wish-cta" onClick={onCreate}>
             <SparklesIcon size={18} />
             <span className="wish-cta-text">WISH A GAME</span>

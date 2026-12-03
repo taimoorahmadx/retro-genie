@@ -453,6 +453,7 @@ body,
 .meta-row {
   display: flex;
   gap: 28px;
+  margin-bottom: clamp(8px, 1.5dvh, 14px);
 }
 
 .pill-wrap {
@@ -1671,31 +1672,6 @@ body,
   flex: none;
   align-items: center;
   gap: 10px;
-}
-
-/* The small skin button beside the wish button: same bevel as the dock keys. */
-.skin-toggle {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: var(--bezel);
-  color: var(--paper);
-  box-shadow:
-    inset 3px 3px 0 color-mix(in srgb, var(--bezel), white 28%),
-    inset -3px -3px 0 color-mix(in srgb, var(--bezel), black 45%),
-    3px 3px 0 var(--bg);
-}
-
-.skin-toggle:active {
-  transform: translate(2px, 2px);
-  box-shadow:
-    inset 3px 3px 0 color-mix(in srgb, var(--bezel), black 45%),
-    inset -3px -3px 0 color-mix(in srgb, var(--bezel), white 28%),
-    1px 1px 0 var(--bg);
 }
 
 .home-title {

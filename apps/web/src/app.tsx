@@ -381,7 +381,6 @@ export function App() {
             setSaved(listShelf(shelfStorage).entries);
           }}
           onCreate={openCompose}
-          onCycleSkin={cycleTheme}
         />
       ) : booted === null ? null : (
         <>
