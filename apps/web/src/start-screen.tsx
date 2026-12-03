@@ -322,7 +322,10 @@ export function StartScreen({ onStart }: StartScreenProps) {
 
       <div className="start-hero">
         <div className="start-title-lockup">
-          <RetroGenieLogo />
+          <div className="start-logo-col">
+            <RetroGenieLogo />
+            <p className="start-tagline">WISH · REMIX · PLAY</p>
+          </div>
           <div className="start-mascot-wrap" aria-hidden="true">
             <div className="start-mascot-svg">
               <GenieMascot size={214} />
