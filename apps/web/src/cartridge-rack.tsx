@@ -14,8 +14,10 @@ import type { ShelfEntry } from "./shelf";
 
 const WIDTH = 160;
 const HEIGHT = 144;
-// Runs half a second of the game with no input, so the cover shows the level and not a blank start.
-const COVER_FRAMES = 30;
+// Advance frame-by-frame (advance caps a single call at 5 frames) so covers show action:
+// catchers and shooters need ~3.5s for items/rocks to drop in; other genres stay alive at ~1s.
+const COVER_FRAMES = 60;
+const SLOW_SPAWN_FRAMES = 210;
 function drawCover(canvas: HTMLCanvasElement, recipe: ValidRecipe) {
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
@@ -25,7 +27,14 @@ function drawCover(canvas: HTMLCanvasElement, recipe: ValidRecipe) {
     PALETTES[0]
   ).colors;
   const host = createGameHost(recipe, 1);
-  host.advance(FRAME_MS * COVER_FRAMES, () => 0);
+  const frames =
+    recipe.player.control === "flap" || recipe.player.control === "auto_run"
+      ? COVER_FRAMES
+      : SLOW_SPAWN_FRAMES;
+  for (let i = 0; i < frames; i++) {
+    host.advance(FRAME_MS, () => 0);
+    if (host.state().outcome !== 0) break;
+  }
   const image = ctx.createImageData(WIDTH, HEIGHT);
   toRgba(host.render(), palette, image.data);
   ctx.putImageData(image, 0, 0);
