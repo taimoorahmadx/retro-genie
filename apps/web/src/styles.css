@@ -101,11 +101,12 @@ body,
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: space-between;
   gap: clamp(8px, 1.6dvh, 16px);
   width: min(100%, 420px);
   height: 100%;
   margin: 0 auto;
-  padding: 14px 14px 22px;
+  padding: 14px 14px 26px;
   border-radius: 18px 18px 56px 56px;
   background:
     /* A faint woven grain, like moulded plastic. */
