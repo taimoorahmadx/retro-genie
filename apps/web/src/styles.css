@@ -1549,6 +1549,7 @@ body,
   justify-content: center;
   gap: 12px;
   width: 100%;
+  margin-top: clamp(8px, 1.8dvh, 18px);
 }
 
 .icon-btn {
