@@ -65,7 +65,7 @@ const windowLinkDeps = (): OpenLinkDeps => ({
 const initialLink = openLink(windowLinkDeps());
 
 // The hero maker is enabled for testing doodle capture with photoToSprite.
-const CAMERA_ENABLED = true;
+const CAMERA_ENABLED = false;
 // Shared by the genie and the camera, so both apply edits under the same limits.
 // The catalog is the same list the genie route holds: the patterns, then the six shelf games the
 // genie switches to (D-109). The route chooses the game and the app applies the same ops to it.

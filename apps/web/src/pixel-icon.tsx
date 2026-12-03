@@ -48,16 +48,18 @@ const GRIDS = {
     "#.......#",
     "#########",
   ],
-  // A paint drop with a shine: one glance says "colours".
+  // A pixel painter's palette with four paint dots and a thumb hole.
   palette: [
-    "....#....",
-    "...###...",
-    "..#####..",
-    ".#######.",
-    "###.#####",
-    "###.#####",
-    ".#######.",
-    "..#####..",
+    "...######...",
+    ".##RR##YY##.",
+    "###RR##YY###",
+    "#CC######GG#",
+    "#CC######GG#",
+    "############",
+    "#######..###",
+    ".######..##.",
+    "..#########.",
+    "...######...",
   ],
   play: ["##.....", "####...", "######.", "#######", "######.", "####...", "##....."],
   plus: [
@@ -92,14 +94,25 @@ const GRIDS = {
   ],
   send: ["....#...", "....##..", "#######.", "########", "#######.", "....##..", "....#..."],
 } as const;
+const ICON_COLORS: Readonly<Record<string, string>> = {
+  R: "#ff5a5f",
+  Y: "#f6c02a",
+  C: "#38bdf8",
+  G: "#22c55e",
+};
+
 export type PixelIconName = keyof typeof GRIDS;
 export function PixelIcon({ name, size = 24 }: { name: PixelIconName; size?: number }) {
   const rows: readonly string[] = GRIDS[name];
   const width = Math.max(...rows.map((r) => r.length));
-  const cells: { x: number; y: number }[] = [];
+  const cells: { x: number; y: number; fill?: string }[] = [];
   rows.forEach((row, y) => {
     [...row].forEach((ch, x) => {
       if (ch === "#") cells.push({ x, y });
+      else {
+        const fill = ICON_COLORS[ch];
+        if (fill) cells.push({ x, y, fill });
+      }
     });
   });
   return (
@@ -113,7 +126,7 @@ export function PixelIcon({ name, size = 24 }: { name: PixelIconName; size?: num
       focusable="false"
     >
       {cells.map((c) => (
-        <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width="1" height="1" />
+        <rect key={`${c.x}:${c.y}`} x={c.x} y={c.y} width="1" height="1" fill={c.fill} />
       ))}
     </svg>
   );

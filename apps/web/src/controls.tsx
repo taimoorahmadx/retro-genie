@@ -56,10 +56,28 @@ function DPad({ input }: { input: InputSource }) {
         onPointerCancel={end}
         onLostPointerCapture={end}
       >
-        <span className="arrow arrow-up">▲</span>
-        <span className="arrow arrow-down">▼</span>
-        <span className="arrow arrow-left">◄</span>
-        <span className="arrow arrow-right">►</span>
+        <svg className="dpad-body" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient
+              id="dpad-grad"
+              gradientUnits="userSpaceOnUse"
+              x1="15"
+              y1="10"
+              x2="85"
+              y2="90"
+            >
+              <stop offset="0%" className="dpad-stop-hi" />
+              <stop offset="60%" className="dpad-stop-mid" />
+              <stop offset="100%" className="dpad-stop-lo" />
+            </linearGradient>
+          </defs>
+          <rect x="33" y="0" width="34" height="100" rx="7" fill="url(#dpad-grad)" />
+          <rect x="0" y="33" width="100" height="34" rx="7" fill="url(#dpad-grad)" />
+        </svg>
+        <span className="arrow arrow-up" aria-hidden="true" />
+        <span className="arrow arrow-down" aria-hidden="true" />
+        <span className="arrow arrow-left" aria-hidden="true" />
+        <span className="arrow arrow-right" aria-hidden="true" />
         <span className="dpad-cup" />
       </fieldset>
     </div>
