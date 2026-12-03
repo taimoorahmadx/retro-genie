@@ -81,8 +81,8 @@ flowchart LR
 | Player | Makes and plays games on a phone. Often a child. |
 | Friend | Opens a share link or scans the QR code, plays, and can change the game with a wish. |
 | Web app | Everything the player sees, plus the game runtime. Installable, with an offline app shell. |
-| Vercel | Serves the built app (`apps/web`, output folder `dist`). |
-| Genie route | The `/api/genie` handler in `apps/api`. Checks the request, calls Gemini, builds and checks the game, returns edit operations. |
+| Vercel | Serves the built app (`apps/web`, output folder `dist`) and runs the genie route as one Node function (D-127). |
+| Genie route | The `/api/genie` handler in `apps/api`, deployed as the Vercel function `src/vercel-function.ts`. Checks the request, calls Gemini, builds and checks the game, returns edit operations. |
 | Gemini | The Director (fills a small form from the wish) and the embedding model (matches words to art). Called only from the genie route. |
 | Kiro and the MCP server | Dev time only. The MCP server wraps the same packages the app ships. |
 
@@ -459,7 +459,7 @@ Both routes are in `apps/api/src/worker.ts`. Anything else answers 404.
 
 | Route | What it does | Errors |
 |---|---|---|
-| `POST /api/genie` | Body `{ wish, recipe, maxLevel, genie? }`. Returns `{ level, ops, say, refusal, genie? }`. Rate limit 6 per minute per IP (`wrangler.toml`). | 400 `bad_request` or `bad_recipe`, 405, 413 `body_too_large`, 429 `rate_limited`, 500 `internal_error`, 504 `genie_timeout` |
+| `POST /api/genie` | Body `{ wish, recipe, maxLevel, genie? }`. Returns `{ level, ops, say, refusal, genie? }`. Rate limit 6 per minute per IP (in memory per Vercel function instance, `memory-rate-limit.ts`; the Cloudflare limiter in `wrangler.toml` is no longer deployed). | 400 `bad_request` or `bad_recipe`, 405, 413 `body_too_large`, 429 `rate_limited`, 500 `internal_error`, 504 `genie_timeout` |
 | `POST /api/avatar` | A small photo as a data URL goes to a vision model, which returns a closed set of look traits. The photo is not stored or logged. Rate limit 4 per minute. The web app does not call this route today. | 400, 405, 413, 429, 502, 504 |
 
 Responses are JSON with `cache-control: no-store`. The route needs the secret `GEMINI_API_KEY` for the Director path. Without it, the older model pipeline runs on Workers AI, which needs the `AI` binding and, in local dev, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.

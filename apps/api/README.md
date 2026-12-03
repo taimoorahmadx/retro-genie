@@ -32,6 +32,8 @@ Names only. Values go in a server-side secret store, or in the gitignored repo-r
 | `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN` | Local dev only: the Workers AI REST calls of the dev proxy |
 
 The route expects the rate-limit bindings `GENIE_LIMITER` (6 per minute per IP) and `AVATAR_LIMITER` (4 per minute), declared in `wrangler.toml`.
+## Deployed on Vercel (D-127)
+The shipped build runs the genie route as a Vercel Node function. `src/vercel-function.ts` turns the Node request into a web `Request`, reads `GEMINI_API_KEY` from the function's environment (503 `genie_not_configured` if it is missing), and calls the same `handleGenieRequest`. It serves `/api/genie` only. The rate limit (6 per minute per IP, `src/memory-rate-limit.ts`) is held in memory per function instance, so it is looser than the Cloudflare limiter. The run deadline is 50 s inside a 60 s function limit. `wrangler.toml` and `src/worker.ts` are no longer deployed.
 
 ## Local dev
 `vite dev` in `apps/web` serves both routes through `apps/web/vite-api-proxy.ts`, which loads this same handler code and raises the model time limits (a local connection is slower). Its rate limits match `wrangler.toml`. `vite preview` does not serve `/api`.

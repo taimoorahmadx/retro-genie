@@ -150,6 +150,8 @@ vite.config.ts.timestamp-*
 
 # Kiro workflow worktrees
 .worktrees/
+# Vercel build output (written by apps/web/scripts/build-vercel-output.mjs) and project link
+.vercel
 
 # OS files
 .DS_Store

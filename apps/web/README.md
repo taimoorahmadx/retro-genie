@@ -3,7 +3,7 @@ The RetroGenie web app (Vite and React, client side only). It adapts the console
 
 - **Specs:** the app was vibe-coded in chat and has no spec of its own. Its pure logic sits under the specs `cartridge-format` (shelf, share, link preview), `ai-edit-pipeline` (genie client), `camera-to-sprite` (camera), `arcade-shelf` (seed catalog and play-test gate), and `dev-kit` (the generic sim host and the dev route).
 - **May use:** every package. See `docs/architecture.md`, section 12, for the parts of the app.
-- **Status:** shipped. It deploys as static files on Vercel (`vercel.json`, output `dist`).
+- **Status:** shipped. It deploys on Vercel as static files plus one function, `/api/genie`. `vercel.json` runs `scripts/build-vercel-output.mjs` after `vite build`. The script writes `.vercel/output` (the static files and the function, which is `apps/api/src/vercel-function.ts` bundled into one file). The Vercel project needs `GEMINI_API_KEY` set and its Root Directory set to `apps/web`.
 
 ## What is in `src/`
 | Area | Files |
