@@ -36,18 +36,18 @@ import { createSeedMatcher } from "./share-view";
 import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
 import { StartScreen } from "./start-screen";
 
-// Console skins, in the order the palette button cycles through them. Each one is a block of CSS
+// Console skins, in the order the palette button cycles through them. Stealth is the default for a first visit. Each one is a block of CSS
 // variables in styles.css, keyed by data-theme on the page.
-const THEMES = ["navy", "dmg", "stealth", "purple"] as const;
+const THEMES = ["stealth", "navy", "dmg", "purple"] as const;
 type Theme = (typeof THEMES)[number];
 const THEME_KEY = "retrogenie_skin";
 // Blocked or private storage must never stop the console from starting.
 function readTheme(): Theme {
   try {
     const saved = window.localStorage.getItem(THEME_KEY);
-    return THEMES.find((t) => t === saved) ?? "navy";
+    return THEMES.find((t) => t === saved) ?? "stealth";
   } catch {
-    return "navy";
+    return "stealth";
   }
 }
 const loadedCatalog = loadSeedCatalog();
@@ -206,7 +206,7 @@ export function App() {
     }
   }, [theme]);
   const cycleTheme = () =>
-    setTheme((current) => THEMES[(THEMES.indexOf(current) + 1) % THEMES.length] ?? "navy");
+    setTheme((current) => THEMES[(THEMES.indexOf(current) + 1) % THEMES.length] ?? "stealth");
   const toggleMute = () => {
     synth.setMuted(!muted);
     setMuted(!muted);

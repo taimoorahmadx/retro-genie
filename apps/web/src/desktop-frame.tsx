@@ -43,9 +43,9 @@ const SKINS: readonly {
   readonly body: string;
   readonly button: string;
 }[] = [
+  { id: "stealth", label: "Stealth", body: "#2d313b", button: "#0fbf8a" },
   { id: "navy", label: "Navy", body: "#2b3a55", button: "#c8473f" },
   { id: "dmg", label: "DMG", body: "#a7acb6", button: "#a82046" },
-  { id: "stealth", label: "Stealth", body: "#2d313b", button: "#0fbf8a" },
   { id: "purple", label: "Purple", body: "#3a2b52", button: "#5a437f" },
 ];
 interface SkinPickerProps {
@@ -56,7 +56,7 @@ function SkinPicker({ skin, onSkin }: SkinPickerProps) {
   const current = SKINS.find((entry) => entry.id === skin);
   return (
     <div className="desk-skins">
-      <p className="desk-skins-label">Console skin: {current?.label ?? "Navy"}</p>
+      <p className="desk-skins-label">Console skin: {current?.label ?? "Stealth"}</p>
       <div className="desk-skins-row">
         {SKINS.map(({ id, label, body, button }) => (
           <button
