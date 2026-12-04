@@ -441,6 +441,8 @@ Index 0 is transparent (D-09), so a sprite has three visible shades. Only the 2-
 ## 12. Web app
 `apps/web` is one page with two views, home and play, plus sheets that open over them.
 
+**Desktop frame.** On a wide, tall, non-touch screen (`DESKTOP_QUERY` in `apps/web/src/desktop-frame.tsx`, the same query as the "desktop frame" block of `styles.css`), the home view sits in an iPhone-style body (metal rim, black bezel, side and power buttons, no Dynamic Island), and the play view keeps its console body. A left panel holds the genie, the tagline, and a four-skin picker that shares the app's theme state. A right panel holds a keyboard guide and a QR code of the page's own address, drawn on the device. On phones the wrappers are `display: contents` and the panels are not rendered, so the phone UI is unchanged (checked by screenshot comparison). Cards lift up and left off a plate on hover. This is vibe work with no spec.
+
 | Part | What it does |
 |---|---|
 | Start screen | A "tap to start" button that unlocks audio (iOS needs a tap). |

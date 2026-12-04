@@ -9,6 +9,10 @@ RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game B
 
 Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 
+![RetroGenie on a laptop: the app in a phone-shaped frame, with a keyboard guide and a QR code](docs/images/desktop_view.png)
+
+On a phone the app fills the screen. On a laptop it sits in a phone-shaped frame, with a keyboard guide and a QR code to open it on your phone.
+
 ![The RetroGenie virtual console](docs/images/console.png)
 
 ## How to use RetroGenie
@@ -22,7 +26,7 @@ Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 - **The genie never writes code.** A game is a recipe: JSON made only of blocks the console understands. Every change is an edit operation that is validated and applied all or nothing, so a bad edit is rejected instead of breaking the game.
 - **Arcade Shelf.** Seven ready games (Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher, Star Blaster).
 - **Share as a cartridge.** The game is compressed to at most 64 KB and travels in the link (`#c=...`). The share sheet draws a QR code too when the link is short enough. A friend opens it, plays, can change it with their own wish, and saves it. No account and no cartridge server.
-- **Four console skins**, touch controls with multi-touch, keyboard controls, and a service worker so the app shell works offline.
+- **Four console skins**, touch controls with multi-touch, keyboard controls, and a service worker so the app shell works offline. On a laptop the app sits in a phone-shaped frame, with a skin picker, a keyboard guide, and a QR code.
 
 ### The Arcade Shelf
 <table>

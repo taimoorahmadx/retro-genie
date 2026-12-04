@@ -9,7 +9,7 @@ A map from each judging question to the files, log entries, and commits that ans
 | What | Count | Where |
 |---|---|---|
 | Commits | about 700 | `git log` |
-| Build log entries | 157 numbered (#001 to #157), plus a few unnumbered or duplicate-numbered early ones (see the note at the top of the log) | [`BUILD_LOG.md`](BUILD_LOG.md) |
+| Build log entries | 158 numbered (#001 to #158), plus a few unnumbered or duplicate-numbered early ones (see the note at the top of the log) | [`BUILD_LOG.md`](BUILD_LOG.md) |
 | Specs | 8 (all with requirements, design, and tasks; `star-blaster` was built directly, see #155) | `.kiro/specs/` |
 | Spec task runs recorded | 121 | [`spec-task-runs.md`](spec-task-runs.md) |
 | Steering files | 13, with all four inclusion modes | `.kiro/steering/` |

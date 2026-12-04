@@ -2,7 +2,7 @@
 
 A running journal of how we used Kiro to build RetroGenie: what we tried, what worked, what broke. Format and rules are in `.kiro/steering/kiro-logging.md`. Newest entry at the bottom.
 
-**Numbering note (2026-12-04):** entries are numbered in the order they were meant to be written, but a few early entries share a number (#023, #025 and #030 each appear twice), one is `#NNN`, and some spec task entries have no number. Entries are append-only and never renumbered, so these stay as they are. Numbered entries run from #001 to #157, with a handful of unnumbered ones between them. Where an entry disagrees with the code, the code is right.
+**Numbering note (2026-12-04):** entries are numbered in the order they were meant to be written, but a few early entries share a number (#023, #025 and #030 each appear twice), one is `#NNN`, and some spec task entries have no number. Entries are append-only and never renumbered, so these stay as they are. Numbered entries run from #001 to #158, with a handful of unnumbered ones between them. Where an entry disagrees with the code, the code is right.
 
 ---
 
@@ -1625,3 +1625,12 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The camera was hidden on Dec 3 (commit b7186d0) while D-122 and several docs still said it shipped. The first `pnpm test` run failed on a 36 s Candy Muncher health test (30 s timeout, `bail: 1`) while typecheck and lint ran alongside; run alone it passed. Not fixed here, because only docs were in scope. `kiro-cli agent list` showed only the built-in agents: the five `.md` custom agents are not visible to the CLI.
 - **Evidence:** `docs/decisions.md` D-128, `docs/kiro/JUDGES.md`, `docs/architecture.md` section 11, `.kiro/steering/tech-conventions.md`.
 - **Judge questions:** Q1, Q4, Q5.
+### #158 · 2026-12-04 · Desktop frame, shelf order, and a hover effect copied from a reference (vibe, submission day)
+- **Surface:** Kiro IDE · vibe (orchestrator chat, no workflow) · Sonnet 5.5
+- **Features:** `[vibe]` `[correction]`
+- **Goal:** Judges open the link on a laptop, where the app was a 310 px column in a wide dark page. Make the desktop view intentional without touching the phone UI, and put the best shelf games first.
+- **What happened:** Added `apps/web/src/desktop-frame.tsx` and an additive block in `styles.css`. The home view sits in an iPhone-style body, with a genie and a vertical WISH / REMIX / PLAY tagline, a skin picker, a keyboard guide, and a QR code. A new `SHELF_ORDER` and `orderSeeds` in `seed-catalog.ts` put the shelf in this order: haunted-forest, graveyard-dash, ghost-flap, pumpkin-patch, star-blaster, candy-muncher, crypt-crawler (4 tests added). To prove the phone UI was unchanged, headless Chrome shots at 390 x 844 were compared pixel by pixel before and after: 0 differing pixels on the home screen, and play and drawer differed only by game-frame timing that the original code also shows against itself. Web tests stayed at 407 passing, with `tsc` and Biome clean on the changed files.
+- **Went wrong / surprised us:** My first media query needed a mouse (`hover: hover`, `pointer: fine`), and headless Chrome reports neither, so the frame never showed in my screenshots; it now reads "not a coarse pointer". The first hover plate was invisible (its border and the card's drop shadow hid it) because the first screenshot was byte-identical to the one before. The first squircle corner looked too square, so the radius was raised. Biome's formatter reflowed old CSS, which would have broken the "existing rules untouched" promise, so styles.css was rebuilt as the original plus one appended block.
+- **Evidence:** `apps/web/src/desktop-frame.tsx`, `apps/web/src/seed-catalog.ts`, `apps/web/src/seed-catalog.test.ts`, `docs/images/desktop_view.png`, `docs/architecture.md` section 12.
+- **Judge questions:** Q4, Q5.
+
