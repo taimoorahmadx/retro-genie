@@ -80,6 +80,26 @@ export function loadSeedCatalog(
   return { seeds, rejected };
 }
 
+// The order the rack shows the shelf games, best first. loadSeedCatalog still sorts by path so the
+// loader stays independent of this list. A game missing from the list goes after the listed ones,
+// in path order, so a new shelf file never disappears.
+export const SHELF_ORDER: readonly string[] = [
+  "haunted-forest",
+  "graveyard-dash",
+  "ghost-flap",
+  "pumpkin-patch",
+  "star-blaster",
+  "candy-muncher",
+  "crypt-crawler",
+];
+export function orderSeeds(seeds: readonly Seed[]): readonly Seed[] {
+  const rank = (id: string): number => {
+    const at = SHELF_ORDER.indexOf(id);
+    return at === -1 ? SHELF_ORDER.length : at;
+  };
+  // Array.prototype.sort is stable, so unlisted games keep their incoming (path) order.
+  return [...seeds].sort((x, y) => rank(x.id) - rank(y.id));
+}
 interface IndexEntry {
   readonly id: string;
 }

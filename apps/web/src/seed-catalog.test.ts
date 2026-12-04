@@ -2,7 +2,13 @@
 // Spec: arcade-shelf, task 4.3. Requirements 4.1, 4.2, 4.4, 7.6, 8.4.
 import { describe, expect, it } from "vitest";
 import patternIndexText from "../../../templates/patterns/_index.json?raw";
-import { loadPatternCatalog, loadSeedCatalog, loadShelfTemplates } from "./seed-catalog";
+import {
+  loadPatternCatalog,
+  loadSeedCatalog,
+  loadShelfTemplates,
+  orderSeeds,
+  SHELF_ORDER,
+} from "./seed-catalog";
 import { loadLegacySeeds } from "./test-helpers/legacy-seed";
 
 const base = loadLegacySeeds().seeds[0];
@@ -238,5 +244,40 @@ describe("loadShelfTemplates (D-109)", () => {
   it("shares no id with the pattern catalog", () => {
     const patternIds = new Set(loadPatternCatalog().map((entry) => entry.id));
     for (const entry of loadShelfTemplates()) expect(patternIds.has(entry.id)).toBe(false);
+  });
+});
+
+describe("orderSeeds (rack order)", () => {
+  it("shows the seven shipped games best first", () => {
+    const { seeds } = loadSeedCatalog();
+    expect(orderSeeds(seeds).map((seed) => seed.id)).toEqual([
+      "haunted-forest",
+      "graveyard-dash",
+      "ghost-flap",
+      "pumpkin-patch",
+      "star-blaster",
+      "candy-muncher",
+      "crypt-crawler",
+    ]);
+  });
+
+  it("lists every shelf game exactly once", () => {
+    const ids = loadSeedCatalog().seeds.map((seed) => seed.id);
+    expect([...SHELF_ORDER].sort()).toEqual([...ids].sort());
+  });
+
+  it("puts a game missing from the list after the listed ones, in path order", () => {
+    const real = loadSeedCatalog().seeds;
+    const extra = { ...(real[0] as (typeof real)[number]), id: "zz-new-game" };
+    const extra2 = { ...extra, id: "aa-new-game" };
+    const ordered = orderSeeds([extra, extra2, ...real]).map((seed) => seed.id);
+    expect(ordered.slice(-2)).toEqual(["zz-new-game", "aa-new-game"]);
+  });
+
+  it("does not change the input", () => {
+    const real = loadSeedCatalog().seeds;
+    const before = real.map((seed) => seed.id);
+    orderSeeds(real);
+    expect(real.map((seed) => seed.id)).toEqual(before);
   });
 });

@@ -23,7 +23,13 @@ import { LinkSheet } from "./link-sheet";
 import { createLocalStorageShelf } from "./local-storage-shelf";
 import { type OpenLinkDeps, openLink } from "./open-link";
 import { PixelIcon } from "./pixel-icon";
-import { loadPatternCatalog, loadSeedCatalog, loadShelfTemplates, type Seed } from "./seed-catalog";
+import {
+  loadPatternCatalog,
+  loadSeedCatalog,
+  loadShelfTemplates,
+  orderSeeds,
+  type Seed,
+} from "./seed-catalog";
 import { ShareModal } from "./share-modal";
 import { createSeedMatcher } from "./share-view";
 import { listShelf, removeFromShelf, saveToShelf } from "./shelf";
@@ -43,7 +49,9 @@ function readTheme(): Theme {
     return "navy";
   }
 }
-const catalog = loadSeedCatalog();
+const loadedCatalog = loadSeedCatalog();
+// The rack shows the best games first (SHELF_ORDER). Lookups by id do not depend on the order.
+const catalog = { ...loadedCatalog, seeds: orderSeeds(loadedCatalog.seeds) };
 
 // The shelf reads localStorage only when a call runs, so a blocked store fails inside the shelf's try/catch.
 const shelfStorage = createLocalStorageShelf();
