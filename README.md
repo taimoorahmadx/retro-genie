@@ -1,13 +1,17 @@
 # RetroGenie
-> Make a retro game by talking to a genie, then share it like a cartridge.
+> Make, Remix & Play 1989 Game Boy-style Games by Talking to a Genie.
 
-RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-style games. Type a wish to the genie, play the result at once, save it as a cartridge, and send the link or QR code to a friend. A selfie can become your hero. The same virtual console also runs TypeScript games written by developers, with a Kiro Power that scaffolds, verifies, and previews them.
+RetroGenie is a mobile-first web app (an installable PWA) for making tiny Game Boy-style games.
+
+**Players:** type a wish to the genie, play the result at once, save it as a cartridge, and send the link or QR code to a friend.
+
+**Developers:** the same virtual console runs TypeScript games, with a Kiro Power that scaffolds, verifies, and previews them.
 
 Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 
-- **How we used Kiro, with a map from each judging question to the evidence:** [`docs/kiro/JUDGES.md`](docs/kiro/JUDGES.md)
+![The RetroGenie virtual console](docs/images/console.png)
 
-## Two ways in
+## How to use RetroGenie
 | You are | What you do |
 |---|---|
 | A player (a kid with a phone) | Open the app, pick a game or wish for one, play, save, and share a link. |
@@ -15,11 +19,21 @@ Built for the **Kiroween Hackathon 2026**, category **Resurrection**.
 
 ## What it does
 - **Wish a game.** The genie fills a small form (what kind of game, where, who the hero is) and code builds a playable game from it, with art from a bundled CC0 sprite library. A headless play check runs scripted button presses and rejects a game that is won or lost in its first seconds, such as a hero over a pit. Six preset wishes (haunted forest, double jump, low gravity, faster enemies, more coins, spooky palette) work offline.
-- **The genie never writes code.** A game is a recipe: JSON made only of blocks the console understands. Every change is an edit operation that is validated and applied all or nothing, so a generated game cannot break.
+- **The genie never writes code.** A game is a recipe: JSON made only of blocks the console understands. Every change is an edit operation that is validated and applied all or nothing, so a bad edit is rejected instead of breaking the game.
 - **Arcade Shelf.** Seven ready games (Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher, Star Blaster).
 - **Share as a cartridge.** The game is compressed to at most 64 KB and travels in the link (`#c=...`). The share sheet draws a QR code too when the link is short enough. A friend opens it, plays, can change it with their own wish, and saves it. No account and no cartridge server.
-- **Camera hero maker.** Snap or pick a photo and it becomes a four-shade, 16 × 16 sprite with a two-frame walk, on your phone. The photo never leaves the device.
 - **Four console skins**, touch controls with multi-touch, keyboard controls, and a service worker so the app shell works offline.
+
+### The Arcade Shelf
+<table>
+<tr><td align="center"><img src="docs/images/shelf/haunted-forest.gif" width="100%" alt="Haunted Forest"><br><sub>Haunted Forest</sub></td><td align="center"><img src="docs/images/shelf/crypt-crawler.gif" width="100%" alt="Crypt Crawler"><br><sub>Crypt Crawler</sub></td><td align="center"><img src="docs/images/shelf/pumpkin-patch.gif" width="100%" alt="Pumpkin Patch"><br><sub>Pumpkin Patch</sub></td><td align="center"><img src="docs/images/shelf/ghost-flap.gif" width="100%" alt="Ghost Flap"><br><sub>Ghost Flap</sub></td></tr>
+<tr><td align="center"><img src="docs/images/shelf/graveyard-dash.gif" width="100%" alt="Graveyard Dash"><br><sub>Graveyard Dash</sub></td><td align="center"><img src="docs/images/shelf/candy-muncher.gif" width="100%" alt="Candy Muncher"><br><sub>Candy Muncher</sub></td><td align="center"><img src="docs/images/shelf/star-blaster.gif" width="100%" alt="Star Blaster"><br><sub>Star Blaster</sub></td><td></td></tr>
+</table>
+
+### The asset library
+200+ sprites, 13 tilesets, 14 sound effects and 6 music tracks for building games.
+
+![The RetroGenie asset library](docs/images/asset-library.png)
 
 ## Quick start
 You need Node 26 (`.nvmrc`) and pnpm 12.
@@ -30,7 +44,7 @@ pnpm test                             # all tests, headless
 pnpm typecheck
 pnpm lint                             # Biome
 ```
-To use the genie locally, copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Without a key, the genie falls back to Workers AI (set `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`), and without either, preset wishes and the shelf games still work. Keys stay on the server side and are never sent to the browser.
+To use the genie locally, copy `.env.example` to `.env` and set `GEMINI_API_KEY`. Without a key, the preset wishes and the shelf games still work. Keys stay on the server side and are never sent to the browser.
 
 For the Dev Kit: `pnpm verify:cartridge <slug>` verifies a code cartridge, `pnpm devkit` starts the web dev server and prints the preview URL of each cartridge, and `?cart=<slug>` on the dev server plays it.
 
@@ -41,6 +55,8 @@ You need Kiro IDE and this checkout.
 3. Open a new chat and say: "make a retrogenie code cartridge called blinky". Kiro scaffolds it, writes the test first, verifies it, and opens the preview. The dev server starts by itself.
 
 All 8 tools appear with no file edits. If they do not, set `RETROGENIE_ROOT` to this folder and reload the window. Details, and the manual check `pnpm verify:cartridge <slug>`, are in [`powers/retrogenie-dev-kit/README.md`](powers/retrogenie-dev-kit/README.md).
+
+![The RetroGenie Dev Kit in Kiro](docs/images/dev-kit.png)
 
 ## Architecture
 The game runs entirely on the phone as a deterministic simulation. The only server code is one route that holds the Gemini key. The diagrams below are copied from [`docs/architecture.md`](docs/architecture.md), the full design and the source of truth. Choices marked D-xx are in [`docs/decisions.md`](docs/decisions.md).
@@ -237,7 +253,7 @@ The [full design](docs/architecture.md) also covers the frame loop and determini
 | `packages/engines/` | the Arcade Behavior Engine |
 | `packages/cartridge/` | encode and decode, share links, size limits, lineage |
 | `packages/genie/` | the wish pipeline: Director form, genre functions, art matching, presets |
-| `packages/camera/` | photo to four-shade sprite |
+| `packages/camera/` | photo to four-shade sprite (built and tested, not shipped in the app) |
 | `packages/devkit/` | helpers for developer code cartridges |
 | `packages/link/` | empty placeholder for the deferred Link Cable |
 | `templates/` | the Arcade Shelf games (`shelf/`) and pattern recipes (`patterns/`), as JSON data |
@@ -250,11 +266,26 @@ The [full design](docs/architecture.md) also covers the frame loop and determini
 | `docs/` | architecture, decision register, deferred work, and Kiro usage evidence |
 | `ideation/` | the original idea and hackathon notes (historical) |
 
-## Not built yet
-The Link Cable (battle and trade between two phones), a cartridge server with short links, speech input, a remix button, and running the Dev Kit outside this repo are designed but not built. See [`docs/deferred.md`](docs/deferred.md).
+## How I used Kiro
+Kiro was the build system, not just a coding assistant. The main approach was spec-driven development plus test-first development with property tests: **steering** sets the rules, a **spec** defines the behavior, a **test-first agent pipeline** builds it, **vibe sessions** handle UI and feel, and **hooks and MCP tools** verify the output.
 
-## How we use Kiro
-See [`docs/kiro/`](docs/kiro/README.md): the build log, the write-up, property-test catches, and experiments. [`docs/kiro/JUDGES.md`](docs/kiro/JUDGES.md) maps each judging question to the files and commits that answer it.
+| Kiro feature | What I built | Why it mattered |
+|---|---|---|
+| **Specs** | 8 specs with EARS requirements, design and tasks: `console-runtime`, `game-schema-and-template-system`, `cartridge-format`, `ai-edit-pipeline`, `camera-to-sprite`, `arcade-shelf`, `dev-kit`, `star-blaster`. Seven ran through the test-first pipeline. | Every limit and rule had one source of truth, so work could be split across agents without drifting. |
+| **Custom agents** | 5 agents: `spec-test-writer`, `spec-implementer`, `spec-clarifier`, `sprite-artist`, `spec-test-writer-simple` | A test writer cannot touch source, and the implementer cannot touch tests. The clarifier answers questions from the spec before they reach a human. |
+| **Workflows** | 5 workflows: four test-first pipelines (121 task runs recorded in `spec-task-runs.md`) and a sprite batch. | Each task became test commit, then implementation, then verify. The first design-and-review workflow produced the architecture. |
+| **Model routing** | Opus for architecture and contracts, Sonnet writes the tests, Haiku implements at roughly a twentieth of Opus's credit cost, two attempts, then escalate. | I optimized the whole build to stay under the 4,000-credit limit without cutting tests or checks. |
+| **Property-based tests** | `fast-check` properties for the schema, engine, cartridge round trip and genie (28 property test files, 223 test files and 5,276 passing tests in all). | They found a real engine bug twice in rare edge cases. |
+| **Steering** | 13 steering files covering all four inclusion modes. `console-spec.md` and `ai-edit-rules.md` also become the genie's system prompt, built by a script and held in sync by a test. | The rules I build by are the rules the genie follows. A test fails when the schema and the steering disagree. |
+| **Hooks** | 4 hooks: logging after each spec task, logging when steering or config is created or edited, and `verify-cartridge-on-save`, which runs `pnpm verify:cartridge --changed` after Kiro saves a file in `cartridges/`. | Evidence logging happens by itself, and a saved game is verified before I look at it. |
+| **Context7 MCP** | Connected so Kiro could pull up-to-date library documentation when it needed it, and so I could settle questions about how the Kiro platform itself works (steering, hooks, Powers, the plugin format). | It cut guessing. When docs were unclear, I checked them instead of trusting memory. |
+| **Custom MCP servers** | `retrogenie-mcp` (8 tools: scaffold, validate, verify, boot, render a frame, render a preview, list assets, open a preview) and `sprite-smith` (sprite brief, check, save and build). | Kiro boots a cartridge headless and looks at the pixels before it commits. Each game runs in a child process that is killed on timeout, so a hung game cannot stop the server. |
+| **Power** | `retrogenie-dev-kit`: 3 skills (`create-game`, `playtest-and-polish`, `sprite-artist`) plus the 8 tools, started by a bundled launcher so import needs no hand edit. | Another developer gets a working game loop in Kiro. A fresh-session test built a game with the Power alone. |
+| **Kiro CLI, headless** | `kiro-cli chat --no-interactive --trust-all-tools "Run pnpm verify:cartridge hello-ghost"` exited 0 with six checks passing. | It caught a real bug in the root `package.json` script that the IDE path had not hit. |
+| **Agent skill** | `architecture-diagram`, installed project-scoped. | Its Mermaid rules shaped every diagram in `docs/architecture.md`. |
+| **Vibe coding** | The phone app, the genie redesign, the UI tweaks, and the Dev Kit preview shell. | Fast iteration on things you must see and play. Tests and specs sat underneath. |
+
+The evidence is in [`docs/kiro/`](docs/kiro/README.md): the build log, the write-up, property-test catches, and experiments. [`docs/kiro/JUDGES.md`](docs/kiro/JUDGES.md) maps each judging question to the files and commits that answer it.
 
 ## License
 [MIT](LICENSE). Notices for third-party material are in [`NOTICE.md`](NOTICE.md).
