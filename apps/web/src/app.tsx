@@ -7,6 +7,7 @@ import { createAudioSynth } from "./audio-synth";
 import { CameraModal } from "./camera-modal";
 import { CartridgeRack } from "./cartridge-rack";
 import { Controls } from "./controls";
+import { DesktopFrame } from "./desktop-frame";
 import { Display } from "./display";
 import { createGameHost } from "./game-host";
 import { createWishRunner } from "./genie-client";
@@ -312,7 +313,11 @@ export function App() {
   // Only the play view needs a booted game. Home shows the rack even when nothing is booted.
   const booted = activeRecipe !== null && host !== null ? { recipe: activeRecipe, host } : null;
   if (view === "play" && booted === null) {
-    return <p className="empty">The cartridges are asleep. Try again soon.</p>;
+    return (
+      <DesktopFrame phone skin={theme} onSkin={setTheme}>
+        <p className="empty">The cartridges are asleep. Try again soon.</p>
+      </DesktopFrame>
+    );
   }
 
   const iconButtons = (
@@ -377,67 +382,69 @@ export function App() {
     </div>
   );
   return (
-    <main className={view === "home" ? "home" : "handheld"}>
-      {view === "home" ? (
-        <CartridgeRack
-          seeds={catalog.seeds}
-          saved={saved}
-          onPlaySeed={playSeed}
-          onPlaySaved={playCartridge}
-          onRemoveSaved={(id) => {
-            removeFromShelf(shelfStorage, id);
-            setSaved(listShelf(shelfStorage).entries);
-          }}
-          onCreate={openCompose}
-        />
-      ) : booted === null ? null : (
-        <>
-          <Display
-            host={booted.host}
-            input={input}
-            synth={synth}
-            paletteId={booted.recipe.skin.palette}
-            title={booted.recipe.title}
-            genie={genie}
-            paused={paused || sheetOpen}
-            onResume={() => setPaused(false)}
-            onRestart={() => setRound((r) => r + 1)}
+    <DesktopFrame phone={view === "home"} skin={theme} onSkin={setTheme}>
+      <main className={view === "home" ? "home" : "handheld"}>
+        {view === "home" ? (
+          <CartridgeRack
+            seeds={catalog.seeds}
+            saved={saved}
+            onPlaySeed={playSeed}
+            onPlaySaved={playCartridge}
+            onRemoveSaved={(id) => {
+              removeFromShelf(shelfStorage, id);
+              setSaved(listShelf(shelfStorage).entries);
+            }}
+            onCreate={openCompose}
           />
-          <Controls input={input} onStart={() => setPaused((p) => !p)} />
-          {iconButtons}
-        </>
-      )}
-      <GenieDrawer
-        open={drawerOpen}
-        recipe={activeRecipe ?? defaultPatternRecipe}
-        mode={composing ? "compose" : "edit"}
-        runner={wishRunner}
-        genie={genieToSend(genie)}
-        onApply={applyWish}
-        onClose={closeDrawer}
-      />
-      <ShareModal
-        open={shareOpen}
-        recipe={activeRecipe ?? defaultPatternRecipe}
-        genie={genie}
-        seedIdFor={seedIdFor}
-        onClose={() => setShareOpen(false)}
-      />
-      <LinkSheet
-        state={incoming}
-        storage={shelfStorage}
-        onPlay={playIncoming}
-        onClose={closeIncoming}
-      />
-      {CAMERA_ENABLED ? (
-        <CameraModal
-          open={cameraOpen}
+        ) : booted === null ? null : (
+          <>
+            <Display
+              host={booted.host}
+              input={input}
+              synth={synth}
+              paletteId={booted.recipe.skin.palette}
+              title={booted.recipe.title}
+              genie={genie}
+              paused={paused || sheetOpen}
+              onResume={() => setPaused(false)}
+              onRestart={() => setRound((r) => r + 1)}
+            />
+            <Controls input={input} onStart={() => setPaused((p) => !p)} />
+            {iconButtons}
+          </>
+        )}
+        <GenieDrawer
+          open={drawerOpen}
           recipe={activeRecipe ?? defaultPatternRecipe}
-          ctx={editCtx}
-          onApply={(next) => setWorking(next)}
-          onClose={closeCamera}
+          mode={composing ? "compose" : "edit"}
+          runner={wishRunner}
+          genie={genieToSend(genie)}
+          onApply={applyWish}
+          onClose={closeDrawer}
         />
-      ) : null}
-    </main>
+        <ShareModal
+          open={shareOpen}
+          recipe={activeRecipe ?? defaultPatternRecipe}
+          genie={genie}
+          seedIdFor={seedIdFor}
+          onClose={() => setShareOpen(false)}
+        />
+        <LinkSheet
+          state={incoming}
+          storage={shelfStorage}
+          onPlay={playIncoming}
+          onClose={closeIncoming}
+        />
+        {CAMERA_ENABLED ? (
+          <CameraModal
+            open={cameraOpen}
+            recipe={activeRecipe ?? defaultPatternRecipe}
+            ctx={editCtx}
+            onApply={(next) => setWorking(next)}
+            onClose={closeCamera}
+          />
+        ) : null}
+      </main>
+    </DesktopFrame>
   );
 }
