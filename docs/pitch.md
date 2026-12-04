@@ -1,12 +1,13 @@
 # Pitch script (rewritten to match the shipped build)
+The Camera hero maker is not shipped (D-128), so this script has no camera moment.
 Tagline (D-74): **We resurrected the Game Boy.**
 
-The demo has four moments: a wish becomes a game, a selfie becomes the hero, a link or QR code puts the cartridge on a friend's phone, and Kiro builds a game on the same console through the Dev Kit. Everything below is in the app. The Link Cable, speech input, a Remix button, and short links are not built (`docs/deferred.md`), so the script never mentions them.
+The demo has three moments: a wish becomes a game, a link or QR code puts the cartridge on a friend's phone, and Kiro builds a game on the same console through the Dev Kit. Everything below is in the app. The Link Cable, speech input, a Remix button, and short links are not built (`docs/deferred.md`), so the script never mentions them.
 
 **Verify before recording** (these depend on the live model and a real phone, and nobody has timed them):
 - Time from wish to playable game, and what the genie says for the wishes you use.
 - That each wish you say on camera builds the game you show. Run it twice. The same wish always gives the same game.
-- That the cartridge link you share is short enough for the QR code (at most 1,800 characters). A game with a selfie sprite may be too long, and then the share sheet shows only the link.
+- That the cartridge link you share is short enough for the QR code (at most 1,800 characters). If it is too long, the share sheet shows only the link.
 - That the second phone opens the link, shows the preview, and plays.
 
 ### Hook & Intro
@@ -18,7 +19,7 @@ You collected those plastic cartridges, each one a tiny world you could hold and
 Today games are 100-gigabyte downloads and long static missions. Everyone plays the same thing. I wish there was something I could put my own taste into, something I can own.
 
 ### The Reveal
-[Visual: Cut to your phone held in your hand (portrait). Open RetroGenie. The app has a retro handheld frame, and the rack shows the six shelf games: Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher.]
+[Visual: Cut to your phone held in your hand (portrait). Open RetroGenie. The app has a retro handheld frame, and the rack shows the seven shelf games: Haunted Forest, Crypt Crawler, Pumpkin Patch, Ghost Flap, Graveyard Dash, Candy Muncher, Star Blaster.]
 So I built RetroGenie. We resurrected the Game Boy.
 It's an installable pocket studio in your mobile browser. It has a shelf of playable retro games, and here's the cool part: you can make a brand new game from scratch just by telling an AI genie what you want.
 
@@ -29,13 +30,6 @@ It's an installable pocket studio in your mobile browser. It has a shelf of play
 While the genie works, here's the architectural secret: the AI never writes code, and it doesn't even write the game.
 In RetroGenie a game is a structured data recipe. The AI only fills in a small form: what kind of game, where, who the hero is. Our code builds the game from that form, picks the art from a library of free pixel sprites, and runs the game headless with scripted button presses to reject one that ends in the first few seconds, before you ever see it. Every change is validated and all-or-nothing. If a wish is out of reach, it builds the nearest game it can and tells you.
 [Visual: Quick second wish, such as "make it snowy" or "add double jump". The game changes and keeps its layout. The "Genie-made" badge stays.]
-
-### The Camera
-[Visual: Tap the camera icon.]
-Now my favorite part: resurrecting the Game Boy Camera. I wish I was actually in the game. Watch this.
-I snap a selfie right here...
-[Visual: The camera takes the photo. The dither turns it into a four-shade, 16×16 pixel sprite, and the hero in the game becomes your face.]
-...and boom. My face is the hero, in living pixel art. The photo never leaves the phone.
 
 ### The Cartridge
 [Visual: Tap Share. The share sheet shows the link, Copy and Share buttons, and a QR code when the link is short enough. A second phone enters the frame.]
@@ -50,7 +44,7 @@ The same console is open to developers. Our Kiro Power gives Kiro eight tools, s
 ### The Kiro Engineering Flex & Outro
 [Visual: Cut to your monitor showing Kiro IDE: specs open, the terminal running fast-check tests, and the MCP tool output. Show the genie redesign in the build log.]
 "We built this entire system using Kiro's deepest capabilities:
-Spec-Driven Development: seven specs with requirements, design, and test-first tasks, and property-based tests from fast-check. One of them caught the same engine bug twice, a spawn and a teleport that ended outside the level. When the model wrote whole games, six of six test wishes failed. We measured that, rewrote the design so the model only fills a form, and archived the old one instead of patching it.
+Spec-Driven Development: eight specs with requirements, design, and test-first tasks, and property-based tests from fast-check. One of them caught the same engine bug twice, a spawn and a teleport that ended outside the level. When the model wrote whole games, six of six test wishes failed. We measured that, rewrote the design so the model only fills a form, and archived the old one instead of patching it.
 Custom agents and workflows: a test writer, an implementer, and a clarifier run every task in a tests-first pipeline.
 Custom MCP Server and a Power: retrogenie-mcp lets Kiro boot cartridges headless and look at the pixels before it commits, and the Dev Kit Power packages that for other developers.
 Dual-Use Steering: our console spec doubles as the genie's system prompt."

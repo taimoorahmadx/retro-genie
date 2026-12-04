@@ -2,6 +2,8 @@
 
 A running journal of how we used Kiro to build RetroGenie: what we tried, what worked, what broke. Format and rules are in `.kiro/steering/kiro-logging.md`. Newest entry at the bottom.
 
+**Numbering note (2026-12-04):** entries are numbered in the order they were meant to be written, but a few early entries share a number (#023, #025 and #030 each appear twice), one is `#NNN`, and some spec task entries have no number. Entries are append-only and never renumbered, so these stay as they are. Numbered entries run from #001 to #157, with a handful of unnumbered ones between them. Where an entry disagrees with the code, the code is right.
+
 ---
 
 ### #001 · 2026-11-12 · Context engineering base before any code
@@ -1615,3 +1617,11 @@ A running journal of how we used Kiro to build RetroGenie: what we tried, what w
 - **Went wrong / surprised us:** The first Star Blaster was only bot-tested, so the text overlap and the missing vertical movement reached the human. A bot cannot see the screen. The `PLAYTESTS.md` rule ("humans add rows, not agents") was overridden once, by the human's own request.
 - **Evidence:** `templates/PLAYTESTS.md`, `apps/web/package.json`, `packages/genie/src/shelf-games.ts`, commit 8be61bf.
 - **Judge questions:** Q4, Q5.
+### #157 · 2026-12-04 · Submission-day audit: a model-led review of the whole repo, and the doc fixes it found
+- **Surface:** Kiro IDE · vibe (orchestrator chat, no workflow, read-only audit then doc edits) · Opus 5.5 for the audit, Sonnet 5.5 for the edits
+- **Features:** `[vibe]` `[correction]` `[bug-caught]` `[steering]`
+- **Goal:** Check the repo and its docs against the hackathon criteria six hours before the deadline, and fix what disagrees with the shipped app.
+- **What happened:** The audit read the docs, steering, specs, hooks, agents, the Power, and the log, and ran the checks itself: `pnpm test` alone passed 5,276 tests in 222 files (6 skipped), `pnpm typecheck` was green, and a real wish sent to the live genie returned a playable game in about 9 s. It then fixed docs only, with no code changed: the Camera hero maker is hidden in the app (D-128, new), so `architecture.md` (also the genie route, now a Vercel function), `deferred.md`, `pitch.md`, `JUDGES.md` and the steering file `tech-conventions.md` (it still said "no application code yet" and listed Cloudflare and "genie LLM undecided") were brought in line. Spec counts became eight, three finished rows left `deferred.md`, `WRITEUP.md` lost its draft markers, `NOTICE.md` credits the Kenney CC0 pack.
+- **Went wrong / surprised us:** The camera was hidden on Dec 3 (commit b7186d0) while D-122 and several docs still said it shipped. The first `pnpm test` run failed on a 36 s Candy Muncher health test (30 s timeout, `bail: 1`) while typecheck and lint ran alongside; run alone it passed. Not fixed here, because only docs were in scope. `kiro-cli agent list` showed only the built-in agents: the five `.md` custom agents are not visible to the CLI.
+- **Evidence:** `docs/decisions.md` D-128, `docs/kiro/JUDGES.md`, `docs/architecture.md` section 11, `.kiro/steering/tech-conventions.md`.
+- **Judge questions:** Q1, Q4, Q5.

@@ -7,8 +7,8 @@ The old ledger, with the five-phase execution roadmap, the credit plans, and the
 ## What changed since the first plan
 - **Hosting and model.** The app is a static Vercel deploy. The genie is Gemini (D-111, D-120), called from the genie route in `apps/api`. The Cloudflare-only plan (Workers hosting, KV, Durable Objects, Workers AI as the main model) was not built (D-121). Workers AI remains as the fallback model of the older pipeline and as the vision model of the unused `/api/avatar` route.
 - **Sharing.** A cartridge is a `#c=` link with a QR code when the link is short enough, and `#seed=` for an unchanged shelf game. There is no cartridge server.
-- **Camera.** The hero maker ships. The Camera button is on, and the photo is dithered on the phone.
-- **Games.** The four seed games became the Arcade Shelf (six games), 11 pattern recipes, and the asset library (D-94).
+- **Camera.** The hero maker is built and tested but not shipped (D-128). The Camera button is hidden (`CAMERA_ENABLED = false`) because the dithered result is noisy on real photos.
+- **Games.** The four seed games became the Arcade Shelf (seven games), 11 pattern recipes, and the asset library (D-94).
 - **Credits.** The credit caps of D-86 were lifted by D-114.
 
 ## Product work that is not shipped
@@ -24,9 +24,9 @@ The old ledger, with the five-phase execution roadmap, the credit plans, and the
 | Web device extras | Vibration, wake lock, an iPhone install hint, shelf export, Web Share Target | Not needed for the loop. All would be feature-detected | Architecture notes in the archived doc, section 14 |
 | App update policy and offline matrix | The D-37 wait rule, `/api/version`, queued publishing | The service worker only precaches the shell | Archived architecture doc, section 14 |
 | Full screen set | `/templates` gallery, a recipe view, a bottom tab bar, a `/c/<id>` preview page | The app has a home rack and a play view with sheets | Archived architecture doc, section 14 |
+| Camera hero maker (hidden) | The Camera button and modal (D-128). Photo to a 16 × 16 four-shade sprite, or a hero drawn from traits | The result on real photos is mostly noise, so the button is hidden (`CAMERA_ENABLED = false` in `apps/web/src/app.tsx`). The package, modal and tests are kept | Improve the pipeline on 10 real photos, then set the flag to true and record a decision |
 | Camera vision step | The app calls `POST /api/avatar` so a vision model reads traits off a photo. The route, the parser, and the draw code exist and are tested | The shipped modal dithers locally or lets the player set traits. The route has no caller | Wire `avatar-client.ts` into `camera-modal.tsx`, re-check the privacy line (the photo would reach a server), and run 10 real photos first |
 | Camera extras | A 16 × 16 sprite editor, a palette picker, extra dither modes, skin options beyond light and dark | The dither path and the trait controls are enough | Archived architecture doc, section 12 |
-| `/api` routing config on Vercel | A config in the repo that routes `/api/*` on the Vercel deploy to `apps/api` | The deployed route works, but the routing is set in the deployment settings, not in a file here | Add the rewrite or function file to the repo so a fresh deploy reproduces it |
 | `apps/api` still uses `standInSizeFns` | The genie route validates the incoming recipe with the schema stand-in size functions, not `cartridgeSizeFns`. The web app uses the real ones | The web app checks again with the real sizes | Swap in `cartridgeSizeFns` from `@retrogenie/cartridge` and remove the `@retrogenie/schema/stand-in` import in `apps/api` |
 | Decode with native `DecompressionStream` | A faster inflate where the phone supports it | One JS path (`fflate`) is identical on every host | Verify on target iOS and Android versions, then add as a fast path behind the same cap |
 | Playwright and cross-engine tests | PWA smoke tests and replay hashes in Chromium and WebKit | Tests run headless in Node only | Add Playwright to `apps/web` |
@@ -81,7 +81,5 @@ Spec SB (`.kiro/specs/star-blaster/`) adds the player field `aim` and the sevent
 | Item | What it is | Why it can wait | Resume |
 |---|---|---|---|
 | SB-P6 (SB task 6.2) | A property test that no input log wins Star Blaster without destroying the Mothership, and that the Mothership loses exactly 1 health per player shot | The scripted boss test of task 5.2 covers the same rule on one input log, and the property adds no new code path | Run SB task 6.2 with the test writer for properties, after task 5.2 |
-| Genie blurb and keywords for `star-blaster` | A line in `packages/genie/src/shelf-games.ts` so level 2 can pick Star Blaster for a space wish, and a `shooter` archetype link | The genie is not part of the user decision (D-126). Without an entry the game is still a valid switch target, with no blurb | After the play test gives a `ship` verdict, add `about` and `keywords`, then update the pinned `about` count in `apps/api/src/genie-route.test.ts` |
 | `set` of `player.aim` on a recipe that lacks the key | `applyOps` fails `op_bad_path` because `locate` needs the key to exist. Only a composed recipe or a game that already holds `aim` can change it | Changing the `set` semantics touches every optional field of the schema, which has none today | Let `applyOps` create a missing optional key when the schema marks it optional, with a schema spec task |
-| Public docs say six games | `README.md` (Arcade Shelf line), `docs/architecture.md` (lines for the shelf and the home rack), and `docs/pitch.md` list six games | D-123: these describe the shipped build, and Star Blaster ships only after a `ship` verdict in `templates/PLAYTESTS.md` | After the human `ship` verdict (SB task 7.1), change them to seven games and add Star Blaster to the list |
 | Hold-to-fire, heal pickups, `phase` shield | The ideas 3 and 4 of the first proposal | Explicitly out of scope by the human (D-126) | A new decision and spec |

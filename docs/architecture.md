@@ -89,7 +89,7 @@ flowchart LR
 ## 4. Runtime and hosting
 - **App:** Vite and React, client side only, no server rendering (D-02). `apps/web` builds to static files. The production build lists the Arcade Shelf games that have a `ship` verdict in `templates/PLAYTESTS.md`, all seven today. Building with `VITE_PLAYTEST_BUILD=1` lists every game with a "Not play-tested" badge (D-102, `apps/web/README.md`).
 - **PWA:** a web manifest (`public/manifest.webmanifest`) and a hand-written service worker (`public/sw.js`). The worker precaches the app shell and answers navigations from the cache when offline. It never caches `/api/*`, so a wish is always a live request.
-- **Genie route:** `apps/api/src/worker.ts` exports a `fetch(request, env)` handler that serves `/api/genie` (and `/api/avatar`, section 13). The deployed app calls the same-origin path `/api/genie`. The Gemini key is a server-side secret named `GEMINI_API_KEY`, never in the client bundle. `.env.example` lists the variable names only.
+- **Genie route:** `apps/api/src/genie-route.ts` holds the route logic. In production it runs as one Vercel Node function (`apps/api/src/vercel-function.ts`, D-127), and the dev server runs the same handler. `apps/api/src/worker.ts` (the Cloudflare Worker, which also serves `/api/avatar`) stays in the repo but is not deployed. The deployed app calls the same-origin path `/api/genie`. The Gemini key is a server-side secret named `GEMINI_API_KEY`, never in the client bundle. `.env.example` lists the variable names only.
 - **Local development:** `vite dev` serves `/api/genie` through `apps/web/vite-api-proxy.ts`, which loads the same handler code and wires the models the same way (`genieDepsFromEnv`). The proxy also raises the model time limits, because a local connection is slower. `vite preview` does not serve `/api`.
 - **Shelf storage:** `localStorage`, at most 24 saved cartridges, behind a `ShelfStorage` interface so the logic runs in Node tests.
 
@@ -161,7 +161,7 @@ Packages never import `apps/`, `tools/`, `cartridges/`, or `templates/`. The top
 | `engines` | The Arcade Behavior Engine (`engine: "arcade"`, D-72): control styles, abilities, entity behaviors and roles, counters, spawners, the rule interpreter, collision, and the scene builder. | GS |
 | `cartridge` | Canonical JSON, content ids, the envelope and raw deflate, `encodeCartridge`, `decodeCartridge`, share text, `#c=` and `#seed=` links, and size functions. | `cartridge-format` (CF) |
 | `genie` | The wish pipeline: the Director form, nine genre functions, art matching, preset wishes, the pattern and shelf catalogs, prompt assembly, reply checks, and refusals. Pure. The network call lives in `apps/api`. | `ai-edit-pipeline` (AI), `arcade-shelf` (AS) |
-| `camera` | Pure image functions: photo to a dithered four-shade sprite, a drawn two-frame hero from traits, and the edit ops that put the art into a slot. | `camera-to-sprite` (CS) |
+| `camera` | Built and tested, not shipped in the app (D-128). Pure image functions: photo to a dithered four-shade sprite, a drawn two-frame hero from traits, and the edit ops that put the art into a slot. | `camera-to-sprite` (CS) |
 | `devkit` | Developer-only helpers for TypeScript code cartridges: the cartridge contract, windows, and the guard that checks a cartridge does not mutate hidden state. Imports `console` only. | `dev-kit` (DK) |
 
 Shared simulation services (fixed-point helpers, the PRNG, hashing) live in `console` (D-24). Hosts build the template catalog themselves and pass it in (D-23): `apps/web` imports `templates/shelf/` and `templates/patterns/` through Vite, `apps/api` imports the patterns as static JSON, `tools/retrogenie-mcp` and `tests/` read them from disk. A template that fails validation fails the build.
@@ -426,8 +426,10 @@ sequenceDiagram
     FriendWeb->>FriendWeb: save the new game to the shelf
 ```
 
-## 11. Camera hero maker
-The Camera button opens a modal that turns a photo or doodle into the player's sprite. The photo never leaves the phone.
+## 11. Camera hero maker (built, not shipped)
+**Status (D-128):** the Camera button is hidden in the shipped app (`CAMERA_ENABLED = false` in `apps/web/src/app.tsx`) because the result is not good enough on real photos. The code and its tests stay in the repo, and this section describes what the hidden feature does. It is not part of the shipped product.
+
+The Camera button, when enabled, opens a modal that turns a photo or doodle into the player's sprite. The photo never leaves the phone.
 
 1. **Capture:** `getUserMedia` for a live snapshot, or a file picker when the camera is unavailable or denied (`camera-capture.ts`).
 2. **Dither:** `photoToSprite` in `packages/camera` crops a center square, converts to luminance, stretches contrast, downscales to 16 × 16, and applies Atkinson dithering to four shades. It is pure and integer-only, so the same pixels give the same tiles. Output always has the target size and only indices 0 to 3.
@@ -443,11 +445,11 @@ Index 0 is transparent (D-09), so a sprite has three visible shades. Only the 2-
 |---|---|
 | Start screen | A "tap to start" button that unlocks audio (iOS needs a tap). |
 | Home (the rack) | The seven Arcade Shelf games and the player's saved cartridges. Opening a game goes to play. |
-| Play (the handheld) | The 160 × 144 screen, on-screen D-pad, A, B, Start, Select, and a row of icon buttons: Home, Sound, Genie, Share, Console skin, Camera. Start pauses. |
+| Play (the handheld) | The 160 × 144 screen, on-screen D-pad, A, B, Start, Select, and a row of icon buttons: Home, Sound, Genie, Share, Console skin. Start pauses. The Camera button is hidden (D-128). |
 | Genie drawer | A text box, preset chips, and the genie's reply line. From home ("Wish a Game") it composes a new game, which closes the drawer and boots at once. Inside a game it is "Remix This Game": it only edits the open game and refuses a different genre (D-125). |
 | Share modal | The link, Copy or Web Share, and the QR code when the link is short enough. |
 | Link sheet | The preview of an opened link: Play, Save to shelf, Close. A bad link shows one kind line and a Close button. |
-| Camera modal | Section 11. |
+| Camera modal | Hidden, not shipped (D-128). Section 11. |
 | Skins | Four console skins, remembered in `localStorage`. |
 
 State is held in React state. The recipe the player is playing (`working`) and the genie metadata change only through `applyOps` or by opening a cartridge. Titles and other cartridge text are rendered as React text only. The app has no router, no accounts, and no screens beyond the ones above.
@@ -455,14 +457,14 @@ State is held in React state. The recipe the player is playing (`working`) and t
 Device features (camera, Web Share, clipboard, service worker) are feature-detected, and a missing one degrades quietly. There is no speech input, vibration, or wake lock.
 
 ## 13. API surface
-Both routes are in `apps/api/src/worker.ts`. Anything else answers 404.
+Both routes are in `apps/api/src/worker.ts`; in production only `/api/genie` is deployed, as a Vercel function (D-127). Anything else answers 404.
 
 | Route | What it does | Errors |
 |---|---|---|
 | `POST /api/genie` | Body `{ wish, recipe, maxLevel, genie? }`. Returns `{ level, ops, say, refusal, genie? }`. Rate limit 6 per minute per IP (in memory per Vercel function instance, `memory-rate-limit.ts`; the Cloudflare limiter in `wrangler.toml` is no longer deployed). | 400 `bad_request` or `bad_recipe`, 405, 413 `body_too_large`, 429 `rate_limited`, 500 `internal_error`, 504 `genie_timeout` |
 | `POST /api/avatar` | A small photo as a data URL goes to a vision model, which returns a closed set of look traits. The photo is not stored or logged. Rate limit 4 per minute. The web app does not call this route today. | 400, 405, 413, 429, 502, 504 |
 
-Responses are JSON with `cache-control: no-store`. The route needs the secret `GEMINI_API_KEY` for the Director path. Without it, the older model pipeline runs on Workers AI, which needs the `AI` binding and, in local dev, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
+Responses are JSON with `cache-control: no-store`. The route needs the secret `GEMINI_API_KEY` for the Director path. On Vercel, a missing key answers 503 `genie_not_configured`. In the undeployed Worker, the older model pipeline runs on Workers AI instead, which needs the `AI` binding and, in local dev, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN`.
 
 ## 14. Security, privacy, and kid safety
 - **Untrusted input.** A cartridge from a link is decoded by the guards in section 10, validated by the schema, and rejected on any error. Nothing in a cartridge is evaluated.
@@ -569,7 +571,7 @@ flowchart LR
 | Piece | What it is here |
 |---|---|
 | Steering | 13 files in `.kiro/steering/`. `console-spec.md` and `ai-edit-rules.md` also become the genie's system prompt. |
-| Specs | Seven specs: `console-runtime`, `game-schema-and-template-system`, `cartridge-format`, `ai-edit-pipeline`, `camera-to-sprite`, `arcade-shelf`, `dev-kit`. The web app was vibe-coded and has no spec. |
+| Specs | Eight specs: `console-runtime`, `game-schema-and-template-system`, `cartridge-format`, `ai-edit-pipeline`, `camera-to-sprite`, `arcade-shelf`, `dev-kit`, `star-blaster`. The web app was vibe-coded and has no spec. |
 | Custom agents | `spec-test-writer`, `spec-test-writer-simple`, `spec-implementer`, `spec-clarifier`, `sprite-artist` (`.kiro/agents/`). |
 | Workflows | Five (`.kiro/workflows/`): four spec-task pipelines (tests first, then the implementer) and a sprite batch. |
 | Hooks | Four (`.kiro/hooks/`): three that keep the build log and spec task records, and one that verifies changed code cartridges on save. |
@@ -592,7 +594,7 @@ Player copy follows `.kiro/steering/haunted-voice.md`.
 | Bad or oversized link | One kind line and a Close button | The shelf and the current game |
 | Cartridge from a newer version | A line asking the player to update the app | The shelf |
 | An edit would make the cartridge too big | A "too big" line | The recipe |
-| Camera denied or missing | The modal offers a photo picker or the trait controls | The recipe |
+| Camera denied or missing (hidden feature, D-128) | The modal offers a photo picker or the trait controls | The recipe |
 | Storage blocked | The console still starts. Saving fails with a line. | The current game |
 | A game fails validation at build time | The build fails and it never reaches players | The released app |
 

@@ -25,7 +25,7 @@ Start with [`JUDGES.md`](JUDGES.md): it maps each judging question (Q1 to Q8) to
 | Where | What |
 |---|---|
 | `.kiro/steering/` | 13 steering docs, using all four inclusion modes (always, fileMatch, auto, manual) |
-| `.kiro/specs/` | 7 specs: `console-runtime`, `game-schema-and-template-system`, `cartridge-format`, `ai-edit-pipeline`, `camera-to-sprite`, `arcade-shelf`, `dev-kit` |
+| `.kiro/specs/` | 8 specs: `console-runtime`, `game-schema-and-template-system`, `cartridge-format`, `ai-edit-pipeline`, `camera-to-sprite`, `arcade-shelf`, `dev-kit`, `star-blaster` |
 | `.kiro/hooks/` | 4 agent and command hooks |
 | `.kiro/agents/` | 5 custom agents: `spec-test-writer`, `spec-test-writer-simple`, `spec-implementer`, `spec-clarifier`, `sprite-artist` |
 | `.kiro/workflows/` | 5 workflows: four spec-task pipelines and a sprite batch |

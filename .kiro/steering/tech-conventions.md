@@ -4,18 +4,18 @@ inclusion: always
 
 # Tech Conventions
 
-Choices marked **(proposed)** are not final. Their status is tracked in `docs/decisions.md` by ID. Do not silently switch to a different option, and do not build something hard to reverse on a proposed choice without asking first. When the human confirms a choice, record it in `docs/decisions.md`.
+Choices marked **(proposed)** are not final. Most stack choices below are now decided or shipped (see the status notes and `docs/decisions.md`). Their status is tracked in `docs/decisions.md` by ID. Do not silently switch to a different option, and do not build something hard to reverse on a proposed choice without asking first. When the human confirms a choice, record it in `docs/decisions.md`.
 
-There is no application code yet. Do not scaffold packages or write implementation code until the owning spec's tasks say so.
+The repo has working code (the console, schema, engines, cartridge, genie, Dev Kit, and the web app). Do not scaffold a new package or write implementation code for a spec task outside that task's package; the owning spec's tasks say what to build.
 
-## Stack (proposed)
+## Stack (shipped; status of each choice in `docs/decisions.md`)
 - **Language:** TypeScript, strict mode, everywhere.
 - **Repo:** pnpm workspaces monorepo (D-01).
 - **Web app:** Vite + React PWA, vite-plugin-pwa for the manifest and service worker (D-02).
 - **Schema and validation:** Zod as the single source of truth. Generate JSON Schema from it for LLM structured output and MCP tool inputs (D-03).
-- **Hosting, routes, storage, relay:** Cloudflare: static hosting, Workers routes, KV for cartridges, Durable Objects for the Link Cable relay, which is deferred (D-04, D-05, D-06, D-73).
-- **Genie LLM:** undecided, called server-side only (D-07).
-- **Tests:** Vitest and fast-check. A few Playwright smoke tests for the PWA later.
+- **Hosting and routes:** Vercel serves the static app and runs `/api/genie` as one Node function (D-121, D-127). There is no cartridge server: a cartridge travels in the share link (`#c=`). The Cloudflare plan (Workers, KV, Durable Objects, the Link Cable relay) was not built and is in `docs/deferred.md` (D-04 to D-06, D-73).
+- **Genie LLM:** Gemini, called server-side only, with the key in the `GEMINI_API_KEY` server secret (D-07, D-120, D-127).
+- **Tests:** Vitest and fast-check. Playwright smoke tests are deferred.
 - **Lint and format:** Biome (D-14).
 - **MCP server:** TypeScript, official MCP SDK, stdio transport.
 
@@ -29,7 +29,7 @@ packages/schema/        recipe schema, rule vocabulary, edit operations, validat
 packages/engines/       the Arcade Behavior Engine (engine id `arcade`, D-72)
 packages/cartridge/     encode/decode, versioning, compression, remix lineage
 packages/genie/         AI edit pipeline core: prompt assembly, op parsing, presets, refusals
-packages/camera/        image → 4-shade sprite: dithering and palettes (pure functions)
+packages/camera/        image → 4-shade sprite: dithering and palettes (pure functions; built and tested, not shipped, D-128)
 packages/link/          Link Cable protocol (deferred, D-73): sessions, turn log, deterministic replay
 packages/devkit/        Dev Kit helpers for code cartridges (proposed, spec dev-kit, D-115)
 cartridges/             developer code cartridges, one folder per game (proposed, spec dev-kit, D-115)
@@ -96,4 +96,10 @@ Cross-package test suites (template health, end-to-end) go in a top-level `tests
 - `.kiro/` is always committed.
 
 ## Commands
-None yet. List install, build, test, and lint commands here when the repo is scaffolded.
+Run from the repo root (Node 26 from `.nvmrc`, pnpm 12). In agent sessions, run each once, never in watch mode.
+- `pnpm install`: install dependencies.
+- `pnpm test`: all tests, headless (`vitest run`). It takes about 5 minutes alone.
+- `pnpm typecheck`: `tsc` for the root and every workspace package.
+- `pnpm lint`: Biome check. `pnpm format` writes formatting.
+- `pnpm --filter @retrogenie/web dev`: the web app, with `/api/genie` served by the dev proxy. Set `GEMINI_API_KEY` in `.env` for the genie.
+- `pnpm verify:cartridge <slug>`: verify a Dev Kit code cartridge. `pnpm devkit` starts the dev server and prints each cartridge's preview URL.

@@ -2,15 +2,15 @@
 A map from each judging question to the files, log entries, and commits that answer it. Everything here was written while building. [`BUILD_LOG.md`](BUILD_LOG.md) is append-only, and its early entries are historical: where one disagrees with the code, the code is right.
 
 ## Try it
-- **The app, in about a minute:** open the live app on a phone (the link is on the repository's GitHub page). Tap start. Open the genie (the lamp button), type "a frog catching flies near a swamp", and play the game it builds. Tap Share to see the link and the QR code. Open the Camera button to turn a photo into your hero.
+- **The app, in about a minute:** open the live app on a phone (https://try-retrogenie.vercel.app/). Tap start. Open the genie (the lamp button), type "a frog catching flies near a swamp", and play the game it builds. Tap Share to see the link and the QR code.
 - **The Dev Kit, in about five minutes:** import `powers/retrogenie-dev-kit` into Kiro (steps in its [README](../../powers/retrogenie-dev-kit/README.md)), then ask Kiro for a small game. Or run `pnpm verify:cartridge moon-drifter`, then `pnpm --filter @retrogenie/web dev` and open `?cart=moon-drifter`.
 
-## Numbers (2026-11-29)
+## Numbers (2026-12-04)
 | What | Count | Where |
 |---|---|---|
-| Commits | 657 | `git log` |
-| Build log entries | 153 | [`BUILD_LOG.md`](BUILD_LOG.md) |
-| Specs | 7 (all with requirements, design, and tasks) | `.kiro/specs/` |
+| Commits | about 700 | `git log` |
+| Build log entries | 157 numbered (#001 to #157), plus a few unnumbered or duplicate-numbered early ones (see the note at the top of the log) | [`BUILD_LOG.md`](BUILD_LOG.md) |
+| Specs | 8 (all with requirements, design, and tasks; `star-blaster` was built directly, see #155) | `.kiro/specs/` |
 | Spec task runs recorded | 121 | [`spec-task-runs.md`](spec-task-runs.md) |
 | Steering files | 13, with all four inclusion modes | `.kiro/steering/` |
 | Custom agents | 5 | `.kiro/agents/` |
@@ -18,7 +18,7 @@ A map from each judging question to the files, log entries, and commits that ans
 | Hooks | 4 | `.kiro/hooks/` |
 | MCP servers | 3 (`retrogenie-mcp` with 8 tools, `sprite-smith`, `context7`) | `.kiro/settings/mcp.json` |
 | Power | 1, with 3 skills | `powers/retrogenie-dev-kit/` |
-| Decisions | 123 numbered, plus 7 locked | [`../decisions.md`](../decisions.md) |
+| Decisions | 128 numbered, plus 7 locked | [`../decisions.md`](../decisions.md) |
 | Test files | about 220, of which 28 are property tests | `**/*.test.ts` |
 | Bugs caught by property tests | 2 (the same property, GS-P5, twice) | [`pbt-catches.md`](pbt-catches.md) |
 
@@ -35,7 +35,7 @@ Five agents in `.kiro/agents/`: `spec-test-writer` (property tasks), `spec-test-
 Four hooks in `.kiro/hooks/`: logging after a spec task, logging when Kiro config files change or are created, and `verify-cartridge-on-save.json`, a shell-command hook that runs `pnpm verify:cartridge --changed` after Kiro saves a file under `cartridges/`. Entry #138 and [`experiments/hook-types.md`](experiments/hook-types.md) compare the hook types. The save hook fires only for saves Kiro itself makes, which the Power README states.
 
 ## Q4. Spec-driven vs vibe coding
-- Seven specs, in the order in `.kiro/steering/spec-conventions.md`. Each property becomes a task and a test whose name starts with its id (for example `CF-P1`).
+- Eight specs, in the order in `.kiro/steering/spec-conventions.md`. Each property becomes a task and a test whose name starts with its id (for example `CF-P1`).
 - **The measured experiment:** [`experiments/spec-vs-vibe.md`](experiments/spec-vs-vibe.md). Atkinson dithering through the `camera-to-sprite` spec took 45 minutes and 8 prompts. Bayer dithering by vibe took 3 minutes and 1 prompt. Both had 0 bugs found afterward. The file explains why this is not an independent comparison: the vibe run built on the spec run's pipeline and test helpers.
 - **A measured failure:** the genie first let the model write whole recipes as JSON. A 6-wish evaluation failed 6 of 6, so the design changed so the model only fills a small form and code builds the game (entries #125 to #128, decisions D-109 to D-112, [`../genie-eval.md`](../genie-eval.md)). The web app itself was vibe-coded with no spec, and its pure logic is covered by tests.
 - **A rewrite instead of a patch:** when the product moved from four engines to one (the Arcade pivot, D-72), the spec was rewritten and the old one archived in `docs/archive/gs-v1-four-engines/`.
@@ -53,10 +53,11 @@ Thirteen steering files. Three had the biggest effect:
 Live properties: GS-P1 to GS-P6 (schema and engine), CF-P1 and CF-P2 (cartridge round trip and total decode), AI-P1 (any model text gives valid ops or a refusal), CS-P1 (camera output size and shades), DK-P1 and DK-P2 (Dev Kit). GS-P5 found a real bug twice: entities could end up outside the level after a `shoot` spawn, and again after a `teleport`. The shrunk counterexamples and the fixes are in [`pbt-catches.md`](pbt-catches.md), and each is kept as a regression test. DK-P2 injects bugs into a clean cartridge, one form per bug class (six forms), and checks that `verify_cartridge` catches each.
 
 ## Q8. Powers
-One Power, built by us: `retrogenie-dev-kit`, in the Agent Plugins format (`plugin.json`, three skills, and `mcp.json`). It scaffolds, verifies, previews, and polishes a code cartridge, and works inside a RetroGenie checkout. Installing from a local path needed a hand edit of the installed `mcp.json` (an absolute server path and a `$schema` line), and the log says so (entries #141, #142, [`experiments/power-install.md`](experiments/power-install.md)). A fresh-session test confirmed that the Power alone was enough to build a game. A two-model review found 21 issues, and the demo-critical ones were fixed (#144). The rest are in [`../deferred.md`](../deferred.md).
+One Power, built by us: `retrogenie-dev-kit`, in the Agent Plugins format (`plugin.json`, three skills, and `mcp.json`). It scaffolds, verifies, previews, and polishes a code cartridge, and works inside a RetroGenie checkout. Installing from a local path first needed a hand edit of the installed `mcp.json` (an absolute server path and a `$schema` line), and the log says so (entries #141, #142, [`experiments/power-install.md`](experiments/power-install.md)). That is fixed: the Power now ships `$schema`, `type: stdio`, and a launcher that finds the checkout, so import needs no edit (D-124, entry #151). A fresh-session test confirmed that the Power alone was enough to build a game. A two-model review found 21 issues, and the demo-critical ones were fixed (#144). The rest are in [`../deferred.md`](../deferred.md).
 
 ## Honest gaps
 - Kiro Web and Kiro Crew were not used.
-- The Dev Kit Power is not yet portable outside the repo, and its `mcp.json` needs the path edit above.
+- The Dev Kit Power works only inside a RetroGenie checkout. It is not yet portable to an empty project (`deferred.md`). It no longer needs a hand edit to start.
+- The Camera hero maker is built and tested but not shipped. The Camera button is hidden because the result on real photos is noisy (D-128).
 - `docs/genie-eval.md` and `templates/PLAYTESTS.md` are the human evaluation sheets. Fill-in status is shown in the files.
 - The vibe-coded `moon-drifter` tests were written after the code (entry #143).
